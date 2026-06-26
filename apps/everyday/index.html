@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://pockettools.in/apps/everyday/assets/pocket-tools-logo-512.png">
 
   <!-- Strict CSP: only this origin, no external anything. blob: + data: needed for canvas/file output. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
 
   <title>Pocket Everyday — Private, offline tools for PDFs, images, text & more</title>
 
@@ -48,7 +48,7 @@
   <link rel="icon" type="image/png" href="assets/pocket-tools-logo-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/pwa-icon-app-180.png">
   <script src="js/theme.js?v=1"></script>
-  <link rel="stylesheet" href="css/styles.css?v=3">
+  <link rel="stylesheet" href="css/styles.css?v=102">
 </head>
 <body>
 
@@ -94,6 +94,8 @@
         <button class="chip" data-category="text">Text</button>
         <button class="chip" data-category="math">Money &amp; Math</button>
         <button class="chip" data-category="time">Time</button>
+        <button class="chip" data-category="security">Security</button>
+        <button class="chip" data-category="fun">Fun &amp; Groups</button>
         <button class="chip" data-category="utilities">Utilities</button>
       </nav>
 
@@ -116,6 +118,6 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="js/app.js?v=30"></script>
+  <script type="module" src="js/app.js?v=110"></script>
 </body>
 </html>

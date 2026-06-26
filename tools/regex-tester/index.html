@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#121211">
+  <meta name="description" content="Test regular expressions privately in your browser. Check matches, flags and capture groups against sample text with no uploads or API calls.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="application-name" content="Pocket Tools">
+  <meta name="author" content="Pocket Tools">
+  <link rel="canonical" href="https://pockettools.in/tools/regex-tester/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pocket Tools">
+  <meta property="og:title" content="Regex Tester | Free Private Pattern Testing Tool">
+  <meta property="og:description" content="Test regex patterns and capture groups locally in your browser. Free and private.">
+  <meta property="og:url" content="https://pockettools.in/tools/regex-tester/">
+  <meta property="og:image" content="https://pockettools.in/apps/dev/assets/pocket-tools-logo-512.png">
+  <meta property="og:image:alt" content="Pocket Tools logo">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Regex Tester | Free Private Pattern Testing Tool">
+  <meta name="twitter:description" content="Test regex patterns and capture groups locally in your browser. Free and private.">
+  <meta name="twitter:image" content="https://pockettools.in/apps/dev/assets/pocket-tools-logo-512.png">
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+
+  <title>Regex Tester | Free Private Pattern Testing Tool | Pocket Tools</title>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Regex Tester",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any modern browser",
+    "url": "https://pockettools.in/tools/regex-tester/",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Test regular expressions privately in your browser. Check matches, flags and capture groups against sample text with no uploads or API calls.",
+    "featureList": [
+      "Test regex patterns",
+      "Set regex flags",
+      "Inspect matches",
+      "Inspect capture groups",
+      "Runs locally",
+      "No uploads"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this regex tester free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Pocket Tools is free to use."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is my test text uploaded?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Regex testing happens locally in your browser."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can it show capture groups?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The tool shows matches and captured groups when the pattern includes them."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="/apps/dev/assets/pocket-tools-logo-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apps/dev/assets/pocket-tools-logo-180.png">
+  <link rel="stylesheet" href="/tools/tool-page.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/home/" aria-label="Pocket Tools home">
+      <img src="/apps/dev/assets/pocket-tools-logo-192.png" alt="" aria-hidden="true">
+      <span>Pocket Tools</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/home/">Home</a>
+      <a href="/apps/dev/">Pocket Dev</a>
+      <a href="https://github.com/infasmuhammed/Pocket-Tools" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Free. Private. No uploads.</p>
+        <h1>Regex Tester</h1>
+        <p class="hero-copy">Test regular expressions against sample text without sending the pattern or content anywhere. Pocket Dev helps you check flags, matches and groups in a private browser workspace.</p>
+        <div class="actions">
+          <a class="button primary" href="/apps/dev/#/tool/regex-tester">Open Regex Tester</a>
+          <a class="button secondary" href="/apps/dev/">Open Pocket Dev</a>
+        </div>
+      </div>
+
+      <aside class="tool-card" aria-label="Regex Tester summary">
+        <div class="tool-card-inner">
+          <img src="/apps/dev/assets/pocket-tools-logo-192.png" alt="" aria-hidden="true">
+          <h2>Private pattern testing</h2>
+          <p>Test regex patterns for validation, parsing, logs, forms and developer debugging workflows.</p>
+          <div class="metrics">
+            <div class="metric"><span>Cost</span><strong>Free</strong></div>
+            <div class="metric"><span>Upload</span><strong>None</strong></div>
+            <div class="metric"><span>App</span><strong>PWA</strong></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <p class="label">What it does</p>
+      <h2>Test regex patterns before using them in code.</h2>
+      <p class="section-copy">Regex Tester helps developers validate patterns against realistic sample text. Use it when checking form rules, parsing logs, matching identifiers or debugging capture groups.</p>
+
+      <div class="grid">
+        <article class="card">
+          <span>Pattern</span>
+          <h3>Test regex and flags</h3>
+          <p>Enter a regular expression and flags to see how it behaves against your text.</p>
+        </article>
+        <article class="card">
+          <span>Matches</span>
+          <h3>Review matches and groups</h3>
+          <p>Inspect matched values and capture groups before putting the pattern into code.</p>
+        </article>
+        <article class="card">
+          <span>Safe</span>
+          <h3>Worker timeout protection</h3>
+          <p>Regex execution is handled away from the main UI so slow patterns can be stopped safely.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="label">How to use</p>
+      <h2>Use Regex Tester in a few steps.</h2>
+      <ol class="steps">
+        <li>Open the Regex Tester tool inside Pocket Dev.</li>
+        <li>Enter your regex pattern and flags.</li>
+        <li>Paste sample text to test against.</li>
+        <li>Review matches and capture groups before copying the pattern.</li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <p class="label">FAQ</p>
+      <h2>Regex Tester questions</h2>
+      <div class="faq">
+        <article>
+          <h3>Is this regex tester free?</h3>
+          <p>Yes. Pocket Tools is free to use.</p>
+        </article>
+        <article>
+          <h3>Is my test text uploaded?</h3>
+          <p>No. Regex testing happens locally in your browser.</p>
+        </article>
+        <article>
+          <h3>Can it show capture groups?</h3>
+          <p>Yes. The tool shows matches and captured groups when the pattern includes them.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Pocket Tools</span>
+    <div class="footer-links">
+      <a href="/home/">Home</a>
+      <a href="/apps/dev/">Pocket Dev</a>
+      <a href="https://buymeachai.ezee.li/infas" target="_blank" rel="noopener">Support</a>
+    </div>
+  </footer>
+</body>
+</html>

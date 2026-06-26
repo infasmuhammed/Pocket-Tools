@@ -1,45 +1,75 @@
-<div class="tool-header">
-      <h2>Token Estimator</h2>
-      <p>Rough tokens, words and characters. Everything runs locally in this browser.</p>
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">AI & ML</p>
+  <h2>Token Estimator</h2>
+  <p>Estimate rough tokens, words, characters and context usage for prompts and documents.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Prompt helper</span>
+  </div>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-options">
+      <div class="field">
+        <label for="te-profile">Estimator profile</label>
+        <select id="te-profile" class="select">
+          <option value="4">General English</option>
+          <option value="3.2">Code heavy</option>
+          <option value="2.6">Dense symbols</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="te-context">Context window</label>
+        <select id="te-context" class="select">
+          <option value="8000">8k</option>
+          <option value="32000">32k</option>
+          <option value="128000">128k</option>
+          <option value="1000000">1M</option>
+        </select>
+      </div>
     </div>
-    <div class="tool-dashboard">
-    <div class="tool-layout">
-      <div class="tool-stack">
-        
-    <div class="panel">
-      <div class="panel-title">
-        <div>
-          <h3>Text</h3>
-          
+    <div class="formatter-metrics" id="te-stats"></div>
+  </div>
+
+  <div id="te-advice" class="empty-state"></div>
+
+  <div class="formatter-grid">
+    <section class="formatter-pane" aria-label="Prompt or document input">
+      <div class="formatter-pane-header">
+        <h3>Input</h3>
+      </div>
+      <div class="field">
+        <label for="te-input">Prompt or document</label>
+        <textarea id="te-input" class="textarea" rows="14" spellcheck="false">Paste a prompt or document here to estimate rough token count.</textarea>
+      </div>
+    </section>
+
+    <section class="formatter-pane" aria-label="Token estimate output">
+      <div class="formatter-pane-header">
+        <h3>Estimate</h3>
+        <div class="formatter-pane-tools">
+          <button class="btn-secondary" type="button" data-copy-target="#te-output">Copy</button>
         </div>
       </div>
-      
-          
-    <div class="field">
-      <label for="te-input">Prompt or document</label>
-      <textarea id="te-input" class="textarea" rows="12" spellcheck="false">Paste a prompt or document here to estimate rough token count.</textarea>
-    </div>
-  
-          <div class="control-grid">
-            <div class="field"><label for="te-profile">Estimator profile</label><select id="te-profile" class="select"><option value="4">General English</option><option value="3.2">Code heavy</option><option value="2.6">Dense symbols</option></select></div>
-            <div class="field"><label for="te-context">Context window</label><select id="te-context" class="select"><option value="8000">8k</option><option value="32000">32k</option><option value="128000">128k</option><option value="1000000">1M</option></select></div>
-          </div>
-        
-    </div>
-  
-      </div>
-      <div class="tool-stack">
-        <div class="stats-grid" id="te-stats"></div>
-        <div id="te-advice" class="empty-state"></div>
-        
-    <div class="field">
-      <div class="row">
-        <span class="mini-label">Estimate</span>
-        <button class="btn-secondary" type="button" data-copy-target="#te-output">Copy</button>
-      </div>
       <pre id="te-output" class="output"></pre>
-    </div>
-  
-      </div>
-    </div>
+    </section>
   </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is a Token Estimator?</h3>
+      <p>Token Estimator gives a rough count for prompt size before sending text to an AI model. It helps you understand context usage, prompt length and approximate document size while staying fully local.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Paste a prompt, code block or document into the input editor.</li>
+        <li>Choose the profile that best matches the text style and select a context window.</li>
+        <li>Review the rough token count, context usage and remaining space.</li>
+      </ol>
+    </section>
+  </div>
+</div>

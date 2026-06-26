@@ -1,44 +1,58 @@
-<div class="tool-header">
-      <h2>XML Formatter</h2>
-      <p>Format compact XML. Everything runs locally in this browser.</p>
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Formatters</p>
+  <h2>XML Formatter</h2>
+  <p>Format or minify XML locally. Compare compact XML with the readable output instantly.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Parser check</span>
+  </div>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions" aria-label="XML actions">
+      <button id="xf-format" class="btn" type="button">Format XML</button>
+      <button id="xf-minify" class="btn-secondary" type="button">Minify XML</button>
     </div>
-    <div class="tool-dashboard">
-    <div class="tool-layout">
-      <div class="tool-stack">
-        
-    <div class="panel">
-      <div class="panel-title">
-        <div>
-          <h3>XML input</h3>
-          
+    <div id="xf-status" class="status-line formatter-status"></div>
+  </div>
+
+  <div class="formatter-grid">
+    <section class="formatter-pane" aria-label="XML input">
+      <div class="formatter-pane-header">
+        <h3>Input</h3>
+      </div>
+      <div class="field">
+        <label for="xf-input">XML</label>
+        <textarea id="xf-input" class="textarea" rows="14" spellcheck="false">&lt;note&gt;&lt;to&gt;dev&lt;/to&gt;&lt;body&gt;offline&lt;/body&gt;&lt;/note&gt;</textarea>
+      </div>
+    </section>
+
+    <section class="formatter-pane" aria-label="XML output">
+      <div class="formatter-pane-header">
+        <h3>Output</h3>
+        <div class="formatter-pane-tools">
+          <button class="btn-secondary" type="button" data-copy-target="#xf-output">Copy</button>
         </div>
       </div>
-      
-          
-    <div class="field">
-      <label for="xf-input">XML</label>
-      <textarea id="xf-input" class="textarea" rows="10" spellcheck="false">&lt;note&gt;&lt;to&gt;dev&lt;/to&gt;&lt;body&gt;offline&lt;/body&gt;&lt;/note&gt;</textarea>
-    </div>
-  
-          <div class="action-row">
-            <button id="xf-format" class="btn" type="button">Format XML</button>
-            <button id="xf-minify" class="btn-secondary" type="button">Minify XML</button>
-          </div>
-        
-    </div>
-  
-        <div id="xf-status" class="status-line"></div>
-      </div>
-      <div class="tool-stack">
-        
-    <div class="field">
-      <div class="row">
-        <span class="mini-label">Output</span>
-        <button class="btn-secondary" type="button" data-copy-target="#xf-output">Copy</button>
-      </div>
       <pre id="xf-output" class="output"></pre>
-    </div>
-  
-      </div>
-    </div>
+    </section>
   </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is an XML Formatter?</h3>
+      <p>XML Formatter makes compact XML easier to read by adding consistent indentation and line breaks. It is useful for app resources, feeds, config files and response payloads.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Paste XML into the input editor.</li>
+        <li>Choose Format XML or Minify XML.</li>
+        <li>Check the status message and copy the output.</li>
+      </ol>
+    </section>
+  </div>
+</div>

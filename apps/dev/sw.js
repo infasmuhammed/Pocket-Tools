@@ -1,4 +1,4 @@
-const VERSION = "pocket-dev-v28";
+const VERSION = "pocket-dev-v112";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -6,12 +6,12 @@ const RUNTIME_LIMIT = 50;
 const PRECACHE_URLS = [
   "./",
   "./index.html",
-  "./manifest.json",
   "./manifest.json?v=7",
-  "./css/styles.css?v=17",
+  "./css/styles.css?v=67",
   "./js/theme.js?v=13",
-  "./js/app.js?v=24",
+  "./js/app.js?v=79",
   "./js/regex-worker.js?v=1",
+  "./js/color-worker.js?v=2",
   "./assets/pocket-tools-logo.png",
   "./assets/pocket-tools-logo-180.png",
   "./assets/pocket-tools-logo-192.png",
@@ -83,11 +83,28 @@ function offlinePage() {
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(PRECACHE);
-    await Promise.all(PRECACHE_URLS.map(async (url) => {
-      const response = await fetch(url, { cache: "reload" });
-      if (!response.ok) throw new Error(`Precache failed: ${url} (${response.status})`);
-      await cache.put(url, response);
+    const requiredUrls = new Set([
+      "./",
+      "./index.html",
+      "./css/styles.css?v=67",
+      "./js/theme.js?v=13",
+      "./js/app.js?v=79",
+      "./js/color-worker.js?v=2",
+    ]);
+    const results = await Promise.allSettled(PRECACHE_URLS.map(async (url) => {
+      try {
+        const response = await fetch(url, { cache: "reload" });
+        if (!response.ok) throw new Error(`Precache failed: ${url} (${response.status})`);
+        await cache.put(url, response);
+        return { ok: true, url };
+      } catch (error) {
+        if (requiredUrls.has(url)) throw error;
+        console.warn("[sw] optional precache skipped:", url, error);
+        return { ok: false, url };
+      }
     }));
+    const failedRequired = results.some((result, index) => result.status === "rejected" && requiredUrls.has(PRECACHE_URLS[index]));
+    if (failedRequired) throw new Error("Required precache assets failed.");
     await self.skipWaiting();
   })());
 });
@@ -139,9 +156,8 @@ self.addEventListener("fetch", (event) => {
     const networkTask = fetch(request)
       .then(async (fresh) => {
         if (fresh.ok) {
-          const cache = await caches.open(RUNTIME);
+          const cache = await caches.open(PRECACHE);
           await cache.put("./index.html", fresh.clone());
-          await trimRuntimeCache();
         }
         return fresh;
       })
@@ -149,7 +165,7 @@ self.addEventListener("fetch", (event) => {
 
     event.waitUntil(networkTask);
     event.respondWith((async () => {
-      const cached = await matchAppCache("./index.html", { runtimeFirst: true });
+      const cached = await matchAppCache("./index.html");
 
       if (cached) {
         return cached;
@@ -162,26 +178,29 @@ self.addEventListener("fetch", (event) => {
   }
 
   event.respondWith((async () => {
-    const cached = await matchAppCache(request, { ignoreSearchFallback: true });
-    if (cached) {
+    const precache = await caches.open(PRECACHE);
+    const staticMatch = await precache.match(request) || await precache.match(request, { ignoreSearch: true });
+    if (staticMatch) return staticMatch;
+
+    const runtime = await caches.open(RUNTIME);
+    const runtimeMatch = await runtime.match(request) || await runtime.match(request, { ignoreSearch: true });
+    if (runtimeMatch) {
       event.waitUntil((async () => {
         try {
           const fresh = await fetch(request);
           if (fresh.ok) {
-            const cache = await caches.open(RUNTIME);
-            await cache.put(request, fresh.clone());
+            await runtime.put(request, fresh.clone());
             await trimRuntimeCache();
           }
         } catch {}
       })());
-      return cached;
+      return runtimeMatch;
     }
 
     try {
       const fresh = await fetch(request);
       if (fresh.ok) {
-        const cache = await caches.open(RUNTIME);
-        await cache.put(request, fresh.clone());
+        await runtime.put(request, fresh.clone());
         await trimRuntimeCache();
       }
       return fresh;

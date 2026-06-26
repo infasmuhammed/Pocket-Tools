@@ -1,59 +1,298 @@
-<div class="tool-header">
+<div class="image-tool-devskin watermark-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Photos</p>
   <h2>Text Watermark</h2>
-  <p>Add a text watermark with size, opacity, position, and output format controls.</p>
+  <p>Apply professional text watermarks, repeating overlays, branding presets, and batch exports. Everything runs locally.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Offline ready</span>
+    <span>No uploads</span>
+    <span>100 images</span>
+    <span>Batch ZIP</span>
+  </div>
 </div>
 
 <div class="image-workbench">
-  <section class="image-panel">
-    <div class="drop-zone">
-      <input type="file" id="wm-upload" accept="image/*,.heic,.heif,image/heic,image/heif">
-      <div>
-        <strong>Select Image</strong>
-        <span>JPG, PNG, WebP, GIF, BMP, HEIC, or HEIF.</span>
+  <section class="image-panel image-tool-workbench-panel">
+    <div class="image-tool-workbench-grid watermark-grid">
+      <div class="image-tool-source-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>Image source</h3>
+        </div>
+        <div id="wm-drop-zone" class="drop-zone wm-drop-zone" tabindex="0" role="button" aria-label="Choose, drop, or paste images">
+          <input type="file" id="wm-upload" class="hidden" tabindex="-1" aria-hidden="true" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,image/bmp,.jpg,.jpeg,.png,.webp,.avif,.heic,.heif,.bmp" multiple>
+          <div>
+            <strong>Choose, drop, or paste images</strong>
+            <span>JPEG, PNG, WebP, AVIF, HEIC, HEIF, and BMP. Up to 100 images, processed on this device.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="image-tool-control-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>Watermark layer</h3>
+        </div>
+        <details class="wm-optional-panel">
+          <summary>Advanced layers</summary>
+        <div class="settings-grid image-tool-settings-grid wm-layer-grid">
+          <div class="input-group">
+            <label for="wm-active-layer">Active layer</label>
+            <select id="wm-active-layer">
+              <option value="primary">Primary Watermark</option>
+              <option value="secondary">Secondary Watermark</option>
+            </select>
+          </div>
+          <label class="wm-check" for="wm-layer-enabled">
+            <input id="wm-layer-enabled" type="checkbox" checked>
+            <span>Layer enabled</span>
+          </label>
+        </div>
+        </details>
+
+        <div class="settings-grid image-tool-settings-grid wm-text-grid">
+          <div class="input-group wm-wide">
+            <label for="wm-text">Watermark text</label>
+            <textarea id="wm-text" rows="3" maxlength="220" spellcheck="false">© Pocket Tools</textarea>
+          </div>
+          <div class="input-group">
+            <label for="wm-font">Font</label>
+            <select id="wm-font">
+              <option value="sans">Sans Serif</option>
+              <option value="serif">Serif</option>
+              <option value="mono">Monospace</option>
+              <option value="display">Display</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="wm-weight">Weight</label>
+            <select id="wm-weight">
+              <option value="300">Light</option>
+              <option value="400">Regular</option>
+              <option value="500">Medium</option>
+              <option value="700" selected>Bold</option>
+              <option value="800">Extra Bold</option>
+            </select>
+          </div>
+        </div>
       </div>
     </div>
-    <div id="wm-file-status" class="selected-file">No image selected yet.</div>
-  </section>
 
-  <section id="wm-controls" class="image-panel">
-    <div class="settings-grid">
+    <div class="settings-grid image-tool-settings-grid wm-settings-grid">
       <div class="input-group">
-        <label for="wm-text">Watermark Text</label>
-        <input type="text" id="wm-text" value="Pocket Tools">
+        <label for="wm-size">Font size: <span id="wm-size-val">56px</span></label>
+        <input id="wm-size" type="range" min="8" max="400" step="1" value="56">
       </div>
       <div class="input-group">
-        <label for="wm-pos">Position</label>
-        <select id="wm-pos">
-          <option value="bottom-right">Bottom Right</option>
-          <option value="bottom-left">Bottom Left</option>
-          <option value="top-right">Top Right</option>
-          <option value="top-left">Top Left</option>
-          <option value="center">Center</option>
-        </select>
+        <label for="wm-opacity">Opacity: <span id="wm-opacity-val">72%</span></label>
+        <input id="wm-opacity" type="range" min="0" max="100" step="1" value="72">
+      </div>
+      <div class="input-group wm-advanced-setting hidden" aria-hidden="true">
+        <label for="wm-letter-spacing">Letter spacing: <span id="wm-letter-spacing-val">0px</span></label>
+        <input id="wm-letter-spacing" type="range" min="-5" max="40" step="1" value="0">
+      </div>
+      <div class="input-group wm-advanced-setting hidden" aria-hidden="true">
+        <label for="wm-line-height">Line height: <span id="wm-line-height-val">1.15</span></label>
+        <input id="wm-line-height" type="range" min="0.8" max="2.5" step="0.05" value="1.15">
       </div>
       <div class="input-group">
         <label for="wm-color">Color</label>
-        <input type="color" id="wm-color" value="#ffffff" class="color-input">
+        <input id="wm-color" type="color" value="#ffffff">
       </div>
       <div class="input-group">
-        <label>Size: <span id="wm-size-val">5%</span></label>
-        <input type="range" id="wm-size" min="2" max="14" step="0.5" value="5">
+        <label for="wm-color-text">HEX / RGBA</label>
+        <input id="wm-color-text" type="text" value="#ffffff" autocomplete="off" spellcheck="false">
       </div>
       <div class="input-group">
-        <label>Opacity: <span id="wm-opacity-val">80%</span></label>
-        <input type="range" id="wm-opacity" min="0.1" max="1" step="0.05" value="0.8">
+        <label for="wm-position">Position</label>
+        <select id="wm-position">
+          <option value="top-left">Top Left</option>
+          <option value="top-center">Top Center</option>
+          <option value="top-right">Top Right</option>
+          <option value="center-left">Center Left</option>
+          <option value="center">Center</option>
+          <option value="center-right">Center Right</option>
+          <option value="bottom-left">Bottom Left</option>
+          <option value="bottom-center">Bottom Center</option>
+          <option value="bottom-right" selected>Bottom Right</option>
+          <option value="manual">Manual Position</option>
+        </select>
+      </div>
+      <div class="input-group wm-advanced-setting hidden" aria-hidden="true">
+        <label for="wm-rotation">Rotation</label>
+        <select id="wm-rotation">
+          <option value="0" selected>0°</option>
+          <option value="15">15°</option>
+          <option value="30">30°</option>
+          <option value="45">45°</option>
+          <option value="60">60°</option>
+          <option value="90">90°</option>
+          <option value="custom">Custom Angle</option>
+        </select>
+      </div>
+      <div id="wm-custom-angle-group" class="input-group hidden">
+        <label for="wm-custom-angle">Custom angle</label>
+        <input id="wm-custom-angle" type="number" min="-180" max="180" step="1" value="0" inputmode="numeric">
+      </div>
+      <div class="input-group wm-advanced-setting hidden" aria-hidden="true">
+        <label for="wm-margin-x">Horizontal margin</label>
+        <input id="wm-margin-x" type="number" min="0" max="1000" step="1" value="48" inputmode="numeric">
+      </div>
+      <div class="input-group wm-advanced-setting hidden" aria-hidden="true">
+        <label for="wm-margin-y">Vertical margin</label>
+        <input id="wm-margin-y" type="number" min="0" max="1000" step="1" value="48" inputmode="numeric">
+      </div>
+      <label class="wm-check wm-advanced-setting hidden" for="wm-responsive-scale" aria-hidden="true">
+        <input id="wm-responsive-scale" type="checkbox" checked>
+        <span>Responsive scaling</span>
+      </label>
+    </div>
+
+    <div class="settings-grid image-tool-settings-grid wm-settings-grid">
+      <label class="wm-check wm-advanced-setting hidden" for="wm-repeat" aria-hidden="true">
+        <input id="wm-repeat" type="checkbox">
+        <span>Repeating diagonal pattern</span>
+      </label>
+      <div class="input-group wm-advanced-setting hidden" aria-hidden="true">
+        <label for="wm-repeat-spacing">Pattern spacing: <span id="wm-repeat-spacing-val">260px</span></label>
+        <input id="wm-repeat-spacing" type="range" min="80" max="700" step="10" value="260">
+      </div>
+      <div class="input-group wm-advanced-setting hidden" aria-hidden="true">
+        <label for="wm-repeat-density">Pattern density: <span id="wm-repeat-density-val">1.0×</span></label>
+        <input id="wm-repeat-density" type="range" min="0.5" max="4" step="0.1" value="1">
       </div>
       <div class="input-group">
-        <label for="wm-format">Output Format</label>
+        <label for="wm-format">Export format</label>
         <select id="wm-format">
           <option value="image/jpeg">JPEG</option>
           <option value="image/png">PNG</option>
           <option value="image/webp">WebP</option>
         </select>
       </div>
+      <div class="input-group">
+        <label for="wm-quality">Export quality: <span id="wm-quality-val">92%</span></label>
+        <input id="wm-quality" type="range" min="40" max="100" step="1" value="92">
+      </div>
+      <div class="input-group wm-advanced-setting hidden" aria-hidden="true">
+        <label for="wm-preview-zoom">Preview zoom: <span id="wm-preview-zoom-val">100%</span></label>
+        <input id="wm-preview-zoom" type="range" min="50" max="250" step="5" value="100">
+      </div>
     </div>
-    <button id="wm-download" class="btn">Download Watermarked Image</button>
+
+    <details class="wm-optional-panel">
+      <summary>Brand presets</summary>
+    <div class="wm-preset-row" aria-label="Branding presets">
+      <button class="btn btn-secondary" type="button" data-wm-preset="copyright">Copyright</button>
+      <button class="btn btn-secondary" type="button" data-wm-preset="social">Social Handle</button>
+      <button class="btn btn-secondary" type="button" data-wm-preset="website">Website</button>
+      <button class="btn btn-secondary" type="button" data-wm-preset="confidential">Confidential</button>
+      <button class="btn btn-secondary" type="button" data-wm-preset="draft">Draft</button>
+    </div>
+
+    <div class="settings-grid image-tool-settings-grid wm-settings-grid">
+      <div class="input-group">
+        <label for="wm-saved-presets">Saved presets</label>
+        <select id="wm-saved-presets">
+          <option value="">No saved presets</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="wm-preset-name">Preset name</label>
+        <input id="wm-preset-name" type="text" placeholder="My brand watermark" autocomplete="off">
+      </div>
+      <div class="input-group wm-button-group">
+        <label>&nbsp;</label>
+        <button id="wm-save-preset" class="btn btn-secondary" type="button">Save Preset</button>
+      </div>
+      <div class="input-group wm-button-group">
+        <label>&nbsp;</label>
+      <button id="wm-delete-preset" class="btn btn-secondary" type="button" disabled>Delete Preset</button>
+      </div>
+    </div>
+    </details>
+
+    <div class="action-row image-tool-action-row wm-action-row">
+      <button id="wm-export-current" class="btn" type="button" disabled>Export Current</button>
+      <button id="wm-export-selected" class="btn btn-secondary" type="button" disabled>Export Selected ZIP</button>
+      <button id="wm-export-all" class="btn btn-secondary" type="button" disabled>Export All ZIP</button>
+      <button id="wm-remove-selected" class="btn btn-secondary" type="button" disabled>Remove Selected</button>
+      <button id="wm-clear" class="btn btn-secondary" type="button" disabled>Clear</button>
+    </div>
+
+    <div class="image-summary image-tool-summary-row wm-summary-row">
+      <div>
+        <span class="summary-label">Images</span>
+        <strong id="wm-count">0</strong>
+      </div>
+      <div>
+        <span class="summary-label">Selected</span>
+        <strong id="wm-selected-count">0</strong>
+      </div>
+      <div>
+        <span class="summary-label">Active image</span>
+        <strong id="wm-active-info">No image</strong>
+      </div>
+      <div>
+        <span class="summary-label">Mode</span>
+        <strong id="wm-mode-info">Single text</strong>
+      </div>
+      <div>
+        <span class="summary-label">Privacy</span>
+        <strong>Local only</strong>
+      </div>
+    </div>
+    <p id="wm-status" class="wm-status" role="status" aria-live="polite">Select one or more images.</p>
+  </section>
+
+  <section class="image-panel wm-preview-panel">
+    <div class="panel-title image-tool-panel-title">
+      <h3>Live before / after preview</h3>
+      <span class="small muted">Drag the watermarked preview to manually position the active layer</span>
+    </div>
+    <div id="wm-empty" class="empty-state">Select images to see a live preview.</div>
+    <div id="wm-preview-stage" class="wm-preview-stage hidden">
+      <div class="wm-preview-card">
+        <span>Original</span>
+        <div class="wm-preview-scroll">
+          <canvas id="wm-original-canvas" aria-label="Original image preview"></canvas>
+        </div>
+      </div>
+      <div class="wm-preview-card">
+        <span>Watermarked</span>
+        <div class="wm-preview-scroll">
+          <canvas id="wm-preview-canvas" tabindex="0" role="img" aria-label="Watermarked preview. Drag to move the active watermark layer. Use arrow keys to nudge the active watermark."></canvas>
+        </div>
+      </div>
+    </div>
+    <div class="wm-key-hints">
+      <span>Drag: move active layer</span>
+      <span>Arrow keys: nudge</span>
+      <span>Shift + arrows: fast nudge</span>
+      <span>Pinch / zoom slider: preview zoom</span>
+    </div>
+  </section>
+
+  <section class="image-panel wm-queue-panel">
+    <div class="panel-title">
+      <h3>Batch queue</h3>
+      <span id="wm-queue-note" class="small muted">No images selected</span>
+    </div>
+    <div id="wm-list" class="wm-list" aria-label="Watermark image queue"></div>
   </section>
 </div>
-<canvas id="wm-canvas" class="hidden"></canvas>
 
+<div class="tool-info">
+  <section class="tool-info-section">
+    <h3>What is Text Watermark?</h3>
+    <p>Text Watermark applies one or two local text watermark layers to images with positioning, styling, repeating security overlays, presets, and batch ZIP export.</p>
+  </section>
+  <section class="tool-info-section">
+    <h3>How to use</h3>
+    <ol>
+      <li>Choose, drop, or paste one or more images from your device.</li>
+      <li>Set primary and optional secondary watermark text, styling, position, rotation, pattern, and presets.</li>
+      <li>Preview before and after, drag to fine-tune placement, then export the current image or the full batch locally.</li>
+    </ol>
+  </section>
+</div>
+
+<canvas id="wm-export-canvas" class="hidden"></canvas>
+</div>

@@ -10,20 +10,86 @@ export const LIMITS = {
 const IMAGE_EXTS = ['jpg','jpeg','png','webp','gif','bmp','heic','heif','avif'];
 const IMAGE_MIMES = [
   'image/jpeg',
+  'image/jpg',
   'image/png',
+  'image/x-png',
   'image/webp',
   'image/gif',
   'image/bmp',
+  'image/x-bmp',
+  'image/x-ms-bmp',
   'image/heic',
   'image/heif',
+  'image/heic-sequence',
+  'image/heif-sequence',
   'image/avif',
+  'image/avif-sequence',
 ];
 const IMAGE_MIMES_PREFIX = 'image/';
 const PDF_MIME = 'application/pdf';
+const IMAGE_FORMATS = {
+  jpeg: {
+    extensions: ['jpg', 'jpeg'],
+    mimes: ['image/jpeg', 'image/jpg'],
+  },
+  png: {
+    extensions: ['png'],
+    mimes: ['image/png', 'image/x-png'],
+  },
+  webp: {
+    extensions: ['webp'],
+    mimes: ['image/webp'],
+  },
+  gif: {
+    extensions: ['gif'],
+    mimes: ['image/gif'],
+  },
+  bmp: {
+    extensions: ['bmp'],
+    mimes: ['image/bmp', 'image/x-bmp', 'image/x-ms-bmp'],
+  },
+  avif: {
+    extensions: ['avif'],
+    mimes: ['image/avif', 'image/avif-sequence'],
+  },
+  heic: {
+    extensions: ['heic', 'heif'],
+    mimes: ['image/heic', 'image/heif', 'image/heic-sequence', 'image/heif-sequence'],
+  },
+};
 
 function ext(name) {
   const i = name.lastIndexOf('.');
   return i === -1 ? '' : name.slice(i + 1).toLowerCase();
+}
+
+function ascii(bytes, start, length) {
+  return String.fromCharCode(...bytes.slice(start, start + length));
+}
+
+function detectImageFormat(bytes) {
+  if (bytes.length >= 3 && bytes[0] === 0xff && bytes[1] === 0xd8 && bytes[2] === 0xff) return 'jpeg';
+  if (bytes.length >= 8
+    && bytes[0] === 0x89 && ascii(bytes, 1, 3) === 'PNG'
+    && bytes[4] === 0x0d && bytes[5] === 0x0a && bytes[6] === 0x1a && bytes[7] === 0x0a) return 'png';
+  if (bytes.length >= 12 && ascii(bytes, 0, 4) === 'RIFF' && ascii(bytes, 8, 4) === 'WEBP') return 'webp';
+  if (bytes.length >= 6 && ['GIF87a', 'GIF89a'].includes(ascii(bytes, 0, 6))) return 'gif';
+  if (bytes.length >= 2 && ascii(bytes, 0, 2) === 'BM') return 'bmp';
+
+  if (bytes.length >= 16 && ascii(bytes, 4, 4) === 'ftyp') {
+    const brands = ascii(bytes, 8, Math.min(bytes.length - 8, 56));
+    if (/(avif|avis)/.test(brands)) return 'avif';
+    if (/(heic|heix|hevc|hevx|heim|heis|mif1|msf1)/.test(brands)) return 'heic';
+  }
+
+  return '';
+}
+
+function safeArchiveName(name) {
+  const parts = String(name || 'file').replace(/\\/g, '/').split('/');
+  const leaf = parts[parts.length - 1];
+  const sanitized = String(leaf || 'file').replace(/[\u0000-\u001f:*?"<>|/]+/g, '-').trim();
+  return sanitized && sanitized !== '.' && sanitized !== '..' ? sanitized : 'file';
 }
 
 const CRC_TABLE = (() => {
@@ -75,6 +141,38 @@ export const FileHelper = {
     return { ok: true };
   },
 
+  async inspectImage(file, maxMB = LIMITS.IMAGE_MB) {
+    const basic = this.validateImage(file, maxMB);
+    if (!basic.ok) return basic;
+
+    try {
+      const bytes = new Uint8Array(await file.slice(0, 80).arrayBuffer());
+      const format = detectImageFormat(bytes);
+      if (!format) {
+        return { ok: false, error: 'File contents do not match a supported image format.' };
+      }
+
+      const definition = IMAGE_FORMATS[format];
+      const fileExt = ext(file.name);
+      const fileMime = String(file.type || '').toLowerCase();
+      if (fileExt && !definition.extensions.includes(fileExt)) {
+        return { ok: false, error: `File extension does not match its ${format.toUpperCase()} contents.` };
+      }
+      if (fileMime && !definition.mimes.includes(fileMime)) {
+        return { ok: false, error: `MIME type does not match its ${format.toUpperCase()} contents.` };
+      }
+
+      return {
+        ok: true,
+        format,
+        mime: definition.mimes[0],
+        extension: definition.extensions[0],
+      };
+    } catch {
+      return { ok: false, error: 'Could not read file contents.' };
+    }
+  },
+
   async validatePdf(file, maxMB = LIMITS.PDF_MB) {
     if (!file) return { ok: false, error: 'No file selected.' };
     if (file.size > maxMB * MB) return { ok: false, error: `PDF too large. Max ${maxMB} MB.` };
@@ -123,7 +221,7 @@ export const FileHelper = {
 
     for (const entry of entries) {
       const data = new Uint8Array(await entry.blob.arrayBuffer());
-      const originalName = String(entry.name || 'file').replace(/[\\:*?"<>|]+/g, '-').replace(/^\/+/, '');
+      const originalName = safeArchiveName(entry.name);
       const index = originalName.lastIndexOf('.');
       const stem = index === -1 ? originalName : originalName.slice(0, index);
       const suffix = index === -1 ? '' : originalName.slice(index);

@@ -1,41 +1,79 @@
-<div class="tool-header">
-      <h2>Dummy JSON Generator</h2>
-      <p>Generate fake users, products and events. Everything runs locally in this browser.</p>
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Data & Time</p>
+  <h2>Dummy JSON Generator</h2>
+  <p>Generate fake users, products, events, tasks or device records for local testing.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Mock data</span>
+  </div>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions" aria-label="Dummy JSON actions">
+      <button id="dj-run" class="btn" type="button">Generate dataset</button>
     </div>
-    <div class="tool-dashboard">
-    <div class="tool-layout">
-      <div class="tool-stack">
-        
-    <div class="panel">
-      <div class="panel-title">
-        <div>
-          <h3>Dataset</h3>
-          
-        </div>
+    <div class="formatter-options">
+      <div class="field">
+        <label for="dj-type">Type</label>
+        <select id="dj-type" class="select">
+          <option value="users">Users</option>
+          <option value="products">Products</option>
+          <option value="events">Events</option>
+          <option value="tasks">Tasks</option>
+          <option value="devices">Mobile devices</option>
+        </select>
       </div>
-      
-          <div class="control-grid">
-            <div class="field"><label for="dj-type">Type</label><select id="dj-type" class="select"><option value="users">Users</option><option value="products">Products</option><option value="events">Events</option><option value="tasks">Tasks</option><option value="devices">Mobile devices</option></select></div>
-            <div class="field"><label for="dj-count">Count</label><input id="dj-count" class="input" type="number" min="1" max="200" value="8"></div>
-            <div class="field"><label for="dj-format">Format</label><select id="dj-format" class="select"><option value="pretty">Pretty JSON</option><option value="compact">Compact JSON</option><option value="jsonl">JSON Lines</option></select></div>
-            <div class="field"><label for="dj-id">ID style</label><select id="dj-id" class="select"><option value="number">Number</option><option value="uuid">UUID</option></select></div>
-          </div>
-          <div class="action-row"><button id="dj-run" class="btn" type="button">Generate dataset</button></div>
-        
-    </div>
-  
-        <div id="dj-stats"></div>
+      <div class="field">
+        <label for="dj-count">Count</label>
+        <input id="dj-count" class="input" type="number" min="1" max="200" value="8">
       </div>
-      <div class="tool-stack">
-        
-    <div class="field">
-      <div class="row">
-        <span class="mini-label">Output</span>
-        <button class="btn-secondary" type="button" data-copy-target="#dj-output">Copy</button>
+      <div class="field">
+        <label for="dj-format">Format</label>
+        <select id="dj-format" class="select">
+          <option value="pretty">Pretty JSON</option>
+          <option value="compact">Compact JSON</option>
+          <option value="jsonl">JSON Lines</option>
+        </select>
       </div>
-      <pre id="dj-output" class="output"></pre>
-    </div>
-  
+      <div class="field">
+        <label for="dj-id">ID style</label>
+        <select id="dj-id" class="select">
+          <option value="number">Number</option>
+          <option value="uuid">UUID</option>
+        </select>
       </div>
     </div>
   </div>
+
+  <div id="dj-stats" class="formatter-metrics"></div>
+
+  <div class="formatter-grid single">
+    <section class="formatter-pane" aria-label="Generated JSON dataset">
+      <div class="formatter-pane-header">
+        <h3>Output</h3>
+        <div class="formatter-pane-tools">
+          <button class="btn-secondary" type="button" data-copy-target="#dj-output">Copy</button>
+        </div>
+      </div>
+      <pre id="dj-output" class="output"></pre>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is a Dummy JSON Generator?</h3>
+      <p>Dummy JSON Generator creates realistic-looking test data for mock APIs, UI previews, seed files and QA workflows. It is useful when you need data shapes quickly without using a backend or external API.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose the dataset type, count, output format and ID style.</li>
+        <li>Generate a fresh dataset whenever you need new sample values.</li>
+        <li>Copy the JSON, compact JSON or JSON Lines output into your test setup.</li>
+      </ol>
+    </section>
+  </div>
+</div>

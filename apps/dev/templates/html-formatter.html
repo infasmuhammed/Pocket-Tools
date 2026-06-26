@@ -1,46 +1,66 @@
-<div class="tool-header">
-      <h2>HTML Formatter</h2>
-      <p>Pretty print or minify HTML. Everything runs locally in this browser.</p>
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Formatters</p>
+  <h2>HTML Formatter</h2>
+  <p>Pretty print or minify HTML locally. Keep the original markup and cleaned output easy to compare.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Safe preview</span>
+  </div>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions" aria-label="HTML actions">
+      <button id="hf-format" class="btn" type="button">Format</button>
+      <button id="hf-minify" class="btn-secondary" type="button">Minify</button>
+      <button id="hf-preview-btn" class="btn-secondary" type="button">Preview text</button>
     </div>
-    <div class="tool-dashboard">
-    <div class="tool-layout">
-      <div class="tool-stack">
-        
-    <div class="panel">
-      <div class="panel-title">
-        <div>
-          <h3>HTML input</h3>
-          
+    <div id="hf-metrics" class="formatter-metrics"></div>
+  </div>
+
+  <div class="formatter-grid">
+    <section class="formatter-pane" aria-label="HTML input">
+      <div class="formatter-pane-header">
+        <h3>Input</h3>
+      </div>
+      <div class="field">
+        <label for="hf-input">HTML</label>
+        <textarea id="hf-input" class="textarea" rows="14" spellcheck="false">&lt;main&gt;&lt;h1&gt;Pocket Dev&lt;/h1&gt;&lt;p&gt;Offline tools&lt;/p&gt;&lt;/main&gt;</textarea>
+      </div>
+    </section>
+
+    <section class="formatter-pane" aria-label="HTML output">
+      <div class="formatter-pane-header">
+        <h3>Output</h3>
+        <div class="formatter-pane-tools">
+          <button class="btn-secondary" type="button" data-copy-target="#hf-output">Copy</button>
         </div>
       </div>
-      
-          
-    <div class="field">
-      <label for="hf-input">HTML</label>
-      <textarea id="hf-input" class="textarea" rows="10" spellcheck="false">&lt;main&gt;&lt;h1&gt;Pocket Dev&lt;/h1&gt;&lt;p&gt;Offline tools&lt;/p&gt;&lt;/main&gt;</textarea>
-    </div>
-  
-          <div class="action-row">
-            <button id="hf-format" class="btn" type="button">Format</button>
-            <button id="hf-minify" class="btn-secondary" type="button">Minify</button>
-            <button id="hf-preview-btn" class="btn-secondary" type="button">Preview text</button>
-          </div>
-        
-    </div>
-  
-        <div id="hf-metrics"></div>
-      </div>
-      <div class="tool-stack">
-        
-    <div class="field">
-      <div class="row">
-        <span class="mini-label">Output</span>
-        <button class="btn-secondary" type="button" data-copy-target="#hf-output">Copy</button>
-      </div>
       <pre id="hf-output" class="output"></pre>
-    </div>
-  
-        <div id="hf-preview" class="preview-box preview-content"></div>
-      </div>
-    </div>
+    </section>
   </div>
+
+  <section class="formatter-pane formatter-preview-pane" aria-label="HTML text preview">
+    <div class="formatter-pane-header">
+      <h3>Text preview</h3>
+    </div>
+    <div id="hf-preview" class="preview-box preview-content"></div>
+  </section>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is an HTML Formatter?</h3>
+      <p>HTML Formatter turns compact or messy markup into a cleaner structure that is easier to inspect, edit and debug. It can also minify markup when you need a smaller snippet.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Paste your HTML snippet or page markup into the input editor.</li>
+        <li>Choose Format, Minify or Preview text.</li>
+        <li>Compare the output and copy the cleaned markup.</li>
+      </ol>
+    </section>
+  </div>
+</div>

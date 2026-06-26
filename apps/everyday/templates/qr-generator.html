@@ -1,18 +1,293 @@
-<div class="tool-header">
+<div class="image-tool-devskin utility-tool-devskin qr-generator-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Utilities</p>
   <h2>QR Code Generator</h2>
-  <p>Convert any link or text into a scannable QR Code.</p>
+  <p>Create QR codes for links, text, Wi-Fi, contacts, payments, and more without sending any data outside your browser.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>High quality</span>
+  </div>
 </div>
+
 <div class="tool-dashboard">
   <section class="tool-panel">
-    <div class="input-group">
-      <label for="qr-input">Text or URL</label>
-      <textarea id="qr-input" class="textarea-short" placeholder="https://example.com"></textarea>
-      <span class="field-hint">Works for links, contact text, Wi-Fi strings, or any short message.</span>
+    <div class="panel-title qr-generator-panel-title">
+      <h3>QR type</h3>
+      <span id="qr-type-label" class="selected-file">URL</span>
     </div>
-    <button id="btn-qr-generate" class="btn">Generate QR</button>
+    <div id="qr-type-grid" class="qr-generator-type-grid" role="tablist" aria-label="QR type">
+      <button class="btn btn-secondary is-active" type="button" data-qr-type="url">URL</button>
+      <button class="btn btn-secondary" type="button" data-qr-type="text">Text</button>
+      <button class="btn btn-secondary" type="button" data-qr-type="email">Email</button>
+      <button class="btn btn-secondary" type="button" data-qr-type="phone">Phone</button>
+      <button class="btn btn-secondary" type="button" data-qr-type="sms">SMS</button>
+      <button class="btn btn-secondary" type="button" data-qr-type="wifi">Wi-Fi</button>
+      <button class="btn btn-secondary" type="button" data-qr-type="vcard">Contact Card</button>
+      <button class="btn btn-secondary" type="button" data-qr-type="location">Location</button>
+      <button class="btn btn-secondary" type="button" data-qr-type="upi">UPI Payment</button>
+      <button class="btn btn-secondary" type="button" data-qr-type="custom">Custom</button>
+    </div>
+    <div class="inline-status">Your QR codes are generated entirely on your device. No data is uploaded.</div>
   </section>
-  <section class="tool-panel hidden" id="qr-result-container">
-    <div id="qr-code" class="qr-frame"></div>
-    <button id="btn-qr-download" class="btn">Download PNG</button>
+
+  <details class="tool-panel qr-generator-optional-panel">
+    <summary>
+      <span>Quick templates</span>
+      <small>Website, Wi-Fi, UPI, business card</small>
+    </summary>
+    <div class="qr-generator-template-row">
+      <button class="btn btn-secondary" type="button" data-qr-template="website">Website</button>
+      <button class="btn btn-secondary" type="button" data-qr-template="wifi">Wi-Fi</button>
+      <button class="btn btn-secondary" type="button" data-qr-template="upi">UPI Payment</button>
+      <button class="btn btn-secondary" type="button" data-qr-template="business">Business Card</button>
+      <button class="btn btn-secondary" type="button" data-qr-template="event">Event</button>
+      <button class="btn btn-secondary" type="button" data-qr-template="location">Location</button>
+    </div>
+  </details>
+
+  <section class="tool-panel">
+    <div class="panel-title qr-generator-panel-title">
+      <h3>Information</h3>
+      <span id="qr-form-label" class="selected-file">Website URL</span>
+    </div>
+
+    <div class="qr-mode-panel" data-qr-panel="url">
+      <div class="input-group">
+        <label for="qr-url">Website URL</label>
+        <input id="qr-url" type="text" placeholder="https://example.com">
+      </div>
+    </div>
+
+    <div class="qr-mode-panel hidden" data-qr-panel="text">
+      <div class="input-group">
+        <label for="qr-text">Text</label>
+        <textarea id="qr-text" placeholder="Type or paste any plain text here..."></textarea>
+      </div>
+    </div>
+
+    <div class="qr-mode-panel hidden" data-qr-panel="email">
+      <div class="settings-grid qr-generator-two-col">
+        <div class="input-group">
+          <label for="qr-email-to">Email</label>
+          <input id="qr-email-to" type="email" placeholder="name@example.com">
+        </div>
+        <div class="input-group">
+          <label for="qr-email-subject">Subject</label>
+          <input id="qr-email-subject" type="text" placeholder="Hello">
+        </div>
+      </div>
+      <div class="input-group">
+        <label for="qr-email-body">Body</label>
+        <textarea id="qr-email-body" placeholder="Write the email body..."></textarea>
+      </div>
+    </div>
+
+    <div class="qr-mode-panel hidden" data-qr-panel="phone">
+      <div class="input-group">
+        <label for="qr-phone">Phone Number</label>
+        <input id="qr-phone" type="text" placeholder="+91 98765 43210">
+      </div>
+    </div>
+
+    <div class="qr-mode-panel hidden" data-qr-panel="sms">
+      <div class="settings-grid qr-generator-two-col">
+        <div class="input-group">
+          <label for="qr-sms-phone">Phone Number</label>
+          <input id="qr-sms-phone" type="text" placeholder="+91 98765 43210">
+        </div>
+        <div class="input-group">
+          <label for="qr-sms-message">Message</label>
+          <input id="qr-sms-message" type="text" placeholder="See you at 7 PM">
+        </div>
+      </div>
+    </div>
+
+    <div class="qr-mode-panel hidden" data-qr-panel="wifi">
+      <div class="settings-grid qr-generator-three-col">
+        <div class="input-group">
+          <label for="qr-wifi-name">Network Name</label>
+          <input id="qr-wifi-name" type="text" placeholder="Pocket Guest WiFi">
+        </div>
+        <div class="input-group">
+          <label for="qr-wifi-password">Password</label>
+          <input id="qr-wifi-password" type="text" placeholder="Enter password">
+        </div>
+        <div class="input-group">
+          <label for="qr-wifi-security">Security Type</label>
+          <select id="qr-wifi-security">
+            <option value="WPA" selected>WPA / WPA2</option>
+            <option value="WEP">WEP</option>
+            <option value="nopass">No Password</option>
+          </select>
+        </div>
+      </div>
+      <label class="qr-generator-check" for="qr-wifi-hidden">
+        <input id="qr-wifi-hidden" type="checkbox">
+        <span>Hidden network</span>
+      </label>
+    </div>
+
+    <div class="qr-mode-panel hidden" data-qr-panel="vcard">
+      <div class="settings-grid qr-generator-two-col">
+        <div class="input-group">
+          <label for="qr-v-name">Name</label>
+          <input id="qr-v-name" type="text" placeholder="Infas Muhammed">
+        </div>
+        <div class="input-group">
+          <label for="qr-v-phone">Phone</label>
+          <input id="qr-v-phone" type="text" placeholder="+91 98765 43210">
+        </div>
+        <div class="input-group">
+          <label for="qr-v-email">Email</label>
+          <input id="qr-v-email" type="email" placeholder="hello@example.com">
+        </div>
+        <div class="input-group">
+          <label for="qr-v-company">Company</label>
+          <input id="qr-v-company" type="text" placeholder="Pocket Everyday">
+        </div>
+      </div>
+      <div class="input-group">
+        <label for="qr-v-website">Website</label>
+        <input id="qr-v-website" type="text" placeholder="https://example.com">
+      </div>
+    </div>
+
+    <div class="qr-mode-panel hidden" data-qr-panel="location">
+      <div class="settings-grid qr-generator-two-col">
+        <div class="input-group">
+          <label for="qr-location-lat">Latitude</label>
+          <input id="qr-location-lat" type="number" step="any" placeholder="11.2588">
+        </div>
+        <div class="input-group">
+          <label for="qr-location-lng">Longitude</label>
+          <input id="qr-location-lng" type="number" step="any" placeholder="75.7804">
+        </div>
+      </div>
+      <div class="input-group">
+        <label for="qr-location-link">Google Maps Link</label>
+        <input id="qr-location-link" type="text" placeholder="Paste a Google Maps link instead">
+      </div>
+    </div>
+
+    <div class="qr-mode-panel hidden" data-qr-panel="upi">
+      <div class="settings-grid qr-generator-two-col">
+        <div class="input-group">
+          <label for="qr-upi-id">UPI ID</label>
+          <input id="qr-upi-id" type="text" placeholder="infas@upi">
+        </div>
+        <div class="input-group">
+          <label for="qr-upi-name">Name</label>
+          <input id="qr-upi-name" type="text" placeholder="Infas">
+        </div>
+        <div class="input-group">
+          <label for="qr-upi-amount">Amount (Optional)</label>
+          <input id="qr-upi-amount" type="number" step="0.01" min="0" placeholder="500">
+        </div>
+        <div class="input-group">
+          <label for="qr-upi-note">Note</label>
+          <input id="qr-upi-note" type="text" placeholder="Dinner split">
+        </div>
+      </div>
+    </div>
+
+    <div class="qr-mode-panel hidden" data-qr-panel="custom">
+      <div class="input-group">
+        <label for="qr-custom">Custom Content</label>
+        <textarea id="qr-custom" placeholder="Paste any custom QR payload here..."></textarea>
+      </div>
+    </div>
   </section>
+
+  <details class="tool-panel qr-generator-optional-panel">
+    <summary>
+      <span>Advanced QR settings</span>
+      <small id="qr-settings-label">Medium size, default margin, medium correction</small>
+    </summary>
+    <div class="settings-grid qr-generator-settings-grid">
+      <div class="input-group">
+        <label for="qr-size">Size</label>
+        <select id="qr-size">
+          <option value="192">Small</option>
+          <option value="256" selected>Medium</option>
+          <option value="384">Large</option>
+          <option value="512">Extra Large</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="qr-margin">Margin</label>
+        <select id="qr-margin">
+          <option value="2">Compact</option>
+          <option value="4" selected>Default</option>
+          <option value="6">Wide</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="qr-correction">Error Correction</label>
+        <select id="qr-correction">
+          <option value="L">Low</option>
+          <option value="M" selected>Medium</option>
+          <option value="Q">High</option>
+          <option value="H">Very High</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="qr-download-format">Download Format</label>
+        <select id="qr-download-format">
+          <option value="png" selected>PNG</option>
+          <option value="svg">SVG</option>
+        </select>
+      </div>
+    </div>
+  </details>
+
+  <div class="button-row qr-generator-action-row">
+    <button id="btn-qr-generate" class="btn" type="button">Generate QR</button>
+    <button id="btn-qr-reset" class="btn btn-secondary" type="button">Reset</button>
+  </div>
+
+  <section class="tool-panel">
+    <div class="panel-title qr-generator-panel-title">
+      <h3>Preview</h3>
+      <span id="qr-status-label" class="selected-file">Ready to generate</span>
+    </div>
+
+    <div class="qr-generator-preview-shell">
+      <div id="qr-preview-frame" class="qr-generator-preview-frame">
+        <p id="qr-empty-state" class="preview-empty">Generate a QR code to preview it here.</p>
+      </div>
+      <div class="qr-generator-preview-meta">
+        <div class="qr-generator-hero-card">
+          <span id="qr-preview-type">URL</span>
+          <strong id="qr-preview-title">No QR generated yet</strong>
+          <em id="qr-preview-subtitle">PNG export recommended for everyday sharing.</em>
+        </div>
+        <div class="button-row qr-generator-preview-actions">
+          <button id="btn-qr-download" class="btn" type="button" disabled>Download</button>
+          <button id="btn-qr-copy-image" class="btn btn-secondary" type="button" disabled>Copy Image</button>
+          <button id="btn-qr-share" class="btn btn-secondary hidden" type="button" disabled>Share QR</button>
+          <button id="btn-qr-regenerate" class="btn btn-secondary" type="button" disabled>Regenerate</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <details class="tool-panel qr-generator-optional-panel">
+    <summary>
+      <span>QR information</span>
+      <small>Payload, type, length, export format</small>
+    </summary>
+    <div class="metric-grid qr-generator-summary-grid">
+      <div class="metric"><span>QR Type</span><strong id="qr-stat-type">URL</strong></div>
+      <div class="metric"><span>Content Length</span><strong id="qr-stat-length">0</strong></div>
+      <div class="metric"><span>Generated Time</span><strong id="qr-stat-time">-</strong></div>
+      <div class="metric"><span>Export Format</span><strong id="qr-stat-format">PNG</strong></div>
+    </div>
+    <div class="input-group qr-generator-payload-group">
+      <label for="qr-payload-preview">Payload Preview</label>
+      <textarea id="qr-payload-preview" readonly placeholder="Your final QR payload will appear here after generation."></textarea>
+    </div>
+  </details>
+</div>
 </div>

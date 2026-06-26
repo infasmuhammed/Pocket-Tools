@@ -477,6 +477,71 @@ h3 {
   line-height: 1.7;
 }
 
+.tools-directory {
+  padding-top: 28px;
+}
+
+.tool-link-group {
+  margin-top: 38px;
+}
+
+.tool-link-group h3 {
+  color: var(--text);
+  font-size: 16px;
+  letter-spacing: -0.03em;
+  text-align: left;
+}
+
+.tool-link-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 14px;
+  text-align: left;
+}
+
+.tool-link-item {
+  min-height: 138px;
+  display: block;
+  padding: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: var(--radius);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.045), rgba(255, 255, 255, 0.012)),
+    rgba(20, 20, 19, 0.78);
+  transition: border-color 180ms ease, background 180ms ease, transform 180ms ease;
+}
+
+.tool-link-item:hover {
+  border-color: rgba(215, 120, 85, 0.42);
+  background:
+    linear-gradient(145deg, rgba(255, 255, 255, 0.058), rgba(255, 255, 255, 0.016)),
+    rgba(22, 22, 20, 0.86);
+  transform: translateY(-2px);
+}
+
+.tool-link-item span {
+  color: var(--accent);
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.tool-link-item strong {
+  display: block;
+  margin-top: 18px;
+  color: var(--text);
+  font-size: 15px;
+}
+
+.tool-link-item p {
+  margin-top: 10px;
+  color: #bbb7af;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
 .compact {
   padding-bottom: 96px;
 }
@@ -540,6 +605,7 @@ h3 {
 
   .mockup-board,
   .app-grid,
+  .tool-link-list,
   .promise-grid {
     grid-template-columns: 1fr;
   }

@@ -1,39 +1,61 @@
-<div class="tool-header">
-      <h2>App Icon Sizes</h2>
-      <p>PWA, iOS and Android icon checklist. Everything runs locally in this browser.</p>
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Mobile</p>
+  <h2>App Icon Sizes</h2>
+  <p>Check PWA, iOS, Android and favicon export sizes before preparing app artwork.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Checklist</span>
+  </div>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-options">
+      <div class="field">
+        <label for="ais-platform">Platform</label>
+        <select id="ais-platform" class="select">
+          <option value="all">All platforms</option>
+          <option value="pwa">PWA</option>
+          <option value="ios">iOS</option>
+          <option value="android">Android</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="ais-base">Master artwork size</label>
+        <input id="ais-base" class="input" type="number" value="1024">
+      </div>
     </div>
-    <div class="tool-dashboard">
-    <div class="tool-layout">
-      <div class="tool-stack">
-        
-    <div class="panel">
-      <div class="panel-title">
-        <div>
-          <h3>Export target</h3>
-          
+    <div id="ais-stats" class="formatter-metrics"></div>
+  </div>
+
+  <div id="ais-table" class="mini-table"></div>
+
+  <div class="formatter-grid single">
+    <section class="formatter-pane" aria-label="Recommended app icon sizes">
+      <div class="formatter-pane-header">
+        <h3>Recommended sizes</h3>
+        <div class="formatter-pane-tools">
+          <button class="btn-secondary" type="button" data-copy-target="#ais-output">Copy</button>
         </div>
       </div>
-      
-          <div class="control-grid">
-            <div class="field"><label for="ais-platform">Platform</label><select id="ais-platform" class="select"><option value="all">All platforms</option><option value="pwa">PWA</option><option value="ios">iOS</option><option value="android">Android</option></select></div>
-            <div class="field"><label for="ais-base">Master artwork size</label><input id="ais-base" class="input" type="number" value="1024"></div>
-          </div>
-        
-    </div>
-  
-        <div id="ais-stats"></div>
-      </div>
-      <div class="tool-stack">
-        <div id="ais-table" class="mini-table"></div>
-        
-    <div class="field">
-      <div class="row">
-        <span class="mini-label">Recommended sizes</span>
-        <button class="btn-secondary" type="button" data-copy-target="#ais-output">Copy</button>
-      </div>
       <pre id="ais-output" class="output"></pre>
-    </div>
-  
-      </div>
-    </div>
+    </section>
   </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is App Icon Sizes?</h3>
+      <p>App Icon Sizes is a quick checklist for preparing app artwork across PWA, iOS, Android and browser favicon targets. It helps you start from one master asset and export the sizes each platform expects.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Select the platform you are exporting for.</li>
+        <li>Enter your master artwork size to keep the reference visible.</li>
+        <li>Copy the recommended sizes and prepare the matching icon files.</li>
+      </ol>
+    </section>
+  </div>
+</div>

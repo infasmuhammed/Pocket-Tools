@@ -1,36 +1,127 @@
-<div class="tool-header">
+<div class="image-tool-devskin unit-converter-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Utilities</p>
   <h2>Unit Converter</h2>
-  <p>Quickly convert Length, Weight, and Temperature units.</p>
+  <p>Convert everyday, travel, cooking, fitness, engineering, and study measurements instantly in your browser.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Instant</span>
+  </div>
 </div>
+
 <div class="tool-dashboard">
   <section class="tool-panel">
-    <div class="settings-grid">
-      <div class="input-group">
-        <label for="uc-category">Category</label>
-        <select id="uc-category">
-          <option value="length">Length</option>
-          <option value="weight">Weight</option>
-          <option value="temperature">Temperature</option>
-        </select>
-      </div>
+    <div class="panel-title unit-converter-panel-title">
+      <h3>Category</h3>
+      <span id="uc-category-label" class="selected-file">Length</span>
+    </div>
+    <div id="uc-category-grid" class="unit-converter-category-grid" role="tablist" aria-label="Conversion category">
+      <button class="btn btn-secondary is-active" type="button" data-category="length">Length</button>
+      <button class="btn btn-secondary" type="button" data-category="weight">Weight</button>
+      <button class="btn btn-secondary" type="button" data-category="temperature">Temperature</button>
+      <button class="btn btn-secondary" type="button" data-category="area">Area</button>
+      <button class="btn btn-secondary" type="button" data-category="volume">Volume</button>
+      <button class="btn btn-secondary" type="button" data-category="speed">Speed</button>
+      <button class="btn btn-secondary" type="button" data-category="time">Time</button>
+      <button class="btn btn-secondary" type="button" data-category="data-storage">Data Storage</button>
+      <button class="btn btn-secondary" type="button" data-category="energy">Energy</button>
+      <button class="btn btn-secondary" type="button" data-category="pressure">Pressure</button>
+      <button class="btn btn-secondary" type="button" data-category="fuel-economy">Fuel Economy</button>
+    </div>
+    <div class="inline-status">All conversions happen locally in your browser. No data is uploaded.</div>
+  </section>
+
+  <section class="tool-panel">
+    <div class="panel-title unit-converter-panel-title">
+      <h3>Convert</h3>
+      <span id="uc-range-label" class="selected-file">Millimeter to Meter</span>
+    </div>
+    <div class="settings-grid unit-converter-input-grid">
       <div class="input-group">
         <label for="uc-value">Value</label>
-        <input type="number" id="uc-value" placeholder="e.g. 1" value="1">
+        <input type="number" id="uc-value" step="any" value="100" placeholder="100">
       </div>
       <div class="input-group">
         <label for="uc-from">From</label>
         <select id="uc-from"></select>
+      </div>
+      <div class="input-group unit-converter-swap-group">
+        <label>&nbsp;</label>
+        <button id="uc-swap" class="btn btn-secondary" type="button" aria-label="Swap units">Swap</button>
       </div>
       <div class="input-group">
         <label for="uc-to">To</label>
         <select id="uc-to"></select>
       </div>
     </div>
+
+    <div class="button-row unit-converter-popular-row" id="uc-popular-row" aria-label="Popular conversions"></div>
   </section>
+
   <section class="tool-panel">
-    <div class="metric">
-      <span>Converted Value</span>
-      <strong id="uc-result">0</strong>
+    <div class="panel-title unit-converter-panel-title">
+      <h3>Result</h3>
+      <span id="uc-direction-label" class="selected-file">100 Millimeter = 10 Centimeter</span>
+    </div>
+
+    <div class="unit-converter-hero-card">
+      <span id="uc-primary-input">100 Millimeter</span>
+      <strong id="uc-result">10</strong>
+      <em id="uc-result-label">Centimeter</em>
+    </div>
+
+    <div class="metric-grid unit-converter-summary-grid hidden" aria-hidden="true">
+      <div class="metric"><span>Input Value</span><strong id="uc-input-stat">100</strong></div>
+      <div class="metric"><span>Converted Value</span><strong id="uc-output-stat">10</strong></div>
+      <div class="metric"><span>From Unit</span><strong id="uc-from-stat">Millimeter</strong></div>
+      <div class="metric"><span>To Unit</span><strong id="uc-to-stat">Centimeter</strong></div>
+    </div>
+
+    <div class="button-row unit-converter-actions">
+      <button id="uc-copy-result" class="btn" type="button">Copy Result</button>
     </div>
   </section>
+
+  <details class="tool-panel unit-converter-reference-panel">
+    <summary>
+      <span>Advanced Reference</span>
+      <small>Multiple results, favorites, history</small>
+    </summary>
+
+    <div class="unit-converter-toggle-row">
+      <label class="unit-converter-check" for="uc-multiple">
+        <input id="uc-multiple" type="checkbox">
+        <span>Show multiple results</span>
+      </label>
+    </div>
+
+    <div id="uc-multiple-results" class="metric-grid unit-converter-multi-grid"></div>
+
+    <div class="button-row unit-converter-actions">
+      <button id="uc-copy-all" class="btn btn-secondary" type="button">Copy All Results</button>
+      <button id="uc-share-result" class="btn btn-secondary" type="button">Share Result</button>
+      <button id="uc-save-favorite" class="btn btn-secondary" type="button">Save Favorite</button>
+    </div>
+
+    <div class="unit-converter-two-col">
+      <div class="unit-converter-stack">
+        <div class="panel-title unit-converter-panel-title unit-converter-subtitle">
+          <h3>Favorites</h3>
+          <span class="selected-file">Stored locally</span>
+        </div>
+        <div id="uc-favorites" class="unit-converter-list"></div>
+      </div>
+
+      <div class="unit-converter-stack">
+        <div class="panel-title unit-converter-panel-title unit-converter-subtitle">
+          <h3>History</h3>
+          <span class="selected-file">Last 10 conversions</span>
+        </div>
+        <div id="uc-history" class="unit-converter-list"></div>
+      </div>
+    </div>
+  </details>
+</div>
 </div>

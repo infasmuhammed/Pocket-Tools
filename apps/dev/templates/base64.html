@@ -1,51 +1,75 @@
-<div class="tool-header">
-      <h2>Base64 Encoder Decoder</h2>
-      <p>Encode and decode UTF-8 text. Everything runs locally in this browser.</p>
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Encoding</p>
+  <h2>Base64 Encoder Decoder</h2>
+  <p>Encode text or files, decode Base64 strings and switch between standard and URL-safe output locally.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>UTF-8 ready</span>
+  </div>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions" aria-label="Base64 actions">
+      <button id="b64-encode" class="btn" type="button">Encode text</button>
+      <button id="b64-decode" class="btn-secondary" type="button">Decode text</button>
+      <button id="b64-file-run" class="btn-secondary" type="button">Encode file</button>
+      <button id="b64-swap" class="btn-secondary" type="button">Move output to input</button>
     </div>
-    <div class="tool-dashboard">
-    <div class="tool-layout">
-      <div class="tool-stack">
-        
-    <div class="panel">
-      <div class="panel-title">
-        <div>
-          <h3>Text or file source</h3>
-          
-        </div>
+    <div class="formatter-options">
+      <div class="field">
+        <label for="b64-mode">Output style</label>
+        <select id="b64-mode" class="select">
+          <option value="standard">Standard Base64</option>
+          <option value="url">URL-safe Base64</option>
+        </select>
       </div>
-      
-          
-    <div class="field">
-      <label for="b64-input">Text</label>
-      <textarea id="b64-input" class="textarea" rows="8" spellcheck="false">Pocket Dev ships offline-first tools for developers.</textarea>
-    </div>
-  
-          <div class="control-grid">
-            <div class="field"><label for="b64-mode">Output style</label><select id="b64-mode" class="select"><option value="standard">Standard Base64</option><option value="url">URL-safe Base64</option></select></div>
-            <div class="field"><label for="b64-file">Optional file</label><input id="b64-file" class="input" type="file"></div>
-          </div>
-          <div class="action-row">
-            <button id="b64-encode" class="btn" type="button">Encode text</button>
-            <button id="b64-decode" class="btn-secondary" type="button">Decode text</button>
-            <button id="b64-file-run" class="btn-secondary" type="button">Encode file</button>
-            <button id="b64-swap" class="btn-secondary" type="button">Move output to input</button>
-          </div>
-        
-    </div>
-  
-        <div id="b64-status" class="status-line"></div>
-      </div>
-      <div class="tool-stack">
-        <div id="b64-metrics"></div>
-        
-    <div class="field">
-      <div class="row">
-        <span class="mini-label">Output</span>
-        <button class="btn-secondary" type="button" data-copy-target="#b64-output">Copy</button>
-      </div>
-      <pre id="b64-output" class="output"></pre>
-    </div>
-  
+      <div class="field">
+        <label for="b64-file">Optional file</label>
+        <input id="b64-file" class="input" type="file">
       </div>
     </div>
   </div>
+
+  <div class="formatter-grid">
+    <section class="formatter-pane" aria-label="Base64 input">
+      <div class="formatter-pane-header">
+        <h3>Input</h3>
+      </div>
+      <div class="field">
+        <label for="b64-input">Text</label>
+        <textarea id="b64-input" class="textarea" rows="14" spellcheck="false">Pocket Dev ships offline-first tools for developers.</textarea>
+      </div>
+    </section>
+
+    <section class="formatter-pane" aria-label="Base64 output">
+      <div class="formatter-pane-header">
+        <h3>Output</h3>
+        <div class="formatter-pane-tools">
+          <button class="btn-secondary" type="button" data-copy-target="#b64-output">Copy</button>
+        </div>
+      </div>
+      <pre id="b64-output" class="output"></pre>
+    </section>
+  </div>
+
+  <div id="b64-status" class="status-line formatter-status"></div>
+  <div id="b64-metrics" class="formatter-metrics"></div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is a Base64 Encoder Decoder?</h3>
+      <p>Base64 turns text or file bytes into a safe text string for configs, tokens, data URLs and API payloads. This tool can also decode Base64 back into readable UTF-8 text when the content is valid text.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Paste text into the input editor or choose a file.</li>
+        <li>Select standard Base64 or URL-safe Base64.</li>
+        <li>Encode, decode or move the output back into the input for another pass.</li>
+      </ol>
+    </section>
+  </div>
+</div>

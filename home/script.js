@@ -66,6 +66,14 @@ const setAppOpenState = (activeLink, isOpening) => {
   });
 };
 
+const clearAppOpenState = () => {
+  appLinks.forEach((link) => {
+    link.classList.remove("is-loading");
+    link.setAttribute("aria-busy", "false");
+  });
+  if (openStatus) openStatus.textContent = "";
+};
+
 const waitForWorkerUpdate = async (registration) => {
   if (!registration) return;
   try {
@@ -121,6 +129,12 @@ const registerShellWorker = () => {
 };
 
 registerShellWorker();
+
+window.addEventListener("pagehide", clearAppOpenState);
+window.addEventListener("pageshow", clearAppOpenState);
+document.addEventListener("visibilitychange", () => {
+  if (!document.hidden) clearAppOpenState();
+});
 
 appLinks.forEach((link) => {
   link.addEventListener("click", async (event) => {

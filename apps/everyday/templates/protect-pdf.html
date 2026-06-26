@@ -1,38 +1,114 @@
-<div class="tool-header">
+<div class="image-tool-devskin document-tool-devskin protect-pdf-devskin protect-pdf-v2">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Documents</p>
   <h2>Password Protect PDF</h2>
-  <p>AES-256 encryption, fully offline. Files never leave your device.</p>
+  <p>Add a password to a PDF locally in your browser. No uploads, no accounts, no cloud processing.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>AES-256</span>
+  </div>
 </div>
 
-<div class="tool-dashboard">
-  <section class="tool-panel">
-    <div class="drop-zone">
-      <input type="file" id="ppr-upload" accept="application/pdf">
-      <div>
-        <strong>Select PDF</strong>
-        <span>Processed locally in your browser. No upload.</span>
+<div class="image-workbench protect-pdf-flow">
+  <section class="image-panel protect-pdf-primary-panel">
+    <div class="protect-pdf-hero-grid">
+      <div class="protect-pdf-upload-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>1. Upload PDF</h3>
+        </div>
+        <label id="ppr-drop-zone" class="drop-zone protect-pdf-drop-zone protect-pdf-upload-zone" for="ppr-upload">
+          <input type="file" id="ppr-upload" accept="application/pdf">
+          <div>
+            <strong>Select PDF</strong>
+            <span>Click or drag and drop one PDF file.</span>
+          </div>
+        </label>
+        <div id="ppr-status" class="inline-status protect-pdf-status" role="status" aria-live="polite">No PDF selected yet.</div>
+      </div>
+
+      <div class="protect-pdf-password-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>2. Create Password</h3>
+        </div>
+        <div class="settings-grid protect-pdf-password-grid">
+          <div class="input-group">
+            <label for="ppr-pass">Password</label>
+            <input type="password" id="ppr-pass" placeholder="Enter password" autocomplete="new-password" aria-describedby="ppr-validation">
+          </div>
+          <div class="input-group">
+            <label for="ppr-confirm">Confirm Password</label>
+            <input type="password" id="ppr-confirm" placeholder="Re-enter password" autocomplete="new-password" aria-describedby="ppr-validation">
+          </div>
+        </div>
+
+        <div class="protect-pdf-strength" aria-live="polite">
+          <div class="protect-pdf-strength-head">
+            <span>Password Strength</span>
+            <strong id="ppr-strength-label">Not set</strong>
+          </div>
+          <div class="protect-pdf-strength-track">
+            <span id="ppr-strength-bar"></span>
+          </div>
+          <p id="ppr-strength-guidance" class="protect-pdf-guidance">Use at least 8 characters.</p>
+        </div>
+
+        <div class="button-row protect-pdf-action-row">
+          <button type="button" id="ppr-suggest" class="btn btn-secondary">Generate Secure Password</button>
+          <button type="button" id="ppr-toggle" class="btn btn-secondary">Show Password</button>
+          <button type="button" id="ppr-copy" class="btn btn-secondary" disabled>Copy Password</button>
+        </div>
+
+        <div class="protect-pdf-validation" id="ppr-validation" role="status" aria-live="polite">Select a PDF and enter a matching password.</div>
+
+        <button id="ppr-generate" class="btn protect-pdf-primary-cta" type="button" disabled>Protect PDF</button>
       </div>
     </div>
-    <div id="ppr-file-status" class="selected-file">No PDF selected yet.</div>
   </section>
 
-  <section class="tool-panel">
-    <div class="settings-grid">
-      <div class="input-group">
-        <label for="ppr-pass">Password</label>
-        <input type="password" id="ppr-pass" placeholder="Enter password…" autocomplete="new-password">
-        <span class="field-hint">Keep a separate copy — there is no recovery.</span>
-        <button type="button" id="ppr-suggest" class="btn btn-secondary">Generate Strong Password</button>
+  <details id="ppr-advanced" class="image-panel protect-pdf-advanced">
+    <summary>
+      <span>Advanced options</span>
+      <small>Filename and temporary password hint</small>
+    </summary>
+    <div class="protect-pdf-advanced-body">
+      <div class="settings-grid protect-pdf-advanced-grid">
+        <div class="input-group">
+          <label for="ppr-output-name">Custom Filename</label>
+          <input type="text" id="ppr-output-name" value="Protected-PDF.pdf" autocomplete="off">
+        </div>
+        <div class="input-group">
+          <label for="ppr-hint">Password Hint</label>
+          <input type="text" id="ppr-hint" placeholder="Optional, not embedded in PDF" autocomplete="off">
+        </div>
       </div>
-      <div class="input-group">
-        <label>What gets locked</label>
-        <ul class="option-list">
-          <li>Opening the PDF requires the password</li>
-          <li>Printing &amp; copying are restricted</li>
-          <li>AES-256 (PDF 1.7 spec)</li>
-        </ul>
-      </div>
+      <p id="ppr-hint-preview" class="selected-file">Hint is only shown on this screen and is not saved into the PDF.</p>
     </div>
-    <button id="ppr-generate" class="btn">Protect &amp; Download</button>
-    <div id="ppr-status" class="inline-status">Ready.</div>
+  </details>
+
+  <section id="ppr-result" class="image-panel protect-pdf-result hidden" aria-live="polite">
+    <div>
+      <p class="tool-kicker">Download ready</p>
+      <h3>Protected PDF downloaded</h3>
+      <p id="ppr-result-summary">Your PDF now requires the password to open.</p>
+      <p id="ppr-result-file" class="selected-file"></p>
+    </div>
   </section>
+</div>
+
+<div class="tool-info">
+  <section class="tool-info-section">
+    <h3>What is Password Protect PDF?</h3>
+    <p>Password Protect PDF creates an encrypted copy of a local PDF. Keep the password safe because it cannot be recovered here.</p>
+  </section>
+  <section class="tool-info-section">
+    <h3>How to use</h3>
+    <ol>
+      <li>Select or drop one PDF file.</li>
+      <li>Enter and confirm a strong password, or generate one.</li>
+      <li>Protect and download the secured PDF.</li>
+    </ol>
+  </section>
+</div>
 </div>

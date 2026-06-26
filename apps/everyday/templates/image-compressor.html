@@ -1,83 +1,178 @@
-<div class="tool-header">
-  <h2>Image Compressor + Converter</h2>
-  <p>Batch prepare images with previews, target KB compression, resizing, and format conversion.</p>
+<div class="image-compressor-devskin">
+  <div class="tool-header tool-header-compact">
+    <p class="tool-kicker">Photos</p>
+    <h2>Image Compressor + Converter</h2>
+    <p>Compress and convert images quickly. Everything runs locally and keeps working offline after the app loads.</p>
+  </div>
+
+  <div class="image-workbench">
+    <section class="image-panel ic-workbench-panel" aria-labelledby="ic-source-title">
+      <div class="ic-workbench-grid">
+        <div class="ic-source-column">
+          <div class="panel-title ic-panel-title">
+            <h3 id="ic-source-title">Add images</h3>
+          </div>
+          <div id="ic-drop-zone" class="drop-zone ic-drop-zone">
+            <input type="file" id="ic-upload" aria-label="Choose images" aria-describedby="ic-drop-help" accept="image/jpeg,image/png,image/webp,image/gif,image/bmp,image/avif,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.gif,.bmp,.avif,.heic,.heif" multiple>
+            <div>
+              <strong>Choose, drop, or paste</strong>
+              <span id="ic-drop-help">JPG, PNG, WebP, AVIF, BMP, GIF, HEIC/HEIF when your browser supports it.</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="ic-control-column">
+          <div class="panel-title ic-panel-title">
+            <h3>Compress</h3>
+            <span class="panel-copy">Local only</span>
+          </div>
+          <div class="settings-grid ic-settings-grid">
+            <div class="input-group">
+              <label for="ic-format">Output format</label>
+              <select id="ic-format">
+                <option value="original">Original</option>
+                <option value="image/jpeg">JPEG</option>
+                <option value="image/png">PNG</option>
+                <option value="image/webp">WebP</option>
+                <option value="image/avif">AVIF</option>
+              </select>
+            </div>
+            <div class="input-group">
+              <label for="ic-compression-mode">Method</label>
+              <select id="ic-compression-mode">
+                <option value="quick">Compression level</option>
+                <option value="target">Target file size</option>
+              </select>
+            </div>
+            <div class="input-group" id="ic-level-group">
+              <label for="ic-level">Level</label>
+              <select id="ic-level">
+                <option value="light">Light</option>
+                <option value="balanced" selected>Balanced</option>
+                <option value="strong">Strong</option>
+                <option value="smallest">Smallest</option>
+              </select>
+            </div>
+            <div class="input-group hidden" id="ic-target-group">
+              <label for="ic-target-kb">Target size (KB)</label>
+              <input type="number" id="ic-target-kb" min="1" step="10" value="250" inputmode="numeric">
+            </div>
+            <div class="input-group">
+              <label for="ic-resize-mode">Resize</label>
+              <select id="ic-resize-mode">
+                <option value="original">Original size</option>
+                <option value="preset-1920">Fit width 1920</option>
+                <option value="preset-1280">Fit width 1280</option>
+                <option value="preset-800">Fit width 800</option>
+                <option value="width">Custom width</option>
+                <option value="height">Custom height</option>
+                <option value="percent">Scale percent</option>
+              </select>
+            </div>
+            <div class="input-group" id="ic-resize-value-group">
+              <label for="ic-resize-value" id="ic-resize-value-label">Resize value</label>
+              <input type="number" id="ic-resize-value" min="1" step="1" value="1280" inputmode="numeric">
+            </div>
+          </div>
+
+          <details class="ic-advanced">
+            <summary>Advanced options</summary>
+            <div class="ic-advanced-grid">
+              <label class="ic-check">
+                <input type="checkbox" id="ic-fine-tune">
+                <span>Use exact quality</span>
+              </label>
+              <div class="input-group ic-quality-group">
+                <label for="ic-quality">Quality: <span id="ic-quality-val">80%</span></label>
+                <input type="range" id="ic-quality" min="0.1" max="1" step="0.01" value="0.8">
+              </div>
+              <label class="ic-check">
+                <input type="checkbox" id="ic-strip-metadata" checked>
+                <span>Remove metadata</span>
+              </label>
+              <label class="ic-check">
+                <input type="checkbox" id="ic-lock-aspect" checked>
+                <span>Lock aspect ratio</span>
+              </label>
+              <div class="input-group hidden" id="ic-resize-value-height-group">
+                <label for="ic-resize-value-height">Height (px)</label>
+                <input type="number" id="ic-resize-value-height" min="1" step="1" value="720" inputmode="numeric">
+              </div>
+              <div class="input-group">
+                <label for="ic-filename">Custom filename</label>
+                <input type="text" id="ic-filename" autocomplete="off" placeholder="optional">
+              </div>
+              <div class="input-group">
+                <label for="ic-jpeg-bg">JPEG background</label>
+                <input type="color" id="ic-jpeg-bg" value="#ffffff">
+              </div>
+            </div>
+          </details>
+
+          <div class="action-row ic-action-row">
+            <button id="ic-process" class="btn">Process images</button>
+            <button id="ic-cancel" class="btn btn-secondary hidden">Cancel</button>
+            <button id="ic-clear" class="btn btn-secondary">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="ic-summary-row" class="image-summary ic-summary-row hidden" aria-label="Batch summary">
+        <div>
+          <span class="summary-label">Queue</span>
+          <strong id="ic-file-count">0 / 100</strong>
+        </div>
+        <div>
+          <span class="summary-label">Original</span>
+          <strong id="ic-original-size">0 B</strong>
+        </div>
+        <div>
+          <span class="summary-label">Processed</span>
+          <strong id="ic-output-size">0 B</strong>
+        </div>
+        <div>
+          <span class="summary-label">Saved</span>
+          <strong id="ic-saved-size">0%</strong>
+        </div>
+      </div>
+      <p id="ic-status" class="ic-status" role="status" aria-live="polite">Ready. Images never leave this device.</p>
+    </section>
+
+    <section id="ic-queue-panel" class="image-panel ic-queue-panel hidden" aria-labelledby="ic-queue-title">
+      <div class="panel-title ic-queue-title">
+        <div>
+          <h3 id="ic-queue-title">Images</h3>
+          <span id="ic-selection-count" class="panel-copy">0 selected</span>
+        </div>
+        <div class="ic-queue-actions">
+          <button id="ic-select-all" class="btn btn-secondary" disabled>Select all</button>
+          <button id="ic-download-selected" class="btn btn-secondary" disabled>Download selected</button>
+          <button id="ic-download-all" class="btn btn-secondary" disabled>Download all ZIP</button>
+        </div>
+      </div>
+      <div id="ic-empty" class="empty-state">No images selected yet.</div>
+      <div id="ic-list" class="image-list" aria-label="Image processing queue"></div>
+    </section>
+
+    <section id="ic-preview-panel" class="image-panel ic-preview-panel hidden" aria-labelledby="ic-preview-title">
+      <div class="panel-title">
+        <div>
+          <h3 id="ic-preview-title">Before and after</h3>
+          <span id="ic-preview-name" class="panel-copy"></span>
+        </div>
+      </div>
+      <div class="ic-preview-grid">
+        <figure>
+          <figcaption>Original <span id="ic-preview-original-meta"></span></figcaption>
+          <div class="ic-preview-frame"><img id="ic-preview-original" alt="Original image preview"></div>
+        </figure>
+        <figure>
+          <figcaption>Processed <span id="ic-preview-output-meta"></span></figcaption>
+          <div class="ic-preview-frame"><img id="ic-preview-output" alt="Processed image preview"></div>
+        </figure>
+      </div>
+    </section>
+  </div>
+
+  <canvas id="ic-canvas" class="hidden" aria-hidden="true"></canvas>
 </div>
-
-<div class="image-workbench">
-  <section class="image-panel image-panel-primary">
-    <div class="drop-zone">
-      <input type="file" id="ic-upload" accept="image/*,.heic,.heif,image/heic,image/heif" multiple>
-      <div>
-        <strong>Select Images</strong>
-        <span>JPG, PNG, WebP, GIF, BMP, AVIF, HEIC, or HEIF. Up to 100 files, 10 MB each.</span>
-      </div>
-    </div>
-
-    <div class="image-summary">
-      <div>
-        <span class="summary-label">Files</span>
-        <strong id="ic-file-count">0</strong>
-      </div>
-      <div>
-        <span class="summary-label">Original</span>
-        <strong id="ic-original-size">0 KB</strong>
-      </div>
-      <div>
-        <span class="summary-label">Estimated</span>
-        <strong id="ic-output-size">0 KB</strong>
-      </div>
-    </div>
-  </section>
-
-  <section class="image-panel">
-    <ul class="option-list option-list-compact">
-      <li>Target size is optional. Example: 200 KB tries to make each image close to 200 KB.</li>
-      <li>HEIC/HEIF works when the browser can decode iPhone photos. Safari usually has the best native support.</li>
-      <li>Unsupported output formats are disabled automatically for your browser.</li>
-      <li>Download All creates one ZIP file containing every processed image.</li>
-    </ul>
-
-    <div class="settings-grid">
-      <div class="input-group">
-        <label>Output Format</label>
-        <select id="ic-format">
-          <option value="image/jpeg">JPEG</option>
-          <option value="image/webp">WebP</option>
-          <option value="image/png">PNG</option>
-          <option value="image/avif">AVIF</option>
-        </select>
-      </div>
-      <div class="input-group">
-        <label>Resize Limit</label>
-        <input type="number" id="ic-max-width" min="0" step="100" placeholder="Original">
-        <span class="field-hint">Maximum width in pixels. Leave empty to keep the original width.</span>
-      </div>
-      <div class="input-group">
-        <label>Target Size</label>
-        <input type="number" id="ic-target-kb" min="0" step="10" placeholder="Optional KB">
-        <span class="field-hint">Example: enter 200 to aim for an output near 200 KB.</span>
-      </div>
-      <div class="input-group">
-        <label>Quality: <span id="ic-quality-val">80%</span></label>
-        <input type="range" id="ic-quality" min="0.1" max="1" step="0.05" value="0.8">
-        <span class="field-hint">Used when target size is empty, or when the target cannot be matched exactly.</span>
-      </div>
-    </div>
-
-    <div class="action-row">
-      <button id="ic-process" class="btn">Process Images</button>
-      <button id="ic-clear" class="btn btn-secondary">Clear</button>
-    </div>
-  </section>
-
-  <section class="image-panel">
-    <div class="panel-title">
-      <h3>Queue</h3>
-      <button id="ic-download-all" class="btn btn-secondary" disabled>Download ZIP</button>
-    </div>
-    <div id="ic-empty" class="empty-state">No images selected yet.</div>
-    <div id="ic-list" class="image-list"></div>
-  </section>
-</div>
-
-<canvas id="ic-canvas" class="hidden"></canvas>

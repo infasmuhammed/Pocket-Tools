@@ -1,44 +1,62 @@
-<div class="tool-header">
-      <h2>CSS Minifier</h2>
-      <p>Minify CSS locally. Everything runs locally in this browser.</p>
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Formatters</p>
+  <h2>CSS Minifier</h2>
+  <p>Minify or reformat CSS locally. Compare the original and optimized CSS in one view.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Copy-ready</span>
+  </div>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions" aria-label="CSS actions">
+      <button id="cm-minify" class="btn" type="button">Minify CSS</button>
+      <button id="cm-format" class="btn-secondary" type="button">Format CSS</button>
     </div>
-    <div class="tool-dashboard">
-    <div class="tool-layout">
-      <div class="tool-stack">
-        
-    <div class="panel">
-      <div class="panel-title">
-        <div>
-          <h3>CSS input</h3>
-          
+    <div id="cm-metrics" class="formatter-metrics"></div>
+  </div>
+
+  <div class="formatter-grid">
+    <section class="formatter-pane" aria-label="CSS input">
+      <div class="formatter-pane-header">
+        <h3>Input</h3>
+      </div>
+      <div class="field">
+        <label for="cm-input">CSS</label>
+        <textarea id="cm-input" class="textarea" rows="14" spellcheck="false">.card {
+  color: #fff;
+  background: #111;
+}
+</textarea>
+      </div>
+    </section>
+
+    <section class="formatter-pane" aria-label="CSS output">
+      <div class="formatter-pane-header">
+        <h3>Output</h3>
+        <div class="formatter-pane-tools">
+          <button class="btn-secondary" type="button" data-copy-target="#cm-output">Copy</button>
         </div>
       </div>
-      
-          
-    <div class="field">
-      <label for="cm-input">CSS</label>
-      <textarea id="cm-input" class="textarea" rows="10" spellcheck="false">.card {\n  color: #fff;\n  background: #111;\n}\n</textarea>
-    </div>
-  
-          <div class="action-row">
-            <button id="cm-minify" class="btn" type="button">Minify CSS</button>
-            <button id="cm-format" class="btn-secondary" type="button">Format CSS</button>
-          </div>
-        
-    </div>
-  
-        <div id="cm-metrics"></div>
-      </div>
-      <div class="tool-stack">
-        
-    <div class="field">
-      <div class="row">
-        <span class="mini-label">Output</span>
-        <button class="btn-secondary" type="button" data-copy-target="#cm-output">Copy</button>
-      </div>
       <pre id="cm-output" class="output"></pre>
-    </div>
-  
-      </div>
-    </div>
+    </section>
   </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is a CSS Minifier?</h3>
+      <p>CSS Minifier removes unnecessary spacing and line breaks from CSS. It can also format small CSS snippets again when you want readable styling for quick edits.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Paste CSS into the input editor.</li>
+        <li>Choose Minify CSS or Format CSS.</li>
+        <li>Compare the output size and copy the result.</li>
+      </ol>
+    </section>
+  </div>
+</div>

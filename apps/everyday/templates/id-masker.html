@@ -1,43 +1,123 @@
-<div class="tool-header">
-  <h2>Aadhaar / PAN Masking Tool</h2>
-  <p>Mask sensitive ID details locally before sharing documents.</p>
+<div class="image-tool-devskin document-tool-devskin id-masker-devskin id-masker-v2">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Documents</p>
+  <h2>Document ID Masker</h2>
+  <p>Hide sensitive information from identity documents before sharing. Redaction happens locally and is burned into the downloaded image.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Permanent redaction</span>
+  </div>
 </div>
 
-<div class="tool-dashboard">
-  <section class="tool-panel">
-    <div class="drop-zone">
-      <input type="file" id="im-upload" accept="image/*,.heic,.heif,image/heic,image/heif,application/pdf">
-      <div>
-        <strong>Select Image or PDF</strong>
-        <span>Load an ID image or the first page of a PDF, then drag boxes over private details.</span>
+<div class="image-workbench idm-flow">
+  <section class="image-panel idm-start-panel">
+    <div class="idm-start-grid">
+      <div class="idm-upload-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>1. Upload Document</h3>
+        </div>
+        <label id="idm-drop-zone" class="drop-zone idm-drop-zone" for="idm-upload">
+          <input type="file" id="idm-upload" accept="image/jpeg,image/jpg,image/png,image/webp,image/avif,image/heic,image/heif,image/*">
+          <div>
+            <strong>Select Document Image</strong>
+            <span>Click, drag and drop, paste, or use your phone camera.</span>
+          </div>
+        </label>
+      </div>
+
+      <div class="idm-simple-controls">
+        <div class="panel-title image-tool-panel-title">
+          <h3>2. Mask Sensitive Areas</h3>
+          <span id="idm-file-label" class="selected-file">No document selected</span>
+        </div>
+        <p class="idm-helper">Drag on the masked preview to draw a redaction box. Tap a box to move it, or drag its corners to resize.</p>
+        <div class="settings-grid idm-style-grid">
+          <div class="input-group">
+            <label for="idm-style">Redaction style</label>
+            <select id="idm-style">
+              <option value="black">Black Box</option>
+              <option value="white">White Box</option>
+              <option value="blur">Blur</option>
+              <option value="pixelate">Pixelate</option>
+            </select>
+          </div>
+        </div>
+        <div class="button-row idm-action-row">
+          <button id="idm-undo" class="btn btn-secondary" type="button" disabled>Undo</button>
+          <button id="idm-redo" class="btn btn-secondary" type="button" disabled>Redo</button>
+          <button id="idm-clear" class="btn btn-secondary" type="button" disabled>Clear All</button>
+        </div>
+        <button id="idm-download" class="btn idm-primary-cta" type="button" disabled>Download Masked Image</button>
+        <div id="idm-status" class="inline-status idm-status" role="status" aria-live="polite">Upload or paste a document image to begin.</div>
       </div>
     </div>
   </section>
-  <section class="tool-panel">
-    <div class="settings-grid">
+
+  <section class="image-panel idm-mask-panel">
+    <div class="panel-title idm-panel-title">
+      <h3>Review Before / After</h3>
+      <span id="idm-active-hint" class="selected-file">The masking canvas appears after upload.</span>
+    </div>
+
+    <div id="idm-preview-stage" class="idm-preview-stage">
+      <div id="idm-empty" class="preview-empty">Preview will appear after selecting a document image.</div>
+      <div id="idm-preview-grid" class="idm-preview-grid hidden">
+        <figure class="idm-preview-card idm-preview-original-card">
+          <figcaption>Original</figcaption>
+          <div class="canvas-frame idm-canvas-frame">
+            <canvas id="idm-original-canvas" aria-label="Original document preview"></canvas>
+          </div>
+        </figure>
+        <figure class="idm-preview-card idm-preview-masked-card">
+          <figcaption>Masked</figcaption>
+          <div id="idm-editor-frame" class="canvas-frame idm-canvas-frame idm-editor-frame">
+            <canvas id="idm-editor-canvas" tabindex="0" aria-label="Masking canvas. Drag to draw redaction boxes."></canvas>
+          </div>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <details class="image-panel idm-advanced">
+    <summary>Advanced options <small>Filename, format, and quality</small></summary>
+    <div class="idm-advanced-grid">
       <div class="input-group">
-        <label>Mask Style</label>
-        <select id="im-style">
-          <option value="black">Black Box</option>
-          <option value="blur">Blur Block</option>
+        <label for="idm-format">Download format</label>
+        <select id="idm-format">
+          <option value="image/png">PNG</option>
+          <option value="image/jpeg">JPEG</option>
         </select>
       </div>
       <div class="input-group">
-        <label>PDF Page</label>
-        <input type="number" id="im-page" min="1" value="1">
-        <span class="field-hint">Used only when the selected file is a PDF.</span>
+        <label for="idm-quality">Export quality</label>
+        <select id="idm-quality">
+          <option value="0.9">Standard</option>
+          <option value="0.98">High</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="idm-output-name">Output filename</label>
+        <input type="text" id="idm-output-name" value="Masked-Document.png" autocomplete="off">
       </div>
     </div>
-    <div class="button-row">
-      <button id="im-undo" class="btn btn-secondary">Undo Last Mask</button>
-      <button id="im-clear" class="btn btn-secondary">Clear Masks</button>
-      <button id="im-download" class="btn">Download Masked PNG</button>
-    </div>
-    <span class="field-hint">Drag on the preview to place masks. Everything runs locally in your browser.</span>
+  </details>
+</div>
+
+<div class="tool-info">
+  <section class="tool-info-section">
+    <h3>What is Document ID Masker?</h3>
+    <p>This tool permanently applies redaction to a copied image of your document. The original file is unchanged, and no document image leaves your device.</p>
   </section>
-  <section class="tool-panel">
-    <div class="mask-stage">
-      <canvas id="im-canvas"></canvas>
-    </div>
+  <section class="tool-info-section">
+    <h3>How to use</h3>
+    <ol>
+      <li>Select, drop, or paste a document image.</li>
+      <li>Drag over sensitive details to hide them.</li>
+      <li>Review the before/after preview.</li>
+      <li>Download the permanently redacted copy.</li>
+    </ol>
   </section>
+</div>
 </div>

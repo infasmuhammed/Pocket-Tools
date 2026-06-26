@@ -1,39 +1,211 @@
-<div class="tool-header">
+<div class="image-tool-devskin document-tool-devskin receipt-enhancer-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Documents / Photos</p>
   <h2>Receipt Enhancer</h2>
-  <p>Preview high-contrast receipt cleanup before downloading the enhanced image.</p>
-</div>
-<div class="image-workbench">
-  <section class="image-panel">
-    <div class="drop-zone">
-      <input type="file" id="re-upload" accept="image/*,.heic,.heif,image/heic,image/heif">
-      <div>
-        <strong>Select Receipt Photo</strong>
-        <span>Use contrast and threshold to make printed text easier to read.</span>
-      </div>
-    </div>
-    <div id="re-file-status" class="selected-file">No receipt selected yet.</div>
-  </section>
-  <section id="re-controls" class="image-panel">
-    <div class="preview-grid">
-      <div class="preview-stage">
-        <div id="re-empty" class="preview-empty">Preview will appear after selecting a receipt.</div>
-        <canvas id="re-canvas" class="hidden"></canvas>
-      </div>
-      <div>
-        <div class="settings-grid">
-          <div class="input-group">
-            <label>Contrast: <span id="re-contrast-val">1.6x</span></label>
-            <input type="range" id="re-contrast" min="1" max="3" step="0.1" value="1.6">
-          </div>
-          <div class="input-group">
-            <label>Threshold: <span id="re-threshold-val">128</span></label>
-            <input type="range" id="re-threshold" min="60" max="200" step="1" value="128">
-            <span class="field-hint">Lower values keep more dark detail; higher values create cleaner black/white output.</span>
-          </div>
-        </div>
-        <button id="re-download" class="btn">Download Enhanced</button>
-      </div>
-    </div>
-  </section>
+  <p>Make receipts, invoices, bills, tickets, and printed documents easier to read with a private smart-scanner workflow.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Offline ready</span>
+    <span>No uploads</span>
+    <span>Camera friendly</span>
+    <span>PDF export</span>
+  </div>
 </div>
 
+<div class="image-workbench receipt-workbench">
+  <section class="image-panel receipt-control-panel">
+    <div class="receipt-flow-grid">
+      <div class="receipt-upload-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>1. Upload receipt</h3>
+          <span id="re-upload-status" class="selected-file">Select, drop, paste, or capture receipts.</span>
+        </div>
+
+        <label id="re-drop-zone" class="drop-zone re-drop-zone" for="re-upload">
+          <input type="file" id="re-upload" accept="image/jpeg,image/jpg,image/png,image/webp,image/avif,image/heic,image/heif" capture="environment" multiple>
+          <div>
+            <strong>Choose Receipt Images</strong>
+            <span>JPG, PNG, WebP, AVIF, HEIC, or HEIF. Everything stays on this device.</span>
+          </div>
+        </label>
+
+        <div id="re-status" class="inline-status re-status" role="status" aria-live="polite">No receipts selected yet.</div>
+      </div>
+
+      <div class="receipt-modes-column">
+        <div class="panel-title re-panel-title">
+          <h3>2. Choose result</h3>
+          <span id="re-mode-status" class="selected-file">Auto Enhance is recommended for most receipts.</span>
+        </div>
+
+        <div class="receipt-mode-grid" role="radiogroup" aria-label="Enhancement mode">
+          <button id="re-mode-auto" class="receipt-mode-card is-active" type="button" role="radio" aria-checked="true" data-mode="auto">
+            <strong>Auto Enhance</strong>
+            <span>Best one-click cleanup for faded, shadowed, or uneven receipts.</span>
+          </button>
+          <button id="re-mode-receipt" class="receipt-mode-card" type="button" role="radio" aria-checked="false" data-mode="receipt">
+            <strong>Receipt</strong>
+            <span>Cleaner thermal-paper text with reduced background noise.</span>
+          </button>
+          <button id="re-mode-document" class="receipt-mode-card" type="button" role="radio" aria-checked="false" data-mode="document">
+            <strong>Document</strong>
+            <span>Higher contrast for invoices, printed forms, bills, and statements.</span>
+          </button>
+          <button id="re-mode-bw" class="receipt-mode-card" type="button" role="radio" aria-checked="false" data-mode="bw">
+            <strong>Black &amp; White</strong>
+            <span>Clean monochrome output for printing, archiving, and PDFs.</span>
+          </button>
+        </div>
+
+        <details id="re-advanced" class="receipt-advanced">
+          <summary>Advanced settings</summary>
+          <div class="settings-grid image-tool-settings-grid receipt-advanced-grid">
+            <div class="input-group">
+              <label for="re-brightness">Brightness <span id="re-brightness-val">4</span></label>
+              <input type="range" id="re-brightness" min="-60" max="60" step="1" value="4">
+            </div>
+            <div class="input-group">
+              <label for="re-contrast">Contrast <span id="re-contrast-val">34</span></label>
+              <input type="range" id="re-contrast" min="0" max="80" step="1" value="34">
+            </div>
+            <div class="input-group">
+              <label for="re-shadow">Shadow reduction <span id="re-shadow-val">36</span></label>
+              <input type="range" id="re-shadow" min="0" max="80" step="1" value="36">
+            </div>
+            <div class="input-group">
+              <label for="re-noise">Noise reduction <span id="re-noise-val">18</span></label>
+              <input type="range" id="re-noise" min="0" max="50" step="1" value="18">
+            </div>
+          </div>
+          <button id="re-reset-advanced" class="btn btn-secondary" type="button">Reset advanced settings</button>
+        </details>
+      </div>
+    </div>
+
+    <div class="receipt-options-row">
+      <details class="receipt-optional-panel">
+        <summary>Optional scanner tools</summary>
+      <label class="receipt-check">
+        <input id="re-auto-crop" type="checkbox" checked>
+        <span>Suggest receipt crop</span>
+      </label>
+      <label class="receipt-check">
+        <input id="re-deskew" type="checkbox">
+        <span>Deskew if tilted</span>
+      </label>
+      <label class="receipt-check">
+        <input id="re-archive" type="checkbox">
+        <span>Archive output</span>
+      </label>
+      </details>
+      <div class="input-group receipt-format-group">
+        <label for="re-format">Download format</label>
+        <select id="re-format">
+          <option value="image/png">PNG</option>
+          <option value="image/jpeg">JPEG</option>
+          <option value="application/pdf">PDF</option>
+        </select>
+      </div>
+      <div class="receipt-download-actions">
+        <button id="re-download-current" class="btn" type="button" disabled>Download Current</button>
+        <button id="re-download-pdf" class="btn btn-secondary" type="button" disabled>Download PDF</button>
+      </div>
+    </div>
+
+    <div id="re-crop-actions" class="receipt-crop-actions hidden">
+      <span id="re-crop-status">A receipt boundary was detected.</span>
+      <button id="re-accept-crop" class="btn btn-secondary" type="button">Use suggested crop</button>
+      <button id="re-ignore-crop" class="btn btn-secondary" type="button">Keep full image</button>
+    </div>
+
+    <div class="image-summary image-tool-summary-row receipt-summary-row">
+      <div>
+        <span class="summary-label">Receipts</span>
+        <strong id="re-count">0 selected</strong>
+      </div>
+      <div>
+        <span class="summary-label">Current</span>
+        <strong id="re-active-info">None</strong>
+      </div>
+      <div class="hidden" aria-hidden="true">
+        <span class="summary-label">Detection</span>
+        <strong id="re-detection-status">Waiting</strong>
+      </div>
+      <div class="hidden" aria-hidden="true">
+        <span class="summary-label">Export</span>
+        <strong id="re-format-status">PNG</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="image-panel image-tool-preview-panel receipt-preview-panel">
+    <div class="panel-title re-panel-title">
+      <div>
+        <h3>3. Review before / after</h3>
+        <span id="re-preview-status" class="selected-file">The preview is the main workspace.</span>
+      </div>
+      <div class="segmented-control receipt-preview-toggle" role="group" aria-label="Preview view">
+        <button id="re-view-slider" type="button" class="active" data-view="slider">Split slider</button>
+        <button id="re-view-side" type="button" data-view="side">Side by side</button>
+      </div>
+    </div>
+
+    <div id="re-empty" class="preview-empty">Upload a receipt to see the enhanced result.</div>
+
+    <div id="re-preview-wrap" class="receipt-preview-wrap hidden">
+      <div id="re-slider-view" class="receipt-slider-view">
+        <div id="re-slider-frame" class="receipt-slider-frame" style="--re-split: 50%;">
+          <canvas id="re-original-canvas" class="receipt-original-layer" aria-label="Original receipt preview"></canvas>
+          <canvas id="re-output-canvas" class="receipt-output-layer" aria-label="Enhanced receipt preview"></canvas>
+          <span class="receipt-slider-line" aria-hidden="true"></span>
+        </div>
+        <label class="receipt-slider-control" for="re-compare-slider">
+          <span>Original</span>
+          <input id="re-compare-slider" type="range" min="0" max="100" step="1" value="50">
+          <span>Enhanced</span>
+        </label>
+      </div>
+
+      <div id="re-side-view" class="receipt-side-view hidden">
+        <figure class="receipt-preview-card">
+          <figcaption>Original</figcaption>
+          <canvas id="re-side-original-canvas"></canvas>
+        </figure>
+        <figure class="receipt-preview-card">
+          <figcaption>Enhanced</figcaption>
+          <canvas id="re-side-output-canvas"></canvas>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <details class="image-panel receipt-queue-panel receipt-optional-panel">
+    <summary>Receipt queue</summary>
+    <div class="panel-title re-panel-title">
+      <div>
+        <span id="re-queue-note" class="selected-file">PDF export follows this order.</span>
+      </div>
+      <button id="re-clear" class="btn btn-secondary" type="button" disabled>Clear All</button>
+    </div>
+    <div id="re-list" class="receipt-list" aria-live="polite"></div>
+  </details>
+</div>
+
+<canvas id="re-work-canvas" class="hidden" aria-hidden="true"></canvas>
+<canvas id="re-export-canvas" class="hidden" aria-hidden="true"></canvas>
+
+<div class="tool-info">
+  <section class="tool-info-section">
+    <h3>What is Receipt Enhancer?</h3>
+    <p>Receipt Enhancer behaves like a smart scanner: upload a receipt, choose the result you want, review the before/after preview, and download a clean image or PDF without uploading anything.</p>
+  </section>
+  <section class="tool-info-section">
+    <h3>How to use</h3>
+    <ol>
+      <li>Upload one or more receipts, invoices, bills, tickets, or printed documents.</li>
+      <li>Choose Auto Enhance, Receipt, Document, or Black &amp; White.</li>
+      <li>Accept the suggested crop if it improves the receipt boundary.</li>
+      <li>Download the current result or export all selected receipts as one PDF.</li>
+    </ol>
+  </section>
+</div>
+</div>

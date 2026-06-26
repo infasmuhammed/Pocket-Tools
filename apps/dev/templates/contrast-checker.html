@@ -1,41 +1,83 @@
-<div class="tool-header">
-      <h2>Contrast Checker</h2>
-      <p>WCAG contrast ratio. Everything runs locally in this browser.</p>
-    </div>
-    <div class="tool-dashboard">
-    <div class="tool-layout">
-      <div class="tool-stack">
-        
-    <div class="panel">
-      <div class="panel-title">
-        <div>
-          <h3>Contrast controls</h3>
-          
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Colors & UI</p>
+  <h2>Contrast Checker</h2>
+  <p>Check WCAG contrast for interface text, buttons and app surfaces with a realistic preview.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>WCAG</span>
+  </div>
+</div>
+
+<div class="tool-dashboard">
+  <div class="tool-layout">
+    <div class="tool-stack">
+      <div class="panel">
+        <div class="panel-title">
+          <div>
+            <h3>Contrast controls</h3>
+            <p>Set foreground, background and text style to see the real accessibility result.</p>
+          </div>
+        </div>
+        <div class="control-grid">
+          <div class="field">
+            <label for="co-fg">Text</label>
+            <div class="color-entry">
+              <input id="co-fg" class="input" type="text" value="#f3f3f3" spellcheck="false">
+              <input id="co-fg-picker" class="input" type="color" value="#f3f3f3" aria-label="Pick text color">
+            </div>
+          </div>
+          <div class="field">
+            <label for="co-bg">Background</label>
+            <div class="color-entry">
+              <input id="co-bg" class="input" type="text" value="#111111" spellcheck="false">
+              <input id="co-bg-picker" class="input" type="color" value="#111111" aria-label="Pick background color">
+            </div>
+          </div>
+          <div class="field">
+            <label for="co-canvas">Base canvas</label>
+            <div class="color-entry">
+              <input id="co-canvas" class="input" type="text" value="#ffffff" spellcheck="false">
+              <input id="co-canvas-picker" class="input" type="color" value="#ffffff" aria-label="Pick base canvas color">
+            </div>
+          </div>
+          <div class="field">
+            <label for="co-text-class">Text size</label>
+            <select id="co-text-class" class="select">
+              <option value="standard">Standard text (16px)</option>
+              <option value="large-bold" selected>Large bold (18.5px+)</option>
+              <option value="large">Large text (24px+)</option>
+            </select>
+          </div>
+        </div>
+        <div class="action-row">
+          <button id="co-swap" class="btn-secondary" type="button">Swap colors</button>
+          <button id="co-suggest-text" class="btn-secondary hidden" type="button">Fix text color</button>
+          <button id="co-suggest-bg" class="btn-secondary hidden" type="button">Fix background color</button>
         </div>
       </div>
-      
-          <div class="control-grid">
-            <div class="field"><label for="co-fg">Text</label><input id="co-fg" class="input" type="color" value="#f3f3f3"></div>
-            <div class="field"><label for="co-bg">Background</label><input id="co-bg" class="input" type="color" value="#111111"></div>
-            <div class="field"><label for="co-size">Font size</label><input id="co-size" class="input" type="number" min="10" max="96" value="28"></div>
-            <div class="field"><label for="co-weight">Weight</label><select id="co-weight" class="select"><option value="400">Regular</option><option value="700" selected>Bold</option></select></div>
-          </div>
-        
+
+      <div id="co-preview" class="contrast-preview"></div>
     </div>
-  
-        <div id="co-preview" class="contrast-preview"></div>
-      </div>
-      <div class="tool-stack">
-        <div id="co-results"></div>
-        
-    <div class="field">
-      <div class="row">
-        <span class="mini-label">Report</span>
-        <button class="btn-secondary" type="button" data-copy-target="#co-output">Copy</button>
-      </div>
-      <pre id="co-output" class="output"></pre>
-    </div>
-  
-      </div>
+
+    <div class="tool-stack">
+      <div id="co-results"></div>
     </div>
   </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is a Contrast Checker?</h3>
+      <p>Contrast Checker measures the readability difference between text and background colors using WCAG pass levels. It helps validate UI text, buttons and app surfaces before shipping.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Set the text, background and base canvas colors.</li>
+        <li>Choose the text size class for the real use case.</li>
+        <li>Review WCAG, APCA and suggested fixes.</li>
+      </ol>
+    </section>
+  </div>
+</div>

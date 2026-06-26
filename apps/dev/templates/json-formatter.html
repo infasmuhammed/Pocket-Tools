@@ -1,47 +1,62 @@
-<div class="tool-header">
-      <h2>JSON Formatter</h2>
-      <p>Format, minify and sort JSON. Everything runs locally in this browser.</p>
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Formatters</p>
+  <h2>JSON Formatter</h2>
+  <p>Format, minify and sort JSON locally. Compare input and output side by side.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Private</span>
+  </div>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions" aria-label="JSON actions">
+      <button id="jf-format" class="btn" type="button">Format</button>
+      <button id="jf-minify" class="btn-secondary" type="button">Minify</button>
+      <button id="jf-sort" class="btn-secondary" type="button">Sort keys</button>
+      <button id="jf-sample" class="btn-secondary" type="button">Sample</button>
     </div>
-    <div class="tool-dashboard">
-    <div class="tool-layout">
-      <div class="tool-stack">
-        
-    <div class="panel">
-      <div class="panel-title">
-        <div>
-          <h3>JSON input</h3>
-          
+    <div id="jf-status" class="status-line formatter-status"></div>
+  </div>
+
+  <div class="formatter-grid">
+    <section class="formatter-pane" aria-label="JSON input">
+      <div class="formatter-pane-header">
+        <h3>Input</h3>
+      </div>
+      <div class="field">
+        <label for="jf-input">JSON</label>
+        <textarea id="jf-input" class="textarea" rows="14" spellcheck="false">{ &quot;name&quot;: &quot;Pocket Dev&quot;, &quot;offline&quot;: true, &quot;tools&quot;: [&quot;json&quot;, &quot;regex&quot;] }</textarea>
+      </div>
+    </section>
+
+    <section class="formatter-pane" aria-label="JSON output">
+      <div class="formatter-pane-header">
+        <h3>Output</h3>
+        <div class="formatter-pane-tools">
+          <button class="btn-secondary" type="button" data-copy-target="#jf-output">Copy</button>
         </div>
       </div>
-      
-          
-    <div class="field">
-      <label for="jf-input">JSON</label>
-      <textarea id="jf-input" class="textarea" rows="10" spellcheck="false">{ &quot;name&quot;: &quot;Pocket Dev&quot;, &quot;offline&quot;: true, &quot;tools&quot;: [&quot;json&quot;, &quot;regex&quot;] }</textarea>
-    </div>
-  
-          <div class="action-row">
-            <button id="jf-format" class="btn" type="button">Format</button>
-            <button id="jf-minify" class="btn-secondary" type="button">Minify</button>
-            <button id="jf-sort" class="btn-secondary" type="button">Sort keys</button>
-            <button id="jf-sample" class="btn-secondary" type="button">Load sample</button>
-          </div>
-        
-    </div>
-  
-        <div id="jf-status" class="status-line"></div>
-      </div>
-      <div class="tool-stack">
-        <div id="jf-metrics"></div>
-        
-    <div class="field">
-      <div class="row">
-        <span class="mini-label">Output</span>
-        <button class="btn-secondary" type="button" data-copy-target="#jf-output">Copy</button>
-      </div>
       <pre id="jf-output" class="output"></pre>
-    </div>
-  
-      </div>
-    </div>
+    </section>
   </div>
+
+  <div id="jf-metrics" class="formatter-metrics"></div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is a JSON Formatter?</h3>
+      <p>JSON Formatter makes raw or compact JSON easier to read by adding indentation, line breaks and optional key sorting. It is useful for API responses, config files, test data and copied JSON logs.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Paste your JSON payload into the input editor.</li>
+        <li>Choose Format, Minify or Sort keys.</li>
+        <li>Compare the output, check the metrics and copy the cleaned JSON.</li>
+      </ol>
+    </section>
+  </div>
+</div>

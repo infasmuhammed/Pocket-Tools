@@ -1,33 +1,100 @@
-<div class="tool-header">
+<div class="image-tool-devskin document-tool-devskin rotate-pdf-devskin rotate-pdf-v2">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Documents</p>
   <h2>Rotate PDF</h2>
-  <p>Rotate all pages in your PDF document.</p>
+  <p>Fix a PDF orientation problem in seconds. Upload, rotate, preview, and download locally.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Private</span>
+  </div>
 </div>
 
-<div class="tool-dashboard">
-  <section class="tool-panel">
-    <div class="drop-zone">
-      <input type="file" id="rp-upload" accept="application/pdf">
-      <div>
-        <strong>Select PDF</strong>
-        <span>Choose a rotation direction after selecting your file.</span>
+<div class="image-workbench rotate-pdf-flow">
+  <section class="image-panel rotate-pdf-main-panel">
+    <div class="rotate-pdf-hero-grid">
+      <div class="rotate-pdf-upload-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>1. Upload PDF</h3>
+        </div>
+        <label id="rp-drop-zone" class="drop-zone rotate-pdf-upload-zone" for="rp-upload">
+          <input type="file" id="rp-upload" accept="application/pdf">
+          <div>
+            <strong>Select PDF</strong>
+            <span>Click or drag and drop one PDF file. It stays on this device.</span>
+          </div>
+        </label>
+        <div id="rp-status" class="inline-status rotate-pdf-status">Choose a PDF to begin.</div>
+      </div>
+
+      <div class="rotate-pdf-action-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>2. Rotate</h3>
+          <span id="rp-file-label" class="selected-file">No PDF selected</span>
+        </div>
+        <p class="rotate-pdf-helper">These buttons rotate the entire PDF. Need only a few pages? Open Advanced Options below.</p>
+        <div class="rotate-pdf-rotation-row" aria-label="Rotate entire PDF">
+          <button id="rp-rotate-left" class="btn btn-secondary" type="button">Rotate Left 90°</button>
+          <button id="rp-rotate-right" class="btn btn-secondary" type="button">Rotate Right 90°</button>
+          <button id="rp-rotate-180" class="btn btn-secondary" type="button">Rotate 180°</button>
+        </div>
+        <button id="rp-download" class="btn rotate-pdf-primary-cta" type="button">Download Rotated PDF</button>
       </div>
     </div>
   </section>
 
-  <section id="rp-controls" class="tool-panel">
-    <div class="metric-grid">
-      <div class="metric">
-        <span>Scope</span>
-        <strong>All Pages</strong>
-      </div>
-      <div class="metric">
-        <span>Output</span>
-        <strong>Rotated PDF</strong>
-      </div>
+  <section id="rp-preview-panel" class="image-panel rotate-pdf-preview-panel hidden">
+    <div class="panel-title rotate-pdf-panel-title">
+      <h3>Preview</h3>
+      <span id="rp-preview-status" class="selected-file">Upload a PDF to preview rotation.</span>
     </div>
-    <div class="button-row">
-      <button id="rp-left" class="btn btn-secondary">Rotate Left -90°</button>
-      <button id="rp-right" class="btn btn-secondary">Rotate Right +90°</button>
-    </div>
+    <div id="rp-preview-stage" class="preview-stage rotate-pdf-preview-stage">Upload a PDF to preview orientation.</div>
   </section>
+
+  <details id="rp-advanced" class="image-panel rotate-pdf-advanced">
+    <summary>Advanced options <span>Specific pages, thumbnails, and filename</span></summary>
+    <div class="rotate-pdf-advanced-grid">
+      <div class="input-group">
+        <label for="rp-output-name">Output filename</label>
+        <input type="text" id="rp-output-name" value="Rotated-PDF.pdf" autocomplete="off">
+      </div>
+      <div class="rotate-pdf-advanced-actions">
+        <button id="rp-select-all" class="btn btn-secondary" type="button">Select All Pages</button>
+        <button id="rp-invert" class="btn btn-secondary" type="button">Invert Selection</button>
+      </div>
+      <div class="rotate-pdf-selected-actions" aria-label="Rotate selected pages">
+        <button id="rp-selected-left" class="btn btn-secondary" type="button">Selected Left</button>
+        <button id="rp-selected-right" class="btn btn-secondary" type="button">Selected Right</button>
+        <button id="rp-selected-180" class="btn btn-secondary" type="button">Selected 180°</button>
+        <button id="rp-selected-reset" class="btn btn-secondary" type="button">Reset Selected</button>
+      </div>
+    </div>
+    <div id="rp-page-hint" class="inline-status rotate-pdf-status">Page thumbnails appear after upload.</div>
+    <div id="rp-page-grid" class="rotate-pdf-page-grid"></div>
+  </details>
+
+  <section id="rp-result" class="image-panel rotate-pdf-result hidden" aria-live="polite">
+    <div class="panel-title image-tool-panel-title">
+      <h3>Ready</h3>
+    </div>
+    <p id="rp-result-summary">Your rotated PDF has been downloaded.</p>
+    <strong id="rp-result-file">Rotated-PDF.pdf</strong>
+  </section>
+</div>
+
+<div class="tool-info">
+  <section class="tool-info-section">
+    <h3>What is Rotate PDF?</h3>
+    <p>Rotate PDF corrects document orientation entirely in your browser. The original file is never changed and never uploaded.</p>
+  </section>
+  <section class="tool-info-section">
+    <h3>How to use</h3>
+    <ol>
+      <li>Select or drop a PDF file.</li>
+      <li>Choose left, right, or 180° rotation.</li>
+      <li>Check the preview and download the corrected PDF.</li>
+    </ol>
+  </section>
+</div>
 </div>

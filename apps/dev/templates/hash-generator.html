@@ -1,46 +1,66 @@
-<div class="tool-header">
-      <h2>Hash Generator</h2>
-      <p>SHA hashes with Web Crypto. Everything runs locally in this browser.</p>
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Security</p>
+  <h2>Hash Generator</h2>
+  <p>Create SHA hashes for text or files with Web Crypto, directly inside your browser.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>SHA</span>
+  </div>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions" aria-label="Hash actions">
+      <button id="hash-run" class="btn" type="button">Hash text</button>
+      <button id="hash-file-run" class="btn-secondary" type="button">Hash file</button>
     </div>
-    <div class="tool-dashboard">
-    <div class="tool-layout">
-      <div class="tool-stack">
-        
-    <div class="panel">
-      <div class="panel-title">
-        <div>
-          <h3>Hash source</h3>
-          
-        </div>
+    <div class="formatter-options">
+      <div class="field">
+        <label for="hash-file">Optional file</label>
+        <input id="hash-file" class="input" type="file">
       </div>
-      
-          
-    <div class="field">
-      <label for="hash-input">Text</label>
-      <textarea id="hash-input" class="textarea" rows="8" spellcheck="false">Pocket Dev</textarea>
-    </div>
-  
-          <div class="field"><label for="hash-file">Optional file</label><input id="hash-file" class="input" type="file"></div>
-          <div class="action-row">
-            <button id="hash-run" class="btn" type="button">Hash text</button>
-            <button id="hash-file-run" class="btn-secondary" type="button">Hash file</button>
-          </div>
-        
-    </div>
-  
-        <div id="hash-status" class="status-line"></div>
-      </div>
-      <div class="tool-stack">
-        <div id="hash-cards"></div>
-        
-    <div class="field">
-      <div class="row">
-        <span class="mini-label">Output</span>
-        <button class="btn-secondary" type="button" data-copy-target="#hash-output">Copy</button>
-      </div>
-      <pre id="hash-output" class="output"></pre>
-    </div>
-  
-      </div>
+      <div id="hash-status" class="status-line formatter-status"></div>
     </div>
   </div>
+
+  <div class="formatter-grid">
+    <section class="formatter-pane" aria-label="Hash input">
+      <div class="formatter-pane-header">
+        <h3>Input</h3>
+      </div>
+      <div class="field">
+        <label for="hash-input">Text</label>
+        <textarea id="hash-input" class="textarea" rows="14" spellcheck="false">Pocket Dev</textarea>
+      </div>
+    </section>
+
+    <section class="formatter-pane" aria-label="Hash output">
+      <div class="formatter-pane-header">
+        <h3>Output</h3>
+        <div class="formatter-pane-tools">
+          <button class="btn-secondary" type="button" data-copy-target="#hash-output">Copy</button>
+        </div>
+      </div>
+      <pre id="hash-output" class="output"></pre>
+    </section>
+  </div>
+
+  <div id="hash-cards" class="formatter-metrics"></div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is a Hash Generator?</h3>
+      <p>A hash is a fixed-length fingerprint of text or file content. Developers use hashes to compare files, verify downloads and generate repeatable checksums without exposing the original content.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Paste text or select a local file.</li>
+        <li>Choose Hash text or Hash file.</li>
+        <li>Copy the SHA values from the output or metric cards.</li>
+      </ol>
+    </section>
+  </div>
+</div>

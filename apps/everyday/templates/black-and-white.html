@@ -1,35 +1,166 @@
-<div class="tool-header">
-  <h2>Image to Black & White</h2>
-  <p>Preview the grayscale conversion and control how strongly color is removed.</p>
+<div class="image-tool-devskin black-and-white-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Photos</p>
+  <h2>Black &amp; White Converter</h2>
+  <p>Turn photos, documents, and receipts into clean monochrome images with a simple before/after preview. Everything runs locally.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Offline ready</span>
+    <span>No uploads</span>
+    <span>3 presets</span>
+    <span>PNG / JPEG</span>
+  </div>
 </div>
 
 <div class="image-workbench">
-  <section class="image-panel">
-    <div class="drop-zone">
-      <input type="file" id="bw-upload" accept="image/*,.heic,.heif,image/heic,image/heif">
-      <div>
-        <strong>Select Image</strong>
-        <span>The preview updates immediately after upload.</span>
+  <section class="image-panel image-tool-workbench-panel bw-simple-panel">
+    <div class="image-tool-workbench-grid bw-simple-grid">
+      <div class="image-tool-source-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>Upload image</h3>
+        </div>
+        <div id="bw-drop-zone" class="drop-zone bw-drop-zone" tabindex="0" role="button" aria-label="Choose, drop, or paste an image">
+          <input type="file" id="bw-upload" class="hidden" tabindex="-1" aria-hidden="true" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.avif,.heic,.heif">
+          <div>
+            <strong>Choose, drop, or paste an image</strong>
+            <span>JPEG, PNG, WebP, AVIF, HEIC, or HEIF. Your image never leaves this browser.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="image-tool-control-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>Choose output type</h3>
+        </div>
+        <div class="bw-preset-cards" role="radiogroup" aria-label="Black and white output type">
+          <button id="bw-preset-photo" class="bw-preset-card is-active" type="button" data-preset="photo" role="radio" aria-checked="true">
+            <strong>Photo</strong>
+            <span>Natural grayscale for portraits, landscapes, and everyday pictures.</span>
+          </button>
+          <button id="bw-preset-document" class="bw-preset-card" type="button" data-preset="document" role="radio" aria-checked="false">
+            <strong>Document</strong>
+            <span>Clean black-and-white pages with strong text contrast.</span>
+          </button>
+          <button id="bw-preset-receipt" class="bw-preset-card" type="button" data-preset="receipt" role="radio" aria-checked="false">
+            <strong>Receipt</strong>
+            <span>Boost faint receipt text and reduce paper background noise.</span>
+          </button>
+        </div>
       </div>
     </div>
-    <div id="bw-file-status" class="selected-file">No image selected yet.</div>
-  </section>
 
-  <section id="bw-controls" class="image-panel">
-    <div class="preview-grid">
-      <div class="preview-stage">
-        <div id="bw-empty" class="preview-empty">Preview will appear after selecting an image.</div>
-        <canvas id="bw-canvas" class="hidden"></canvas>
+    <details id="bw-advanced" class="bw-advanced">
+      <summary>Advanced Options</summary>
+      <p class="field-hint">Most images do not need this. Use these only if the preview needs a small correction.</p>
+      <div class="settings-grid image-tool-settings-grid bw-advanced-grid">
+        <div class="input-group">
+          <label for="bw-brightness">Brightness <span id="bw-brightness-val">0</span></label>
+          <input id="bw-brightness" type="range" min="-60" max="60" step="1" value="0">
+        </div>
+        <div class="input-group">
+          <label for="bw-contrast">Contrast <span id="bw-contrast-val">8</span></label>
+          <input id="bw-contrast" type="range" min="-40" max="80" step="1" value="8">
+        </div>
+        <div class="input-group">
+          <label for="bw-threshold">Threshold <span id="bw-threshold-val">150</span></label>
+          <input id="bw-threshold" type="range" min="80" max="230" step="1" value="150">
+        </div>
+        <div class="input-group">
+          <label for="bw-sharpness">Sharpness <span id="bw-sharpness-val">0</span></label>
+          <input id="bw-sharpness" type="range" min="0" max="60" step="1" value="0">
+        </div>
+      </div>
+      <button id="bw-reset-advanced" class="btn btn-secondary" type="button">Reset Advanced Options</button>
+    </details>
+
+    <div class="settings-grid image-tool-settings-grid bw-download-grid">
+      <div class="input-group">
+        <label for="bw-format">Download format</label>
+        <select id="bw-format">
+          <option value="image/png">PNG</option>
+          <option value="image/jpeg">JPEG</option>
+        </select>
+      </div>
+      <div class="input-group bw-button-group">
+        <label>&nbsp;</label>
+        <button id="bw-download" class="btn" type="button" disabled>Download Image</button>
+      </div>
+    </div>
+
+    <div class="image-summary image-tool-summary-row bw-summary-row">
+      <div>
+        <span class="summary-label">Selected</span>
+        <strong id="bw-file-status">No image selected</strong>
       </div>
       <div>
-        <div class="input-group">
-          <label>Black & White Intensity: <span id="bw-intensity-val">100%</span></label>
-          <input type="range" id="bw-intensity" min="0" max="100" step="5" value="100">
-          <span class="field-hint">100% is pure grayscale. Lower values keep some original color.</span>
+        <span class="summary-label">Resolution</span>
+        <strong id="bw-resolution">-</strong>
+      </div>
+      <div>
+        <span class="summary-label">Preset</span>
+        <strong id="bw-preset-status">Photo</strong>
+      </div>
+      <div>
+        <span class="summary-label">Format</span>
+        <strong id="bw-format-status">PNG</strong>
+      </div>
+    </div>
+    <p id="bw-status" class="bw-status" role="status" aria-live="polite">Select an image to begin.</p>
+  </section>
+
+  <section class="image-panel image-tool-preview-panel bw-preview-panel">
+    <div class="panel-title image-tool-panel-title bw-preview-title">
+      <h3>Before / After</h3>
+      <span id="bw-preview-status" class="small muted">Waiting for image</span>
+    </div>
+    <div class="bw-view-toggle" role="group" aria-label="Comparison view">
+      <button id="bw-view-slider" class="btn btn-secondary is-active" type="button" data-view="slider">Slider View</button>
+      <button id="bw-view-side" class="btn btn-secondary" type="button" data-view="side">Side-by-Side View</button>
+    </div>
+
+    <div id="bw-empty" class="empty-state">Preview will appear after selecting an image.</div>
+
+    <div id="bw-preview-wrap" class="bw-preview-wrap hidden" data-view="slider">
+      <div id="bw-slider-view" class="bw-slider-view">
+        <div class="bw-slider-frame" style="--bw-split: 50%;">
+          <canvas id="bw-original-canvas" aria-label="Original image preview"></canvas>
+          <canvas id="bw-output-canvas" aria-label="Processed black and white preview"></canvas>
+          <div class="bw-slider-handle" aria-hidden="true"></div>
         </div>
-        <button id="bw-download" class="btn">Download B&W Image</button>
+        <label class="bw-slider-control" for="bw-compare-slider">
+          <span>Compare original and result</span>
+          <input id="bw-compare-slider" type="range" min="0" max="100" step="1" value="50">
+        </label>
+      </div>
+
+      <div id="bw-side-view" class="bw-side-view hidden">
+        <figure>
+          <figcaption>Original</figcaption>
+          <canvas id="bw-side-original-canvas"></canvas>
+        </figure>
+        <figure>
+          <figcaption>Black &amp; White</figcaption>
+          <canvas id="bw-side-output-canvas"></canvas>
+        </figure>
       </div>
     </div>
   </section>
 </div>
 
+<div class="tool-info">
+  <section class="tool-info-section">
+    <h3>What is Black &amp; White Converter?</h3>
+    <p>Black &amp; White Converter turns local images into natural grayscale photos, cleaner documents, or receipt-friendly black-and-white outputs without uploads.</p>
+  </section>
+  <section class="tool-info-section">
+    <h3>How to use</h3>
+    <ol>
+      <li>Choose, drop, or paste an image from your device.</li>
+      <li>Select Photo, Document, or Receipt based on the result you want.</li>
+      <li>Check the before/after preview and download PNG or JPEG.</li>
+    </ol>
+  </section>
+</div>
+
+<canvas id="bw-work-canvas" class="hidden"></canvas>
+<canvas id="bw-export-canvas" class="hidden"></canvas>
+</div>

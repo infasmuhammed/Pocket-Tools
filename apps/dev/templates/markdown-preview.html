@@ -1,39 +1,64 @@
-<div class="tool-header">
-      <h2>Markdown Preview</h2>
-      <p>Preview Markdown safely. Everything runs locally in this browser.</p>
-    </div>
-    <div class="tool-dashboard">
-    <div class="tool-layout">
-      <div class="tool-stack">
-        
-    <div class="panel">
-      <div class="panel-title">
-        <div>
-          <h3>Markdown input</h3>
-          
-        </div>
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Formatters</p>
+  <h2>Markdown Preview</h2>
+  <p>Preview Markdown locally. Write on the left and compare the rendered result on the right.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>Live preview</span>
+    <span>HTML output</span>
+  </div>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-grid">
+    <section class="formatter-pane" aria-label="Markdown input">
+      <div class="formatter-pane-header">
+        <h3>Input</h3>
       </div>
-      
-    <div class="field">
-      <label for="md-input">Markdown</label>
-      <textarea id="md-input" class="textarea" rows="10" spellcheck="false"># Pocket Dev\n\n- Offline\n- Private\n\nUse **developer tools** without uploads.</textarea>
-    </div>
-  
-    </div>
-  
-        <div id="md-metrics"></div>
+      <div class="field">
+        <label for="md-input">Markdown</label>
+        <textarea id="md-input" class="textarea" rows="14" spellcheck="false"># Pocket Dev
+
+- Offline
+- Private
+
+Use **developer tools** without uploads.</textarea>
       </div>
-      <div class="tool-stack">
-        <div id="md-preview" class="preview-box preview-content"></div>
-        
-    <div class="field">
-      <div class="row">
-        <span class="mini-label">HTML</span>
+    </section>
+
+    <section class="formatter-pane" aria-label="Markdown preview">
+      <div class="formatter-pane-header">
+        <h3>Preview</h3>
+      </div>
+      <div id="md-preview" class="preview-box preview-content"></div>
+    </section>
+  </div>
+
+  <div id="md-metrics" class="formatter-metrics"></div>
+
+  <section class="formatter-pane formatter-preview-pane formatter-markdown-html" aria-label="Generated HTML">
+    <div class="formatter-pane-header">
+      <h3>HTML</h3>
+      <div class="formatter-pane-tools">
         <button class="btn-secondary" type="button" data-copy-target="#md-output">Copy</button>
       </div>
-      <pre id="md-output" class="output"></pre>
     </div>
-  
-      </div>
-    </div>
+    <pre id="md-output" class="output"></pre>
+  </section>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is a Markdown Preview?</h3>
+      <p>Markdown Preview renders simple Markdown into a readable preview and generated HTML. It is useful for notes, README snippets, docs and lightweight content blocks.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Write or paste Markdown into the input editor.</li>
+        <li>Review the live preview beside the input.</li>
+        <li>Copy the generated HTML if you need it.</li>
+      </ol>
+    </section>
   </div>
+</div>

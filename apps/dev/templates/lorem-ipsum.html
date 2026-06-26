@@ -1,41 +1,74 @@
-<div class="tool-header">
-      <h2>Lorem Ipsum Generator</h2>
-      <p>Generate placeholder copy. Everything runs locally in this browser.</p>
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Data & Time</p>
+  <h2>Lorem Ipsum Generator</h2>
+  <p>Create placeholder copy for layouts, product screens and developer docs locally.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Copy-ready</span>
+  </div>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions" aria-label="Lorem actions">
+      <button id="li-run" class="btn" type="button">Generate copy</button>
     </div>
-    <div class="tool-dashboard">
-    <div class="tool-layout">
-      <div class="tool-stack">
-        
-    <div class="panel">
-      <div class="panel-title">
-        <div>
-          <h3>Copy options</h3>
-          
-        </div>
+    <div class="formatter-options">
+      <div class="field">
+        <label for="li-count">Paragraphs</label>
+        <input id="li-count" class="input" type="number" min="1" max="20" value="3">
       </div>
-      
-          <div class="control-grid">
-            <div class="field"><label for="li-count">Paragraphs</label><input id="li-count" class="input" type="number" min="1" max="20" value="3"></div>
-            <div class="field"><label for="li-words">Words each</label><input id="li-words" class="input" type="number" min="5" max="200" value="42"></div>
-            <div class="field"><label for="li-tone">Word bank</label><select id="li-tone" class="select"><option value="classic">Classic lorem</option><option value="product">Product UI</option><option value="dev">Developer docs</option></select></div>
-            <div class="field"><label for="li-format">Format</label><select id="li-format" class="select"><option value="paragraphs">Paragraphs</option><option value="html">HTML paragraphs</option><option value="list">Bullet list</option></select></div>
-          </div>
-          <div class="action-row"><button id="li-run" class="btn" type="button">Generate copy</button></div>
-        
-    </div>
-  
-        <div id="li-stats"></div>
+      <div class="field">
+        <label for="li-words">Words each</label>
+        <input id="li-words" class="input" type="number" min="5" max="200" value="42">
       </div>
-      <div class="tool-stack">
-        
-    <div class="field">
-      <div class="row">
-        <span class="mini-label">Output</span>
-        <button class="btn-secondary" type="button" data-copy-target="#li-output">Copy</button>
+      <div class="field">
+        <label for="li-tone">Word bank</label>
+        <select id="li-tone" class="select">
+          <option value="classic">Classic lorem</option>
+          <option value="product">Product UI</option>
+          <option value="dev">Developer docs</option>
+        </select>
       </div>
-      <pre id="li-output" class="output"></pre>
-    </div>
-  
+      <div class="field">
+        <label for="li-format">Format</label>
+        <select id="li-format" class="select">
+          <option value="paragraphs">Paragraphs</option>
+          <option value="html">HTML paragraphs</option>
+          <option value="list">Bullet list</option>
+        </select>
       </div>
     </div>
   </div>
+
+  <div id="li-stats" class="formatter-metrics"></div>
+
+  <div class="formatter-grid single">
+    <section class="formatter-pane" aria-label="Generated placeholder copy">
+      <div class="formatter-pane-header">
+        <h3>Output</h3>
+        <div class="formatter-pane-tools">
+          <button class="btn-secondary" type="button" data-copy-target="#li-output">Copy</button>
+        </div>
+      </div>
+      <pre id="li-output" class="output"></pre>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is a Lorem Ipsum Generator?</h3>
+      <p>Lorem Ipsum Generator creates temporary text so you can test spacing, content density and typography before final copy is ready. The word bank can be classic, product-focused or developer-focused.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose the number of paragraphs, words and text style.</li>
+        <li>Select plain paragraphs, HTML or list output.</li>
+        <li>Generate and copy the placeholder text into your design or code.</li>
+      </ol>
+    </section>
+  </div>
+</div>

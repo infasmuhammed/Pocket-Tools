@@ -1,71 +1,122 @@
-<div class="tool-header">
+<div class="image-tool-devskin math-tool-devskin bill-splitter-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Money</p>
   <h2>Bill Splitter</h2>
-  <p>Split a bill equally, by shares, by percentage, or by exact amount. GST and CGST are shared equally.</p>
+  <p>Split one bill fast for restaurants, cafes, delivery, movie tickets, office lunches, and shared purchases without tracking anything long term.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Instant</span>
+  </div>
 </div>
-<div class="tool-dashboard">
-  <section class="tool-panel">
-    <div class="settings-grid">
+
+<div class="tool-dashboard bill-splitter-dashboard">
+  <section class="tool-panel bill-splitter-input-panel">
+    <div class="panel-title bill-splitter-panel-title">
+      <h3>Bill details</h3>
+      <span id="bs-mode-label" class="selected-file">Equal Split</span>
+    </div>
+    <div class="settings-grid bill-splitter-charge-grid">
       <div class="input-group">
-        <label for="bs-amount">Bill Amount Before Tax</label>
-        <input type="number" id="bs-amount" placeholder="Example: 200" min="0" step="0.01" value="200">
+        <label for="bs-amount">Bill Amount</label>
+        <input type="number" id="bs-amount" min="0" step="0.01" placeholder="2500">
       </div>
       <div class="input-group">
-        <label for="bs-gst">GST Amount</label>
-        <input type="number" id="bs-gst" placeholder="0" min="0" step="0.01" value="0">
+        <label for="bs-tax">Tax</label>
+        <input type="number" id="bs-tax" min="0" step="0.01" placeholder="125">
       </div>
       <div class="input-group">
-        <label for="bs-cgst">CGST Amount</label>
-        <input type="number" id="bs-cgst" placeholder="0" min="0" step="0.01" value="0">
+        <label for="bs-service">Service Charge</label>
+        <input type="number" id="bs-service" min="0" step="0.01" placeholder="0">
       </div>
       <div class="input-group">
-        <label for="bs-note">What is this for?</label>
-        <input type="text" id="bs-note" placeholder="Dinner, tea, snacks...">
+        <label for="bs-tip">Tip</label>
+        <input type="number" id="bs-tip" min="0" step="0.01" placeholder="200">
       </div>
     </div>
+
+    <div class="bill-splitter-total-strip" aria-live="polite">
+      <span>Grand Total</span>
+      <strong id="bs-stat-total">₹0.00</strong>
+      <em><span id="bs-stat-people">0</span> people</em>
+    </div>
+
+    <div class="hidden" aria-hidden="true">
+      <span id="bs-stat-bill">₹0.00</span>
+      <span id="bs-stat-charges">₹0.00</span>
+    </div>
+
+    <div id="bs-status" class="inline-status">Enter the bill amount and add people to start splitting.</div>
   </section>
 
-  <section class="tool-panel">
-    <div class="amount-hero">
-      <span>Total Amount To Split</span>
-      <strong id="bs-total">₹200.00</strong>
+  <details class="tool-panel bill-splitter-mode-panel bill-splitter-advanced-panel">
+    <summary>
+      <span>Advanced split modes</span>
+      <small>Percent, shares, or exact amounts</small>
+    </summary>
+    <div class="bill-splitter-mode-grid" role="radiogroup" aria-label="Split method">
+      <button class="btn btn-secondary is-active" type="button" data-mode="equal">Equal Split</button>
+      <button class="btn btn-secondary" type="button" data-mode="percent">Percentage Split</button>
+      <button class="btn btn-secondary" type="button" data-mode="shares">Share-Based Split</button>
+      <button class="btn btn-secondary" type="button" data-mode="manual">Exact Amount Split</button>
     </div>
-    <div class="segmented-control split-mode-tabs" aria-label="Split mode">
-      <button type="button" class="active" data-mode="equal">Equal</button>
-      <button type="button" data-mode="shares">Shares</button>
-      <button type="button" data-mode="percent">Percent</button>
-      <button type="button" data-mode="manual">Amount</button>
+    <div id="bs-mode-help" class="inline-status">Equal Split divides the full total equally between all included people.</div>
+  </details>
+
+  <section class="tool-panel bill-splitter-people-panel">
+    <div class="panel-title bill-splitter-panel-title">
+      <h3>Participants</h3>
+      <span id="bs-participant-label" class="selected-file">Touch-friendly editor</span>
     </div>
-    <div id="bs-mode-help" class="inline-status">Equal mode divides the bill amount equally, then adds each person's equal tax share.</div>
+
+    <div class="settings-grid bill-splitter-person-entry">
+      <div class="input-group">
+        <label for="bs-person-name">Add Person</label>
+        <input type="text" id="bs-person-name" placeholder="Infas" autocomplete="off">
+      </div>
+      <button id="bs-add-person" class="btn" type="button">Add Person</button>
+      <button id="bs-quick-add" class="btn btn-secondary" type="button">Quick Add</button>
+    </div>
+
+    <div id="bs-people-list" class="bill-splitter-people-list"></div>
   </section>
 
-  <section class="tool-panel">
-    <div class="panel-title">
-      <h3>People</h3>
-      <button id="bs-add-person" class="btn btn-secondary">Add Person</button>
+  <section class="tool-panel bill-splitter-results-panel">
+    <div class="panel-title bill-splitter-panel-title">
+      <h3>Results</h3>
+      <span id="bs-balance-label" class="selected-file">Ready</span>
     </div>
-    <div id="bs-people-list" class="split-people-list"></div>
+
+    <details class="bill-splitter-breakdown">
+      <summary>Show bill breakdown</summary>
+      <div class="metric-grid bill-splitter-result-grid">
+      <div class="metric"><span>Tax</span><strong id="bs-result-tax">₹0.00</strong></div>
+      <div class="metric"><span>Service Charge</span><strong id="bs-result-service">₹0.00</strong></div>
+      <div class="metric"><span>Tip</span><strong id="bs-result-tip">₹0.00</strong></div>
+      <div class="metric"><span>Balance Check</span><strong id="bs-result-balance">₹0.00</strong></div>
+      </div>
+    </details>
+
+    <div id="bs-result-list" class="bill-splitter-result-list"></div>
   </section>
 
-  <section class="tool-panel">
-    <div class="panel-title">
-      <h3>Split Result</h3>
-      <button id="bs-copy" class="btn btn-secondary">Copy Text</button>
+  <details class="tool-panel bill-splitter-export-panel bill-splitter-advanced-panel">
+    <summary>
+      <span>Copy or share summary</span>
+      <small>Optional WhatsApp-friendly text</small>
+    </summary>
+
+    <div class="button-row bill-splitter-export-actions">
+      <button id="bs-copy-summary" class="btn" type="button">Copy Summary</button>
+      <button id="bs-share-summary" class="btn btn-secondary" type="button">Share Summary</button>
+      <button id="bs-clear-all" class="btn btn-secondary" type="button">Clear All</button>
     </div>
-    <div class="metric-grid">
-      <div class="metric">
-        <span>People Included</span>
-        <strong id="bs-included">0</strong>
-      </div>
-      <div class="metric">
-        <span>Tax Per Person</span>
-        <strong id="bs-tax-person">₹0.00</strong>
-      </div>
-      <div class="metric">
-        <span>Balance Check</span>
-        <strong id="bs-balance">₹0.00</strong>
-      </div>
+
+    <div class="input-group bill-splitter-export-output-group">
+      <label for="bs-summary-output">Generated Summary</label>
+      <textarea id="bs-summary-output" readonly placeholder="Bill summary appears here..."></textarea>
     </div>
-    <div id="bs-status" class="inline-status">Add names and choose a split mode.</div>
-    <div id="bs-result-list" class="split-result-list"></div>
-  </section>
+  </details>
+</div>
 </div>

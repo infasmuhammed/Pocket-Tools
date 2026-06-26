@@ -1,20 +1,169 @@
-<div class="tool-header">
+<div class="image-tool-devskin utility-tool-devskin random-decision-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Fun &amp; Groups</p>
   <h2>Random Decision Maker</h2>
-  <p>Can't decide? Enter your options and let fate decide.</p>
+  <p>Pick a winner, spin a wheel, shuffle choices, or eliminate options one by one when the group cannot decide.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Fair</span>
+  </div>
 </div>
+
 <div class="tool-dashboard">
+  <details class="tool-panel random-decision-optional-panel">
+    <summary>
+      <span>Quick templates</span>
+      <small>Food, movies, plans, travel</small>
+    </summary>
+    <div class="random-decision-template-row">
+      <button class="btn btn-secondary" type="button" data-rd-template="food">What Should We Eat?</button>
+      <button class="btn btn-secondary" type="button" data-rd-template="movie">Movie Night</button>
+      <button class="btn btn-secondary" type="button" data-rd-template="weekend">Weekend Plan</button>
+      <button class="btn btn-secondary" type="button" data-rd-template="travel">Travel Destination</button>
+      <button class="btn btn-secondary" type="button" data-rd-template="pay">Who Pays?</button>
+      <button class="btn btn-secondary" type="button" data-rd-template="truth-dare">Truth or Dare</button>
+    </div>
+    <div class="inline-status">All selections happen locally in your browser. No data is uploaded.</div>
+  </details>
+
   <section class="tool-panel">
+    <div class="panel-title random-decision-panel-title">
+      <h3>Options</h3>
+      <span id="rd-count-label" class="selected-file">0 options</span>
+    </div>
     <div class="input-group">
-      <label for="rd-input">Choices</label>
-      <textarea id="rd-input" class="textarea-medium" placeholder="Pizza&#10;Burgers&#10;Sushi&#10;Salad"></textarea>
-      <span class="field-hint">Add one choice per line.</span>
-    </div>
-    <button id="btn-rd-spin" class="btn">Make Decision</button>
-  </section>
-  <section class="tool-panel hidden" id="rd-result-container">
-    <div class="metric">
-      <span>The verdict is</span>
-      <strong id="rd-winner">Waiting...</strong>
+      <label for="rd-input">Enter Options</label>
+      <textarea id="rd-input" class="textarea-medium" placeholder="Pizza&#10;Burger&#10;Mandi&#10;Shawarma"></textarea>
+      <span class="field-hint">Add one option per line. Names, food choices, plans, destinations, or anything else.</span>
     </div>
   </section>
+
+  <details class="tool-panel random-decision-optional-panel">
+    <summary>
+      <span>Advanced modes</span>
+      <small>Wheel, shuffle, elimination</small>
+    </summary>
+    <div class="panel-title random-decision-panel-title">
+      <h3>Selection mode</h3>
+      <span id="rd-mode-label" class="selected-file">Random Pick</span>
+    </div>
+    <div id="rd-mode-grid" class="random-decision-mode-grid" role="tablist" aria-label="Selection mode">
+      <button class="btn btn-secondary" type="button" data-rd-mode="wheel">Wheel Spin</button>
+      <button class="btn btn-secondary is-active" type="button" data-rd-mode="pick">Random Pick</button>
+      <button class="btn btn-secondary" type="button" data-rd-mode="best3">Best of Three</button>
+      <button class="btn btn-secondary" type="button" data-rd-mode="shuffle">Shuffle List</button>
+      <button class="btn btn-secondary" type="button" data-rd-mode="elimination">Elimination</button>
+    </div>
+
+    <div class="settings-grid random-decision-settings-grid">
+      <div class="input-group">
+        <label for="rd-pick-count">Pick Count</label>
+        <input id="rd-pick-count" type="number" min="1" max="20" value="1">
+      </div>
+      <div class="input-group">
+        <label for="rd-spin-speed">Spin Speed</label>
+        <select id="rd-spin-speed">
+          <option value="slow">Slow</option>
+          <option value="normal" selected>Normal</option>
+          <option value="fast">Fast</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="rd-elimination-delay">Elimination Pace</label>
+        <select id="rd-elimination-delay">
+          <option value="350">Fast</option>
+          <option value="550" selected>Normal</option>
+          <option value="800">Slow</option>
+        </select>
+      </div>
+    </div>
+
+  </details>
+
+  <div class="button-row random-decision-action-row">
+    <button id="btn-rd-generate" class="btn" type="button">Pick Random</button>
+    <button id="btn-rd-reset" class="btn btn-secondary" type="button">Reset</button>
+  </div>
+
+  <details class="tool-panel random-decision-optional-panel">
+    <summary>
+      <span>Wheel preview</span>
+      <small>Optional visual picker</small>
+    </summary>
+    <div class="panel-title random-decision-panel-title">
+      <h3>Wheel preview</h3>
+      <span id="rd-wheel-label" class="selected-file">Most engaging mode for group decisions</span>
+    </div>
+    <div class="random-decision-wheel-shell">
+      <div class="random-decision-wheel-wrap">
+        <div class="random-decision-pointer" aria-hidden="true"></div>
+        <div class="canvas-frame random-decision-canvas-frame">
+          <canvas id="rd-wheel-canvas" width="520" height="520" aria-label="Decision wheel preview"></canvas>
+        </div>
+      </div>
+      <div class="random-decision-wheel-meta">
+        <div class="random-decision-hero-card">
+          <span id="rd-result-mode">Wheel Spin</span>
+          <strong id="rd-result-title">Waiting for a decision</strong>
+          <em id="rd-result-subtitle">Add options and let fate choose.</em>
+        </div>
+        <div id="rd-progress" class="random-decision-progress">Ready when you are.</div>
+      </div>
+    </div>
+  </details>
+
+  <section class="tool-panel">
+    <div class="panel-title random-decision-panel-title">
+      <h3>Result</h3>
+      <span id="rd-result-badge" class="selected-file">No result yet</span>
+    </div>
+    <div id="rd-result-card" class="random-decision-result-card">
+      <div class="random-decision-result-main">
+        <span>Selected Option</span>
+        <strong id="rd-primary-result">-</strong>
+      </div>
+      <div id="rd-result-list" class="random-decision-result-list"></div>
+    </div>
+    <div class="button-row random-decision-result-actions">
+      <button id="btn-rd-copy-result" class="btn" type="button" disabled>Copy Result</button>
+      <button id="btn-rd-copy-summary" class="btn btn-secondary hidden" type="button" disabled>Copy Final Decision</button>
+      <button id="btn-rd-share" class="btn btn-secondary hidden" type="button" disabled>Share Result</button>
+    </div>
+  </section>
+
+  <details class="tool-panel random-decision-optional-panel">
+    <summary>
+      <span>Statistics</span>
+      <small>Options, winner, mode, history</small>
+    </summary>
+    <div class="panel-title random-decision-panel-title">
+      <h3>Statistics</h3>
+      <span class="selected-file">Options, winner, mode, history</span>
+    </div>
+    <div class="metric-grid random-decision-stats-grid">
+      <div class="metric"><span>Total Options</span><strong id="rd-stat-options">0</strong></div>
+      <div class="metric"><span>Selected Option</span><strong id="rd-stat-selected">-</strong></div>
+      <div class="metric"><span>Selection Method</span><strong id="rd-stat-mode">Wheel Spin</strong></div>
+      <div class="metric"><span>History Saved</span><strong id="rd-stat-history">0</strong></div>
+    </div>
+  </details>
+
+  <details class="tool-panel random-decision-optional-panel">
+    <summary>
+      <span>History</span>
+      <small>Last 20 local decisions</small>
+    </summary>
+    <div class="panel-title random-decision-panel-title">
+      <h3>History</h3>
+      <span class="selected-file">Last 20 decisions stored locally</span>
+    </div>
+    <div class="button-row random-decision-history-actions">
+      <button id="btn-rd-copy-history" class="btn btn-secondary" type="button">Copy History</button>
+      <button id="btn-rd-clear-history" class="btn btn-secondary" type="button">Clear History</button>
+    </div>
+    <div id="rd-history-list" class="random-decision-history-list"></div>
+  </details>
+</div>
 </div>

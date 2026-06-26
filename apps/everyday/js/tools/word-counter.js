@@ -1,61 +1,249 @@
 import { UI } from '../core/ui.js';
 
-const WordCounter = {
-  inputEl: null,
-  wordsEl: null,
-  charsEl: null,
-  charsNoSpacesEl: null,
-  paragraphsEl: null,
-  btnCopy: null,
-  btnClear: null,
+const READING_WPM = 200;
+const STORAGE_KEY = 'pt-word-counter-text-v2';
+const WORD_RE = /[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu;
 
+function formatNumber(value) {
+  return new Intl.NumberFormat('en-US').format(value || 0);
+}
+
+function formatMinutes(words) {
+  if (!words) return '0 min';
+  return `${Math.max(1, Math.round(words / READING_WPM))} min`;
+}
+
+function escapeRegex(text) {
+  return String(text || '').replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+}
+
+function sentenceChunks(text) {
+  return String(text || '')
+    .split(/(?<=[.!?])\s+|\n+/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+function paragraphChunks(text) {
+  return String(text || '')
+    .split(/\n\s*\n/)
+    .map((part) => part.trim())
+    .filter(Boolean);
+}
+
+function countWords(text) {
+  return (String(text || '').match(WORD_RE) || []).length;
+}
+
+function getSelectionText(input) {
+  if (!input) return '';
+  const start = input.selectionStart ?? 0;
+  const end = input.selectionEnd ?? 0;
+  if (start === end) return '';
+  return input.value.slice(Math.min(start, end), Math.max(start, end));
+}
+
+const WordCounter = {
   init() {
     this.inputEl = document.getElementById('wc-input');
+    this.targetEl = document.getElementById('wc-target');
+    this.findEl = document.getElementById('wc-find');
     this.wordsEl = document.getElementById('wc-words');
     this.charsEl = document.getElementById('wc-chars');
-    this.charsNoSpacesEl = document.getElementById('wc-chars-no-spaces');
+    this.charsNoSpaceEl = document.getElementById('wc-chars-no-space');
+    this.sentencesEl = document.getElementById('wc-sentences');
     this.paragraphsEl = document.getElementById('wc-paragraphs');
+    this.readingTimeEl = document.getElementById('wc-reading-time');
+    this.averageSentenceEl = document.getElementById('wc-average-sentence');
+    this.goalLabelEl = document.getElementById('wc-goal-label');
+    this.goalFillEl = document.getElementById('wc-goal-fill');
+    this.goalMetaEl = document.getElementById('wc-goal-meta');
+    this.findCountEl = document.getElementById('wc-find-count');
+    this.summaryEl = document.getElementById('wc-summary');
+    this.activeLabelEl = document.getElementById('wc-active-label');
+    this.selectionLabelEl = document.getElementById('wc-selection-label');
+    this.selectionCardEl = document.getElementById('wc-selection-card');
+    this.selectedWordsEl = document.getElementById('wc-selected-words');
+    this.selectedCharsEl = document.getElementById('wc-selected-chars');
     this.btnCopy = document.getElementById('wc-copy');
+    this.btnCopyStats = document.getElementById('wc-copy-stats');
     this.btnClear = document.getElementById('wc-clear');
+    this.rafId = 0;
+    this.saveTimer = 0;
+    this.lastStats = null;
+    this.boundKeydown = (event) => this.handleShortcut(event);
+    this.boundBeforeUnload = () => this.flushSave();
 
     if (!this.inputEl) return;
 
-    // Attach Event Listeners
-    this.inputEl.addEventListener('input', () => this.analyzeText());
-    
-    this.btnClear.addEventListener('click', () => {
-      this.inputEl.value = '';
-      this.analyzeText();
+    try {
+      const saved = localStorage.getItem(STORAGE_KEY);
+      if (saved) this.inputEl.value = saved;
+    } catch {}
+
+    this.inputEl.addEventListener('input', () => {
+      this.scheduleAnalyze();
+      this.scheduleSave();
     });
+    this.inputEl.addEventListener('select', () => this.updateSelectionStats());
+    this.inputEl.addEventListener('keyup', () => this.updateSelectionStats());
+    this.inputEl.addEventListener('mouseup', () => this.updateSelectionStats());
+    this.targetEl.addEventListener('input', () => this.scheduleAnalyze());
+    this.findEl.addEventListener('input', () => this.scheduleAnalyze());
+    document.addEventListener('keydown', this.boundKeydown);
+    window.addEventListener('beforeunload', this.boundBeforeUnload);
+
+    this.btnClear.addEventListener('click', () => this.clearText());
 
     this.btnCopy.addEventListener('click', () => {
       if (!this.inputEl.value) {
-        UI.showError('No text to copy');
+        UI.showError('No text to copy.');
         return;
       }
-      UI.copyText(this.inputEl.value);
+      UI.copyText(this.inputEl.value, 'Text copied.');
+    });
+
+    this.btnCopyStats.addEventListener('click', () => {
+      UI.copyText(this.statsSummary(), 'Statistics copied.');
+    });
+
+    this.analyzeText();
+    this.updateSelectionStats();
+    window.setTimeout(() => {
+      this.inputEl.focus({ preventScroll: true });
+    }, 0);
+  },
+
+  destroy() {
+    document.removeEventListener('keydown', this.boundKeydown);
+    window.removeEventListener('beforeunload', this.boundBeforeUnload);
+    if (this.rafId) cancelAnimationFrame(this.rafId);
+    if (this.saveTimer) clearTimeout(this.saveTimer);
+  },
+
+  scheduleAnalyze() {
+    if (this.rafId) cancelAnimationFrame(this.rafId);
+    this.rafId = requestAnimationFrame(() => {
+      this.rafId = 0;
+      this.analyzeText();
+      this.updateSelectionStats();
     });
   },
 
-  analyzeText() {
+  scheduleSave() {
+    if (this.saveTimer) clearTimeout(this.saveTimer);
+    this.saveTimer = window.setTimeout(() => {
+      this.flushSave();
+    }, 120);
+  },
+
+  flushSave() {
+    try {
+      localStorage.setItem(STORAGE_KEY, this.inputEl.value || '');
+    } catch {}
+  },
+
+  handleShortcut(event) {
+    const key = event.key.toLowerCase();
+    if ((event.ctrlKey || event.metaKey) && key === 'l') {
+      event.preventDefault();
+      this.clearText();
+    }
+  },
+
+  clearText() {
+    this.inputEl.value = '';
+    this.findEl.value = '';
+    this.targetEl.value = '';
+    try {
+      localStorage.removeItem(STORAGE_KEY);
+    } catch {}
+    this.analyzeText();
+    this.updateSelectionStats();
+    this.inputEl.focus();
+  },
+
+  getStats() {
     const text = this.inputEl.value || '';
-    
-    // Characters
+    const wordCount = countWords(text);
     const chars = text.length;
-    this.charsEl.textContent = chars;
-    
-    // Characters without spaces
-    const charsNoSpaces = text.replace(/\s+/g, '').length;
-    this.charsNoSpacesEl.textContent = charsNoSpaces;
-    
-    // Words
-    const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
-    this.wordsEl.textContent = words;
-    
-    // Paragraphs
-    const paragraphs = text.trim() === '' ? 0 : text.split(/\n+/).filter(p => p.trim().length > 0).length;
-    this.paragraphsEl.textContent = paragraphs;
-  }
+    const charsNoSpaces = text.replace(/\s/g, '').length;
+    const sentences = sentenceChunks(text);
+    const paragraphs = paragraphChunks(text);
+    const averageWordsPerSentence = sentences.length ? (wordCount / sentences.length) : 0;
+    const target = Math.max(0, Number(this.targetEl.value) || 0);
+    const find = String(this.findEl.value || '').trim();
+    const occurrences = find
+      ? ((text.match(new RegExp(escapeRegex(find), 'gi')) || []).length)
+      : 0;
+
+    return {
+      text,
+      wordCount,
+      chars,
+      charsNoSpaces,
+      sentenceCount: sentences.length,
+      paragraphCount: paragraphs.length,
+      readingTime: formatMinutes(wordCount),
+      averageWordsPerSentence,
+      target,
+      progress: target ? Math.min(100, Math.round((wordCount / target) * 100)) : 0,
+      occurrences,
+      find,
+    };
+  },
+
+  statsSummary() {
+    const stats = this.lastStats || this.getStats();
+    return [
+      `Words: ${stats.wordCount}`,
+      `Characters: ${stats.chars}`,
+      `Characters (No Spaces): ${stats.charsNoSpaces}`,
+      `Sentences: ${stats.sentenceCount}`,
+      `Paragraphs: ${stats.paragraphCount}`,
+      `Reading Time: ${stats.readingTime}`,
+    ].join('\n');
+  },
+
+  analyzeText() {
+    const stats = this.getStats();
+    this.lastStats = stats;
+
+    this.wordsEl.textContent = formatNumber(stats.wordCount);
+    this.charsEl.textContent = formatNumber(stats.chars);
+    this.charsNoSpaceEl.textContent = formatNumber(stats.charsNoSpaces);
+    this.sentencesEl.textContent = formatNumber(stats.sentenceCount);
+    this.paragraphsEl.textContent = formatNumber(stats.paragraphCount);
+    this.readingTimeEl.textContent = stats.readingTime;
+    this.averageSentenceEl.textContent = stats.averageWordsPerSentence ? stats.averageWordsPerSentence.toFixed(1) : '0';
+
+    this.goalLabelEl.textContent = stats.target ? `${stats.progress}% of ${formatNumber(stats.target)}` : 'No target';
+    this.goalFillEl.style.width = `${stats.progress}%`;
+    this.goalMetaEl.textContent = stats.target
+      ? `${formatNumber(stats.wordCount)} of ${formatNumber(stats.target)} words`
+      : 'Set a target to track progress.';
+    this.findCountEl.textContent = stats.find
+      ? `Found ${formatNumber(stats.occurrences)} times`
+      : 'Found 0 times';
+
+    this.activeLabelEl.textContent = stats.chars ? 'Autosaved locally' : 'Ready to write';
+    this.summaryEl.textContent = stats.chars
+      ? `${formatNumber(stats.wordCount)} words, ${formatNumber(stats.chars)} characters, ${stats.readingTime} reading time.`
+      : 'Start typing or paste your text here...';
+  },
+
+  updateSelectionStats() {
+    const selectedText = getSelectionText(this.inputEl);
+    const selectedChars = selectedText.length;
+    const selectedWords = countWords(selectedText);
+    const hasSelection = selectedChars > 0;
+    this.selectionCardEl.classList.toggle('hidden', !hasSelection);
+    this.selectionLabelEl.textContent = hasSelection
+      ? `${formatNumber(selectedWords)} selected words`
+      : 'No selection';
+    this.selectedWordsEl.textContent = formatNumber(selectedWords);
+    this.selectedCharsEl.textContent = formatNumber(selectedChars);
+  },
 };
 
 export default WordCounter;

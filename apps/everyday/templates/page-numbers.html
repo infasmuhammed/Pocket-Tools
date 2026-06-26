@@ -1,69 +1,151 @@
-<div class="tool-header">
+<div class="image-tool-devskin document-tool-devskin page-numbers-devskin page-numbers-v2">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Documents</p>
   <h2>Add Page Numbers</h2>
-  <p>Preview page number placement, then control position, style, size, and margin.</p>
+  <p>Add page numbers to a PDF locally in your browser. Choose where they appear, then download the updated file.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Preview</span>
+  </div>
 </div>
 
-<div class="tool-dashboard">
-  <section class="tool-panel">
-    <div class="drop-zone">
-      <input type="file" id="pn-upload" accept="application/pdf">
-      <div>
-        <strong>Select PDF</strong>
-        <span>Preview the first page before downloading the numbered PDF.</span>
-      </div>
-    </div>
-    <div id="pn-file-status" class="selected-file">No PDF selected yet.</div>
-  </section>
-
-  <section id="pn-controls" class="tool-panel">
-    <div class="preview-grid">
-      <div>
-        <h3>Preview</h3>
-        <div class="preview-stage">
-          <div id="pn-empty" class="preview-empty">Select a PDF to preview page number placement.</div>
-          <canvas id="pn-preview" class="hidden"></canvas>
+<div class="image-workbench page-numbers-flow">
+  <section class="image-panel page-numbers-primary-panel">
+    <div class="page-numbers-hero-grid">
+      <div class="page-numbers-upload-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>1. Upload PDF</h3>
         </div>
-        <div id="pn-preview-status" class="inline-status">The preview shows page 1 with your current settings.</div>
+        <label id="pn-drop-zone" class="drop-zone page-numbers-drop-zone page-numbers-upload-zone" for="pn-upload">
+          <input type="file" id="pn-upload" accept="application/pdf">
+          <div>
+            <strong>Select PDF</strong>
+            <span>Click or drag and drop one PDF file.</span>
+          </div>
+        </label>
+        <div id="pn-status" class="inline-status page-numbers-status" role="status" aria-live="polite">No PDF selected yet.</div>
       </div>
-      <div>
-        <div class="settings-grid">
-          <div class="input-group">
-            <label for="pn-pos">Position</label>
-            <select id="pn-pos">
-              <option value="bottom-center">Bottom Center</option>
-              <option value="bottom-right">Bottom Right</option>
-              <option value="bottom-left">Bottom Left</option>
-              <option value="top-right">Top Right</option>
-              <option value="top-center">Top Center</option>
-              <option value="top-left">Top Left</option>
-            </select>
-          </div>
-          <div class="input-group">
-            <label for="pn-style">Number Style</label>
-            <select id="pn-style">
-              <option value="number">1, 2, 3</option>
-              <option value="page-number">Page 1</option>
-              <option value="page-of-total">Page 1 of 10</option>
-              <option value="dash-number">- 1 -</option>
-            </select>
-          </div>
+
+      <div class="page-numbers-settings-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>2. Choose Position</h3>
+        </div>
+        <div class="page-numbers-position-grid page-numbers-position-grid-v2" id="pn-position-grid" role="radiogroup" aria-label="Page number position">
+          <button type="button" class="btn btn-secondary is-active" data-position="bottom-center" aria-pressed="true">Bottom Center</button>
+          <button type="button" class="btn btn-secondary" data-position="bottom-right" aria-pressed="false">Bottom Right</button>
+          <button type="button" class="btn btn-secondary" data-position="bottom-left" aria-pressed="false">Bottom Left</button>
+          <button type="button" class="btn btn-secondary" data-position="top-center" aria-pressed="false">Top Center</button>
+        </div>
+
+        <div class="settings-grid page-numbers-simple-grid">
           <div class="input-group">
             <label for="pn-start">Start Number</label>
-            <input type="number" id="pn-start" min="0" value="1">
+            <input type="number" id="pn-start" min="1" value="1">
           </div>
-          <div class="input-group">
-            <label for="pn-size">Font Size</label>
-            <input type="number" id="pn-size" min="8" max="48" value="12">
-          </div>
-          <div class="input-group">
-            <label for="pn-margin">Page Margin</label>
-            <input type="number" id="pn-margin" min="8" max="120" value="24">
-            <span class="field-hint">Increase this if the number touches existing footer/header content.</span>
+          <div class="input-group page-numbers-checkbox-group">
+            <label for="pn-first-page">First Page</label>
+            <label class="page-numbers-check" for="pn-first-page">
+              <input type="checkbox" id="pn-first-page" checked>
+              <span>Include first page</span>
+            </label>
           </div>
         </div>
-        <button id="pn-generate" class="btn">Download Numbered PDF</button>
+
+        <div id="pn-validation" class="page-numbers-validation" role="status" aria-live="polite">Select a PDF to preview page numbers.</div>
+        <button id="pn-generate" class="btn page-numbers-primary-cta" type="button" disabled>Add Page Numbers</button>
       </div>
+    </div>
+  </section>
+
+  <section id="pn-preview-panel" class="image-panel page-numbers-preview-panel page-numbers-v2-preview hidden">
+    <div class="panel-title page-numbers-panel-title">
+      <h3>Preview</h3>
+      <span id="pn-preview-status" class="selected-file">Representative page preview appears after upload.</span>
+    </div>
+    <div class="preview-stage page-numbers-preview-stage">
+      <div id="pn-empty" class="preview-empty">Select a PDF to preview page number placement.</div>
+      <canvas id="pn-preview" class="hidden"></canvas>
+    </div>
+  </section>
+
+  <details id="pn-advanced" class="image-panel page-numbers-advanced">
+    <summary>
+      <span>Advanced options</span>
+      <small>Format, size, color, margins, and filename</small>
+    </summary>
+    <div class="page-numbers-advanced-body">
+      <div class="settings-grid page-numbers-advanced-grid">
+        <div class="input-group">
+          <label for="pn-style">Number Format</label>
+          <select id="pn-style">
+            <option value="number">1</option>
+            <option value="two-digit">01</option>
+            <option value="three-digit">001</option>
+            <option value="page-number">Page 1</option>
+            <option value="page-of-total">Page 1 of 25</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="pn-size">Font Size</label>
+          <select id="pn-size">
+            <option value="10">Small</option>
+            <option value="14" selected>Medium</option>
+            <option value="18">Large</option>
+          </select>
+        </div>
+        <div class="input-group page-numbers-color-group">
+          <label for="pn-color">Color</label>
+          <input type="color" id="pn-color" class="color-input" value="#111111">
+        </div>
+        <div class="input-group">
+          <label for="pn-output-name">Custom Filename</label>
+          <input type="text" id="pn-output-name" value="Numbered-PDF.pdf" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="page-numbers-range-grid">
+        <div class="page-numbers-range-card">
+          <div class="page-numbers-option-head">
+            <span>Horizontal Margin</span>
+            <strong id="pn-margin-x-label">28 px</strong>
+          </div>
+          <input type="range" id="pn-margin-x" min="12" max="96" value="28">
+        </div>
+        <div class="page-numbers-range-card">
+          <div class="page-numbers-option-head">
+            <span>Vertical Margin</span>
+            <strong id="pn-margin-y-label">24 px</strong>
+          </div>
+          <input type="range" id="pn-margin-y" min="12" max="96" value="24">
+        </div>
+      </div>
+    </div>
+  </details>
+
+  <section id="pn-result" class="image-panel page-numbers-result hidden" aria-live="polite">
+    <div>
+      <p class="tool-kicker">Download ready</p>
+      <h3>Numbered PDF downloaded</h3>
+      <p id="pn-result-summary">Your updated PDF has page numbers.</p>
+      <p id="pn-result-file" class="selected-file"></p>
     </div>
   </section>
 </div>
 
+<div class="tool-info">
+  <section class="tool-info-section">
+    <h3>What is Add Page Numbers?</h3>
+    <p>Add Page Numbers places page labels on a local PDF so the document is easier to print, navigate, and share.</p>
+  </section>
+  <section class="tool-info-section">
+    <h3>How to use</h3>
+    <ol>
+      <li>Select or drop one PDF file.</li>
+      <li>Choose where the page numbers should appear.</li>
+      <li>Set the start number and download the numbered PDF.</li>
+    </ol>
+  </section>
+</div>
+</div>

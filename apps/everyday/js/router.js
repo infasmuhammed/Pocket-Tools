@@ -1,5 +1,5 @@
 import { UI } from './core/ui.js';
-import { getTool, isValidToolId } from './registry.js';
+import { getTool, isValidToolId } from './registry.js?v=17';
 
 const HOME_SCROLL_KEY = 'pt-home-scroll';
 const HOME_RETURN_TOOL_KEY = 'pt-home-return-tool';
@@ -26,6 +26,184 @@ const SafeSessionStorage = (() => {
     },
   };
 })();
+
+const TOOL_INFO_STEPS = {
+  'bill-splitter': [
+    'Enter the bill amount, taxes, and the people who are sharing it.',
+    'Pick equal, shares, percent, or manual amount mode.',
+    'Review each person’s final amount and copy the split summary.',
+  ],
+  'case-converter': [
+    'Paste or type text into the input editor.',
+    'Choose the case conversion or cleanup action you want to apply.',
+    'Review the cleaned output and copy or export the final text.',
+  ],
+  'days-between': [
+    'Pick the two dates you want to compare.',
+    'Adjust any options for inclusive or exclusive counting if needed.',
+    'Read the total day difference instantly from the results panel.',
+  ],
+  'discount-calculator': [
+    'Enter the original price and discount percentage.',
+    'Open Advanced Options only when you need coupon, cashback, tax, or deal comparison.',
+    'Read the final price, savings, and best deal instantly.',
+  ],
+  'emi-calculator': [
+    'Enter the loan amount, interest rate, and tenure.',
+    'Choose whether the tenure is counted in months or years.',
+    'Read the monthly EMI, total interest, and total amount payable instantly.',
+  ],
+  'grocery-calculator': [
+    'Add each item with its quantity and price.',
+    'Update or remove rows as you build the shopping list.',
+    'Use the running totals to check the full shopping cost and stay within budget before checkout.',
+  ],
+  'id-masker': [
+    'Upload, drop, or paste a document image that contains personal identifiers.',
+    'Choose the right preset or custom mode, then place masks over the details you want to hide.',
+    'Preview the result and download, copy, or share the masked image safely.',
+  ],
+  'password-generator': [
+    'Choose the password length and the character types you want to include.',
+    'Generate a password until you get one that fits your use case.',
+    'Copy the result and use it wherever you need a strong password.',
+  ],
+  'percentage-change': [
+    'Enter the original value and the new value.',
+    'Read the percentage change, absolute difference, and direction instantly.',
+    'Open Advanced Calculations only when you need reverse math, percentage difference, or formulas.',
+  ],
+  'pocket-split': [
+    'Create the trip or group and add the participants.',
+    'Log expenses with payer, amount, category, and split method.',
+    'Review balances and settlements to see who owes whom.',
+  ],
+  'pomodoro': [
+    'Set focus minutes, short break minutes, long break minutes, and sound.',
+    'Use an optional quick preset when you want the fields filled automatically.',
+    'Start, pause, reset, or expand the timer into a distraction-free fullscreen view.',
+  ],
+  'qr-generator': [
+    'Choose the QR type such as URL, Wi-Fi, contact card, UPI, or location.',
+    'Fill in the matching form fields and adjust size, margin, or error correction if needed.',
+    'Generate the QR code, preview it, and download or share the final export.',
+  ],
+  'random-decision': [
+    'Enter one option per line and choose the decision mode you want to use.',
+    'Spin the wheel, pick randomly, narrow to three finalists, shuffle the list, or eliminate options one by one.',
+    'Review the winner, copy the result, or share the final decision with the group.',
+  ],
+  'signature-png': [
+    'Draw a signature or upload a signature photo, scan, or pasted image.',
+    'Let the tool automatically remove the background, clean the strokes, and crop empty space.',
+    'Preview the transparent PNG, then download it for documents, forms, contracts, or PDFs.',
+  ],
+  'team-generator': [
+    'Add members one by one or paste a whole list at once.',
+    'Choose equal teams, team count, team size, or travel mode.',
+    'Generate teams, reroll if needed, and copy the final split.',
+  ],
+  'timezone': [
+    'Choose Timezone A, Timezone B, and the meeting date and time.',
+    'Read the converted time and suggested overlap window instantly.',
+    'Open Advanced Options only when you need work hours or a third timezone.',
+  ],
+  'unit-converter': [
+    'Choose the measurement category such as length, weight, or temperature.',
+    'Enter the value and pick the source and target units.',
+    'Read the converted result instantly and switch units anytime.',
+  ],
+  'word-counter': [
+    'Paste or type text into the editor.',
+    'Watch the word count, character count, reading time, and speaking time update live.',
+    'Copy the text, summary, or statistics once you are done reviewing it.',
+  ],
+};
+
+const TOOL_INFO_DISABLED = new Set(['format-converter', 'bulk-renamer']);
+
+function toolInfoAboutText(toolName, description) {
+  const cleanDescription = (description || '').trim().replace(/\s+/g, ' ');
+  const sentence = cleanDescription
+    ? (/[.!?]$/.test(cleanDescription) ? cleanDescription : `${cleanDescription}.`)
+    : `${toolName} helps you complete the task quickly and clearly.`;
+  return `${sentence} It works locally in your browser, so you can finish the job without sending your data anywhere.`;
+}
+
+function defaultToolInfoSteps(toolName) {
+  return [
+    `Open ${toolName} and enter or upload the content you want to work with.`,
+    'Adjust the available settings until the result matches what you need.',
+    'Review the output and copy, download, or save the final result.',
+  ];
+}
+
+function makeToolInfoSection(toolName, description, steps) {
+  const info = document.createElement('details');
+  info.className = 'tool-info tool-info-collapsed';
+
+  const summary = document.createElement('summary');
+  summary.textContent = 'About this tool';
+
+  const aboutSection = document.createElement('section');
+  aboutSection.className = 'tool-info-section';
+  const aboutTitle = document.createElement('h3');
+  aboutTitle.textContent = `What is ${toolName}?`;
+  const aboutBody = document.createElement('p');
+  aboutBody.textContent = toolInfoAboutText(toolName, description);
+  aboutSection.append(aboutTitle, aboutBody);
+
+  const stepsSection = document.createElement('section');
+  stepsSection.className = 'tool-info-section';
+  const stepsTitle = document.createElement('h3');
+  stepsTitle.textContent = 'How to use';
+  const stepsList = document.createElement('ol');
+  (steps?.length ? steps : defaultToolInfoSteps(toolName)).forEach((step) => {
+    const item = document.createElement('li');
+    item.textContent = step;
+    stepsList.appendChild(item);
+  });
+  stepsSection.append(stepsTitle, stepsList);
+
+  info.append(summary, aboutSection, stepsSection);
+  return info;
+}
+
+function collapseToolInfo(container) {
+  container.querySelectorAll('.tool-info').forEach((info) => {
+    if (info.tagName.toLowerCase() === 'details') {
+      info.classList.add('tool-info-collapsed');
+      if (!info.querySelector(':scope > summary')) {
+        const summary = document.createElement('summary');
+        summary.textContent = 'About this tool';
+        info.prepend(summary);
+      }
+      return;
+    }
+
+    const details = document.createElement('details');
+    details.className = `${info.className} tool-info-collapsed`.trim();
+    const summary = document.createElement('summary');
+    summary.textContent = 'About this tool';
+    details.appendChild(summary);
+    while (info.firstChild) details.appendChild(info.firstChild);
+    info.replaceWith(details);
+  });
+}
+
+function ensureToolInfo(toolId, container, tool) {
+  if (TOOL_INFO_DISABLED.has(toolId)) return;
+  if (container.querySelector('.tool-info')) return;
+
+  const root = container.firstElementChild;
+  if (!root) return;
+
+  const headerTitle = root.querySelector('.tool-header h2')?.textContent?.trim() || tool?.name || 'This tool';
+  const headerDescription = root.querySelector('.tool-header p:last-of-type')?.textContent?.trim() || tool?.desc || '';
+  const steps = TOOL_INFO_STEPS[toolId] || defaultToolInfoSteps(headerTitle);
+
+  root.appendChild(makeToolInfoSection(headerTitle, headerDescription, steps));
+}
 
 function instantScrollTo(top = 0) {
   window.scrollTo({ top, left: 0, behavior: 'auto' });
@@ -77,6 +255,7 @@ class Router {
     const appTitle = document.getElementById('app-title');
 
     const hash = window.location.hash || '';
+    UI.clearToasts?.();
 
     // Home
     if (!hash || hash === '#' || hash === '#/') {
@@ -86,6 +265,7 @@ class Router {
       btnBack.classList.add('hidden');
       setAppTitle(appTitle, 'Pocket Tools');
       delete toolContainer.dataset.category;
+      toolContainer.replaceChildren();
       const saved = SafeSessionStorage.getItem(HOME_SCROLL_KEY);
       const savedScroll = Number(saved || 0);
       const returnToolId = SafeSessionStorage.getItem(HOME_RETURN_TOOL_KEY);
@@ -135,7 +315,7 @@ class Router {
       instantScrollTo(0);
 
       try {
-        await this.loadTool(toolId, toolContainer);
+        await this.loadTool(toolId, toolContainer, tool);
         instantScrollTo(0);
       } catch (err) {
         console.error('[router] loadTool failed:', err);
@@ -153,7 +333,7 @@ class Router {
     this.goHome();
   }
 
-  async loadTool(toolId, container) {
+  async loadTool(toolId, container, tool = getTool(toolId)) {
     this.destroyCurrentTool();
 
     // 1. Fetch template (cached after first load)
@@ -167,11 +347,52 @@ class Router {
 
     // 2. Inject template. Templates are static, served from same origin, gated by CSP.
     container.innerHTML = html;
+    ensureToolInfo(toolId, container, tool);
+    collapseToolInfo(container);
 
     // 3. Lazy load tool JS module
     let module = this.moduleCache.get(toolId);
     if (!module) {
-      module = await import(`./tools/${toolId}.js`);
+      const toolVersion = {
+        'image-compressor': 14,
+        'format-converter': 4,
+        'bulk-renamer': 5,
+        'social-resizer': 1,
+        'ratio-cropper': 1,
+        'photo-pdf': 1,
+        'color-picker': 1,
+        'watermark': 1,
+        'black-and-white': 1,
+        'case-converter': 3,
+        'merge-pdf': 2,
+        'split-pdf': 2,
+        'protect-pdf': 2,
+        'page-numbers': 2,
+        'rotate-pdf': 2,
+        'unprotect-pdf': 2,
+        'bill-splitter': 2,
+  'days-between': 3,
+  'discount-calculator': 4,
+  'emi-calculator': 3,
+  'grocery-calculator': 2,
+  'password-generator': 7,
+  'qr-generator': 3,
+  'random-decision': 3,
+  'signature-png': 3,
+  'id-masker': 4,
+  'pomodoro': 4,
+        'percentage-change': 3,
+        'pocket-split': 2,
+        'receipt-enhancer': 3,
+        'team-generator': 2,
+        'timezone': 3,
+        'unit-converter': 3,
+        'word-counter': 3,
+      }[toolId];
+      const moduleUrl = toolVersion
+        ? `./tools/${toolId}.js?v=${toolVersion}`
+        : `./tools/${toolId}.js`;
+      module = await import(moduleUrl);
       this.moduleCache.set(toolId, module);
     }
 

@@ -1,13 +1,85 @@
-<div class="tool-header">
-  <h2>Grocery List + Price Calculator</h2>
-  <p>Create a grocery list with flexible units, prices, and a copy-ready total.</p>
+<div class="image-tool-devskin grocery-calculator-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Money &amp; Math</p>
+  <h2>Shopping List &amp; Budget</h2>
+  <p>Create shopping lists, estimate costs, and stay within budget.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Budget</span>
+  </div>
 </div>
 
 <div class="tool-dashboard">
   <section class="tool-panel">
-    <div class="grocery-entry-grid">
+    <div class="panel-title grocery-panel-title">
+      <h3>Total</h3>
+      <span id="gc-budget-status" class="selected-file">No budget set</span>
+    </div>
+    <div class="grocery-total-strip" aria-live="polite">
+      <div>
+        <span>Total Cost</span>
+        <strong id="gc-total">0.00</strong>
+      </div>
+      <div>
+        <span>Budget</span>
+        <strong id="gc-budget-stat">-</strong>
+      </div>
+      <div>
+        <span>Remaining</span>
+        <strong id="gc-remaining">-</strong>
+      </div>
+    </div>
+    <div class="hidden" aria-hidden="true">
+      <span id="gc-count">0</span>
+      <span id="gc-purchased-count">0</span>
+      <span id="gc-pending-count">0</span>
+    </div>
+    <div id="gc-status" class="inline-status">Your shopping lists stay on your device. No data is uploaded.</div>
+  </section>
+
+  <section class="tool-panel">
+    <div class="panel-title grocery-panel-title">
+      <h3>Budget</h3>
+      <span class="selected-file">Optional</span>
+    </div>
+    <div class="settings-grid grocery-budget-grid">
       <div class="input-group">
-        <label for="gc-item">Item</label>
+        <label for="gc-budget">Shopping Budget</label>
+        <input type="number" id="gc-budget" min="0" step="0.01" placeholder="2000">
+      </div>
+    </div>
+    <details class="grocery-optional-panel">
+      <summary>Reusable templates</summary>
+      <div class="settings-grid grocery-budget-grid">
+      <div class="input-group">
+        <label for="gc-template">Reusable Template</label>
+        <select id="gc-template">
+          <option value="custom">Custom</option>
+          <option value="weekly">Weekly Grocery</option>
+          <option value="monthly">Monthly Grocery</option>
+          <option value="hostel">Hostel Shopping</option>
+          <option value="vegetable">Vegetable List</option>
+          <option value="household">Household Essentials</option>
+        </select>
+      </div>
+      <div class="input-group grocery-template-action">
+        <label>&nbsp;</label>
+        <button id="gc-load-template" class="btn btn-secondary" type="button">Load Template</button>
+      </div>
+      </div>
+    </details>
+  </section>
+
+  <section class="tool-panel">
+    <div class="panel-title grocery-panel-title">
+      <h3>Add item</h3>
+      <span class="selected-file">Quantity, category, notes, and status</span>
+    </div>
+    <div class="grocery-entry-grid grocery-entry-grid-main">
+      <div class="input-group">
+        <label for="gc-item">Item Name</label>
         <input type="text" id="gc-item" placeholder="Rice">
       </div>
       <div class="input-group">
@@ -17,41 +89,89 @@
       <div class="input-group">
         <label for="gc-unit">Unit</label>
         <select id="gc-unit">
+          <option value="piece">Piece</option>
           <option value="kg">kg</option>
           <option value="g">g</option>
-          <option value="packet">packet</option>
-          <option value="piece">piece</option>
-          <option value="litre">litre</option>
+          <option value="L">L</option>
           <option value="ml">ml</option>
-          <option value="bunch">bunch</option>
-          <option value="box">box</option>
+          <option value="pack">Pack</option>
+          <option value="box">Box</option>
+          <option value="custom">Custom</option>
         </select>
       </div>
       <div class="input-group">
-        <label for="gc-price" id="gc-price-label">Unit price</label>
-        <input type="number" id="gc-price" min="0" step="0.01" placeholder="Price per kg">
-        <span id="gc-price-hint" class="field-hint">For kg or g, enter the price for 1 kg.</span>
+        <label for="gc-custom-unit">Custom Unit</label>
+        <input type="text" id="gc-custom-unit" placeholder="bundle" disabled>
+      </div>
+      <div class="input-group">
+        <label for="gc-price">Price Per Unit</label>
+        <input type="number" id="gc-price" min="0" step="0.01" placeholder="60">
       </div>
     </div>
-    <div class="button-row">
-      <button id="gc-add" class="btn">Add Item</button>
-      <button id="gc-clear" class="btn btn-secondary">Clear List</button>
+    <details class="grocery-optional-panel">
+      <summary>Item details</summary>
+      <div class="grocery-entry-grid grocery-entry-grid-main">
+      <div class="input-group">
+        <label for="gc-category">Category</label>
+        <select id="gc-category">
+          <option value="Groceries">Groceries</option>
+          <option value="Vegetables">Vegetables</option>
+          <option value="Fruits">Fruits</option>
+          <option value="Dairy">Dairy</option>
+          <option value="Snacks">Snacks</option>
+          <option value="Drinks">Drinks</option>
+          <option value="Household">Household</option>
+          <option value="Personal Care">Personal Care</option>
+          <option value="Medicine">Medicine</option>
+          <option value="Other">Other</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="gc-status-input">Checklist State</label>
+        <select id="gc-status-input">
+          <option value="pending">Pending</option>
+          <option value="purchased">Purchased</option>
+          <option value="skipped">Skipped</option>
+        </select>
+      </div>
+      <div class="input-group grocery-notes-group">
+        <label for="gc-notes">Notes</label>
+        <input type="text" id="gc-notes" placeholder="Basmati, low fat, store brand...">
+      </div>
+      </div>
+    </details>
+    <div class="button-row grocery-entry-actions">
+      <button id="gc-add" class="btn" type="button">Add Item</button>
+      <button id="gc-clear" class="btn btn-secondary" type="button">Clear List</button>
     </div>
   </section>
+
   <section class="tool-panel">
-    <div class="metric-grid">
-      <div class="metric">
-        <span>Items</span>
-        <strong id="gc-count">0</strong>
-      </div>
-      <div class="metric">
-        <span>Total</span>
-        <strong id="gc-total">0.00</strong>
-      </div>
+    <div class="panel-title grocery-panel-title">
+      <h3>Shopping list</h3>
+      <span id="gc-list-subtitle" class="selected-file">0 items ready</span>
     </div>
     <div id="gc-list" class="grocery-list"></div>
-    <div class="button-row">
-      <button id="gc-copy" class="btn btn-secondary">Copy List</button>
-    </div>
   </section>
+
+  <details class="tool-panel grocery-optional-panel">
+    <summary>
+      <span>Export and recent lists</span>
+      <small>Copy, download, reload locally</small>
+    </summary>
+    <div class="button-row grocery-export-actions">
+      <button id="gc-copy" class="btn" type="button">Copy List</button>
+      <button id="gc-copy-summary" class="btn btn-secondary" type="button">Copy Shopping Summary</button>
+      <button id="gc-download-txt" class="btn btn-secondary" type="button">Download TXT</button>
+      <button id="gc-download-csv" class="btn btn-secondary" type="button">Download CSV</button>
+    </div>
+    <div class="grocery-recent-wrap">
+      <div class="panel-title grocery-panel-title grocery-subtitle">
+        <h3>Recent lists</h3>
+        <span class="selected-file">Last 10 saved locally</span>
+      </div>
+      <div id="gc-recent-lists" class="grocery-recent-list"></div>
+    </div>
+  </details>
+</div>
 </div>

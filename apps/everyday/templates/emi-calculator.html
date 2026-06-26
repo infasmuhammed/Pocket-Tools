@@ -1,45 +1,161 @@
-<div class="tool-header">
+<div class="image-tool-devskin math-tool-devskin emi-calculator-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Money</p>
   <h2>EMI Calculator</h2>
-  <p>Calculate your monthly loan payments easily.</p>
+  <p>Enter loan amount, interest, and tenure to see your monthly EMI instantly.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No APIs</span>
+    <span>Fast EMI</span>
+  </div>
 </div>
-<div class="tool-dashboard">
-  <section class="tool-panel">
-    <div class="settings-grid">
+
+<div class="tool-dashboard emi-dashboard">
+  <section class="tool-panel emi-main-panel">
+    <div class="panel-title emi-panel-title">
+      <h3>Loan details</h3>
+      <span class="selected-file">Under 10 seconds</span>
+    </div>
+
+    <div class="settings-grid emi-input-grid">
       <div class="input-group">
         <label for="emi-principal">Loan Amount</label>
-        <input type="number" id="emi-principal" placeholder="e.g. 10000" min="0">
+        <input type="number" id="emi-principal" min="0" step="0.01" inputmode="decimal" placeholder="1000000" autocomplete="off">
       </div>
       <div class="input-group">
-        <label for="emi-rate">Interest Rate (Yearly %)</label>
-        <input type="number" id="emi-rate" placeholder="e.g. 7.5" min="0" step="0.1">
+        <label for="emi-rate">Interest Rate (%)</label>
+        <input type="number" id="emi-rate" min="0" step="0.01" inputmode="decimal" placeholder="8.5" autocomplete="off">
       </div>
       <div class="input-group">
-        <label>Tenure</label>
-        <input type="number" id="emi-tenure" placeholder="e.g. 5" min="1">
+        <label for="emi-tenure">Loan Tenure</label>
+        <input type="number" id="emi-tenure" min="1" step="1" inputmode="numeric" placeholder="5" autocomplete="off">
       </div>
       <div class="input-group">
-        <label>Tenure Type</label>
-        <select id="emi-tenure-type">
-          <option value="years">Years</option>
-          <option value="months">Months</option>
-        </select>
+        <label>Tenure Unit</label>
+        <div class="emi-tenure-toggle" role="radiogroup" aria-label="Tenure unit">
+          <button id="emi-unit-years" class="btn btn-secondary is-active" type="button" data-tenure-unit="years">Years</button>
+          <button id="emi-unit-months" class="btn btn-secondary" type="button" data-tenure-unit="months">Months</button>
+        </div>
       </div>
     </div>
-  </section>
-  <section class="tool-panel">
-    <div class="metric-grid">
-      <div class="metric">
+
+    <div class="emi-result-grid" aria-live="polite">
+      <div class="emi-result-card is-primary">
         <span>Monthly EMI</span>
-        <strong id="emi-monthly">0.00</strong>
+        <strong id="emi-monthly">₹0.00</strong>
       </div>
-      <div class="metric">
-        <span>Total Interest</span>
-        <strong id="emi-total-interest">0.00</strong>
+      <div class="emi-result-card">
+        <span>Total Interest Payable</span>
+        <strong id="emi-total-interest">₹0.00</strong>
       </div>
-      <div class="metric">
-        <span>Total Payment</span>
-        <strong id="emi-total-payment">0.00</strong>
+      <div class="emi-result-card">
+        <span>Total Amount Payable</span>
+        <strong id="emi-total-payment">₹0.00</strong>
       </div>
     </div>
+
+    <div id="emi-status" class="inline-status">Enter loan details to calculate EMI instantly.</div>
   </section>
+
+  <details class="tool-panel emi-advanced-panel" id="emi-advanced">
+    <summary>
+      <span>Advanced Calculations</span>
+      <small>Extra payment, compare loans, amortization</small>
+    </summary>
+
+    <section class="emi-advanced-section">
+      <div class="panel-title emi-panel-title">
+        <h3>Extra Payment Simulator</h3>
+        <span class="selected-file">Optional</span>
+      </div>
+      <div class="settings-grid emi-extra-grid">
+        <div class="input-group">
+          <label for="emi-extra-annual">Extra Annual Payment</label>
+          <input type="number" id="emi-extra-annual" min="0" step="0.01" inputmode="decimal" placeholder="50000" autocomplete="off">
+        </div>
+      </div>
+      <div class="emi-mini-result-grid">
+        <div class="emi-mini-result"><span>Interest Saved</span><strong id="emi-extra-interest-saved">₹0.00</strong></div>
+        <div class="emi-mini-result"><span>Months Saved</span><strong id="emi-extra-months-saved">0 Months</strong></div>
+        <div class="emi-mini-result"><span>New Loan Duration</span><strong id="emi-extra-new-duration">0 Months</strong></div>
+      </div>
+    </section>
+
+    <section class="emi-advanced-section">
+      <div class="panel-title emi-panel-title">
+        <h3>Compare Loans</h3>
+        <span class="selected-file">Option A vs B</span>
+      </div>
+      <div class="emi-compare-grid">
+        <div class="emi-compare-card">
+          <h4>Option A</h4>
+          <div class="settings-grid emi-compare-input-grid">
+            <div class="input-group">
+              <label for="emi-compare-a-rate">Rate</label>
+              <input type="number" id="emi-compare-a-rate" min="0" step="0.01" inputmode="decimal" placeholder="8.5" autocomplete="off">
+            </div>
+            <div class="input-group">
+              <label for="emi-compare-a-duration">Duration</label>
+              <input type="number" id="emi-compare-a-duration" min="1" step="1" inputmode="numeric" placeholder="5" autocomplete="off">
+            </div>
+            <div class="input-group">
+              <label for="emi-compare-a-unit">Unit</label>
+              <select id="emi-compare-a-unit">
+                <option value="years">Years</option>
+                <option value="months">Months</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="emi-compare-card">
+          <h4>Option B</h4>
+          <div class="settings-grid emi-compare-input-grid">
+            <div class="input-group">
+              <label for="emi-compare-b-rate">Rate</label>
+              <input type="number" id="emi-compare-b-rate" min="0" step="0.01" inputmode="decimal" placeholder="9" autocomplete="off">
+            </div>
+            <div class="input-group">
+              <label for="emi-compare-b-duration">Duration</label>
+              <input type="number" id="emi-compare-b-duration" min="1" step="1" inputmode="numeric" placeholder="4" autocomplete="off">
+            </div>
+            <div class="input-group">
+              <label for="emi-compare-b-unit">Unit</label>
+              <select id="emi-compare-b-unit">
+                <option value="years">Years</option>
+                <option value="months">Months</option>
+              </select>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="emi-mini-result-grid">
+        <div class="emi-mini-result"><span>EMI Difference</span><strong id="emi-compare-emi-diff">₹0.00</strong></div>
+        <div class="emi-mini-result"><span>Total Cost Difference</span><strong id="emi-compare-total-diff">₹0.00</strong></div>
+        <div class="emi-mini-result"><span>Cheaper Option</span><strong id="emi-compare-winner">No winner yet</strong></div>
+      </div>
+    </section>
+
+    <details class="emi-schedule-details" id="emi-schedule-details">
+      <summary>Amortization Schedule</summary>
+      <div class="emi-schedule-wrap">
+        <table class="emi-schedule-table">
+          <thead>
+            <tr>
+              <th>Month</th>
+              <th>EMI</th>
+              <th>Principal</th>
+              <th>Interest</th>
+              <th>Balance</th>
+            </tr>
+          </thead>
+          <tbody id="emi-schedule-body">
+            <tr><td colspan="5">Open after entering loan details to see the schedule.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
+  </details>
+</div>
 </div>

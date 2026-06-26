@@ -1,40 +1,104 @@
-<div class="tool-header">
+<div class="image-tool-devskin document-tool-devskin merge-pdf-devskin merge-pdf-v2">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Documents</p>
   <h2>Merge PDFs</h2>
-  <p>Combine PDFs in a clear order. Reorder files before creating the final document.</p>
+  <p>Upload PDFs, arrange the order, merge, and download one combined file. Everything happens locally in your browser.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>PDF</span>
+  </div>
 </div>
 
-<div class="tool-dashboard">
-  <section class="tool-panel">
-    <div class="drop-zone">
-      <input type="file" id="mp-upload" accept="application/pdf" multiple>
-      <div>
-        <strong>Select PDFs</strong>
-        <span>Choose 2 or more PDFs. Use Move Up/Down to set the final order.</span>
+<div class="image-workbench merge-pdf-flow">
+  <section class="image-panel merge-pdf-primary-panel">
+    <div class="merge-pdf-hero-grid">
+      <div class="merge-pdf-upload-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>1. Upload PDFs</h3>
+        </div>
+        <label id="mp-drop-zone" class="drop-zone merge-pdf-drop-zone merge-pdf-upload-zone" for="mp-upload">
+          <input type="file" id="mp-upload" accept="application/pdf" multiple>
+          <div>
+            <strong>Select PDFs</strong>
+            <span>Click or drag and drop files here.</span>
+          </div>
+        </label>
+        <div id="mp-status" class="inline-status merge-pdf-status" aria-live="polite">No PDFs selected yet.</div>
+      </div>
+
+      <div class="merge-pdf-action-column">
+        <div class="merge-pdf-steps" aria-label="Merge workflow">
+          <span>Upload</span>
+          <span>Arrange</span>
+          <span>Merge</span>
+          <span>Download</span>
+        </div>
+        <p class="merge-pdf-privacy">Your PDFs never leave this device. Pocket Tools validates and merges them in the browser.</p>
+        <button id="mp-merge" class="btn merge-pdf-primary-cta" type="button" disabled>Merge PDFs</button>
+        <button id="mp-clear" class="btn btn-secondary merge-pdf-clear" type="button" disabled>Clear Files</button>
       </div>
     </div>
-    <div id="mp-file-status" class="selected-file">No PDFs selected yet.</div>
   </section>
 
-  <section id="mp-controls" class="tool-panel">
-    <div class="metric-grid">
-      <div class="metric">
-        <span>Selected PDFs</span>
-        <strong id="mp-count">0</strong>
-      </div>
-      <div class="metric">
-        <span>Total Pages</span>
-        <strong id="mp-pages">0</strong>
-      </div>
-      <div class="metric">
-        <span>Output</span>
-        <strong>Single PDF</strong>
-      </div>
+  <section id="mp-queue-panel" class="image-panel merge-pdf-queue-panel hidden">
+    <div class="panel-title merge-pdf-panel-title">
+      <h3>2. Arrange Order</h3>
+      <span class="selected-file">Drag files or use the buttons. The merge follows this order.</span>
     </div>
-    <div style="margin-top:14px;">
-      <h3>Merge Order</h3>
-      <div id="mp-list" class="file-order-list"></div>
+    <div id="mp-list" class="file-order-list merge-pdf-file-list" aria-live="polite"></div>
+  </section>
+
+  <details id="mp-advanced" class="image-panel merge-pdf-advanced">
+    <summary>
+      <span>Advanced options</span>
+      <small>Filename, page removal, rotation, and previews</small>
+    </summary>
+    <div class="merge-pdf-advanced-body">
+      <div class="settings-grid merge-pdf-advanced-grid">
+        <div class="input-group">
+          <label for="mp-output-name">Custom Filename</label>
+          <input type="text" id="mp-output-name" value="Merged-PDF.pdf" autocomplete="off">
+        </div>
+        <div class="merge-pdf-advanced-actions">
+          <button id="mp-preview-toggle" class="btn btn-secondary" type="button" disabled>Generate Page Thumbnails</button>
+          <button id="mp-select-all" class="btn btn-secondary" type="button" disabled>Select All Pages</button>
+        </div>
+      </div>
+      <div class="merge-pdf-page-organizer-head">
+        <div>
+          <h3>Page Organizer</h3>
+          <p>Optional: remove, reorder, or rotate individual pages before merging.</p>
+        </div>
+        <span id="mp-page-hint" class="selected-file">Upload PDFs first.</span>
+      </div>
+      <div id="mp-pages-list" class="merge-pdf-pages-list"></div>
     </div>
-    <button id="mp-generate" class="btn">Merge PDFs</button>
+  </details>
+
+  <section id="mp-result" class="image-panel merge-pdf-result hidden" aria-live="polite">
+    <div>
+      <p class="tool-kicker">Download ready</p>
+      <h3>Merged PDF downloaded</h3>
+      <p id="mp-result-summary">Your merged PDF is ready.</p>
+      <p id="mp-result-file" class="selected-file"></p>
+    </div>
   </section>
 </div>
 
+<div class="tool-info">
+  <section class="tool-info-section">
+    <h3>What is Merge PDFs?</h3>
+    <p>Merge PDFs combines local PDF files into a single document while preserving document order and page order.</p>
+  </section>
+  <section class="tool-info-section">
+    <h3>How to use</h3>
+    <ol>
+      <li>Select or drop your PDF files.</li>
+      <li>Arrange the documents in the order you want.</li>
+      <li>Click Merge PDFs to download the combined file.</li>
+    </ol>
+  </section>
+</div>
+</div>

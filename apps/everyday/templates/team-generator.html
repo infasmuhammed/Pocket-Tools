@@ -1,0 +1,214 @@
+<div class="image-tool-devskin utility-tool-devskin team-generator-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Fun &amp; Groups</p>
+  <h2>Team Generator</h2>
+  <p>Split groups into fair teams for sports, games, trips, classrooms, offices, and quick friend activities.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No login</span>
+    <span>Fair split</span>
+  </div>
+</div>
+
+<div class="tool-dashboard">
+  <section class="tool-panel team-setup-panel">
+    <div class="settings-grid team-top-grid">
+      <div class="input-group">
+        <label for="tg-member-name">Member</label>
+        <input id="tg-member-name" type="text" placeholder="Add a name" autocomplete="off">
+      </div>
+      <button id="tg-add-member" class="btn" type="button">Add Member</button>
+      <button id="tg-import-clipboard" class="btn btn-secondary" type="button">Import Clipboard</button>
+    </div>
+
+    <div class="input-group team-paste-wrap">
+      <label for="tg-paste-names">Paste Multiple Names</label>
+      <textarea id="tg-paste-names" placeholder="Infas&#10;Nasim&#10;Rahul&#10;Nihal"></textarea>
+    </div>
+
+    <div class="button-row team-action-row">
+      <button id="tg-add-pasted" class="btn btn-secondary" type="button">Add Pasted Names</button>
+      <button id="tg-shuffle" class="btn btn-secondary" type="button">Shuffle Names</button>
+      <button id="tg-clear-members" class="btn btn-secondary" type="button">Clear Members</button>
+    </div>
+
+    <div class="inline-status team-privacy">Everything is processed locally on your device. No uploads, no tracking, no accounts.</div>
+
+    <div id="tg-members" class="team-member-list" aria-live="polite">
+      <div class="empty-state">No members added yet.</div>
+    </div>
+  </section>
+
+  <section class="tool-panel team-config-panel">
+    <div class="panel-title team-panel-title">
+      <h3>Team settings</h3>
+      <span id="tg-mode-label" class="selected-file">Equal Teams</span>
+    </div>
+
+    <div id="tg-mode-grid" class="team-mode-grid" role="radiogroup" aria-label="Team mode">
+      <button class="btn btn-secondary is-active" type="button" data-mode="equal">Equal Teams</button>
+      <button class="btn btn-secondary" type="button" data-mode="count">Team Count</button>
+      <button class="btn btn-secondary" type="button" data-mode="size">Team Size</button>
+      <button class="btn btn-secondary hidden" type="button" data-mode="travel">Travel Mode</button>
+    </div>
+
+    <div class="settings-grid team-config-grid">
+      <div class="input-group">
+        <label for="tg-team-count">Teams</label>
+        <select id="tg-team-count">
+          <option value="2">2 Teams</option>
+          <option value="3">3 Teams</option>
+          <option value="4">4 Teams</option>
+          <option value="5">5 Teams</option>
+          <option value="6">6 Teams</option>
+          <option value="7">7 Teams</option>
+          <option value="8">8 Teams</option>
+          <option value="9">9 Teams</option>
+          <option value="10">10 Teams</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="tg-team-size">Team Size</label>
+        <input id="tg-team-size" type="number" min="2" max="50" value="4">
+      </div>
+      <div class="input-group">
+        <label for="tg-name-mode">Team Names</label>
+        <select id="tg-name-mode">
+          <option value="default">Default</option>
+          <option value="colors">Colors</option>
+          <option value="fun">Fun Names</option>
+          <option value="random">Random</option>
+        </select>
+      </div>
+      <div class="input-group hidden" aria-hidden="true">
+        <label for="tg-travel-mode">Travel Mode</label>
+        <select id="tg-travel-mode">
+          <option value="Team">Activity Teams</option>
+          <option value="Room">Room Allocation</option>
+          <option value="Car">Car Allocation</option>
+          <option value="Tent">Tent Allocation</option>
+          <option value="Cooking Team">Cooking Teams</option>
+        </select>
+      </div>
+    </div>
+
+    <label class="team-check hidden" for="tg-captains" aria-hidden="true">
+      <input id="tg-captains" type="checkbox">
+      <span>Choose captains automatically</span>
+    </label>
+  </section>
+
+  <details class="tool-panel team-lock-panel team-optional-panel">
+    <summary>
+      <span>Advanced lock rules</span>
+      <small>Keep two people together or apart</small>
+    </summary>
+    <span id="tg-lock-label" class="selected-file hidden">No lock</span>
+
+    <div class="settings-grid team-lock-grid">
+      <div class="input-group">
+        <label for="tg-lock-mode">Lock Mode</label>
+        <select id="tg-lock-mode">
+          <option value="none">No lock</option>
+          <option value="together">Keep Together</option>
+          <option value="separate">Keep Separate</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="tg-lock-a">Player A</label>
+        <select id="tg-lock-a"></select>
+      </div>
+      <div class="input-group">
+        <label for="tg-lock-b">Player B</label>
+        <select id="tg-lock-b"></select>
+      </div>
+    </div>
+  </details>
+
+  <section class="tool-panel team-result-panel">
+    <div class="panel-title team-panel-title">
+      <h3>Generated teams</h3>
+      <span id="tg-generated-at" class="selected-file">Not generated yet</span>
+    </div>
+
+    <div id="tg-results" class="team-results">
+      <div class="empty-state">Add at least two members, then generate teams.</div>
+    </div>
+
+    <div class="button-row team-generate-row">
+      <button id="tg-generate" class="btn" type="button">Generate Teams</button>
+      <button id="tg-reroll" class="btn btn-secondary" type="button">Shuffle Again</button>
+    </div>
+
+    <div class="button-row team-result-actions">
+      <button id="tg-copy" class="btn btn-secondary" type="button">Copy</button>
+      <button id="tg-share" class="btn btn-secondary hidden" type="button">Share</button>
+    </div>
+  </section>
+
+  <details class="tool-panel team-selector-panel team-optional-panel">
+    <summary>
+      <span>Random selector</span>
+      <small>Pick one person from the list</small>
+    </summary>
+    <div class="panel-title team-panel-title">
+      <h3>Random selector</h3>
+      <span id="tg-selector-time" class="selected-file">Ready</span>
+    </div>
+
+    <div class="team-selector-card">
+      <span>Selected Person</span>
+      <strong id="tg-selected-person">Waiting</strong>
+    </div>
+
+    <div class="button-row team-selector-row">
+      <button id="tg-select-one" class="btn" type="button">Select One Person</button>
+      <button id="tg-spin" class="btn btn-secondary" type="button">Spin Wheel</button>
+    </div>
+  </details>
+
+  <details class="tool-panel team-stats-panel team-optional-panel">
+    <summary>
+      <span>Team statistics</span>
+      <small>Members, teams, size, timing</small>
+    </summary>
+    <div class="metric-grid team-stats-grid">
+      <div class="metric">
+        <span>Total Members</span>
+        <strong id="tg-stat-members">0</strong>
+      </div>
+      <div class="metric">
+        <span>Team Count</span>
+        <strong id="tg-stat-teams">0</strong>
+      </div>
+      <div class="metric">
+        <span>Members / Team</span>
+        <strong id="tg-stat-size">-</strong>
+      </div>
+      <div class="metric">
+        <span>Generation Time</span>
+        <strong id="tg-stat-time">-</strong>
+      </div>
+    </div>
+  </details>
+
+  <details class="tool-panel team-history-panel team-optional-panel">
+    <summary>
+      <span>History</span>
+      <small>Saved locally in this browser</small>
+    </summary>
+    <div class="panel-title team-panel-title">
+      <h3>History</h3>
+      <span id="tg-history-count" class="selected-file">0 saved</span>
+    </div>
+    <div id="tg-history" class="team-history-list">
+      <div class="empty-state">No team results generated yet.</div>
+    </div>
+    <div class="button-row team-history-actions">
+      <button id="tg-copy-history" class="btn btn-secondary" type="button">Copy History</button>
+      <button id="tg-clear-history" class="btn btn-secondary" type="button">Clear History</button>
+    </div>
+  </details>
+</div>
+</div>

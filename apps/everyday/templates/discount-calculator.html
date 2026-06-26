@@ -1,30 +1,109 @@
-<div class="tool-header">
+<div class="image-tool-devskin math-tool-devskin discount-calculator-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Money</p>
   <h2>Discount Calculator</h2>
-  <p>Calculate your savings and the final price after a discount.</p>
+  <p>Enter a price and discount to see the final price, savings, and best deal instantly.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Shopping</span>
+  </div>
 </div>
-<div class="tool-dashboard">
-  <section class="tool-panel">
-    <div class="settings-grid">
+
+<div class="tool-dashboard discount-calculator-dashboard">
+  <section class="tool-panel discount-calculator-main-panel">
+    <div class="panel-title discount-calculator-panel-title">
+      <h3>Shopping calculator</h3>
+      <span class="selected-file">Under 5 seconds</span>
+    </div>
+
+    <div class="settings-grid discount-calculator-input-grid">
       <div class="input-group">
         <label for="dc-price">Original Price</label>
-        <input type="number" id="dc-price" placeholder="e.g. 100.00" min="0">
+        <input type="number" id="dc-price" min="0" step="0.01" inputmode="decimal" placeholder="5000" autocomplete="off">
       </div>
       <div class="input-group">
-        <label for="dc-discount">Discount Percentage</label>
-        <input type="number" id="dc-discount" placeholder="e.g. 20" min="0" max="100">
+        <label for="dc-discount">Discount %</label>
+        <input type="number" id="dc-discount" min="0" max="100" step="0.01" inputmode="decimal" placeholder="25" autocomplete="off">
       </div>
     </div>
-  </section>
-  <section class="tool-panel">
-    <div class="metric-grid">
-      <div class="metric">
-        <span>You Save</span>
-        <strong id="dc-savings">0.00</strong>
-      </div>
-      <div class="metric">
+
+    <div class="discount-calculator-result-pair" aria-live="polite">
+      <div class="discount-calculator-result-card">
         <span>Final Price</span>
-        <strong id="dc-final">0.00</strong>
+        <strong id="dc-final-price">₹0.00</strong>
+      </div>
+      <div class="discount-calculator-result-card is-savings">
+        <span>You Save</span>
+        <strong id="dc-you-save">₹0.00</strong>
+        <em id="dc-savings-percent">0%</em>
       </div>
     </div>
+
+    <div id="dc-compare-result" class="discount-calculator-insight-grid hidden">
+      <div class="discount-calculator-insight">
+        <span>Best Deal</span>
+        <strong id="dc-best-deal">Current deal</strong>
+      </div>
+    </div>
+
+    <div id="dc-status" class="inline-status">Enter original price and discount to see the result instantly.</div>
+
+    <div class="button-row discount-calculator-actions">
+      <button id="dc-copy" class="btn" type="button">Copy Result</button>
+      <button id="dc-clear" class="btn btn-secondary" type="button">Clear</button>
+    </div>
   </section>
+
+  <details class="tool-panel discount-calculator-advanced-panel" id="dc-advanced">
+    <summary>
+      <span>Advanced Options</span>
+      <small>Coupon, cashback, tax, compare deals</small>
+    </summary>
+
+    <div class="settings-grid discount-calculator-advanced-grid">
+      <div class="input-group">
+        <label for="dc-coupon">Coupon</label>
+        <input type="number" id="dc-coupon" min="0" step="0.01" inputmode="decimal" placeholder="300" autocomplete="off">
+      </div>
+      <div class="input-group">
+        <label for="dc-cashback">Cashback</label>
+        <input type="number" id="dc-cashback" min="0" step="0.01" inputmode="decimal" placeholder="500" autocomplete="off">
+      </div>
+      <div class="input-group">
+        <label for="dc-tax">Tax %</label>
+        <input type="number" id="dc-tax" min="0" step="0.01" inputmode="decimal" placeholder="18" autocomplete="off">
+      </div>
+    </div>
+
+    <label class="discount-calculator-check">
+      <input type="checkbox" id="dc-compare-toggle">
+      <span>Compare with another deal</span>
+    </label>
+
+    <div id="dc-compare-fields" class="discount-calculator-compare-fields hidden">
+      <div class="panel-title discount-calculator-panel-title">
+        <h3>Other deal</h3>
+        <span class="selected-file">Offer B</span>
+      </div>
+      <div class="settings-grid discount-calculator-advanced-grid">
+        <div class="input-group">
+          <label for="dc-offer-b-discount">Discount %</label>
+          <input type="number" id="dc-offer-b-discount" min="0" max="100" step="0.01" inputmode="decimal" placeholder="20" autocomplete="off">
+        </div>
+        <div class="input-group">
+          <label for="dc-offer-b-coupon">Coupon</label>
+          <input type="number" id="dc-offer-b-coupon" min="0" step="0.01" inputmode="decimal" placeholder="0" autocomplete="off">
+        </div>
+        <div class="input-group">
+          <label for="dc-offer-b-cashback">Cashback</label>
+          <input type="number" id="dc-offer-b-cashback" min="0" step="0.01" inputmode="decimal" placeholder="500" autocomplete="off">
+        </div>
+      </div>
+    </div>
+
+    <p class="inline-status discount-calculator-privacy">All calculations stay offline in your browser.</p>
+  </details>
+</div>
 </div>

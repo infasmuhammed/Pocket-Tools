@@ -81,7 +81,7 @@ const ICONS = {
 };
 
 const TOOLS = [
-  { id: "image-color-extractor", name: "Image Color Extractor", category: "colors", desc: "Extract a palette from an image", icon: ICONS.image },
+  { id: "image-color-extractor", name: "Image Color Extractor", category: "colors", desc: "Extract OKLCH, Display P3 and Tailwind palettes from local images", icon: ICONS.image },
   { id: "gradient-generator", name: "Gradient Generator", category: "colors", desc: "Build CSS gradients visually", icon: ICONS.gradient },
   { id: "color-converter", name: "HEX RGB HSL Converter", category: "colors", desc: "Convert colors both ways", icon: ICONS.color },
   { id: "contrast-checker", name: "Contrast Checker", category: "colors", desc: "WCAG contrast ratio", icon: ICONS.color },
@@ -162,6 +162,9 @@ function iconPath(path) {
 function toast(message, type = "success") {
   const wrap = $("#toast-container");
   if (!wrap) return;
+  while (wrap.children.length >= 2) {
+    wrap.firstElementChild?.remove();
+  }
   const item = document.createElement("div");
   item.className = `toast ${type}`;
   item.textContent = message;
@@ -250,19 +253,19 @@ function selectTextForManualCopy(text, source) {
   return true;
 }
 
-async function copyText(text, source = null) {
+async function copyText(text, source = null, message = "Copied") {
   const value = String(text ?? "");
   try {
     if (window.isSecureContext && navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(value);
-      toast("Copied");
+      toast(message);
       return;
     }
   } catch {}
 
   try {
     if (fallbackCopyText(value)) {
-      toast("Copied");
+      toast(message);
       return;
     }
   } catch {
@@ -283,6 +286,18 @@ function bindCopy(container) {
   $all("[data-copy-value]", container).forEach((button) => {
     button.addEventListener("click", () => copyText(button.dataset.copyValue || ""));
   });
+}
+
+function downloadTextFile(filename, text, type = "text/plain") {
+  const blob = new Blob([text], { type });
+  const url = URL.createObjectURL(blob);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = filename;
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 0);
 }
 
 function toolShell(tool, body) {
@@ -622,13 +637,20 @@ function renderHome() {
 }
 
 function cleanupCurrentTool() {
-  if (!currentToolCleanup) return;
-  try {
-    currentToolCleanup();
-  } catch (error) {
-    console.warn("[dev] tool cleanup failed:", error);
-  }
+  const cleanup = currentToolCleanup;
   currentToolCleanup = null;
+  if (cleanup) {
+    try {
+      cleanup();
+    } catch (error) {
+      console.warn("[dev] tool cleanup failed:", error);
+    }
+  }
+  const container = $("#tool-container");
+  if (container) {
+    container.replaceChildren();
+    container.removeAttribute("data-category");
+  }
 }
 
 function registerToolCleanup(callback) {
@@ -740,7 +762,10 @@ function fileToImage(file) {
   return new Promise((resolve, reject) => {
     const img = new Image();
     const url = URL.createObjectURL(file);
-    img.onload = () => resolve(img);
+    img.onload = () => {
+      URL.revokeObjectURL(url);
+      resolve(img);
+    };
     img.onerror = () => {
       URL.revokeObjectURL(url);
       reject(new Error("Could not load image."));
@@ -750,11 +775,19 @@ function fileToImage(file) {
 }
 
 function componentToHex(value) {
-  return value.toString(16).padStart(2, "0");
+  return clamp255(value).toString(16).padStart(2, "0");
 }
 
 function rgbToHex(r, g, b) {
   return `#${componentToHex(r)}${componentToHex(g)}${componentToHex(b)}`.toUpperCase();
+}
+
+function randomHexColor() {
+  return rgbToHex(
+    Math.floor(Math.random() * 256),
+    Math.floor(Math.random() * 256),
+    Math.floor(Math.random() * 256)
+  );
 }
 
 function hexToRgb(hex) {
@@ -766,9 +799,9 @@ function hexToRgb(hex) {
 }
 
 function hslToRgb(h, s, l) {
-  h = ((h % 360) + 360) % 360;
-  s /= 100;
-  l /= 100;
+  h = Number.isFinite(Number(h)) ? ((Number(h) % 360) + 360) % 360 : 0;
+  s = clampPercent(s) / 100;
+  l = clampPercent(l) / 100;
   const c = (1 - Math.abs(2 * l - 1)) * s;
   const x = c * (1 - Math.abs((h / 60) % 2 - 1));
   const m = l - c / 2;
@@ -841,26 +874,218 @@ function rgbToCmyk(r, g, b) {
   };
 }
 
+function formatColorNumber(value, digits = 4) {
+  return String(Number(value.toFixed(digits)));
+}
+
+function srgbToLinear(value) {
+  const channel = value / 255;
+  return channel <= 0.04045 ? channel / 12.92 : ((channel + 0.055) / 1.055) ** 2.4;
+}
+
+function linearToEncoded(value) {
+  const channel = Math.max(0, Math.min(1, value));
+  return channel <= 0.0031308 ? channel * 12.92 : (1.055 * (channel ** (1 / 2.4))) - 0.055;
+}
+
+function encodedToRgb(value) {
+  return clamp255(linearToEncoded(value) * 255);
+}
+
+function rgbToOklch(r, g, b) {
+  const red = srgbToLinear(r);
+  const green = srgbToLinear(g);
+  const blue = srgbToLinear(b);
+  const l = Math.cbrt((0.4122214708 * red) + (0.5363325363 * green) + (0.0514459929 * blue));
+  const m = Math.cbrt((0.2119034982 * red) + (0.6806995451 * green) + (0.1073969566 * blue));
+  const s = Math.cbrt((0.0883024619 * red) + (0.2817188376 * green) + (0.6299787005 * blue));
+  const lightness = (0.2104542553 * l) + (0.793617785 * m) - (0.0040720468 * s);
+  const a = (1.9779984951 * l) - (2.428592205 * m) + (0.4505937099 * s);
+  const bAxis = (0.0259040371 * l) + (0.7827717662 * m) - (0.808675766 * s);
+  const chroma = Math.sqrt((a * a) + (bAxis * bAxis));
+  const hue = chroma < 0.00001 ? 0 : (Math.atan2(bAxis, a) * 180 / Math.PI + 360) % 360;
+  return {
+    l: Math.max(0, Math.min(100, lightness * 100)),
+    c: Math.max(0, chroma),
+    h: hue
+  };
+}
+
+function oklchToRgb(lightness, chroma, hue) {
+  const lchL = Math.max(0, Math.min(1, lightness / 100));
+  const hueRad = hue * Math.PI / 180;
+  const a = chroma * Math.cos(hueRad);
+  const b = chroma * Math.sin(hueRad);
+  const lPrime = lchL + (0.3963377774 * a) + (0.2158037573 * b);
+  const mPrime = lchL - (0.1055613458 * a) - (0.0638541728 * b);
+  const sPrime = lchL - (0.0894841775 * a) - (1.291485548 * b);
+  const l = lPrime ** 3;
+  const m = mPrime ** 3;
+  const s = sPrime ** 3;
+  return {
+    r: encodedToRgb((4.0767416621 * l) - (3.3077115913 * m) + (0.2309699292 * s)),
+    g: encodedToRgb((-1.2684380046 * l) + (2.6097574011 * m) - (0.3413193965 * s)),
+    b: encodedToRgb((-0.0041960863 * l) - (0.7034186147 * m) + (1.707614701 * s))
+  };
+}
+
+function rgbToDisplayP3(r, g, b) {
+  const red = srgbToLinear(r);
+  const green = srgbToLinear(g);
+  const blue = srgbToLinear(b);
+  const x = (0.4124564 * red) + (0.3575761 * green) + (0.1804375 * blue);
+  const y = (0.2126729 * red) + (0.7151522 * green) + (0.0721750 * blue);
+  const z = (0.0193339 * red) + (0.1191920 * green) + (0.9503041 * blue);
+  return {
+    r: linearToEncoded((2.4934969 * x) - (0.9313836 * y) - (0.4027107 * z)),
+    g: linearToEncoded((-0.8294889 * x) + (1.7626640 * y) + (0.0236247 * z)),
+    b: linearToEncoded((0.0358458 * x) - (0.0761724 * y) + (0.9568845 * z))
+  };
+}
+
 function parseColor(value) {
   const raw = value.trim();
-  if (raw.startsWith("#")) return hexToRgb(raw);
-  let match = raw.match(/^rgb[a]?\(([^)]+)\)$/i);
+  const hexMatch = raw.match(/^#?([0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i);
+  if (hexMatch) {
+    const hex = hexMatch[1];
+    const expanded = hex.length <= 4 ? hex.split("").map((char) => char + char).join("") : hex;
+    const rgb = hexToRgb(expanded.slice(0, 6));
+    if (!rgb) return null;
+    const alpha = expanded.length === 8 ? Number.parseInt(expanded.slice(6, 8), 16) / 255 : 1;
+    return { ...rgb, a: clampAlpha(alpha) };
+  }
+  let match = raw.match(/^rgba?\(([^)]+)\)$/i);
   if (match) {
-    const parts = match[1].split(/[,\s/]+/).filter(Boolean).map(Number);
-    if (parts.length >= 3 && parts.every((part) => Number.isFinite(part))) {
-      return { r: clamp255(parts[0]), g: clamp255(parts[1]), b: clamp255(parts[2]) };
+    const parts = colorFunctionParts(match[1]);
+    if (parts && (parts.length === 3 || parts.length === 4)) {
+      const channels = parts.slice(0, 3).map(parseRgbChannel);
+      const alpha = parts[3] ? parseAlphaPart(parts[3]) : 1;
+      if (channels.every((part) => part !== null) && alpha !== null) {
+        return {
+          r: channels[0],
+          g: channels[1],
+          b: channels[2],
+          a: alpha
+        };
+      }
     }
   }
-  match = raw.match(/^hsl[a]?\(([^)]+)\)$/i);
+  match = raw.match(/^hsla?\(([^)]+)\)$/i);
   if (match) {
-    const parts = match[1].replaceAll("%", "").split(/[,\s/]+/).filter(Boolean).map(Number);
-    if (parts.length >= 3 && parts.every((part) => Number.isFinite(part))) return hslToRgb(parts[0], parts[1], parts[2]);
+    const parts = colorFunctionParts(match[1]);
+    if (parts && (parts.length === 3 || parts.length === 4)) {
+      const hue = parseHuePart(parts[0]);
+      const saturation = parsePercentPart(parts[1]);
+      const lightness = parsePercentPart(parts[2]);
+      const alpha = parts[3] ? parseAlphaPart(parts[3]) : 1;
+      if (hue !== null && saturation !== null && lightness !== null && alpha !== null) {
+        return { ...hslToRgb(hue, saturation, lightness), a: alpha };
+      }
+    }
   }
-  return null;
+  return parseCssNamedColor(raw);
+}
+
+function clampPercent(value) {
+  return Math.max(0, Math.min(100, Number(value) || 0));
 }
 
 function clamp255(value) {
   return Math.max(0, Math.min(255, Math.round(value)));
+}
+
+function clampAlpha(value) {
+  const num = Number(value);
+  return Number.isFinite(num) ? Math.max(0, Math.min(1, num)) : 1;
+}
+
+function colorFunctionParts(value) {
+  const raw = value.trim();
+  if (!raw) return null;
+  if (raw.includes(",")) {
+    if (raw.includes("/")) return null;
+    const parts = raw.split(",").map((part) => part.trim());
+    if ((parts.length !== 3 && parts.length !== 4) || parts.some((part) => !part || /\s/.test(part))) return null;
+    return parts;
+  }
+  const slashParts = raw.split("/").map((part) => part.trim());
+  if (slashParts.length > 2 || slashParts.some((part) => !part)) return null;
+  const channels = slashParts[0].split(/\s+/).filter(Boolean);
+  if (channels.length !== 3) return null;
+  if (slashParts.length === 1) return channels;
+  const alpha = slashParts[1].split(/\s+/).filter(Boolean);
+  return alpha.length === 1 ? [...channels, alpha[0]] : null;
+}
+
+function parseNumericPart(raw) {
+  const match = String(raw).trim().match(/^([+-]?(?:\d+\.?\d*|\.\d+)(?:e[+-]?\d+)?)(%|deg|grad|rad|turn)?$/i);
+  if (!match) return null;
+  const value = Number(match[1]);
+  if (!Number.isFinite(value)) return null;
+  return { value, unit: (match[2] || "").toLowerCase() };
+}
+
+function parseRgbChannel(raw) {
+  const part = parseNumericPart(raw);
+  if (!part) return null;
+  if (part.unit === "%") return part.value >= 0 && part.value <= 100 ? clamp255((part.value / 100) * 255) : null;
+  if (part.unit) return null;
+  return part.value >= 0 && part.value <= 255 ? clamp255(part.value) : null;
+}
+
+function parsePercentPart(raw) {
+  const part = parseNumericPart(raw);
+  return part && part.unit === "%" && part.value >= 0 && part.value <= 100 ? part.value : null;
+}
+
+function parseAlphaPart(raw) {
+  const part = parseNumericPart(raw);
+  if (!part) return null;
+  if (part.unit === "%") return part.value >= 0 && part.value <= 100 ? part.value / 100 : null;
+  if (part.unit) return null;
+  return part.value >= 0 && part.value <= 1 ? part.value : null;
+}
+
+function parseHuePart(raw) {
+  const part = parseNumericPart(raw);
+  if (!part) return null;
+  if (!part.unit || part.unit === "deg") return part.value;
+  if (part.unit === "turn") return part.value * 360;
+  if (part.unit === "rad") return part.value * 180 / Math.PI;
+  if (part.unit === "grad") return part.value * 0.9;
+  return null;
+}
+
+function alphaToHex(alpha) {
+  return componentToHex(Math.round(clampAlpha(alpha) * 255)).toUpperCase();
+}
+
+function alphaText(alpha) {
+  return String(Number(clampAlpha(alpha).toFixed(3)));
+}
+
+let sharedColorCanvas = null;
+let sharedColorContext = null;
+
+function parseCssNamedColor(raw) {
+  if (!raw || /^(?:inherit|initial|unset|currentcolor)$/i.test(raw)) return null;
+  if (/^#?[0-9a-f]+$/i.test(raw)) return null;
+  if (/^(?:rgb|rgba|hsl|hsla)\b/i.test(raw)) return null;
+  if (/^transparent$/i.test(raw)) return { r: 0, g: 0, b: 0, a: 0 };
+  if (/^rebeccapurple$/i.test(raw)) return { r: 102, g: 51, b: 153, a: 1 };
+  if (!sharedColorCanvas) {
+    sharedColorCanvas = document.createElement("canvas");
+    sharedColorCanvas.width = 1;
+    sharedColorCanvas.height = 1;
+    sharedColorContext = sharedColorCanvas.getContext("2d", { willReadFrequently: true });
+  }
+  sharedColorContext.fillStyle = "#000000";
+  sharedColorContext.fillStyle = raw;
+  const normalized = sharedColorContext.fillStyle;
+  if (normalized === "#000000" && !/^black$/i.test(raw) && !/^#?0{3,8}$/i.test(raw)) return null;
+  if (normalized.startsWith("#")) return parseColor(normalized);
+  if (normalized.startsWith("rgba") || normalized.startsWith("rgb")) return parseColor(normalized);
+  return null;
 }
 
 function colorBlock(hex, label = hex) {
@@ -890,6 +1115,46 @@ function contrastRatio(a, b) {
   const l1 = luminance(a);
   const l2 = luminance(b);
   return (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+}
+
+function apcaContrast(text, background) {
+  const textY = luminance(text);
+  const backgroundY = luminance(background);
+  const polarity = backgroundY > textY ? 1 : -1;
+  const score = polarity === 1
+    ? (backgroundY ** 0.56 - textY ** 0.57) * 1.14
+    : (backgroundY ** 0.65 - textY ** 0.62) * 1.14;
+  return score * 100;
+}
+
+function apcaLabel(score) {
+  const absolute = Math.abs(score);
+  if (absolute >= 75) return "Strong";
+  if (absolute >= 60) return "Good";
+  if (absolute >= 45) return "Large text";
+  if (absolute >= 30) return "Spot text";
+  return "Low";
+}
+
+function blendColor(foreground, background) {
+  const alpha = clampAlpha(foreground.a ?? 1);
+  return {
+    r: Math.round((foreground.r * alpha) + (background.r * (1 - alpha))),
+    g: Math.round((foreground.g * alpha) + (background.g * (1 - alpha))),
+    b: Math.round((foreground.b * alpha) + (background.b * (1 - alpha))),
+    a: 1
+  };
+}
+
+function colorInputValue(color) {
+  const hex = rgbToHex(color.r, color.g, color.b);
+  const alpha = clampAlpha(color.a ?? 1);
+  return alpha < 1 ? `rgba(${color.r}, ${color.g}, ${color.b}, ${alphaText(alpha)})` : hex;
+}
+
+function colorCssValue(color) {
+  const alpha = clampAlpha(color.a ?? 1);
+  return alpha < 1 ? `rgba(${color.r}, ${color.g}, ${color.b}, ${alphaText(alpha)})` : rgbToHex(color.r, color.g, color.b);
 }
 
 function sortObject(value) {
@@ -1455,18 +1720,107 @@ function compareSemverValues(a, b) {
   return comparePreRelease(a.pre, b.pre);
 }
 
+function setActiveAction(root, activeSelector, selectors) {
+  selectors.forEach((selector) => {
+    const button = $(selector, root);
+    const active = selector === activeSelector;
+    button.classList.toggle("is-active", active);
+    button.setAttribute("aria-pressed", active ? "true" : "false");
+  });
+}
+
+function flashAction(button) {
+  button.classList.remove("is-flashing");
+  void button.offsetWidth;
+  button.classList.add("is-flashing");
+  window.setTimeout(() => button.classList.remove("is-flashing"), 440);
+}
+
 window.init_image_color_extractor = (root) => {
   const input = $("#ice-file", root);
   const drop = $("#ice-drop", root);
   const dropContent = $("#ice-drop-content", root);
   const canvas = $("#ice-canvas", root);
-  const meta = $("#ice-meta", root);
   const results = $("#ice-results", root);
-  let image = null;
-  let fileMeta = null;
-  const defaultCanvas = { width: canvas.width, height: canvas.height };
-  const maxCanvasSide = 4096;
-  const maxCanvasPixels = 12000000;
+		  let image = null;
+		  let fileMeta = null;
+				  let fileLoadId = 0;
+				  let paletteColors = [];
+				  let manualOrder = false;
+				  let colorWorker = null;
+				  let isExtracting = false;
+				  let pendingExtraction = false;
+				  let paletteDisplayFormat = "hex";
+				  let selectedContrastIds = [];
+				  let lastSampledLabel = "Auto";
+				  let userAlphaPreference = false;
+		  let canvasLogicalSize = { width: 960, height: 540 };
+		  let cachedCanvasRect = null;
+		  let cachedShellRect = null;
+		  let cachedFit = null;
+		  const savedPaletteKey = "pt-ice-saved-palette";
+		  const defaultCanvas = { width: 960, height: 540 };
+		  const maxCanvasSide = 1920;
+		  const maxCanvasPixels = 2073600;
+		  const maxSamplePixels = 1000000;
+		  const manualPaletteLimit = 32;
+	  const defaultDropContent = "<strong>Choose, drop, or paste an image</strong>";
+
+		  const loupe = document.createElement("canvas");
+		  loupe.className = "pixel-loupe hidden";
+		  const loupeSize = 120;
+		  document.body.append(loupe);
+		  const sampleMarker = document.createElement("span");
+		  sampleMarker.className = "sample-marker hidden";
+		  document.body.append(sampleMarker);
+	  const sharedSampleCanvas = document.createElement("canvas");
+	  sharedSampleCanvas.width = 1;
+	  sharedSampleCanvas.height = 1;
+	  const sharedSampleContext = sharedSampleCanvas.getContext("2d", { willReadFrequently: true });
+	  sharedSampleContext.imageSmoothingEnabled = false;
+	  const samplingCanvas = document.createElement("canvas");
+	  const samplingContext = samplingCanvas.getContext("2d", { willReadFrequently: true });
+	  samplingContext.imageSmoothingEnabled = false;
+	  const deviceScale = () => Math.max(1, window.devicePixelRatio || 1);
+	  const setLoupeResolution = () => {
+	    const scale = deviceScale();
+	    loupe.width = Math.round(loupeSize * scale);
+	    loupe.height = Math.round(loupeSize * scale);
+	  };
+	  const setPreviewCanvasSize = (width, height) => {
+	    canvasLogicalSize = {
+	      width: Math.max(1, Math.round(width)),
+	      height: Math.max(1, Math.round(height))
+	    };
+	    const scale = deviceScale();
+	    canvas.width = Math.max(1, Math.round(canvasLogicalSize.width * scale));
+	    canvas.height = Math.max(1, Math.round(canvasLogicalSize.height * scale));
+	    cachedFit = null;
+	  };
+	  setLoupeResolution();
+	  setPreviewCanvasSize(defaultCanvas.width, defaultCanvas.height);
+	  const rebuildFitCache = () => {
+	    cachedFit = {
+	      preview: image ? fitRect(image.width, image.height, canvasLogicalSize.width, canvasLogicalSize.height) : null,
+	      display: cachedCanvasRect ? fitRect(canvasLogicalSize.width, canvasLogicalSize.height, cachedCanvasRect.width, cachedCanvasRect.height) : null
+	    };
+	  };
+	  const clearRectCache = () => {
+	    cachedCanvasRect = null;
+	    cachedShellRect = null;
+	    cachedFit = null;
+	  };
+	  const refreshRectCache = () => {
+	    cachedCanvasRect = canvas.getBoundingClientRect();
+	    cachedShellRect = canvas.parentElement.getBoundingClientRect();
+	    rebuildFitCache();
+	  };
+	  const refreshCanvasEnvironment = () => {
+	    setLoupeResolution();
+	    setPreviewCanvasSize(canvasLogicalSize.width, canvasLogicalSize.height);
+	    clearRectCache();
+	    if (image) drawPreview();
+	  };
 
   const fittedCanvasSize = (width, height) => {
     const sideScale = Math.min(1, maxCanvasSide / Math.max(width, height));
@@ -1478,283 +1832,1512 @@ window.init_image_color_extractor = (root) => {
     };
   };
 
-  const drawPreview = () => {
-    if (!image) return;
-    const context = canvas.getContext("2d");
-    const scale = Math.min(canvas.width / image.width, canvas.height / image.height);
-    const width = Math.max(1, Math.round(image.width * scale));
-    const height = Math.max(1, Math.round(image.height * scale));
-    context.clearRect(0, 0, canvas.width, canvas.height);
-    context.drawImage(image, (canvas.width - width) / 2, (canvas.height - height) / 2, width, height);
+	  const fitRect = (sourceWidth, sourceHeight, targetWidth, targetHeight) => {
+	    const scale = Math.min(targetWidth / sourceWidth, targetHeight / sourceHeight);
+	    const width = Math.max(1, sourceWidth * scale);
+	    const height = Math.max(1, sourceHeight * scale);
+	    return {
+	      scale,
+	      width,
+	      height,
+	      x: (targetWidth - width) / 2,
+	      y: (targetHeight - height) / 2
+	    };
+	  };
+
+		  const drawPreview = () => {
+		    if (!image) return;
+		    const context = canvas.getContext("2d");
+		    if (!cachedFit?.preview) rebuildFitCache();
+		    const fit = cachedFit?.preview;
+		    if (!fit) return;
+		    const scale = canvas.width / canvasLogicalSize.width;
+		    context.setTransform(1, 0, 0, 1, 0, 0);
+		    context.clearRect(0, 0, canvas.width, canvas.height);
+		    context.setTransform(scale, 0, 0, scale, 0, 0);
+		    context.drawImage(image, fit.x, fit.y, fit.width, fit.height);
+		    context.setTransform(1, 0, 0, 1, 0, 0);
+		  };
+
+		  const previewThumbnail = (source) => {
+		    try {
+		      const thumbnail = document.createElement("canvas");
+		      thumbnail.width = 74;
+		      thumbnail.height = 74;
+		      const context = thumbnail.getContext("2d");
+		      const fit = fitRect(source.width, source.height, thumbnail.width, thumbnail.height);
+		      context.clearRect(0, 0, thumbnail.width, thumbnail.height);
+		      context.drawImage(source, fit.x, fit.y, fit.width, fit.height);
+		      return thumbnail.toDataURL("image/png");
+		    } catch {
+		      return "";
+		    }
+		  };
+
+		  const resetImageDrop = () => {
+		    if (image?.src) URL.revokeObjectURL(image.src);
+		    image = null;
+		    fileMeta = null;
+		    loupe.classList.add("hidden");
+		    const alphaCheckbox = $("#ice-preserve-alpha", root);
+		    if (alphaCheckbox) {
+		      alphaCheckbox.disabled = false;
+		      alphaCheckbox.parentElement.style.opacity = "1";
+		    }
+		    clearRectCache();
+		    input.value = "";
+    setPreviewCanvasSize(defaultCanvas.width, defaultCanvas.height);
+    canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+    drop.classList.remove("has-file");
+    dropContent.innerHTML = defaultDropContent;
   };
 
-  const setFile = async (file) => {
-    if (!file) return;
-    const nextImage = await fileToImage(file);
-    if (image?.src) URL.revokeObjectURL(image.src);
-    image = nextImage;
-    fileMeta = file;
+		  const paletteEntry = (r, g, b, alpha = 1, count = 1) => {
+		    const nextAlpha = clampAlpha(alpha);
+		    const hex = rgbToHex(r, g, b);
+		    return {
+		      id: crypto.randomUUID?.() || `color-${Date.now()}-${Math.random().toString(16).slice(2)}`,
+		      r,
+	      g,
+	      b,
+	      a: nextAlpha,
+	      count,
+	      hex,
+	      value: nextAlpha < 1 ? `rgba(${r}, ${g}, ${b}, ${alphaText(nextAlpha)})` : hex
+		    };
+		  };
+
+		  const cardBlendColor = () => currentTheme() === "dark"
+		    ? { r: 26, g: 25, b: 23, a: 1 }
+		    : { r: 255, g: 255, b: 255, a: 1 };
+
+		  const savePalette = () => {
+		    if (!paletteColors.length) {
+		      SafeSessionStorage.removeItem(savedPaletteKey);
+		      return;
+		    }
+		    SafeSessionStorage.setItem(savedPaletteKey, JSON.stringify(paletteColors));
+		  };
+
+		  const restoreSavedPalette = () => {
+		    const saved = SafeSessionStorage.getItem(savedPaletteKey);
+		    if (!saved) return;
+		    try {
+		      const parsed = JSON.parse(saved);
+		      if (!Array.isArray(parsed)) return;
+		      paletteColors = parsed
+		        .map((entry) => {
+		          if (!entry || !Number.isFinite(entry.r) || !Number.isFinite(entry.g) || !Number.isFinite(entry.b)) return null;
+		          return paletteEntry(entry.r, entry.g, entry.b, entry.a ?? 1, entry.count || 1);
+		        })
+		        .filter(Boolean);
+		      manualOrder = true;
+		      selectedContrastIds = [];
+		      if (paletteColors.length) renderPalette("Restored from previous session");
+		    } catch {
+		      SafeSessionStorage.removeItem(savedPaletteKey);
+		    }
+		  };
+
+		  const sortedPalette = () => {
+		    if (manualOrder) return [...paletteColors];
+		    const mode = $("#ice-sort", root)?.value || "hue";
+		    const colors = paletteColors.map((entry) => ({ entry, oklch: rgbToOklch(entry.r, entry.g, entry.b) }));
+		    let hueStart = 0;
+		    if (mode === "hue") {
+		      const chromaticHues = colors
+		        .filter(({ oklch }) => oklch.c >= 0.02)
+		        .map(({ oklch }) => oklch.h)
+		        .sort((a, b) => a - b);
+		      if (chromaticHues.length > 1) {
+		        let largestGap = -1;
+		        chromaticHues.forEach((hue, index) => {
+		          const nextHue = chromaticHues[(index + 1) % chromaticHues.length] + (index === chromaticHues.length - 1 ? 360 : 0);
+		          const gap = nextHue - hue;
+		          if (gap > largestGap) {
+		            largestGap = gap;
+		            hueStart = nextHue % 360;
+		          }
+		        });
+		      }
+		    }
+		    const hueRank = (color) => ((color.h - hueStart + 360) % 360);
+		    return colors.sort((a, b) => {
+		      if (mode === "frequency") return (b.entry.count || 0) - (a.entry.count || 0);
+		      if (mode === "lightness") return b.oklch.l - a.oklch.l;
+		      if (mode === "hue") {
+		        const aNeutral = a.oklch.c < 0.02;
+		        const bNeutral = b.oklch.c < 0.02;
+		        if (aNeutral && bNeutral) return b.oklch.l - a.oklch.l;
+		        if (aNeutral !== bNeutral) return aNeutral ? 1 : -1;
+		        const diff = hueRank(a.oklch) - hueRank(b.oklch);
+		        return diff !== 0 ? diff : b.oklch.l - a.oklch.l;
+		      }
+		      return 0;
+		    }).map(({ entry }) => entry);
+		  };
+
+		  const displayFormatValue = (entry, mode = paletteDisplayFormat) => {
+		    const hsl = rgbToHsl(entry.r, entry.g, entry.b);
+		    const formats = colorFormats(entry);
+		    if (mode === "rgb") {
+		      return entry.a < 1
+		        ? `rgba(${entry.r}, ${entry.g}, ${entry.b}, ${alphaText(entry.a)})`
+		        : `rgb(${entry.r}, ${entry.g}, ${entry.b})`;
+		    }
+		    if (mode === "hsl") {
+		      return entry.a < 1
+		        ? `hsla(${hsl.h}, ${hsl.s}%, ${hsl.l}%, ${alphaText(entry.a)})`
+		        : `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
+		    }
+		    if (mode === "oklch") return formats.oklch;
+		    if (mode === "p3") return formats.p3;
+		    return entry.value;
+		  };
+
+		  const imageColorBlock = (entry, label, index) => {
+		    const primaryValue = displayFormatValue(entry);
+		    const selected = selectedContrastIds.includes(entry.id);
+		    const contrastColor = entry.a < 1 ? blendColor(entry, cardBlendColor()) : entry;
+		    const whiteRatio = contrastRatio(contrastColor, { r: 255, g: 255, b: 255 });
+		    const blackRatio = contrastRatio(contrastColor, { r: 17, g: 17, b: 17 });
+		    const darkText = blackRatio > whiteRatio;
+		    const warning = whiteRatio < 4.5 && blackRatio < 4.5
+		      ? `<span class="contrast-warning" title="Fails 4.5:1 against both white and black text">!</span>`
+		      : "";
+		    return `
+		      <div class="color-chip${darkText ? " dark-text" : ""}${selected ? " is-selected" : ""}" draggable="true" data-palette-index="${index}" data-palette-id="${escapeAttr(entry.id)}" style="background:${escapeAttr(entry.value)}">
+		        <button class="chip-remove" type="button" data-remove-id="${escapeAttr(entry.id)}" aria-label="Remove ${escapeAttr(label)}">×</button>
+		        <div class="chip-move-controls" aria-label="Move ${escapeAttr(label)}">
+		          <button class="chip-move" type="button" data-move-id="${escapeAttr(entry.id)}" data-move-direction="-1" aria-label="Move ${escapeAttr(label)} left">‹</button>
+		          <button class="chip-move" type="button" data-move-id="${escapeAttr(entry.id)}" data-move-direction="1" aria-label="Move ${escapeAttr(label)} right">›</button>
+		        </div>
+		        ${warning}
+		        <strong>${escapeHtml(label)}</strong>
+		        <button class="chip-format" type="button" data-copy-value="${escapeAttr(primaryValue)}">${escapeHtml(primaryValue)}</button>
+		        <button class="chip-copy" type="button" data-select-contrast="${escapeAttr(entry.id)}">${selected ? "Selected" : "Select"}</button>
+		      </div>
+		    `;
+		  };
+
+	  const colorFormats = (entry) => {
+	    const oklch = rgbToOklch(entry.r, entry.g, entry.b);
+	    const p3 = rgbToDisplayP3(entry.r, entry.g, entry.b);
+	    const alphaSuffix = entry.a < 1 ? ` / ${alphaText(entry.a)}` : "";
+	    return {
+	      oklch: `oklch(${formatColorNumber(oklch.l, 2)}% ${formatColorNumber(oklch.c, 4)} ${formatColorNumber(oklch.h, 2)}${alphaSuffix})`,
+	      p3: `color(display-p3 ${formatColorNumber(p3.r, 4)} ${formatColorNumber(p3.g, 4)} ${formatColorNumber(p3.b, 4)}${alphaSuffix})`
+	    };
+	  };
+
+	  const paletteCss = () => [
+	    ":root {",
+	    ...sortedPalette().flatMap((entry, index) => {
+	      const name = String(index + 1).padStart(2, "0");
+	      const formats = colorFormats(entry);
+	      return [
+	        `  --palette-${name}: ${entry.value};`,
+	        `  --palette-${name}-oklch: ${formats.oklch};`,
+	        `  --palette-${name}-p3: ${formats.p3};`
+	      ];
+	    }),
+	    "}"
+	  ].join("\n");
+
+	  const paletteSvg = () => {
+	    const colors = sortedPalette();
+	    const size = 120;
+	    return [
+	      `<svg xmlns="http://www.w3.org/2000/svg" width="${colors.length * size}" height="${size}" viewBox="0 0 ${colors.length * size} ${size}">`,
+	      ...colors.map((entry, index) => `  <rect x="${index * size}" y="0" width="${size}" height="${size}" fill="${entry.hex}"${entry.a < 1 ? ` fill-opacity="${alphaText(entry.a)}"` : ""}/>`),
+	      "</svg>"
+	    ].join("\n");
+	  };
+
+		  const paletteTailwind = () => [
+		    "@theme {",
+		    ...sortedPalette().map((entry, index) => `  --color-palette-${String(index + 1).padStart(2, "0")}: ${entry.value};`),
+		    "}"
+		  ].join("\n");
+
+	  const paletteJson = () => JSON.stringify(sortedPalette().map((entry, index) => {
+	    const hsl = rgbToHsl(entry.r, entry.g, entry.b);
+	    const oklch = rgbToOklch(entry.r, entry.g, entry.b);
+	    const p3 = rgbToDisplayP3(entry.r, entry.g, entry.b);
+	    return {
+	      name: `color-${String(index + 1).padStart(2, "0")}`,
+	      value: entry.value,
+	      hex: entry.hex,
+	      alpha: entry.a,
+	      rgb: { r: entry.r, g: entry.g, b: entry.b },
+	      hsl: { h: hsl.h, s: hsl.s, l: hsl.l },
+	      oklch: {
+	        l: Number(formatColorNumber(oklch.l, 2)),
+	        c: Number(formatColorNumber(oklch.c, 4)),
+	        h: Number(formatColorNumber(oklch.h, 2))
+	      },
+	      displayP3: {
+	        r: Number(formatColorNumber(p3.r, 4)),
+	        g: Number(formatColorNumber(p3.g, 4)),
+	        b: Number(formatColorNumber(p3.b, 4))
+	      }
+	    };
+	  }), null, 2);
+
+	  const paletteFilename = (extension) => {
+	    const base = (fileMeta?.name || "image-palette").replace(/\.[^.]+$/, "").replace(/[^a-z0-9-]+/gi, "-").replace(/^-+|-+$/g, "").toLowerCase();
+	    return `${base || "image-palette"}-palette.${extension}`;
+	  };
+
+	  const downloadCanvasPng = (board, filename) => {
+	    try {
+	      board.toBlob((blob) => {
+	        if (!blob) {
+	          toast("Export failed: Canvas tainted by external SVG assets.", "error");
+	          return;
+	        }
+	        const url = URL.createObjectURL(blob);
+	        const link = document.createElement("a");
+	        link.href = url;
+	        link.download = filename;
+	        document.body.appendChild(link);
+	        link.click();
+	        link.remove();
+	        window.setTimeout(() => URL.revokeObjectURL(url), 0);
+	      }, "image/png");
+	    } catch {
+	      toast("Export failed: Canvas tainted by external SVG assets.", "error");
+	    }
+	  };
+
+			  const exportMoodboard = () => {
+		    if (!image || !paletteColors.length) return;
+		    const colors = sortedPalette();
+		    const board = document.createElement("canvas");
+		    const context = board.getContext("2d");
+		    const width = 1280;
+		    const padding = 48;
+		    const gap = 12;
+		    const chipHeight = 126;
+		    const chipColumns = Math.min(6, colors.length);
+		    const chipWidth = (width - (padding * 2) - (gap * (chipColumns - 1))) / chipColumns;
+		    const fit = fitRect(image.width, image.height, width - (padding * 2), 720);
+		    const rows = Math.ceil(colors.length / chipColumns);
+		    board.width = width;
+		    board.height = Math.ceil(padding + fit.height + 34 + (rows * chipHeight) + (Math.max(0, rows - 1) * gap) + padding);
+		    const avgLuminance = colors.reduce((total, entry) => (
+		      total + ((0.299 * entry.r) + (0.587 * entry.g) + (0.114 * entry.b))
+		    ), 0) / colors.length;
+		    const useDarkBoard = avgLuminance > 128;
+		    const bgColor = useDarkBoard ? "#111111" : "#ffffff";
+		    context.fillStyle = bgColor;
+		    context.fillRect(0, 0, board.width, board.height);
+		    context.drawImage(image, padding + fit.x, padding, fit.width, fit.height);
+		    colors.forEach((entry, index) => {
+		      const column = index % chipColumns;
+		      const row = Math.floor(index / chipColumns);
+		      const x = padding + (column * (chipWidth + gap));
+		      const y = padding + fit.height + 34 + (row * (chipHeight + gap));
+		      const color = entry.value;
+		      const boardRgb = bgColor === "#111111" ? { r: 17, g: 17, b: 17, a: 1 } : { r: 255, g: 255, b: 255, a: 1 };
+		      const textColor = contrastRatio(entry.a < 1 ? blendColor(entry, boardRgb) : entry, { r: 255, g: 255, b: 255 }) < 4.5 ? "#111111" : "#ffffff";
+		      context.fillStyle = color;
+		      context.fillRect(x, y, chipWidth, chipHeight);
+		      context.fillStyle = textColor;
+		      context.font = "700 18px ui-monospace, SFMono-Regular, Menlo, monospace";
+		      context.fillText(`Color ${String(index + 1).padStart(2, "0")}`, x + 18, y + 32, chipWidth - 36);
+		      context.font = "500 15px ui-monospace, SFMono-Regular, Menlo, monospace";
+		      context.fillText(entry.value, x + 18, y + 64, chipWidth - 36);
+		      context.fillText(`rgb(${entry.r}, ${entry.g}, ${entry.b})`, x + 18, y + 92, chipWidth - 36);
+		    });
+		    downloadCanvasPng(board, paletteFilename("moodboard.png"));
+			  };
+
+			  const exportSwatchesPng = () => {
+			    if (!paletteColors.length) return;
+			    const colors = sortedPalette();
+			    const board = document.createElement("canvas");
+			    const context = board.getContext("2d");
+			    board.width = 1200;
+			    board.height = 220;
+			    const bg = cardBlendColor();
+			    context.fillStyle = bg.r === 255 ? "#ffffff" : "#1a1917";
+			    context.fillRect(0, 0, board.width, board.height);
+			    const chipWidth = board.width / colors.length;
+			    colors.forEach((entry, index) => {
+			      const startX = Math.round(index * chipWidth);
+			      const endX = Math.round((index + 1) * chipWidth);
+			      const contrastColor = entry.a < 1 ? blendColor(entry, cardBlendColor()) : entry;
+			      const textColor = contrastRatio(contrastColor, { r: 255, g: 255, b: 255 }) < 4.5 ? "#111111" : "#ffffff";
+			      context.fillStyle = entry.value;
+			      context.fillRect(startX, 0, endX - startX, board.height);
+			      context.fillStyle = textColor;
+			      context.font = "700 18px ui-monospace, SFMono-Regular, Menlo, monospace";
+			      context.fillText(entry.value, startX + 18, board.height - 34, Math.max(1, endX - startX - 36));
+			    });
+			    downloadCanvasPng(board, paletteFilename("swatches.png"));
+			  };
+
+			  const sendSelectedToContrast = () => {
+			    if (selectedContrastIds.length !== 2) {
+			      toast("Select two colors first.", "error");
+			      return;
+			    }
+			    const colors = selectedContrastIds
+			      .map((id) => paletteColors.find((entry) => entry.id === id))
+			      .filter(Boolean);
+			    if (colors.length !== 2) return;
+			    SafeSessionStorage.setItem("pt-contrast-handoff", JSON.stringify({
+			      fg: colors[0].value,
+			      bg: colors[1].value
+			    }));
+			    window.location.hash = "#/tool/contrast-checker";
+			  };
+
+			  const renderPalette = (sampledLabel = "Auto") => {
+	    lastSampledLabel = sampledLabel;
+	    if (!paletteColors.length) {
+	      results.className = "empty-state";
+	      results.textContent = "No eligible colors found. Try turning off the neutral filter or choosing a different image.";
+	      return;
+	    }
+	    const displayColors = sortedPalette();
+	    const imageLabel = image ? `${image.width} x ${image.height}px` : "Palette only";
+	    const copyFormatLabel = paletteDisplayFormat === "p3" ? "Display P3" : paletteDisplayFormat.toUpperCase();
+	    results.className = "image-palette-panel";
+		    results.innerHTML = `
+		      ${statGrid([["Colors", String(displayColors.length)], ["Sampling", sampledLabel], ["Image", imageLabel]])}
+		      <div class="palette-actions">
+		        <div class="field">
+		          <label for="ice-display-format">Display format</label>
+		          <select id="ice-display-format" class="select">
+		            <option value="hex"${paletteDisplayFormat === "hex" ? " selected" : ""}>HEX</option>
+		            <option value="rgb"${paletteDisplayFormat === "rgb" ? " selected" : ""}>RGB</option>
+		            <option value="hsl"${paletteDisplayFormat === "hsl" ? " selected" : ""}>HSL</option>
+		            <option value="oklch"${paletteDisplayFormat === "oklch" ? " selected" : ""}>OKLCH</option>
+		            <option value="p3"${paletteDisplayFormat === "p3" ? " selected" : ""}>Display P3</option>
+		          </select>
+			        </div>
+			        <button id="ice-copy-css" class="btn-secondary" type="button">Copy CSS variables</button>
+			        <button id="ice-copy-all-format" class="btn-secondary" type="button">Copy all ${escapeHtml(copyFormatLabel)}</button>
+			        <button id="ice-test-contrast" class="btn-secondary" type="button"${selectedContrastIds.length === 2 ? "" : " disabled"}>Test contrast</button>
+		        <div class="field">
+		          <label for="ice-export-format">Export format</label>
+		          <select id="ice-export-format" class="select">
+		            <option value="tailwind">Tailwind v4</option>
+		            <option value="svg">SVG</option>
+		            <option value="swatches">Swatches PNG</option>
+		            <option value="moodboard"${image ? "" : " disabled"}>Moodboard</option>
+		            <option value="json">JSON</option>
+		          </select>
+		        </div>
+			        <button id="ice-export-btn" class="btn-secondary" type="button">Download / Export</button>
+			      </div>
+			      <div class="swatch-grid">${displayColors.map((entry, index) => imageColorBlock(entry, `Color ${String(index + 1).padStart(2, "0")}`, index)).join("")}</div>
+			    `;
+			    $("#ice-display-format", results)?.addEventListener("change", (event) => {
+			      paletteDisplayFormat = event.target.value;
+			      renderPalette(lastSampledLabel);
+			    });
+			    $("#ice-copy-css", results)?.addEventListener("click", () => copyText(paletteCss()));
+			    $("#ice-copy-all-format", results)?.addEventListener("click", () => {
+			      const values = sortedPalette().map((entry) => displayFormatValue(entry, paletteDisplayFormat));
+			      copyText(values.join(", "), null, `All ${copyFormatLabel} values copied`);
+			    });
+			    $("#ice-test-contrast", results)?.addEventListener("click", sendSelectedToContrast);
+			    $("#ice-export-btn", results)?.addEventListener("click", () => {
+			      const format = $("#ice-export-format", results)?.value || "tailwind";
+			      if (format === "tailwind") downloadTextFile(paletteFilename("tailwind.css"), paletteTailwind(), "text/css");
+			      if (format === "svg") downloadTextFile(paletteFilename("svg"), paletteSvg(), "image/svg+xml");
+			      if (format === "swatches") exportSwatchesPng();
+			      if (format === "moodboard") exportMoodboard();
+			      if (format === "json") downloadTextFile(paletteFilename("json"), paletteJson(), "application/json");
+			    });
+		    $all("[data-remove-id]", results).forEach((button) => button.addEventListener("click", () => {
+			      paletteColors = paletteColors.filter((entry) => entry.id !== button.dataset.removeId);
+			      selectedContrastIds = selectedContrastIds.filter((id) => id !== button.dataset.removeId);
+			      manualOrder = true;
+			      savePalette();
+			      renderPalette(lastSampledLabel);
+			    }));
+			    $all("[data-move-id]", results).forEach((button) => button.addEventListener("click", () => {
+			      const current = sortedPalette();
+			      const from = current.findIndex((entry) => entry.id === button.dataset.moveId);
+			      const to = from + Number(button.dataset.moveDirection || 0);
+			      if (from < 0 || to < 0 || to >= current.length) return;
+			      [current[from], current[to]] = [current[to], current[from]];
+			      paletteColors = current;
+			      manualOrder = true;
+			      savePalette();
+			      renderPalette("Manual order");
+			    }));
+			    $all("[data-select-contrast]", results).forEach((button) => button.addEventListener("click", () => {
+			      const id = button.dataset.selectContrast;
+			      selectedContrastIds = selectedContrastIds.includes(id)
+			        ? selectedContrastIds.filter((entryId) => entryId !== id)
+			        : [...selectedContrastIds, id].slice(-2);
+			      renderPalette(lastSampledLabel);
+			    }));
+			    $all("[data-palette-id]", results).forEach((chip) => {
+			      let dragGhost = null;
+			      chip.addEventListener("dragstart", (event) => {
+			        event.dataTransfer.effectAllowed = "move";
+			        event.dataTransfer.setData("text/plain", chip.dataset.paletteId || "");
+			        chip.classList.add("is-dragging");
+			        dragGhost?.remove();
+			        dragGhost = chip.cloneNode(true);
+			        dragGhost.querySelector(".chip-remove")?.remove();
+			        dragGhost.querySelector(".chip-move-controls")?.remove();
+			        dragGhost.classList.add("color-chip-drag-ghost");
+			        dragGhost.style.position = "fixed";
+			        dragGhost.style.left = "-9999px";
+			        dragGhost.style.top = "-9999px";
+			        dragGhost.style.width = `${chip.offsetWidth}px`;
+			        dragGhost.style.height = `${chip.offsetHeight}px`;
+			        dragGhost.style.pointerEvents = "none";
+			        document.body.appendChild(dragGhost);
+			        event.dataTransfer.setDragImage(dragGhost, chip.offsetWidth / 2, chip.offsetHeight / 2);
+			      });
+		      chip.addEventListener("dragend", () => {
+		        chip.classList.remove("is-dragging");
+		        dragGhost?.remove();
+		        dragGhost = null;
+		      });
+		      chip.addEventListener("dragover", (event) => {
+		        event.preventDefault();
+		        event.dataTransfer.dropEffect = "move";
+		      });
+			      chip.addEventListener("drop", (event) => {
+			        event.preventDefault();
+			        const draggedId = event.dataTransfer.getData("text/plain");
+			        const targetId = chip.dataset.paletteId;
+			        if (!draggedId || !targetId || draggedId === targetId) return;
+			        const current = sortedPalette();
+			        const from = current.findIndex((entry) => entry.id === draggedId);
+			        const to = current.findIndex((entry) => entry.id === targetId);
+		        if (from < 0 || to < 0) return;
+		        const [moved] = current.splice(from, 1);
+		        current.splice(to, 0, moved);
+		        paletteColors = current;
+		        manualOrder = true;
+		        savePalette();
+		        renderPalette("Manual order");
+		      });
+		    });
+		    bindCopy(results);
+		  };
+
+		  const samplingData = () => {
+		    const scale = Math.min(1, Math.sqrt(maxSamplePixels / Math.max(1, image.width * image.height)));
+		    samplingCanvas.width = Math.max(1, Math.round(image.width * scale));
+		    samplingCanvas.height = Math.max(1, Math.round(image.height * scale));
+		    samplingContext.clearRect(0, 0, samplingCanvas.width, samplingCanvas.height);
+		    samplingContext.drawImage(image, 0, 0, samplingCanvas.width, samplingCanvas.height);
+		    return {
+	      data: samplingContext.getImageData(0, 0, samplingCanvas.width, samplingCanvas.height).data,
+	      width: samplingCanvas.width,
+	      height: samplingCanvas.height
+	    };
+	  };
+
+	  const canvasPointToSource = (canvasX, canvasY) => {
+	    if (!cachedFit?.preview) rebuildFitCache();
+	    const fit = cachedFit?.preview;
+	    if (!fit) return null;
+	    const localX = canvasX - fit.x;
+	    const localY = canvasY - fit.y;
+	    if (localX < 0 || localY < 0 || localX > fit.width || localY > fit.height) return null;
+	    return {
+	      x: Math.max(0, Math.min(image.width - 1, Math.floor((localX / fit.width) * image.width))),
+	      y: Math.max(0, Math.min(image.height - 1, Math.floor((localY / fit.height) * image.height)))
+	    };
+	  };
+
+	  const clientPointToCanvas = (clientX, clientY) => {
+	    if (!cachedCanvasRect || !cachedFit?.display) refreshRectCache();
+	    const rect = cachedCanvasRect;
+	    const fit = cachedFit?.display;
+	    if (!rect || !fit) return null;
+	    const localX = clientX - rect.left - fit.x;
+	    const localY = clientY - rect.top - fit.y;
+	    if (localX < 0 || localY < 0 || localX > fit.width || localY > fit.height) return null;
+	    return {
+	      x: Math.max(0, Math.min(canvasLogicalSize.width - 1, Math.floor(localX / fit.scale))),
+	      y: Math.max(0, Math.min(canvasLogicalSize.height - 1, Math.floor(localY / fit.scale)))
+	    };
+	  };
+
+	  const sampleSourcePixel = (sourceX, sourceY) => {
+	    try {
+	      sharedSampleContext.clearRect(0, 0, 1, 1);
+	      sharedSampleContext.drawImage(image, sourceX, sourceY, 1, 1, 0, 0, 1, 1);
+	      return sharedSampleContext.getImageData(0, 0, 1, 1).data;
+	    } catch {
+	      toast("Cannot sample pixel: Image contains cross-origin data (tainted canvas).", "error");
+	      return null;
+	    }
+	  };
+
+	  const sampleOriginalPixel = (canvasX, canvasY) => {
+	    const source = canvasPointToSource(canvasX, canvasY);
+	    if (!source) return null;
+	    return sampleSourcePixel(source.x, source.y);
+	  };
+
+		  const showSampleMarker = (event) => {
+		    sampleMarker.style.left = `${event.clientX}px`;
+		    sampleMarker.style.top = `${event.clientY}px`;
+	    sampleMarker.classList.remove("hidden", "is-pulsing");
+	    void sampleMarker.offsetWidth;
+	    sampleMarker.classList.add("is-pulsing");
+	    window.setTimeout(() => sampleMarker.classList.add("hidden"), 900);
+	  };
+
+		  const addPaletteColor = (entry) => {
+		    paletteColors = [{ ...entry, count: Number.MAX_SAFE_INTEGER }, ...paletteColors.filter((color) => color.value !== entry.value)];
+		    paletteColors = paletteColors.slice(0, manualPaletteLimit);
+		    manualOrder = true;
+		    savePalette();
+		    renderPalette("Manual sample");
+		  };
+
+	  const setFile = async (file) => {
+	    if (!file) return;
+	    const loadId = ++fileLoadId;
+	    if (colorWorker) {
+	      colorWorker.terminate();
+	      colorWorker = null;
+	      isExtracting = false;
+	      pendingExtraction = false;
+	      const runBtn = $("#ice-run", root);
+	      if (runBtn) {
+	        runBtn.textContent = "Extract colors";
+	        runBtn.disabled = false;
+	      }
+	    }
+	    const alphaCheckbox = $("#ice-preserve-alpha", root);
+	    if (alphaCheckbox) {
+	      const isJpeg = /^image\/jpe?g$/i.test(file.type || "");
+	      if (isJpeg) {
+	        if (!alphaCheckbox.disabled) userAlphaPreference = alphaCheckbox.checked;
+	        alphaCheckbox.checked = false;
+	        alphaCheckbox.disabled = true;
+	        alphaCheckbox.parentElement.style.opacity = "0.4";
+	      } else {
+	        alphaCheckbox.disabled = false;
+	        alphaCheckbox.parentElement.style.opacity = "1";
+	        alphaCheckbox.checked = userAlphaPreference;
+	      }
+	    }
+	    let nextImage;
+    try {
+      nextImage = await fileToImage(file);
+    } catch (err) {
+      if (loadId !== fileLoadId) return;
+      resetImageDrop();
+      results.className = "empty-state error";
+      results.textContent = "Invalid file type. Please drop a valid image file (PNG, JPG, WebP, SVG).";
+      return;
+    }
+	    if (loadId !== fileLoadId) return;
+	    if (image?.src) URL.revokeObjectURL(image.src);
+			    image = nextImage;
+				    fileMeta = file;
+			    paletteColors = [];
+			    manualOrder = false;
+			    selectedContrastIds = [];
+			    lastSampledLabel = "Auto";
+			    SafeSessionStorage.removeItem(savedPaletteKey);
     const size = fittedCanvasSize(image.width, image.height);
-    canvas.width = size.width;
-    canvas.height = size.height;
-    drop.classList.add("has-file");
-    dropContent.innerHTML = `
-      <div class="file-preview">
-        <img src="${image.src}" alt="">
-        <div>
-          <strong>${escapeHtml(file.name)}</strong>
-          <span>${image.width} x ${image.height}px / ${formatBytes(file.size)}</span>
-          <span>Click here to replace the image.</span>
+    setPreviewCanvasSize(size.width, size.height);
+    clearRectCache();
+	    drop.classList.add("has-file");
+	    const thumbnail = previewThumbnail(image);
+	    dropContent.innerHTML = `
+	      <div class="file-preview">
+	        ${thumbnail ? `<img src="${escapeAttr(thumbnail)}" alt="">` : '<span class="file-preview-thumb" aria-hidden="true"></span>'}
+	        <div>
+	          <strong>${escapeHtml(file.name)}</strong>
+          <span>${image.width} x ${image.height}px · ${formatBytes(file.size)} · ${escapeHtml(file.type || "Image")}</span>
+          <span>Click to replace the image.</span>
         </div>
       </div>
     `;
     drawPreview();
-    meta.className = "";
-    meta.innerHTML = statGrid([
-      ["File", file.name],
-      ["Dimensions", `${image.width} x ${image.height}px`],
-      ["Size", formatBytes(file.size)],
-      ["Type", file.type || "Image"]
-    ]);
-    results.className = "empty-state";
-    results.innerHTML = "Preview ready. Press Extract colors to build the palette.";
+    extract();
   };
 
-  const extract = () => {
-    if (!image) {
-      results.className = "empty-state";
-      results.textContent = "Choose an image first.";
-      return;
-    }
-    drawPreview();
-    const context = canvas.getContext("2d");
-    const data = context.getImageData(0, 0, canvas.width, canvas.height).data;
-    const map = new Map();
-    const step = Math.max(8, Number($("#ice-step", root).value) || 28);
-    const max = Math.max(4, Math.min(24, Number($("#ice-count", root).value) || 12));
-    for (let i = 0; i < data.length; i += 4 * step) {
-      if (data[i + 3] < 40) continue;
-      const r = Math.round(data[i] / 24) * 24;
-      const g = Math.round(data[i + 1] / 24) * 24;
-      const b = Math.round(data[i + 2] / 24) * 24;
-      const hex = rgbToHex(clamp255(r), clamp255(g), clamp255(b));
-      map.set(hex, (map.get(hex) || 0) + 1);
-    }
-    const colors = [...map.entries()].sort((a, b) => b[1] - a[1]).slice(0, max).map(([hex]) => hex);
-    results.className = "tool-stack";
-    results.innerHTML = `
-      ${statGrid([["Colors", String(colors.length)], ["Sampling", $("#ice-step", root).selectedOptions[0].textContent], ["Source", fileMeta?.name || "Image"]])}
-      <div class="swatch-grid">${colors.map((hex, index) => colorBlock(hex, `Color ${index + 1}`)).join("")}</div>
-      ${output("ice-output", "Palette")}
-    `;
-    setText("#ice-output", colors.join("\n"), root);
-    bindCopy(results);
-  };
+	  const extract = () => {
+	    if (!image) {
+	      results.className = "empty-state";
+	      results.textContent = "Choose an image first.";
+	      return;
+	    }
+	    if (isExtracting) {
+	      pendingExtraction = true;
+	      return;
+	    }
+	    pendingExtraction = false;
+	    drawPreview();
+	    const runBtn = $("#ice-run", root);
+	    flashAction(runBtn);
+	    runBtn.textContent = "Extracting...";
+	    runBtn.disabled = true;
+	    isExtracting = true;
+	    const activeImage = image;
+	    const finishExtraction = (worker) => {
+	      worker.terminate();
+	      if (colorWorker !== worker) return;
+	      colorWorker = null;
+	      isExtracting = false;
+	      runBtn.textContent = "Extract colors";
+	      runBtn.disabled = false;
+	      if (pendingExtraction) {
+	        pendingExtraction = false;
+	        extract();
+	      }
+	    };
+	    try {
+	      const sample = samplingData();
+	      const max = Math.max(4, Math.min(16, Number($("#ice-count", root).value) || 12));
+	      const preserveAlpha = $("#ice-preserve-alpha", root)?.checked;
+	      const ignoreBackground = $("#ice-ignore-neutral", root)?.checked;
+	      if (colorWorker) {
+	        colorWorker.terminate();
+	        colorWorker = null;
+	      }
+	      const worker = new Worker("js/color-worker.js?v=2");
+	      colorWorker = worker;
+	      worker.onmessage = (event) => {
+	        const payload = event.data || {};
+	        if (!image || image !== activeImage || colorWorker !== worker) {
+	          finishExtraction(worker);
+	          return;
+	        }
+	        if (payload.error) {
+	          toast(payload.error, "error");
+	          finishExtraction(worker);
+	          return;
+	        }
+	        paletteColors = (payload.palette || [])
+	          .map((entry) => paletteEntry(entry.r, entry.g, entry.b, entry.a ?? 1, entry.count || 1))
+	          .filter(Boolean);
+	        manualOrder = false;
+	        selectedContrastIds = [];
+	        savePalette();
+	        renderPalette(`${(payload.sampledCount || 0).toLocaleString()} pixels`);
+	        finishExtraction(worker);
+	      };
+	      worker.onerror = () => {
+	        toast("Color extraction failed.", "error");
+	        finishExtraction(worker);
+	      };
+	      worker.postMessage({
+	        buffer: sample.data.buffer,
+	        width: sample.width,
+	        height: sample.height,
+	        max,
+	        ignoreBackground,
+	        preserveAlpha,
+	        targetSamples: 10000
+	      }, [sample.data.buffer]);
+	    } catch (error) {
+	      toast(error?.message || "Color extraction failed.", "error");
+	      isExtracting = false;
+	      runBtn.textContent = "Extract colors";
+	      runBtn.disabled = false;
+	      if (pendingExtraction) {
+	        pendingExtraction = false;
+	        extract();
+	      }
+	    }
+		  };
 
-  input.addEventListener("change", () => setFile(input.files?.[0]));
-  $("#ice-run", root).addEventListener("click", extract);
-  const clear = () => {
-    if (image?.src) URL.revokeObjectURL(image.src);
-    image = null;
-    fileMeta = null;
+  input.addEventListener("click", () => {
     input.value = "";
-    canvas.width = defaultCanvas.width;
-    canvas.height = defaultCanvas.height;
-    canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
-    drop.classList.remove("has-file");
-    dropContent.innerHTML = "<strong>Choose or drop an image</strong><span>PNG, JPG, WebP, SVG screenshots and design exports all work locally.</span>";
-    meta.className = "empty-state";
-    meta.textContent = "Select an image to see its preview and file details.";
-    results.className = "empty-state";
+  });
+  input.addEventListener("change", () => setFile(input.files?.[0]));
+	  $("#ice-run", root).addEventListener("click", extract);
+	  const extractIfImageReady = () => {
+	    if (image && $("#ice-count", root)?.checkValidity()) extract();
+	  };
+	  $("#ice-count", root).addEventListener("input", debounce(extractIfImageReady, 260));
+	  $("#ice-count", root).addEventListener("change", extractIfImageReady);
+		  $("#ice-sort", root).addEventListener("change", () => {
+		    manualOrder = false;
+		    if (paletteColors.length) renderPalette(lastSampledLabel);
+		  });
+	  ["#ice-ignore-neutral", "#ice-preserve-alpha"].forEach((selector) => {
+	    $(selector, root).addEventListener("change", () => {
+	      if (selector === "#ice-preserve-alpha") userAlphaPreference = $("#ice-preserve-alpha", root)?.checked || false;
+	      if (image && paletteColors.length) extract();
+	    });
+	  });
+			  const clear = () => {
+				    fileLoadId += 1;
+				    pendingExtraction = false;
+				    resetImageDrop();
+			    paletteColors = [];
+			    manualOrder = false;
+			    selectedContrastIds = [];
+			    SafeSessionStorage.removeItem(savedPaletteKey);
+	    results.className = "empty-state";
     results.textContent = "Your extracted palette will appear here with copy-ready HEX, RGB and HSL values.";
   };
-  $("#ice-clear", root).addEventListener("click", clear);
-  registerToolCleanup(() => {
-    if (image?.src) URL.revokeObjectURL(image.src);
-    image = null;
-    fileMeta = null;
-  });
+	  $("#ice-clear", root).addEventListener("click", clear);
+		  const handlePaste = (event) => {
+		    const items = event.clipboardData?.items || [];
+		    for (const item of items) {
+	      if (!item.type.startsWith("image/")) continue;
+	      const file = item.getAsFile();
+	      if (!file) break;
+	      event.preventDefault();
+	      setFile(file);
+	      break;
+		    }
+		  };
+		  window.addEventListener("paste", handlePaste);
+		  window.addEventListener("resize", refreshCanvasEnvironment);
+		  const handleScroll = () => {
+		    clearRectCache();
+		    hideLoupe();
+		  };
+		  window.addEventListener("scroll", handleScroll, true);
+		  registerToolCleanup(() => {
+		    if (colorWorker) {
+		      colorWorker.terminate();
+		      colorWorker = null;
+		    }
+		    pendingExtraction = false;
+			    if (image?.src) URL.revokeObjectURL(image.src);
+			    image = null;
+			    fileMeta = null;
+			    paletteColors = [];
+			    selectedContrastIds = [];
+			    sharedSampleContext.clearRect(0, 0, 1, 1);
+			    samplingContext.clearRect(0, 0, samplingCanvas.width, samplingCanvas.height);
+			    samplingCanvas.width = 1;
+			    samplingCanvas.height = 1;
+			    canvas.getContext("2d").clearRect(0, 0, canvas.width, canvas.height);
+				    loupe.remove();
+				    sampleMarker.remove();
+				    window.removeEventListener("paste", handlePaste);
+		    window.removeEventListener("resize", refreshCanvasEnvironment);
+		    window.removeEventListener("scroll", handleScroll, true);
+	  });
   ["dragenter", "dragover"].forEach((eventName) => drop.addEventListener(eventName, (event) => {
     event.preventDefault();
     drop.classList.add("is-dragging");
   }));
   ["dragleave", "drop"].forEach((eventName) => drop.addEventListener(eventName, () => drop.classList.remove("is-dragging")));
-  drop.addEventListener("drop", (event) => {
-    event.preventDefault();
-    setFile(event.dataTransfer?.files?.[0]);
-  });
-};
+	  drop.addEventListener("drop", (event) => {
+	    event.preventDefault();
+	    setFile(event.dataTransfer?.files?.[0]);
+	  });
+
+		  const hideLoupe = () => loupe.classList.add("hidden");
+		  const drawCheckerboard = (context, width, height, size = 10) => {
+		    context.fillStyle = "#f3f3f3";
+		    context.fillRect(0, 0, width, height);
+		    context.fillStyle = "#b8b8b8";
+		    for (let y = 0; y < height; y += size) {
+		      for (let x = 0; x < width; x += size) {
+		        if (((x / size) + (y / size)) % 2 === 0) context.fillRect(x, y, size, size);
+		      }
+		    }
+		  };
+		  const renderLoupe = (event, isTouch = false) => {
+	    if (!image) {
+	      hideLoupe();
+	      return;
+	    }
+	    const canvasPoint = clientPointToCanvas(event.clientX, event.clientY);
+	    if (!canvasPoint) {
+	      hideLoupe();
+	      return;
+	    }
+	    const source = canvasPointToSource(canvasPoint.x, canvasPoint.y);
+	    if (!source) {
+	      hideLoupe();
+	      return;
+	    }
+	    const size = Math.min(15, image.width, image.height);
+	    const half = Math.floor(size / 2);
+	    const sx = Math.max(0, Math.min(Math.max(0, image.width - size), source.x - half));
+	    const sy = Math.max(0, Math.min(Math.max(0, image.height - size), source.y - half));
+		    const context = loupe.getContext("2d");
+		    const scale = deviceScale();
+		    if (loupe.width !== Math.round(loupeSize * scale) || loupe.height !== Math.round(loupeSize * scale)) {
+		      setLoupeResolution();
+		    }
+		    context.setTransform(1, 0, 0, 1, 0, 0);
+		    context.clearRect(0, 0, loupe.width, loupe.height);
+		    context.setTransform(scale, 0, 0, scale, 0, 0);
+		    drawCheckerboard(context, loupeSize, loupeSize);
+		    context.imageSmoothingEnabled = false;
+	    context.drawImage(image, sx, sy, size, size, 0, 0, loupeSize, loupeSize);
+	    context.strokeStyle = "#ffffff";
+	    context.lineWidth = 2;
+	    context.strokeRect(0.5, 0.5, loupeSize - 1, loupeSize - 1);
+	    context.strokeStyle = "#111111";
+	    context.strokeRect(56, 56, 8, 8);
+		    context.setTransform(1, 0, 0, 1, 0, 0);
+		    let left = event.clientX + (isTouch ? -(loupeSize / 2) : 18);
+		    let top = event.clientY + (isTouch ? -(loupeSize + 24) : 18);
+		    if (left + loupeSize > window.innerWidth) left = window.innerWidth - loupeSize - 18;
+		    if (top + loupeSize > window.innerHeight) top = window.innerHeight - loupeSize - 18;
+		    loupe.style.left = `${Math.max(8, left)}px`;
+		    loupe.style.top = `${Math.max(8, top)}px`;
+	    loupe.classList.remove("hidden");
+	  };
+
+		  canvas.addEventListener("mouseenter", refreshRectCache);
+		  canvas.addEventListener("mousemove", (event) => renderLoupe(event));
+		  canvas.addEventListener("mouseleave", hideLoupe);
+		  canvas.addEventListener("touchstart", (event) => {
+		    event.preventDefault();
+		    refreshRectCache();
+		    renderLoupe(event.touches[0], true);
+		  }, { passive: false });
+		  canvas.addEventListener("touchmove", (event) => {
+		    event.preventDefault();
+		    renderLoupe(event.touches[0], true);
+		  }, { passive: false });
+		  canvas.addEventListener("touchend", hideLoupe);
+		  canvas.addEventListener("click", (event) => {
+	    if (!image) return;
+	    drawPreview();
+	    const canvasPoint = clientPointToCanvas(event.clientX, event.clientY);
+	    if (!canvasPoint) {
+	      toast("Click inside the visible image to sample a color.", "error");
+	      return;
+	    }
+	    const pixel = sampleOriginalPixel(canvasPoint.x, canvasPoint.y);
+	    if (!pixel) {
+	      return;
+	    }
+	    const preserveAlpha = $("#ice-preserve-alpha", root)?.checked;
+		    if (preserveAlpha ? pixel[3] < 15 : pixel[3] < 240) {
+	      toast("Sampled pixel is transparent.", "error");
+	      return;
+		    }
+		    showSampleMarker(event);
+		    const entry = paletteEntry(pixel[0], pixel[1], pixel[2], preserveAlpha ? pixel[3] / 255 : 1);
+		    addPaletteColor(entry);
+		    copyText(entry.hex, null, `Added and copied ${entry.hex}`);
+		  });
+		  restoreSavedPalette();
+	};
 
 window.init_gradient_generator = (root) => {
-  const colorInputs = ["#gg-a", "#gg-b", "#gg-c"].map((selector) => $(selector, root));
+  const colorIds = ["a", "b", "c"];
+  const alphaInputs = colorIds.map((id) => $(`#gg-${id}-alpha`, root));
 
-  const build = () => {
-    const a = $("#gg-a", root).value;
-    const b = $("#gg-b", root).value;
-    const c = $("#gg-c", root).value;
-    const angle = $("#gg-angle", root).value;
-    const type = $("#gg-type", root).value;
-    const position = $("#gg-position", root).value;
-    const shape = $("#gg-shape", root).value;
-    const stop = $("#gg-softness", root).value;
-    const stops = `${a} 0%, ${b} ${stop}%, ${c} 100%`;
-    if (type === "radial") return `radial-gradient(${shape} at ${position}, ${stops})`;
-    if (type === "conic") return `conic-gradient(from ${angle}deg at ${position}, ${a}, ${b}, ${c}, ${a})`;
-    return `linear-gradient(${angle}deg, ${stops})`;
+  const colorValue = (id) => {
+    const hex = $(`#gg-${id}`, root).value;
+    const alpha = Math.max(0, Math.min(100, Number($(`#gg-${id}-alpha`, root).value) || 0));
+    if (alpha >= 100) return hex;
+    const color = hexToRgb(hex);
+    if (!color) return hex;
+    return `rgba(${color.r},${color.g},${color.b},${alphaText(alpha / 100)})`;
+  };
+
+  const state = () => ({
+    a: colorValue("a"),
+    b: colorValue("b"),
+    c: colorValue("c"),
+    angle: Number($("#gg-angle", root).value) || 0,
+    type: $("#gg-type", root).value,
+	    position: $("#gg-position", root).value,
+	    shape: $("#gg-shape", root).value,
+	    midpoint: $("#gg-softness", root).value,
+	    useC: $("#gg-use-c", root).checked
+	  });
+
+	  const stopPercent = (value) => `${Math.max(0, Math.min(100, Number(value) || 0))}%`;
+
+	  const colorStops = ({ a, b, c, midpoint, useC }) => {
+	    const stop = stopPercent(midpoint);
+	    return useC ? `${a} 0%, ${b} ${stop}, ${c} 100%` : `${a} 0%, ${stop}, ${b} 100%`;
+	  };
+
+  const build = (settings = state()) => {
+    if (settings.type === "conic") {
+      const stop = stopPercent(settings.midpoint);
+      const conicStops = settings.useC
+        ? `${settings.a}, ${settings.b} ${stop}, ${settings.c}`
+        : `${settings.a}, ${stop}, ${settings.b}`;
+      return `conic-gradient(from ${settings.angle}deg at ${settings.position}, ${conicStops})`;
+    }
+    const stops = colorStops(settings);
+    if (settings.type === "radial") return `radial-gradient(${settings.shape} at ${settings.position}, ${stops})`;
+    return `linear-gradient(${settings.angle}deg, ${stops})`;
+  };
+
+	  const tailwindArbitraryGradient = (css) => `bg-[${css.replace(/\s+/g, "_")}]`;
+
+	  const tailwindOutput = (settings, css) => {
+	    if (settings.type !== "linear" || Number(settings.midpoint) !== 50) return tailwindArbitraryGradient(css);
+	    const normalized = ((settings.angle % 360) + 360) % 360;
+	    const isOrthogonal = normalized % 90 === 0;
+	    if (!isOrthogonal) return tailwindArbitraryGradient(css);
+	    const dirMap = { 0: "t", 90: "r", 180: "b", 270: "l" };
+	    const direction = dirMap[normalized];
+	    const stops = settings.useC
+	      ? `from-[${settings.a}] via-[${settings.b}] to-[${settings.c}]`
+	      : `from-[${settings.a}] to-[${settings.b}]`;
+	    return `bg-gradient-to-${direction} ${stops}`;
+	  };
+
+  const syncControls = () => {
+    const { type, useC } = state();
+	    const visibility = {
+	      angle: type !== "radial",
+	      position: type !== "linear",
+	      shape: type === "radial",
+	      midpoint: true
+	    };
+    Object.entries(visibility).forEach(([name, visible]) => {
+      const field = $(`[data-gradient-field="${name}"]`, root);
+      if (!field) return;
+      field.hidden = !visible;
+      $all("input,select", field).forEach((element) => {
+        element.disabled = !visible;
+      });
+    });
+    const colorCField = $("#gg-c", root).closest(".field");
+    colorCField.hidden = !useC;
+    $("#gg-c", root).disabled = !useC;
+    $("#gg-c-alpha", root).disabled = !useC;
+    $("#gg-b-label-text", root).textContent = useC ? "Middle color" : "End color";
+    const alphaBInput = $("#gg-b-alpha", root);
+    if (alphaBInput) {
+      alphaBInput.setAttribute("aria-label", useC ? "Middle color opacity" : "End color opacity");
+    }
+  };
+
+  const cohesiveColor = (hue, saturation, lightness) => {
+    const color = hslToRgb(hue, saturation, lightness);
+    return rgbToHex(color.r, color.g, color.b);
   };
 
   const update = () => {
-    const css = build();
+    syncControls();
+    const settings = state();
+    const css = build(settings);
+    const angleValue = $("#gg-angle-val", root);
+    const midpointValue = $("#gg-soft-val", root);
+    if (angleValue) angleValue.textContent = `${settings.angle}°`;
+    if (midpointValue) midpointValue.textContent = `${settings.midpoint}%`;
+    const midpointLabel = midpointValue ? midpointValue.parentElement : null;
+    if (midpointLabel?.firstChild) {
+      midpointLabel.firstChild.textContent = settings.useC ? "Middle Color Position " : "Color Blend Point ";
+    }
+    colorIds.forEach((id) => {
+      const alphaValue = $(`#gg-${id}-alpha-val`, root);
+      const alphaInput = $(`#gg-${id}-alpha`, root);
+      if (alphaValue && alphaInput) alphaValue.textContent = `${alphaInput.value}%`;
+    });
     $("#gg-preview", root).style.background = css;
-    setText("#gg-output", [
-      `background: ${css};`,
-      "",
-      ".gradient-surface {",
-      `  background: ${css};`,
-      "}"
-    ].join("\n"), root);
-    $("#gg-meta", root).innerHTML = resultGrid([
-      ["Type", $("#gg-type", root).value],
-      ["Angle", `${$("#gg-angle", root).value}deg`],
-      ["Position", $("#gg-position", root).value],
-      ["Colors", colorInputs.map((input) => input.value.toUpperCase()).join(" -> ")]
-    ]);
+    setText("#gg-output", `background-image: ${css};`, root);
+    setText("#gg-tailwind", tailwindOutput(settings, css), root);
+    const meta = [
+      ["Type", settings.type],
+      ...(settings.type !== "radial" ? [["Angle", `${settings.angle}deg`]] : []),
+      ...(settings.type !== "linear" ? [["Position", settings.position]] : []),
+      ...(settings.type === "radial" ? [["Shape", settings.shape]] : []),
+      ["Colors", (settings.useC ? [settings.a, settings.b, settings.c] : [settings.a, settings.b]).join(" -> ")]
+    ];
+    $("#gg-meta", root).innerHTML = resultGrid(meta);
   };
   $all("input,select", root).forEach((element) => {
     element.addEventListener("input", update);
-    element.addEventListener("change", update);
   });
-  $all("[data-gradient]", root).forEach((button) => {
-    button.addEventListener("click", () => {
-      const [a, b, c] = button.dataset.gradient.split(",");
+	  $all("[data-gradient]", root).forEach((button) => {
+	    button.addEventListener("click", () => {
+	      const [a, b, c] = button.dataset.gradient.split(",");
       $("#gg-a", root).value = a;
       $("#gg-b", root).value = b;
       $("#gg-c", root).value = c;
-      update();
-    });
-  });
-  $("#gg-random", root).addEventListener("click", () => {
-    colorInputs.forEach((input) => {
-      input.value = rgbToHex(Math.random() * 255, Math.random() * 255, Math.random() * 255);
-    });
+	      alphaInputs.forEach((input) => {
+	        input.value = "100";
+	      });
+      $("#gg-use-c", root).checked = true;
+	      $("#gg-softness", root).value = "50";
+	      update();
+	    });
+	  });
+	  $all("[data-gg-aspect]", root).forEach((button) => {
+	    button.addEventListener("click", () => {
+	      const aspect = button.dataset.ggAspect;
+	      const preview = $("#gg-preview", root);
+	      preview.classList.remove("gradient-aspect-wide", "gradient-aspect-square", "gradient-aspect-mobile");
+	      preview.classList.add(`gradient-aspect-${aspect}`);
+	      $all("[data-gg-aspect]", root).forEach((next) => {
+	        const active = next === button;
+	        next.classList.toggle("is-active", active);
+	        next.setAttribute("aria-pressed", active ? "true" : "false");
+	      });
+	    });
+	  });
+	  $("#gg-random", root).addEventListener("click", () => {
+    const baseHue = Math.floor(Math.random() * 360);
+    const saturation = Math.floor(56 + Math.random() * 22);
+    const lightness = Math.floor(42 + Math.random() * 18);
+    $("#gg-a", root).value = cohesiveColor(baseHue - 24, saturation, Math.max(22, lightness - 10));
+    $("#gg-b", root).value = cohesiveColor(baseHue, saturation, lightness);
+    $("#gg-c", root).value = cohesiveColor(baseHue + 24, Math.max(42, saturation - 8), Math.min(82, lightness + 12));
+	    alphaInputs.forEach((input) => {
+	      input.value = "100";
+	    });
     $("#gg-angle", root).value = String(Math.floor(Math.random() * 361));
+    $("#gg-softness", root).value = "50";
     update();
   });
   $("#gg-reverse", root).addEventListener("click", () => {
     const first = $("#gg-a", root).value;
-    $("#gg-a", root).value = $("#gg-c", root).value;
-    $("#gg-c", root).value = first;
+    const firstAlpha = $("#gg-a-alpha", root).value;
+    if ($("#gg-use-c", root).checked) {
+      $("#gg-a", root).value = $("#gg-c", root).value;
+      $("#gg-c", root).value = first;
+      $("#gg-a-alpha", root).value = $("#gg-c-alpha", root).value;
+      $("#gg-c-alpha", root).value = firstAlpha;
+    } else {
+      $("#gg-a", root).value = $("#gg-b", root).value;
+      $("#gg-b", root).value = first;
+      $("#gg-a-alpha", root).value = $("#gg-b-alpha", root).value;
+      $("#gg-b-alpha", root).value = firstAlpha;
+    }
+	    const currentMidpoint = Number($("#gg-softness", root).value) || 50;
+	    $("#gg-softness", root).value = String(100 - currentMidpoint);
     update();
   });
+	  const preview = $("#gg-preview", root);
+	  const copyPreviewCss = () => {
+	    copyText(`background-image: ${build(state())};`, null, "CSS copied to clipboard");
+	  };
+	  preview.setAttribute("tabindex", "0");
+	  preview.setAttribute("role", "button");
+	  preview.setAttribute("aria-label", "Copy gradient CSS to clipboard");
+	  preview.addEventListener("click", copyPreviewCss);
+	  preview.addEventListener("keydown", (event) => {
+	    if (event.key !== "Enter" && event.key !== " ") return;
+	    event.preventDefault();
+	    copyPreviewCss();
+	  });
+	  preview.style.cursor = "copy";
   update();
 };
 
 window.init_color_converter = (root) => {
+  let alphaState = 1;
+  let pickerFrame = 0;
+  let announceTimer = 0;
+
+  const announce = (message) => {
+    window.clearTimeout(announceTimer);
+    announceTimer = window.setTimeout(() => {
+      const status = $("#cc-status", root);
+      if (status) status.textContent = message;
+    }, 220);
+  };
+
+  const copyableResultGrid = (items) => `<div class="result-grid copy-result-grid">${items.map(([label, value]) => `
+    <button class="result-card copy-result-card" type="button" data-copy-value="${escapeAttr(value)}" aria-label="Copy ${escapeAttr(label)} ${escapeAttr(value)}">
+      <span>${escapeHtml(label)}</span>
+      <code>${escapeHtml(value)}</code>
+      <small>Copy</small>
+    </button>
+  `).join("")}</div>`;
+
   const update = (source = "text") => {
     const textInput = $("#cc-input", root);
     const picker = $("#cc-picker", root);
-    const color = parseColor(source === "picker" ? picker.value : textInput.value);
+    const alphaSlider = $("#cc-alpha", root);
+    const alphaValueLabel = $("#cc-alpha-value", root);
+    const parsed = parseColor(source === "picker" ? picker.value : textInput.value);
+    const color = parsed ? {
+      ...parsed,
+      a: source === "picker" || source === "alpha" ? alphaState : clampAlpha(parsed.a ?? 1)
+    } : null;
+    const results = $("#cc-results", root);
     if (!color) {
-      $("#cc-results", root).innerHTML = '<div class="empty-state">Enter a valid HEX, RGB or HSL color.</div>';
-      setText("#cc-output", "Invalid color", root);
+      results.innerHTML = '<div class="empty-state" role="status">Enter a valid HEX, RGB, HSL or CSS named color. Values outside valid ranges are rejected.</div>';
+      const preview = $("#cc-preview", root);
+      preview.style.background = "var(--bg)";
+      preview.style.backgroundImage = "none";
+      preview.style.backgroundSize = "";
+      preview.style.color = "var(--muted)";
+      preview.innerHTML = `
+        <strong>Invalid Color</strong>
+        <span>Check formatting</span>
+      `;
+      announce("Invalid color. Check formatting and valid CSS ranges.");
       return;
     }
+    const alpha = clampAlpha(color.a ?? 1);
+    alphaState = alpha;
+    if (source !== "alpha") alphaSlider.value = String(alpha);
+    alphaValueLabel.textContent = `${Math.round(alpha * 100)}%`;
+    const hasAlpha = alpha < 1;
+    const alphaLabel = alphaText(alpha);
     const hex = rgbToHex(color.r, color.g, color.b);
+    const displayHex = hasAlpha ? `${hex}${alphaToHex(alpha)}` : hex;
     const hsl = rgbToHsl(color.r, color.g, color.b);
-    const hsv = rgbToHsv(color.r, color.g, color.b);
-    const cmyk = rgbToCmyk(color.r, color.g, color.b);
+    const oklch = rgbToOklch(color.r, color.g, color.b);
+    const p3 = rgbToDisplayP3(color.r, color.g, color.b);
     if (source !== "picker") picker.value = hex;
-    textInput.value = hex;
+    if (source === "picker" || source === "alpha") textInput.value = displayHex;
     const preview = $("#cc-preview", root);
-    preview.style.background = hex;
-    preview.style.color = contrastRatio(color, { r: 255, g: 255, b: 255 }) < 4.5 ? "#111111" : "#ffffff";
-    preview.innerHTML = `<strong>${hex}</strong><span>rgb(${color.r}, ${color.g}, ${color.b})</span>`;
+    const rgbText = hasAlpha ? `rgba(${color.r}, ${color.g}, ${color.b}, ${alphaLabel})` : `rgb(${color.r}, ${color.g}, ${color.b})`;
+    const hslText = hasAlpha ? `hsla(${hsl.h}, ${hsl.s}%, ${hsl.l}%, ${alphaLabel})` : `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
+    const whiteBlend = {
+      r: Math.round((color.r * alpha) + (255 * (1 - alpha))),
+      g: Math.round((color.g * alpha) + (255 * (1 - alpha))),
+      b: Math.round((color.b * alpha) + (255 * (1 - alpha)))
+    };
+    const blackBlend = {
+      r: Math.round(color.r * alpha),
+      g: Math.round(color.g * alpha),
+      b: Math.round(color.b * alpha)
+    };
+    const whiteContrast = contrastRatio(whiteBlend, { r: 255, g: 255, b: 255 });
+    const blackContrast = contrastRatio(blackBlend, { r: 0, g: 0, b: 0 });
+    const whitePasses = whiteContrast >= 4.5;
+    const blackPasses = blackContrast >= 4.5;
+    preview.style.backgroundColor = "var(--bg)";
+    preview.style.backgroundImage = `linear-gradient(${rgbText}, ${rgbText}), conic-gradient(var(--border) 90deg, var(--bg) 90deg 180deg, var(--border) 180deg 270deg, var(--bg) 270deg)`;
+    preview.style.backgroundSize = "100% 100%, 16px 16px";
+    preview.style.color = contrastRatio(whiteBlend, { r: 255, g: 255, b: 255 }) < 4.5 ? "#111111" : "#ffffff";
+    const contrastMarkup = hasAlpha
+      ? '<span class="contrast-pill">Contrast depends on the page background</span>'
+      : `
+        <span class="contrast-pill">White: ${whiteContrast.toFixed(2)}:1 ${whitePasses ? "Pass" : "Fail"}</span>
+        <span class="contrast-pill">Black: ${blackContrast.toFixed(2)}:1 ${blackPasses ? "Pass" : "Fail"}</span>
+      `;
+    preview.innerHTML = `
+      <strong>${displayHex}</strong>
+      <span>${rgbText}</span>
+      ${contrastMarkup}
+    `;
+    const alphaSuffix = hasAlpha ? ` / ${alphaLabel}` : "";
     const formats = [
-      ["HEX", hex],
-      ["RGB", `rgb(${color.r}, ${color.g}, ${color.b})`],
-      ["HSL", `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`],
-      ["HSV", `hsv(${hsv.h}, ${hsv.s}%, ${hsv.v}%)`],
-      ["CMYK", `cmyk(${cmyk.c}%, ${cmyk.m}%, ${cmyk.y}%, ${cmyk.k}%)`],
-      ["Flutter", `Color(0xFF${hex.slice(1)})`],
-      ["Android XML", `<color name="color">${hex}</color>`],
-      ["SwiftUI", `Color(red: ${(color.r / 255).toFixed(3)}, green: ${(color.g / 255).toFixed(3)}, blue: ${(color.b / 255).toFixed(3)})`]
+      ["HEX", displayHex],
+      ["RGB", rgbText],
+      ["HSL", hslText],
+      ["OKLCH", `oklch(${formatColorNumber(oklch.l, 2)}% ${formatColorNumber(oklch.c, 4)} ${formatColorNumber(oklch.h, 2)}${alphaSuffix})`],
+      ["Display P3", `color(display-p3 ${formatColorNumber(p3.r, 4)} ${formatColorNumber(p3.g, 4)} ${formatColorNumber(p3.b, 4)}${alphaSuffix})`],
+      ["RGB channels", `${color.r} ${color.g} ${color.b}`],
+      ["HSL channels", `${hsl.h} ${hsl.s}% ${hsl.l}%`]
     ];
-    $("#cc-results", root).innerHTML = resultGrid(formats);
-    setText("#cc-output", formats.map(([label, value]) => `${label}: ${value}`).join("\n"), root);
+    results.innerHTML = copyableResultGrid(formats);
+    bindCopy(results);
+    announce(`Color converted to ${displayHex}, ${rgbText}, and ${hslText}.`);
   };
   $("#cc-input", root).addEventListener("input", () => update("text"));
-  $("#cc-picker", root).addEventListener("input", () => update("picker"));
+  $("#cc-picker", root).addEventListener("input", () => {
+    if (pickerFrame) window.cancelAnimationFrame(pickerFrame);
+    pickerFrame = window.requestAnimationFrame(() => {
+      pickerFrame = 0;
+      update("picker");
+    });
+  });
+  $("#cc-alpha", root).addEventListener("input", () => {
+    alphaState = clampAlpha(Number($("#cc-alpha", root).value));
+    update("alpha");
+  });
   update();
 };
 
 window.init_contrast_checker = (root) => {
-  const update = () => {
-    const fgHex = $("#co-fg", root).value;
-    const bgHex = $("#co-bg", root).value;
-    const fg = hexToRgb(fgHex);
-    const bg = hexToRgb(bgHex);
-    const size = Number($("#co-size", root).value) || 16;
-    const weight = $("#co-weight", root).value;
-    const ratio = contrastRatio(fg, bg);
-    const isLarge = size >= 24 || (size >= 18.66 && Number(weight) >= 700);
-    const tests = [
-      ["AA normal", ratio >= 4.5],
-      ["AA large", ratio >= 3],
-      ["AAA normal", ratio >= 7],
-      ["AAA large", ratio >= 4.5]
-    ];
-    const preview = $("#co-preview", root);
-    preview.style.color = fgHex;
-    preview.style.background = bgHex;
-    preview.innerHTML = `<strong style="font-size:${size}px;font-weight:${weight}">Readable interface text</strong><p>This preview uses your selected color pair, font size and weight.</p>`;
-    $("#co-results", root).innerHTML = `
-      ${statGrid([["Ratio", `${ratio.toFixed(2)}:1`], ["Text class", isLarge ? "Large text" : "Normal text"], ["Foreground", fgHex.toUpperCase()], ["Background", bgHex.toUpperCase()]])}
-      <div class="badge-row">${tests.map(([label, pass]) => `<span class="badge ${pass ? "pass" : "fail"}">${label}: ${pass ? "Pass" : "Fail"}</span>`).join("")}</div>
-    `;
-    setText("#co-output", [
-      `Ratio: ${ratio.toFixed(2)}:1`,
-      ...tests.map(([label, pass]) => `${label}: ${pass ? "Pass" : "Fail"}`),
-      `Text: ${fgHex.toUpperCase()}`,
-      `Background: ${bgHex.toUpperCase()}`
-    ].join("\n"), root);
+  let lastState = null;
+
+  const syncPicker = (selector, color) => {
+    const picker = $(selector, root);
+    if (picker && color) picker.value = rgbToHex(color.r, color.g, color.b);
   };
-  $all("input,select", root).forEach((element) => element.addEventListener("input", update));
-  update();
-};
+
+  const textSetting = () => {
+    const value = $("#co-text-class", root).value;
+    if (value === "large") return { label: "Large text", size: 24, weight: 400, aa: 3, aaa: 4.5 };
+    if (value === "large-bold") return { label: "Large bold", size: 18.66, weight: 700, aa: 3, aaa: 4.5 };
+    return { label: "Standard text", size: 16, weight: 400, aa: 4.5, aaa: 7 };
+  };
+
+  const passingSuggestion = (color, anchor, target, mode = "foreground", canvasSolid = { r: 255, g: 255, b: 255, a: 1 }, foregroundSource = null) => {
+    const alpha = clampAlpha(color.a ?? 1);
+    const base = rgbToHsl(color.r, color.g, color.b);
+    let best = null;
+    for (let distance = 1; distance <= 100; distance += 1) {
+      for (const lightness of [base.l - distance, base.l + distance]) {
+        if (lightness < 0 || lightness > 100) continue;
+        const candidate = { ...hslToRgb(base.h, base.s, lightness), a: alpha };
+        const background = mode === "background" ? blendColor(candidate, canvasSolid) : anchor;
+        const foreground = mode === "foreground" ? blendColor(candidate, anchor) : blendColor(foregroundSource || anchor, background);
+        const ratio = contrastRatio(foreground, background);
+        if (ratio >= target) {
+          const next = { color: candidate, ratio, distance };
+          if (!best || next.distance < best.distance) best = next;
+        }
+      }
+      if (best) return best;
+    }
+    return null;
+  };
+
+  const heatmap = (fgSolid, bgSolid, targetAa, targetAaa) => {
+    const fgHex = rgbToHex(fgSolid.r, fgSolid.g, fgSolid.b);
+    const bgHex = rgbToHex(bgSolid.r, bgSolid.g, bgSolid.b);
+    const mark = (target) => {
+      let best = { index: 50, diff: Number.POSITIVE_INFINITY };
+      for (let index = 0; index <= 100; index += 1) {
+        const mix = index / 100;
+        const candidate = {
+          r: Math.round((bgSolid.r * (1 - mix)) + (fgSolid.r * mix)),
+          g: Math.round((bgSolid.g * (1 - mix)) + (fgSolid.g * mix)),
+          b: Math.round((bgSolid.b * (1 - mix)) + (fgSolid.b * mix))
+        };
+        const diff = Math.abs(contrastRatio(fgSolid, candidate) - target);
+        if (diff < best.diff) best = { index, diff };
+      }
+      return best.index;
+    };
+    return `
+      <div class="contrast-heatmap" style="--co-bg:${bgHex};--co-fg:${fgHex};--aa:${mark(targetAa)}%;--aaa:${mark(targetAaa)}%">
+        <span class="co-mark co-aa">AA</span>
+        <span class="co-mark co-aaa">AAA</span>
+      </div>
+    `;
+  };
+
+  const update = () => {
+    const fgRaw = $("#co-fg", root).value;
+    const bgRaw = $("#co-bg", root).value;
+    const canvasRaw = $("#co-canvas", root).value;
+    const fg = parseColor(fgRaw);
+    const bg = parseColor(bgRaw);
+    const canvas = parseColor(canvasRaw);
+    const text = textSetting();
+    const preview = $("#co-preview", root);
+    const suggestTextButton = $("#co-suggest-text", root);
+    const suggestBgButton = $("#co-suggest-bg", root);
+    if (!fg || !bg || !canvas) {
+      lastState = null;
+      suggestTextButton.classList.add("hidden");
+      suggestBgButton.classList.add("hidden");
+      preview.style.color = "";
+      preview.style.background = "";
+      preview.innerHTML = "<strong>Enter valid colors</strong><p>Use HEX, RGB, HSL, named colors, or alpha colors to calculate the contrast ratio.</p>";
+      $("#co-results", root).innerHTML = '<div class="empty-state">Enter valid colors to see contrast ratio.</div>';
+      return;
+    }
+    syncPicker("#co-fg-picker", fg);
+    syncPicker("#co-bg-picker", bg);
+    syncPicker("#co-canvas-picker", canvas);
+    const canvasSolid = blendColor(canvas, { r: 255, g: 255, b: 255, a: 1 });
+    const bgSolid = blendColor(bg, canvasSolid);
+    const fgSolid = blendColor(fg, bgSolid);
+    const ratio = contrastRatio(fgSolid, bgSolid);
+    const apca = apcaContrast(fgSolid, bgSolid);
+    const aaTarget = text.aa;
+    const aaaTarget = text.aaa;
+    const tests = [
+      ["AA", ratio >= aaTarget],
+      ["AAA", ratio >= aaaTarget],
+      ["APCA", Math.abs(apca) >= (text.label === "Standard text" ? 60 : 45)]
+    ];
+    const fgDisplay = colorInputValue(fg);
+    const bgDisplay = colorInputValue(bg);
+    const canvasDisplay = colorInputValue(canvas);
+    preview.style.color = colorCssValue(fg);
+    preview.style.background = `linear-gradient(${colorCssValue(bg)}, ${colorCssValue(bg)}), ${colorCssValue(canvas)}`;
+    preview.innerHTML = `<strong style="font-size:${text.size}px;font-weight:${text.weight}">Readable interface text</strong><p>This preview uses your selected color pair, text class and base canvas.</p>`;
+    const target = ratio < aaTarget ? aaTarget : (ratio < aaaTarget ? aaaTarget : null);
+    const targetLabel = target === aaaTarget ? "AAA" : "AA";
+    const textSuggestion = target ? passingSuggestion(fg, bgSolid, target, "foreground") : null;
+    const bgSuggestion = target ? passingSuggestion(bg, fgSolid, target, "background", canvasSolid, fg) : null;
+    $("#co-results", root).innerHTML = `
+      ${statGrid([["WCAG ratio", `${ratio.toFixed(2)}:1`], ["APCA", `Lc ${apca.toFixed(1)} · ${apcaLabel(apca)}`], ["Text class", text.label], ["Foreground", fgDisplay], ["Background", bgDisplay], ["Canvas", canvasDisplay]])}
+      <div class="badge-row">${tests.map(([label, pass]) => `<span class="badge ${pass ? "pass" : "fail"}">${label}: ${pass ? "Pass" : "Fail"}</span>`).join("")}</div>
+      ${heatmap(fgSolid, bgSolid, aaTarget, aaaTarget)}
+    `;
+    lastState = { fg, bg, canvas, textSuggestion, bgSuggestion };
+    suggestTextButton.textContent = target ? `Fix text for ${targetLabel}` : "Fix text color";
+    suggestBgButton.textContent = target ? `Fix background for ${targetLabel}` : "Fix background color";
+    suggestTextButton.classList.toggle("hidden", !textSuggestion);
+    suggestBgButton.classList.toggle("hidden", !bgSuggestion);
+  };
+  $("#co-fg-picker", root).addEventListener("input", () => {
+    $("#co-fg", root).value = $("#co-fg-picker", root).value;
+    update();
+  });
+  $("#co-bg-picker", root).addEventListener("input", () => {
+    $("#co-bg", root).value = $("#co-bg-picker", root).value;
+    update();
+  });
+  $("#co-canvas-picker", root).addEventListener("input", () => {
+    $("#co-canvas", root).value = $("#co-canvas-picker", root).value;
+    update();
+  });
+  $("#co-swap", root).addEventListener("click", () => {
+    const fg = parseColor($("#co-fg", root).value);
+    const bg = parseColor($("#co-bg", root).value);
+    if (!fg || !bg) return;
+    $("#co-fg", root).value = colorInputValue(bg);
+    $("#co-bg", root).value = colorInputValue(fg);
+    update();
+  });
+  $("#co-suggest-text", root).addEventListener("click", () => {
+    if (!lastState?.textSuggestion) return;
+    $("#co-fg", root).value = colorInputValue(lastState.textSuggestion.color);
+    update();
+  });
+  $("#co-suggest-bg", root).addEventListener("click", () => {
+    if (!lastState?.bgSuggestion) return;
+    $("#co-bg", root).value = colorInputValue(lastState.bgSuggestion.color);
+    update();
+  });
+	  ["#co-fg", "#co-bg", "#co-canvas", "#co-text-class"].forEach((selector) => {
+	    $(selector, root).addEventListener("input", update);
+	  });
+	  try {
+	    const handoff = JSON.parse(SafeSessionStorage.getItem("pt-contrast-handoff") || "null");
+	    if (handoff?.fg && handoff?.bg) {
+	      $("#co-fg", root).value = handoff.fg;
+	      $("#co-bg", root).value = handoff.bg;
+	      SafeSessionStorage.removeItem("pt-contrast-handoff");
+	    }
+	  } catch {
+	    SafeSessionStorage.removeItem("pt-contrast-handoff");
+	  }
+	  update();
+	};
 
 window.init_palette_generator = (root) => {
   let lastCss = "";
-  const update = () => {
-    const rgb = hexToRgb($("#pg-color", root).value);
-    const hsl = rgbToHsl(rgb.r, rgb.g, rgb.b);
-    const mode = $("#pg-mode", root).value;
-    const count = Math.max(3, Math.min(12, Number($("#pg-count", root).value) || 6));
-    const saturation = Number($("#pg-saturation", root).value) || hsl.s;
-    const offsets = {
-      analogous: [-42, -24, -10, 0, 18, 36, 54, 72],
-      triadic: [0, 120, 240, 30, 150, 270, 60, 180],
-      complement: [0, 180, 160, 200, 20, 340, 140, 220],
-      split: [0, 150, 210, 30, 330, 170, 190, 60],
-      mono: [0, 0, 0, 0, 0, 0, 0, 0]
-    }[mode];
-    const colors = Array.from({ length: count }, (_, index) => {
-      const light = mode === "mono"
-        ? Math.round(18 + (index * (72 / Math.max(1, count - 1))))
-        : Math.max(18, Math.min(82, hsl.l + (index - count / 2) * 4));
-      const color = hslToRgb(hsl.h + offsets[index % offsets.length], saturation, light);
-      return rgbToHex(color.r, color.g, color.b);
-    });
-    $("#pg-swatches", root).innerHTML = colors.map((hex, index) => colorBlock(hex, `Color ${index + 1}`)).join("");
-    lastCss = colors.map((hex, index) => `  --color-${index + 1}: ${hex};`).join("\n");
-    setText("#pg-output", `:root {\n${lastCss}\n}`, root);
-    bindCopy($("#pg-swatches", root));
+  let lastTailwind = "";
+  const shadeWeights = [50, 100, 200, 300, 400, 500, 600, 700, 800, 900, 950];
+  const shadeLightness = [96, 92, 86, 78, 70, 62, 54, 45, 36, 27, 18];
+  const harmonyNames = ["primary", "secondary", "accent", "support", "neutral"];
+  const clampPercent = (value) => Math.max(0, Math.min(100, Math.round(value)));
+  const clampLightness = (value) => Math.max(7, Math.min(98, value));
+  const harmonyOffsets = (mode, count) => {
+    const bases = {
+      mono: [0],
+      analogous: [0, -30, 30, -55, 55],
+      triadic: [0, 120, 240, 150, 210],
+      complement: [0, 180, 150, 210, 30],
+      split: [0, 150, 210, -30, 30]
+    };
+    return (bases[mode] || bases.analogous).slice(0, count);
   };
-  $all("input,select", root).forEach((element) => element.addEventListener("input", update));
-  $("#pg-random", root).addEventListener("click", () => {
-    $("#pg-color", root).value = rgbToHex(Math.random() * 255, Math.random() * 255, Math.random() * 255);
+  const withHue = (hue, offset) => (hue + offset + 360) % 360;
+  const adjustedChroma = (chroma, modifier, index, preserveSeed = false) => {
+    if (preserveSeed) return chroma;
+    const next = chroma * (1 + modifier / 100);
+    const edgeDamp = index <= 1 ? 0.45 : index >= shadeWeights.length - 2 ? 0.62 : 1;
+    return Math.max(0, Math.min(0.34, next * edgeDamp));
+  };
+  const shadeScale = (seed, spread, saturationAdjust, seedWeight) => {
+    const seedHex = rgbToHex(seed.r, seed.g, seed.b);
+    const seedOklch = rgbToOklch(seed.r, seed.g, seed.b);
+    const anchor = Math.max(0, shadeWeights.indexOf(Number(seedWeight)));
+    const anchorLightness = shadeLightness[anchor];
+    const spreadScale = spread / 7;
+    const upwardRoom = Math.max(0.08, (96 - seedOklch.l) / Math.max(1, shadeLightness[0] - anchorLightness));
+    const downwardRoom = Math.max(0.08, (seedOklch.l - 12) / Math.max(1, anchorLightness - shadeLightness[shadeLightness.length - 1]));
+    return shadeWeights.map((weight, index) => {
+      if (index === anchor) return { hex: seedHex, label: `Primary ${weight}`, token: `primary-${weight}`, weight };
+      const targetDistance = shadeLightness[index] - anchorLightness;
+      const roomScale = targetDistance > 0 ? upwardRoom : downwardRoom;
+      const lightness = clampLightness(seedOklch.l + (targetDistance * Math.min(spreadScale, roomScale)));
+      const rgb = oklchToRgb(
+        lightness,
+        adjustedChroma(seedOklch.c, saturationAdjust, index),
+        seedOklch.h
+      );
+      return { hex: rgbToHex(rgb.r, rgb.g, rgb.b), label: `Primary ${weight}`, token: `primary-${weight}`, weight };
+    });
+  };
+  const harmonyPalette = (seed, mode, count, saturationAdjust) => {
+    const seedHex = rgbToHex(seed.r, seed.g, seed.b);
+    const hsl = rgbToHsl(seed.r, seed.g, seed.b);
+    return harmonyOffsets(mode, count).map((offset, index) => {
+      const rgb = index === 0
+        ? seed
+        : hslToRgb(withHue(hsl.h, offset), clampPercent(hsl.s + saturationAdjust), hsl.l);
+      return {
+        hex: index === 0 ? seedHex : rgbToHex(rgb.r, rgb.g, rgb.b),
+        label: harmonyNames[index] ? `${harmonyNames[index][0].toUpperCase()}${harmonyNames[index].slice(1)}` : `Accent ${index}`,
+        token: harmonyNames[index] || `accent-${index}`,
+        offset
+      };
+    });
+  };
+  const cssOutput = (colors) => colors.map((entry) => `  --${entry.token}: ${entry.hex};`).join("\n");
+  const tailwindOutput = (colors, generator) => {
+    if (generator === "shade") {
+      const values = colors.map((entry) => `          ${entry.weight}: "${entry.hex}",`).join("\n");
+      return `module.exports = {\n  theme: {\n    extend: {\n      colors: {\n        primary: {\n${values}\n        }\n      }\n    }\n  }\n};`;
+    }
+    const values = colors.map((entry) => `        "${entry.token}": "${entry.hex}",`).join("\n");
+    return `module.exports = {\n  theme: {\n    extend: {\n      colors: {\n${values}\n      }\n    }\n  }\n};`;
+  };
+
+  const update = () => {
+    const seedInput = $("#pg-color", root);
+    const seed = parseColor(seedInput.value);
+    const swatches = $("#pg-swatches", root);
+    const copyButton = $("#pg-copy-css", root);
+    const tailwindButton = $("#pg-copy-tailwind", root);
+    if (!seed) {
+      lastCss = "";
+      lastTailwind = "";
+      copyButton.disabled = true;
+      tailwindButton.disabled = true;
+      swatches.classList.add("is-empty");
+      swatches.innerHTML = '<div class="empty-state">Enter a valid seed color to generate a palette.</div>';
+      return;
+    }
+    $("#pg-color-picker", root).value = rgbToHex(seed.r, seed.g, seed.b);
+    swatches.classList.remove("is-empty");
+    copyButton.disabled = false;
+    tailwindButton.disabled = false;
+    const generator = $("#pg-generator", root).value;
+    const mode = $("#pg-mode", root).value;
+    const count = Math.max(2, Math.min(5, Number($("#pg-count", root).value) || 3));
+    const saturationAdjust = Number($("#pg-saturation", root).value) || 0;
+    const spread = Number($("#pg-spread", root).value) || 8;
+    const seedWeight = $("#pg-seed-weight", root).value;
+    $all("[data-pg-field='mode'], [data-pg-field='count']", root).forEach((field) => field.classList.toggle("hidden", generator === "shade"));
+    $all("[data-pg-field='seed-weight'], [data-pg-field='spread']", root).forEach((field) => field.classList.toggle("hidden", generator === "harmony"));
+    const colors = generator === "shade"
+      ? shadeScale(seed, spread, saturationAdjust, seedWeight)
+      : harmonyPalette(seed, mode, count, saturationAdjust);
+    swatches.innerHTML = colors.map((entry) => colorBlock(entry.hex, entry.label)).join("");
+    lastCss = cssOutput(colors);
+    lastTailwind = tailwindOutput(colors, generator);
+    bindCopy(swatches);
+  };
+  ["#pg-generator", "#pg-color", "#pg-mode", "#pg-count", "#pg-seed-weight", "#pg-saturation", "#pg-spread"].forEach((selector) => {
+    $(selector, root).addEventListener("input", update);
+  });
+  $("#pg-color-picker", root).addEventListener("input", () => {
+    $("#pg-color", root).value = $("#pg-color-picker", root).value;
     update();
   });
-  $("#pg-copy-css", root).addEventListener("click", () => copyText(`:root {\n${lastCss}\n}`));
+  $("#pg-random", root).addEventListener("click", () => {
+    $("#pg-color", root).value = randomHexColor();
+    update();
+  });
+  $("#pg-copy-css", root).addEventListener("click", () => {
+    if (!lastCss) return;
+    copyText(`:root {\n${lastCss}\n}`, null, "CSS variables copied");
+  });
+  $("#pg-copy-tailwind", root).addEventListener("click", () => {
+    if (!lastTailwind) return;
+    copyText(lastTailwind, null, "Tailwind config copied");
+  });
   update();
 };
 
@@ -1762,6 +3345,8 @@ window.init_json_formatter = (root) => {
   const input = $("#jf-input", root);
   const format = (mode) => {
     try {
+      const active = mode === "sort" ? "#jf-sort" : mode === "minify" ? "#jf-minify" : "#jf-format";
+      setActiveAction(root, active, ["#jf-format", "#jf-minify", "#jf-sort"]);
       let value = JSON.parse(input.value);
       if (mode === "sort") value = sortObject(value);
       const outputValue = JSON.stringify(value, null, mode === "minify" ? 0 : 2);
@@ -1785,6 +3370,7 @@ window.init_json_formatter = (root) => {
   $("#jf-minify", root).addEventListener("click", () => format("minify"));
   $("#jf-sort", root).addEventListener("click", () => format("sort"));
   $("#jf-sample", root).addEventListener("click", () => {
+    flashAction($("#jf-sample", root));
     input.value = JSON.stringify({ app: "Pocket Dev", offline: true, tools: ["json", "regex", "colors"], meta: { version: 1, private: true } }, null, 2);
     format("format");
   });
@@ -1794,6 +3380,7 @@ window.init_json_formatter = (root) => {
 
 window.init_html_formatter = (root) => {
   const run = (mode) => {
+    setActiveAction(root, mode === "minify" ? "#hf-minify" : "#hf-format", ["#hf-format", "#hf-minify"]);
     const input = $("#hf-input", root).value;
     const outputValue = mode === "minify" ? minifyHtml(input) : formatHtml(input);
     setText("#hf-output", outputValue, root);
@@ -1802,6 +3389,7 @@ window.init_html_formatter = (root) => {
   $("#hf-format", root).addEventListener("click", () => run("format"));
   $("#hf-minify", root).addEventListener("click", () => run("minify"));
   $("#hf-preview-btn", root).addEventListener("click", () => {
+    flashAction($("#hf-preview-btn", root));
     $("#hf-preview", root).innerHTML = sanitizeHtmlForPreview($("#hf-input", root).value);
   });
   run("format");
@@ -1809,6 +3397,7 @@ window.init_html_formatter = (root) => {
 
 window.init_css_minifier = (root) => {
   const run = (mode) => {
+    setActiveAction(root, mode === "format" ? "#cm-format" : "#cm-minify", ["#cm-minify", "#cm-format"]);
     const input = $("#cm-input", root).value;
     const outputValue = mode === "format" ? formatCss(input) : minifyCss(input);
     setText("#cm-output", outputValue, root);
@@ -1822,6 +3411,7 @@ window.init_css_minifier = (root) => {
 
 window.init_xml_formatter = (root) => {
   const run = (mode) => {
+    setActiveAction(root, mode === "minify" ? "#xf-minify" : "#xf-format", ["#xf-format", "#xf-minify"]);
     const input = $("#xf-input", root).value;
     const parsed = new DOMParser().parseFromString(input, "application/xml");
     const error = parsed.querySelector("parsererror");
@@ -1854,6 +3444,7 @@ window.init_markdown_preview = (root) => {
 
 window.init_csv_json_converter = (root) => {
   $("#cj-to-json", root).addEventListener("click", () => {
+    setActiveAction(root, "#cj-to-json", ["#cj-to-json", "#cj-to-csv"]);
     const delimiter = $("#cj-delimiter", root).value === "\\t" ? "\t" : $("#cj-delimiter", root).value;
     const rows = parseCsv($("#cj-input", root).value, delimiter);
     const rawHeaders = rows.shift() || [];
@@ -1864,6 +3455,7 @@ window.init_csv_json_converter = (root) => {
     $("#cj-metrics", root).innerHTML = statGrid([["Rows", String(data.length)], ["Columns", String(headers.length)], ["Output", formatBytes(new Blob([outputValue]).size)]]);
   });
   $("#cj-to-csv", root).addEventListener("click", () => {
+    setActiveAction(root, "#cj-to-csv", ["#cj-to-json", "#cj-to-csv"]);
     try {
       const data = JSON.parse($("#cj-input", root).value);
       if (!Array.isArray(data)) throw new Error("Input must be a JSON array.");
@@ -1932,6 +3524,7 @@ window.init_regex_tester = (root) => {
 window.init_base64 = (root) => {
   const setResult = (value, sourceBytes = 0, label = "Ready") => {
     setText("#b64-output", value, root);
+    $("#b64-status", root).className = "status-line";
     $("#b64-status", root).innerHTML = `<strong>${escapeHtml(label)}</strong> ${formatBytes(new Blob([value]).size)} output.`;
     $("#b64-metrics", root).innerHTML = statGrid([
       ["Input", formatBytes(sourceBytes)],
@@ -1945,11 +3538,13 @@ window.init_base64 = (root) => {
     : value;
 
   $("#b64-encode", root).addEventListener("click", () => {
+    setActiveAction(root, "#b64-encode", ["#b64-encode", "#b64-decode", "#b64-file-run"]);
     const text = $("#b64-input", root).value;
     const bytes = new TextEncoder().encode(text);
     setResult(applyMode(bytesToBase64(bytes)), bytes.length, "Encoded text");
   });
   $("#b64-decode", root).addEventListener("click", () => {
+    setActiveAction(root, "#b64-decode", ["#b64-encode", "#b64-decode", "#b64-file-run"]);
     try {
       const bytes = base64ToBytes($("#b64-input", root).value);
       setResult(new TextDecoder().decode(bytes), bytes.length, "Decoded text");
@@ -1960,6 +3555,7 @@ window.init_base64 = (root) => {
     }
   });
   $("#b64-file-run", root).addEventListener("click", async () => {
+    setActiveAction(root, "#b64-file-run", ["#b64-encode", "#b64-decode", "#b64-file-run"]);
     const file = $("#b64-file", root).files?.[0];
     if (!file) {
       $("#b64-status", root).className = "status-line error";
@@ -1982,6 +3578,7 @@ window.init_base64 = (root) => {
     }
   });
   $("#b64-swap", root).addEventListener("click", () => {
+    flashAction($("#b64-swap", root));
     $("#b64-input", root).value = $("#b64-output", root).textContent;
     $("#b64-input", root).focus();
   });
@@ -1994,11 +3591,13 @@ window.init_url_encoder = (root) => {
     $("#url-status", root).textContent = text;
   };
   $("#url-encode", root).addEventListener("click", () => {
+    setActiveAction(root, "#url-encode", ["#url-encode", "#url-decode", "#url-encode-uri", "#url-parse"]);
     const value = encodeURIComponent($("#url-input", root).value);
     setText("#url-output", value, root);
     setStatus("Encoded as a URL component.");
   });
   $("#url-decode", root).addEventListener("click", () => {
+    setActiveAction(root, "#url-decode", ["#url-encode", "#url-decode", "#url-encode-uri", "#url-parse"]);
     try {
       setText("#url-output", decodeURIComponent($("#url-input", root).value), root);
       setStatus("Decoded component successfully.");
@@ -2008,10 +3607,12 @@ window.init_url_encoder = (root) => {
     }
   });
   $("#url-encode-uri", root).addEventListener("click", () => {
+    setActiveAction(root, "#url-encode-uri", ["#url-encode", "#url-decode", "#url-encode-uri", "#url-parse"]);
     setText("#url-output", encodeURI($("#url-input", root).value), root);
     setStatus("Encoded full URL while keeping URL separators readable.");
   });
   $("#url-parse", root).addEventListener("click", () => {
+    setActiveAction(root, "#url-parse", ["#url-encode", "#url-decode", "#url-encode-uri", "#url-parse"]);
     try {
       const url = new URL($("#url-input", root).value);
       const params = [...url.searchParams.entries()];
@@ -2079,8 +3680,12 @@ window.init_jwt_decoder = (root) => {
       setText("#jwt-signature", "", root);
     }
   };
-  $("#jwt-decode", root).addEventListener("click", run);
+  $("#jwt-decode", root).addEventListener("click", () => {
+    setActiveAction(root, "#jwt-decode", ["#jwt-decode"]);
+    run();
+  });
   $("#jwt-clear", root).addEventListener("click", () => {
+    flashAction($("#jwt-clear", root));
     $("#jwt-input", root).value = "";
     run();
   });
@@ -2099,14 +3704,17 @@ window.init_hash_generator = (root) => {
     for (const algorithm of algorithms) {
       results.push([algorithm, bytesToHex(await crypto.subtle.digest(algorithm, bytes))]);
     }
+    $("#hash-status", root).className = "status-line";
     $("#hash-status", root).innerHTML = `<strong>Generated</strong> ${escapeHtml(label)} (${formatBytes(bytes.length)}).`;
     $("#hash-cards", root).innerHTML = resultGrid(results.map(([name, value]) => [name, `${value.slice(0, 18)}...`]));
     setText("#hash-output", results.map(([name, value]) => `${name}: ${value}`).join("\n"), root);
   };
   $("#hash-run", root).addEventListener("click", () => {
+    setActiveAction(root, "#hash-run", ["#hash-run", "#hash-file-run"]);
     run(new TextEncoder().encode($("#hash-input", root).value), "text");
   });
   $("#hash-file-run", root).addEventListener("click", async () => {
+    setActiveAction(root, "#hash-file-run", ["#hash-run", "#hash-file-run"]);
     const file = $("#hash-file", root).files?.[0];
     if (!file) {
       $("#hash-status", root).className = "status-line error";
@@ -2153,11 +3761,13 @@ window.init_timestamp_converter = (root) => {
   };
   $all("input,select", root).forEach((element) => element.addEventListener("input", run));
   $("#ts-now", root).addEventListener("click", () => {
+    flashAction($("#ts-now", root));
     $("#ts-input", root).value = String(Math.floor(Date.now() / 1000));
     $("#ts-format", root).value = "seconds";
     run();
   });
   $("#ts-iso", root).addEventListener("click", () => {
+    flashAction($("#ts-iso", root));
     $("#ts-input", root).value = new Date().toISOString();
     $("#ts-format", root).value = "auto";
     run();
@@ -2178,7 +3788,10 @@ window.init_uuid_generator = (root) => {
     $("#uuid-stats", root).innerHTML = statGrid([["Generated", String(ids.length)], ["Mode", mode.toUpperCase()], ["Unique", String(new Set(ids).size)]]);
     setText("#uuid-output", format === "json" ? JSON.stringify(ids, null, 2) : format === "csv" ? ids.map((id) => csvEscape(id)).join(",\n") : ids.join("\n"), root);
   };
-  $("#uuid-run", root).addEventListener("click", run);
+  $("#uuid-run", root).addEventListener("click", () => {
+    flashAction($("#uuid-run", root));
+    run();
+  });
   $all("input,select", root).forEach((element) => element.addEventListener("input", debounce(run)));
   run();
 };
@@ -2206,7 +3819,10 @@ window.init_lorem_ipsum = (root) => {
     $("#li-stats", root).innerHTML = statGrid([["Paragraphs", String(count)], ["Words", String(wordsFromText(outputValue).length)], ["Characters", String(outputValue.length)]]);
     setText("#li-output", outputValue, root);
   };
-  $("#li-run", root).addEventListener("click", run);
+  $("#li-run", root).addEventListener("click", () => {
+    flashAction($("#li-run", root));
+    run();
+  });
   $all("input,select", root).forEach((element) => element.addEventListener("input", debounce(run)));
   run();
 };
@@ -2234,7 +3850,10 @@ window.init_dummy_json = (root) => {
     $("#dj-stats", root).innerHTML = statGrid([["Records", String(data.length)], ["Fields", String(Object.keys(data[0] || {}).length)], ["Size", formatBytes(new Blob([outputValue]).size)]]);
     setText("#dj-output", outputValue, root);
   };
-  $("#dj-run", root).addEventListener("click", run);
+  $("#dj-run", root).addEventListener("click", () => {
+    flashAction($("#dj-run", root));
+    run();
+  });
   $all("input,select", root).forEach((element) => element.addEventListener("input", debounce(run)));
   run();
 };
@@ -2403,6 +4022,7 @@ window.init_jsonl_validator = (root) => {
     setText("#jsonl-output", errors.length ? errors.join("\n") : `${lines.length} valid JSONL records`, root);
   };
   $("#jsonl-sample", root).addEventListener("click", () => {
+    flashAction($("#jsonl-sample", root));
     $("#jsonl-schema", root).value = "messages";
     $("#jsonl-input", root).value = '{"messages":[{"role":"system","content":"You are concise."},{"role":"user","content":"Summarize this."}]}\n{"messages":[{"role":"user","content":"Create test cases."}]}';
     run();
@@ -2445,6 +4065,11 @@ document.addEventListener("DOMContentLoaded", () => {
   if ("scrollRestoration" in window.history) {
     window.history.scrollRestoration = "manual";
   }
+  const preventWindowFileDrop = (event) => {
+    event.preventDefault();
+  };
+  window.addEventListener("dragover", preventWindowFileDrop, false);
+  window.addEventListener("drop", preventWindowFileDrop, false);
   initTheme();
   initInstallPrompt();
   $("#btn-back")?.addEventListener("click", () => {

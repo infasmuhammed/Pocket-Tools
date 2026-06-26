@@ -1,31 +1,252 @@
-<div class="tool-header">
+<div class="image-tool-devskin color-picker-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Photos</p>
   <h2>Image Color Picker</h2>
-  <p>Pick HEX and RGB values from any point in an image.</p>
+  <p>Pick exact colors, extract palettes, check contrast, and export developer-ready color formats. Everything runs locally.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Offline ready</span>
+    <span>No uploads</span>
+    <span>Palette export</span>
+    <span>WCAG contrast</span>
+  </div>
 </div>
 
 <div class="image-workbench">
-  <section class="image-panel">
-    <div class="drop-zone">
-      <input type="file" id="cp-upload" accept="image/*,.heic,.heif,image/heic,image/heif">
-      <div>
-        <strong>Select Image</strong>
-        <span>After upload, click the image preview to sample a color.</span>
+  <section class="image-panel image-tool-workbench-panel">
+    <div class="image-tool-workbench-grid color-picker-grid">
+      <div class="image-tool-source-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>Image source</h3>
+        </div>
+        <div id="cp-drop-zone" class="drop-zone cp-drop-zone" tabindex="0" role="button" aria-label="Choose, drop, or paste one image">
+          <input type="file" id="cp-upload" class="hidden" tabindex="-1" aria-hidden="true" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,image/bmp,.jpg,.jpeg,.png,.webp,.avif,.heic,.heif,.bmp">
+          <div>
+            <strong>Choose, drop, or paste an image</strong>
+            <span>JPEG, PNG, WebP, AVIF, HEIC, HEIF, and BMP. Colors are sampled entirely inside this browser.</span>
+          </div>
+        </div>
       </div>
+
+      <div class="image-tool-control-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>Selected color</h3>
+        </div>
+        <div class="cp-selected-card">
+          <div id="cp-swatch" class="cp-selected-swatch" aria-hidden="true"></div>
+          <div class="cp-selected-values">
+            <strong id="cp-name">No color selected</strong>
+            <span id="cp-position">Click or tap the preview</span>
+          </div>
+        </div>
+        <div class="cp-value-grid" aria-label="Selected color values">
+          <div class="cp-value-row">
+            <span>HEX</span>
+            <button id="cp-copy-hex" class="cp-copy-value" type="button" disabled><code id="cp-hex">#000000</code></button>
+          </div>
+          <div class="cp-value-row">
+            <span>RGB</span>
+            <button id="cp-copy-rgb" class="cp-copy-value" type="button" disabled><code id="cp-rgb">rgb(0, 0, 0)</code></button>
+          </div>
+        </div>
+        <details class="cp-advanced-values">
+          <summary>More color formats</summary>
+          <div class="cp-value-grid" aria-label="Advanced selected color values">
+          <div class="cp-value-row">
+            <span>RGBA</span>
+            <code id="cp-rgba">rgba(0, 0, 0, 1)</code>
+          </div>
+          <div class="cp-value-row">
+            <span>HSL</span>
+            <button id="cp-copy-hsl" class="cp-copy-value" type="button" disabled><code id="cp-hsl">hsl(0, 0%, 0%)</code></button>
+          </div>
+          <div class="cp-value-row">
+            <span>HSV</span>
+            <code id="cp-hsv">hsv(0, 0%, 0%)</code>
+          </div>
+          <div class="cp-value-row">
+            <span>CMYK</span>
+            <button id="cp-copy-cmyk" class="cp-copy-value" type="button" disabled><code id="cp-cmyk">cmyk(0%, 0%, 0%, 100%)</code></button>
+          </div>
+          </div>
+        </details>
+        <div class="action-row image-tool-action-row cp-action-row">
+          <button id="cp-save-color" class="btn" type="button" disabled>Save Color</button>
+          <button id="cp-use-fg" class="btn btn-secondary" type="button" disabled>Use as Foreground</button>
+          <button id="cp-use-bg" class="btn btn-secondary" type="button" disabled>Use as Background</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-grid image-tool-settings-grid cp-settings-grid">
+      <div class="input-group">
+        <label for="cp-palette-count">Dominant palette size</label>
+        <select id="cp-palette-count">
+          <option value="3">3 colors</option>
+          <option value="5" selected>5 colors</option>
+          <option value="8">8 colors</option>
+          <option value="12">12 colors</option>
+          <option value="16">16 colors</option>
+        </select>
+      </div>
+      <div class="input-group cp-button-group">
+        <label>&nbsp;</label>
+        <button id="cp-extract" class="btn btn-secondary" type="button" disabled>Extract Palette</button>
+      </div>
+    </div>
+
+    <details class="cp-optional-panel cp-palette-export-panel">
+      <summary>
+        <span>Palette export</span>
+        <small>JSON, CSV, TXT, or CSS variables</small>
+      </summary>
+      <div class="settings-grid image-tool-settings-grid cp-settings-grid">
+      <div class="input-group cp-palette-export-field">
+        <label for="cp-export-format">Export format</label>
+        <select id="cp-export-format">
+          <option value="json">JSON</option>
+          <option value="csv">CSV</option>
+          <option value="txt">TXT</option>
+          <option value="css">CSS Variables</option>
+        </select>
+      </div>
+      <div class="input-group cp-button-group cp-palette-export-field">
+        <label>&nbsp;</label>
+        <button id="cp-export" class="btn btn-secondary" type="button" disabled>Export Colors</button>
+      </div>
+      </div>
+    </details>
+
+    <div class="image-summary image-tool-summary-row cp-summary-row">
+      <div>
+        <span class="summary-label">Input</span>
+        <strong id="cp-image-size">No image</strong>
+      </div>
+      <div>
+        <span class="summary-label">Selected</span>
+        <strong id="cp-selected">None</strong>
+      </div>
+      <div>
+        <span class="summary-label">Saved</span>
+        <strong id="cp-saved-count">0 colors</strong>
+      </div>
+      <div>
+        <span class="summary-label">Palette</span>
+        <strong id="cp-palette-size">0 colors</strong>
+      </div>
+      <div>
+        <span class="summary-label">Privacy</span>
+        <strong>Local only</strong>
+      </div>
+    </div>
+    <p id="cp-status" class="cp-status" role="status" aria-live="polite">Select an image to begin.</p>
+  </section>
+
+  <section class="image-panel image-tool-preview-panel cp-preview-panel">
+    <div class="panel-title image-tool-panel-title">
+      <h3>Interactive picker</h3>
+      <span class="small muted">Click, tap, or use arrow keys for pixel selection</span>
+    </div>
+    <div id="cp-empty" class="empty-state">Select an image to inspect colors.</div>
+    <div id="cp-stage" class="cp-stage hidden">
+      <canvas id="cp-canvas" tabindex="0" role="img" aria-label="Interactive image color picker. Click or tap to select a pixel. Use arrow keys to move the selected pixel, Shift plus arrows to move faster, and Enter to save the color."></canvas>
+      <div id="cp-magnifier-wrap" class="cp-magnifier-wrap" aria-hidden="true">
+        <canvas id="cp-magnifier" width="176" height="176"></canvas>
+      </div>
+    </div>
+    <div class="cp-key-hints">
+      <span>Arrow keys: nudge</span>
+      <span>Shift + arrows: fast nudge</span>
+      <span>Enter: save color</span>
     </div>
   </section>
 
-  <section id="cp-controls" class="image-panel">
-    <div class="color-result">
-      <div id="cp-swatch" class="color-swatch"></div>
-      <div>
-        <div id="cp-hex" class="color-hex">#000000</div>
-        <div id="cp-rgb" class="field-hint">rgb(0, 0, 0)</div>
-      </div>
-      <button id="cp-copy" class="btn btn-secondary">Copy HEX</button>
+  <section class="image-panel cp-analysis-panel">
+    <div class="panel-title">
+      <h3>Palette extraction</h3>
+      <span id="cp-palette-note" class="small muted">No palette yet</span>
     </div>
-    <div class="canvas-frame">
-      <canvas id="cp-canvas"></canvas>
-    </div>
-    <span class="field-hint">Click the preview to update the selected color.</span>
+    <div id="cp-palette-list" class="cp-color-list" aria-label="Dominant image colors"></div>
   </section>
-  </div>
+
+  <section class="image-panel cp-analysis-panel">
+    <div class="panel-title">
+      <h3>Saved colors &amp; history</h3>
+      <span id="cp-history-note" class="small muted">Session only</span>
+    </div>
+    <h4 class="cp-subtitle">Saved palette</h4>
+    <div id="cp-saved" class="cp-color-list" aria-label="Saved colors"></div>
+    <h4 class="cp-subtitle">Recent picks</h4>
+    <div id="cp-history" class="cp-history-row" aria-label="Recently selected colors"></div>
+  </section>
+
+  <details class="image-panel cp-analysis-panel cp-optional-panel">
+    <summary>
+      <span>Accessibility contrast</span>
+      <small>Foreground vs background</small>
+    </summary>
+    <div class="panel-title">
+      <h3>Accessibility contrast</h3>
+      <span class="small muted">Foreground vs background</span>
+    </div>
+    <div class="cp-contrast-grid">
+      <div class="cp-contrast-chip">
+        <span>Foreground</span>
+        <strong id="cp-fg-label">#000000</strong>
+        <i id="cp-fg-swatch" aria-hidden="true"></i>
+      </div>
+      <div class="cp-contrast-chip">
+        <span>Background</span>
+        <strong id="cp-bg-label">#FFFFFF</strong>
+        <i id="cp-bg-swatch" aria-hidden="true"></i>
+      </div>
+      <div class="cp-contrast-result">
+        <span>Contrast ratio</span>
+        <strong id="cp-contrast-ratio">21.00:1</strong>
+      </div>
+      <div class="cp-contrast-result">
+        <span>WCAG AA</span>
+        <strong id="cp-aa">Pass</strong>
+      </div>
+      <div class="cp-contrast-result">
+        <span>WCAG AAA</span>
+        <strong id="cp-aaa">Pass</strong>
+      </div>
+    </div>
+  </details>
+
+  <details class="image-panel cp-analysis-panel cp-optional-panel">
+    <summary>
+      <span>Color intelligence</span>
+      <small>Variants, brand, and UI palettes</small>
+    </summary>
+    <div class="panel-title">
+      <h3>Color intelligence</h3>
+      <span class="small muted">Local naming, variants, brand, and UI palettes</span>
+    </div>
+    <h4 class="cp-subtitle">Similar colors</h4>
+    <div id="cp-variants" class="cp-color-list" aria-label="Similar color suggestions"></div>
+    <h4 class="cp-subtitle">Brand palette mode</h4>
+    <div id="cp-brand-palette" class="cp-color-list" aria-label="Brand palette suggestions"></div>
+    <h4 class="cp-subtitle">UI screenshot mode</h4>
+    <div id="cp-ui-palette" class="cp-color-list" aria-label="Most used interface colors"></div>
+  </details>
+</div>
+
+<div class="tool-info">
+  <section class="tool-info-section">
+    <h3>What is Image Color Picker?</h3>
+    <p>Image Color Picker extracts exact colors, palettes, contrast results, and developer-ready color values from local images without uploads.</p>
+  </section>
+  <section class="tool-info-section">
+    <h3>How to use</h3>
+    <ol>
+      <li>Choose, drop, or paste an image from your device.</li>
+      <li>Click the preview, use the magnifier, or nudge with the keyboard to select precise pixels.</li>
+      <li>Copy color values, save a palette, check WCAG contrast, or export JSON, CSV, TXT, or CSS variables.</li>
+    </ol>
+  </section>
+</div>
+
+<canvas id="cp-source-canvas" class="hidden"></canvas>
+<canvas id="cp-analysis-canvas" class="hidden"></canvas>
+</div>

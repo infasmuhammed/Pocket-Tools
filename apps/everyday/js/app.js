@@ -1,5 +1,5 @@
-import { appRouter } from './router.js?v=4';
-import { TOOLS, CATEGORIES, getTool } from './registry.js';
+import { appRouter } from './router.js?v=84';
+import { TOOLS, CATEGORIES, getTool } from './registry.js?v=17';
 
 const RECENT_KEY = 'pt-recent';
 const THEME_KEY = 'pt-theme';
@@ -327,7 +327,7 @@ function renderHome() {
   if (countEl) countEl.textContent = String(TOOLS.length);
   const search = document.getElementById('tool-search');
   if (search) {
-    search.placeholder = `Search ${TOOLS.length} tools…`;
+    search.placeholder = 'Search tools…';
     search.addEventListener('input', () => {
       currentQuery = search.value || '';
       render({ animate: true });

@@ -1,29 +1,140 @@
-<div class="tool-header">
+<div class="image-tool-devskin signature-png-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Documents / Images</p>
   <h2>Signature to PNG</h2>
-  <p>Draw a clean signature and download it as a transparent PNG.</p>
+  <p>Draw or upload a handwritten signature and get a clean transparent PNG automatically. No uploads, no editor clutter.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Offline ready</span>
+    <span>No uploads</span>
+    <span>Transparent PNG</span>
+    <span>Auto cleanup</span>
+  </div>
 </div>
 
-<div class="tool-dashboard">
-  <section class="tool-panel">
-    <div class="settings-grid">
-      <div class="input-group">
-        <label>Pen Size</label>
-        <input type="range" id="sig-size" min="1" max="10" value="3">
-      </div>
-      <div class="input-group">
-        <label>Pen Color</label>
-        <input type="color" id="sig-color" value="#000000" class="color-input">
+<div class="tool-dashboard signature-v2-dashboard">
+  <section class="tool-panel signature-source-panel">
+    <div class="panel-title signature-panel-title">
+      <div>
+        <h3>1. Choose source</h3>
+        <span id="sig-source-status" class="selected-file">Draw a signature or upload a signature image.</span>
       </div>
     </div>
-  </section>
-  <section class="tool-panel">
-    <div class="signature-pad">
-      <canvas id="sig-canvas"></canvas>
+
+    <div class="signature-source-grid" role="tablist" aria-label="Signature source">
+      <button id="sig-mode-draw" class="signature-source-card is-active" type="button" role="tab" aria-selected="true" data-sig-mode="draw">
+        <strong>Draw Signature</strong>
+        <span>Use mouse, touch, stylus, or trackpad.</span>
+      </button>
+      <button id="sig-mode-upload" class="signature-source-card" type="button" role="tab" aria-selected="false" data-sig-mode="upload">
+        <strong>Upload Signature</strong>
+        <span>Use a photo, scan, or transparent source image.</span>
+      </button>
     </div>
-    <div class="button-row">
-      <button id="sig-clear" class="btn btn-secondary">Clear</button>
-      <button id="sig-download" class="btn">Download PNG</button>
+
+    <div class="sig-mode-panel signature-input-panel" data-sig-panel="draw">
+      <div class="signature-draw-shell">
+        <div class="signature-draw-surface">
+          <canvas id="sig-draw-canvas" aria-label="Draw signature"></canvas>
+        </div>
+      </div>
+      <div class="button-row signature-action-row">
+        <button id="sig-undo" class="btn btn-secondary" type="button" disabled>Undo</button>
+        <button id="sig-redo" class="btn btn-secondary" type="button" disabled>Redo</button>
+        <button id="sig-clear" class="btn btn-secondary" type="button">Clear</button>
+      </div>
     </div>
-    <span class="field-hint">The downloaded PNG has a transparent background.</span>
+
+    <div class="sig-mode-panel signature-input-panel hidden" data-sig-panel="upload">
+      <input id="sig-file-input" type="file" accept="image/jpeg,image/jpg,image/png,image/webp,image/avif,image/heic,image/heif,image/bmp" class="hidden">
+      <div id="sig-drop-zone" class="sig-drop-zone" tabindex="0" role="button" aria-label="Upload signature image">
+        <div>
+          <strong>Select Signature Image</strong>
+          <span>Click, drop, or paste JPG, PNG, WebP, AVIF, HEIC, HEIF, or BMP.</span>
+        </div>
+      </div>
+      <div class="button-row signature-action-row">
+        <button id="sig-browse" class="btn" type="button">Choose Image</button>
+        <button id="sig-remove-upload" class="btn btn-secondary" type="button">Remove Image</button>
+      </div>
+    </div>
+
+    <details id="sig-advanced" class="signature-advanced">
+      <summary>Advanced options</summary>
+      <div class="settings-grid signature-advanced-grid">
+        <div class="input-group">
+          <label for="sig-darkness">Darkness <span id="sig-darkness-val">15</span></label>
+          <input id="sig-darkness" type="range" min="-30" max="70" step="1" value="15">
+        </div>
+        <div class="input-group">
+          <label for="sig-thickness">Thickness <span id="sig-thickness-val">0</span></label>
+          <input id="sig-thickness" type="range" min="-2" max="3" step="1" value="0">
+        </div>
+        <div class="input-group">
+          <label for="sig-padding">Crop padding <span id="sig-padding-val">18</span></label>
+          <input id="sig-padding" type="range" min="2" max="80" step="1" value="18">
+        </div>
+      </div>
+      <button id="sig-reset-advanced" class="btn btn-secondary" type="button">Reset advanced options</button>
+    </details>
   </section>
+
+  <section class="tool-panel signature-result-panel">
+    <div class="panel-title signature-panel-title">
+      <div>
+        <h3>2. Preview result</h3>
+        <span id="sig-preview-status" class="selected-file">Automatic cleanup runs as soon as a signature exists.</span>
+      </div>
+    </div>
+
+    <div class="signature-result-stack">
+      <figure class="signature-preview-card signature-original-card">
+        <figcaption>Original</figcaption>
+        <div class="signature-preview-frame signature-original-frame">
+          <canvas id="sig-original-preview" width="900" height="320"></canvas>
+        </div>
+      </figure>
+
+      <div class="signature-result-arrow" aria-hidden="true">↓</div>
+
+      <figure class="signature-preview-card signature-transparent-card">
+        <figcaption>Transparent PNG</figcaption>
+        <div class="signature-preview-frame signature-transparent-frame">
+          <div class="signature-checkerboard"></div>
+          <canvas id="sig-processed-preview" width="900" height="320"></canvas>
+        </div>
+      </figure>
+    </div>
+
+    <div id="sig-status" class="signature-status" role="status" aria-live="polite">Draw or upload a signature to generate a transparent PNG preview.</div>
+  </section>
+
+  <section class="tool-panel signature-download-panel">
+    <div class="panel-title signature-panel-title">
+      <div>
+        <h3>3. Download</h3>
+        <span class="selected-file">Transparent PNG is the primary output.</span>
+      </div>
+    </div>
+    <div class="signature-download-actions">
+      <button id="sig-download" class="btn" type="button" disabled>Download Transparent PNG</button>
+      <button id="sig-download-white" class="btn btn-secondary" type="button" disabled>Download White PNG</button>
+    </div>
+  </section>
+</div>
+
+<div class="tool-info">
+  <section class="tool-info-section">
+    <h3>What is Signature to PNG?</h3>
+    <p>Signature to PNG is a local signature scanner. It removes white or near-white backgrounds, crops empty space, cleans small artifacts, and exports a transparent PNG for documents, contracts, invoices, PDFs, and forms.</p>
+  </section>
+  <section class="tool-info-section">
+    <h3>How to use</h3>
+    <ol>
+      <li>Draw a signature or upload a signature image.</li>
+      <li>Review the automatically cleaned transparent PNG.</li>
+      <li>Use Advanced options only if the signature is too light, too thick, or cropped too tightly.</li>
+      <li>Download the transparent PNG, or use the white-background PNG when a system does not support transparency.</li>
+    </ol>
+  </section>
+</div>
 </div>

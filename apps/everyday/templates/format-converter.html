@@ -1,67 +1,90 @@
-<div class="tool-header">
-  <h2>Image Format Converter</h2>
-  <p>Convert one or many images between PNG, JPEG, WebP, and AVIF when supported by the browser.</p>
+<div class="image-tool-devskin format-converter-devskin">
+  <div class="tool-header tool-header-compact fc-header">
+    <p class="tool-kicker">Photos</p>
+    <h2>Image Format Converter</h2>
+    <p>Convert images to PNG, JPEG, WebP, or AVIF locally.</p>
+  </div>
+
+  <div class="image-workbench fc-workbench">
+    <section class="image-panel fc-workbench-panel" aria-labelledby="fc-converter-title">
+      <div class="fc-core-grid">
+        <div class="fc-source-column">
+          <div class="panel-title image-tool-panel-title">
+            <h3 id="fc-converter-title">Add Images</h3>
+          </div>
+
+          <label id="fc-drop-zone" class="drop-zone fc-drop-zone" for="fc-upload">
+            <input type="file" id="fc-upload" accept="image/*,image/jpeg,image/png,image/webp,image/bmp,image/gif,image/avif,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.bmp,.gif,.avif,.heic,.heif" multiple>
+            <span class="fc-drop-content">
+              <strong>Select, drop, or paste images</strong>
+              <span>PNG, JPEG, WebP, AVIF, GIF, BMP, HEIC, and HEIF.</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="fc-control-column">
+          <div class="panel-title image-tool-panel-title">
+            <h3>Convert To</h3>
+          </div>
+
+          <div class="settings-grid image-tool-settings-grid fc-settings-grid">
+            <div class="input-group">
+              <label for="fc-format">Output format</label>
+              <select id="fc-format">
+                <option value="image/jpeg">JPEG</option>
+                <option value="image/png">PNG</option>
+                <option value="image/webp">WebP</option>
+                <option value="image/avif">AVIF</option>
+              </select>
+            </div>
+          </div>
+
+          <details class="fc-advanced">
+            <summary>Advanced options</summary>
+            <div class="settings-grid image-tool-settings-grid fc-settings-grid">
+              <div id="fc-jpeg-bg-group" class="input-group hidden">
+                <label for="fc-jpeg-bg-mode">JPEG background</label>
+                <select id="fc-jpeg-bg-mode">
+                  <option value="white">White</option>
+                  <option value="black">Black</option>
+                  <option value="custom">Custom color</option>
+                </select>
+              </div>
+
+              <div id="fc-jpeg-color-group" class="input-group hidden">
+                <label for="fc-jpeg-bg-color">Background color</label>
+                <input id="fc-jpeg-bg-color" class="color-input" type="color" value="#ffffff">
+              </div>
+            </div>
+          </details>
+
+          <div class="fc-alerts" aria-live="polite">
+            <p id="fc-transparency-warning" class="status-warning hidden"></p>
+            <p id="fc-animation-warning" class="status-warning hidden"></p>
+          </div>
+
+          <div class="action-row image-tool-action-row fc-action-row">
+            <button id="fc-convert" class="btn" type="button">Convert</button>
+            <button id="fc-clear" class="btn btn-secondary" type="button">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <p id="fc-status" class="inline-status image-tool-status-line fc-status" role="status" aria-live="polite">Add images to begin.</p>
+    </section>
+
+    <section class="image-panel image-tool-queue-panel fc-file-panel" aria-labelledby="fc-files-title">
+      <div class="panel-title fc-files-title">
+        <div>
+          <h3 id="fc-files-title">Files</h3>
+          <p id="fc-file-count" class="panel-copy">0 images</p>
+        </div>
+        <button id="fc-download-all" class="btn btn-secondary" type="button" disabled>Download ZIP</button>
+      </div>
+      <div id="fc-empty" class="empty-state">No images selected yet.</div>
+      <div id="fc-list" class="image-list"></div>
+    </section>
+  </div>
+
+  <canvas id="fc-canvas" class="hidden"></canvas>
 </div>
-
-<div class="image-workbench">
-  <section class="image-panel image-panel-primary">
-    <div class="drop-zone">
-      <input type="file" id="fc-upload" accept="image/*,.heic,.heif,image/heic,image/heif" multiple>
-      <div>
-        <strong>Select Images</strong>
-        <span>Choose up to 100 images. HEIC/HEIF depends on browser decoding support.</span>
-      </div>
-    </div>
-
-    <div class="image-summary">
-      <div>
-        <span class="summary-label">Files</span>
-        <strong id="fc-file-count">0</strong>
-      </div>
-      <div>
-        <span class="summary-label">Original</span>
-        <strong id="fc-original-size">0 KB</strong>
-      </div>
-      <div>
-        <span class="summary-label">Converted</span>
-        <strong id="fc-output-size">0 KB</strong>
-      </div>
-    </div>
-  </section>
-
-  <section class="image-panel">
-    <ul class="option-list option-list-compact">
-      <li>Convert selected images to PNG, JPEG, WebP, or AVIF when the browser supports it.</li>
-      <li>Download All creates one ZIP so the browser does not ask for every file separately.</li>
-    </ul>
-    <div class="settings-grid">
-      <div class="input-group">
-        <label>Target Format</label>
-        <select id="fc-format">
-          <option value="image/png">PNG</option>
-          <option value="image/jpeg">JPEG</option>
-          <option value="image/webp">WebP</option>
-          <option value="image/avif">AVIF</option>
-        </select>
-      </div>
-      <div class="input-group">
-        <label>Quality: <span id="fc-quality-val">90%</span></label>
-        <input type="range" id="fc-quality" min="0.1" max="1" step="0.05" value="0.9">
-      </div>
-    </div>
-    <div class="action-row">
-      <button id="fc-convert" class="btn">Convert Images</button>
-      <button id="fc-clear" class="btn btn-secondary">Clear</button>
-    </div>
-  </section>
-
-  <section class="image-panel">
-    <div class="panel-title">
-      <h3>Queue</h3>
-      <button id="fc-download-all" class="btn btn-secondary" disabled>Download ZIP</button>
-    </div>
-    <div id="fc-empty" class="empty-state">No images selected yet.</div>
-    <div id="fc-list" class="image-list"></div>
-  </section>
-</div>
-<canvas id="fc-canvas" class="hidden"></canvas>

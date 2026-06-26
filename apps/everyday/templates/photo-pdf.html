@@ -1,49 +1,211 @@
-<div class="tool-header">
+<div class="image-tool-devskin photo-pdf-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Photos / Documents</p>
   <h2>Photo to PDF</h2>
-  <p>Combine selected photos into one PDF document.</p>
+  <p>Assemble photos into a professional PDF with page order, sizing, margins, fit modes, metadata, and page numbering. Everything runs locally.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Offline ready</span>
+    <span>No uploads</span>
+    <span>500 images</span>
+    <span>PDF export</span>
+  </div>
 </div>
 
 <div class="image-workbench">
-  <section class="image-panel image-panel-primary">
-    <div class="drop-zone">
-      <input type="file" id="pp-upload" accept="image/*,.heic,.heif,image/heic,image/heif" multiple>
-      <div>
-        <strong>Select Photos</strong>
-        <span>Choose up to 50 photos in the order you want them in the PDF.</span>
+  <section class="image-panel image-tool-workbench-panel">
+    <div class="image-tool-workbench-grid photo-pdf-grid">
+      <div class="image-tool-source-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>Image source</h3>
+        </div>
+        <div id="pp-drop-zone" class="drop-zone pp-drop-zone" tabindex="0" role="button" aria-label="Choose, drop, or paste images">
+          <input type="file" id="pp-upload" class="hidden" tabindex="-1" aria-hidden="true" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,image/bmp,.jpg,.jpeg,.png,.webp,.avif,.heic,.heif,.bmp" multiple>
+          <div>
+            <strong>Choose, drop, or paste images</strong>
+            <span>JPEG, PNG, WebP, AVIF, HEIC, HEIF, and BMP. Up to 500 pages, processed fully on this device.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="image-tool-control-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>PDF settings</h3>
+        </div>
+        <div class="settings-grid image-tool-settings-grid">
+          <div class="input-group">
+            <label for="pp-page-size">Page size</label>
+            <select id="pp-page-size">
+              <option value="auto">Auto - match each image</option>
+              <option value="a4p">A4 Portrait</option>
+              <option value="a4l">A4 Landscape</option>
+              <option value="letterp">Letter Portrait</option>
+              <option value="letterl">Letter Landscape</option>
+              <option value="legal">Legal</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div id="pp-custom-size-group" class="input-group pp-combined hidden">
+            <label>Custom page size (pt)</label>
+            <div class="pp-pair">
+              <input id="pp-custom-width" type="number" min="1" step="1" value="612" aria-label="Custom page width in points">
+              <input id="pp-custom-height" type="number" min="1" step="1" value="792" aria-label="Custom page height in points">
+            </div>
+          </div>
+          <div class="input-group">
+            <label for="pp-fit-mode">Image fit</label>
+            <select id="pp-fit-mode">
+              <option value="fit">Fit - full image visible</option>
+              <option value="fill">Fill - crop to page</option>
+              <option value="stretch">Stretch - may distort</option>
+            </select>
+          </div>
+        </div>
+
+        <details class="pp-optional">
+          <summary>Advanced PDF settings</summary>
+          <div class="settings-grid image-tool-settings-grid">
+          <div class="input-group">
+            <label for="pp-margin">Margins</label>
+            <select id="pp-margin">
+              <option value="none">None</option>
+              <option value="small">Small</option>
+              <option value="medium" selected>Medium</option>
+              <option value="large">Large</option>
+              <option value="custom">Custom</option>
+            </select>
+          </div>
+          <div id="pp-custom-margin-group" class="input-group hidden">
+            <label for="pp-custom-margin">Custom margin (pt)</label>
+            <input id="pp-custom-margin" type="number" min="0" step="1" value="36">
+          </div>
+          <div class="input-group">
+            <label for="pp-background">Background</label>
+            <select id="pp-background">
+              <option value="white">White</option>
+              <option value="black">Black</option>
+              <option value="gray">Gray</option>
+              <option value="custom">Custom color</option>
+            </select>
+          </div>
+          <div id="pp-custom-bg-group" class="input-group hidden">
+            <label for="pp-custom-bg">Custom background</label>
+            <input id="pp-custom-bg" type="color" value="#ffffff">
+          </div>
+          <div class="input-group">
+            <label for="pp-compression">PDF compression</label>
+            <select id="pp-compression">
+              <option value="max">Maximum Quality</option>
+              <option value="balanced" selected>Balanced</option>
+              <option value="small">Small File Size</option>
+            </select>
+          </div>
+        </div>
+        </details>
       </div>
     </div>
-    <div class="image-summary">
+
+    <details class="pp-optional">
+      <summary>Document extras</summary>
+    <div class="settings-grid image-tool-settings-grid pp-settings-grid">
+      <label class="pp-check" for="pp-scanner">
+        <input id="pp-scanner" type="checkbox">
+        <span>Auto document scanner cleanup</span>
+      </label>
+      <div class="input-group">
+        <label for="pp-numbering">Page numbering</label>
+        <select id="pp-numbering">
+          <option value="none">None</option>
+          <option value="bottomCenter">Bottom Center</option>
+          <option value="bottomRight">Bottom Right</option>
+          <option value="topRight">Top Right</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="pp-number-format">Number format</label>
+        <input id="pp-number-format" type="text" value="Page {n}" placeholder="Page {n} of {total}">
+      </div>
+      <div class="input-group">
+        <label for="pp-output-name">Output name</label>
+        <input id="pp-output-name" type="text" value="photos.pdf" autocomplete="off">
+      </div>
+    </div>
+    </details>
+
+    <details class="pp-metadata">
+      <summary>PDF metadata</summary>
+      <div class="settings-grid image-tool-settings-grid">
+        <div class="input-group">
+          <label for="pp-title">Title</label>
+          <input id="pp-title" type="text" autocomplete="off">
+        </div>
+        <div class="input-group">
+          <label for="pp-author">Author</label>
+          <input id="pp-author" type="text" autocomplete="off">
+        </div>
+        <div class="input-group">
+          <label for="pp-subject">Subject</label>
+          <input id="pp-subject" type="text" autocomplete="off">
+        </div>
+        <div class="input-group">
+          <label for="pp-keywords">Keywords</label>
+          <input id="pp-keywords" type="text" placeholder="receipts, travel, notes" autocomplete="off">
+        </div>
+      </div>
+    </details>
+
+    <div class="action-row image-tool-action-row pp-action-row">
+      <button id="pp-generate" class="btn" disabled>Generate PDF</button>
+      <button id="pp-remove-selected" class="btn btn-secondary" disabled>Remove Selected</button>
+      <button id="pp-rotate-selected" class="btn btn-secondary" disabled>Rotate Selected</button>
+      <button id="pp-clear" class="btn btn-secondary" disabled>Clear</button>
+    </div>
+
+    <div class="image-summary image-tool-summary-row pp-summary-row">
       <div>
-        <span class="summary-label">Selected</span>
+        <span class="summary-label">Images</span>
         <strong id="pp-count">0</strong>
+      </div>
+      <div class="hidden" aria-hidden="true">
+        <span class="summary-label">Estimated PDF</span>
+        <strong id="pp-estimate">-</strong>
       </div>
       <div>
         <span class="summary-label">Output</span>
-        <strong>PDF</strong>
+        <strong>Single PDF</strong>
       </div>
       <div>
-        <span class="summary-label">Page Size</span>
-        <strong>Image</strong>
+        <span class="summary-label">Privacy</span>
+        <strong>Local only</strong>
       </div>
     </div>
+    <p id="pp-warning" class="pp-warning hidden" role="alert"></p>
+    <p id="pp-status" class="pp-status" role="status" aria-live="polite">Select one or more images.</p>
   </section>
-  <section id="pp-controls" class="image-panel">
-    <ul class="option-list option-list-compact">
-      <li>Each selected photo becomes one PDF page.</li>
-      <li>The output is one PDF file named images.pdf, not a ZIP.</li>
-      <li>HEIC/HEIF works only when the browser can decode the iPhone photo.</li>
-    </ul>
-    <div class="action-row">
-      <button id="pp-generate" class="btn" disabled>Generate PDF</button>
-      <button id="pp-clear" class="btn btn-secondary">Clear</button>
-    </div>
-  </section>
-  <section class="image-panel">
+
+  <section class="image-panel image-tool-queue-panel">
     <div class="panel-title">
-      <h3>Selected Photos</h3>
+      <h3>PDF page queue</h3>
       <span id="pp-note" class="small muted">No photos selected</span>
     </div>
     <div id="pp-empty" class="empty-state">Select photos to see the PDF page order.</div>
-    <div id="pp-list" class="image-list"></div>
+    <div id="pp-list" class="pp-page-list" aria-label="PDF pages"></div>
   </section>
+</div>
+
+<div class="tool-info">
+  <section class="tool-info-section">
+    <h3>What is Photo to PDF?</h3>
+    <p>Photo to PDF turns local images into one organized PDF document with page sizing, margins, rotation, compression, metadata, and page numbering controls.</p>
+  </section>
+  <section class="tool-info-section">
+    <h3>How to use</h3>
+    <ol>
+      <li>Choose, drop, or paste images from your device.</li>
+      <li>Reorder, rotate, duplicate, or remove pages until the document structure is right.</li>
+      <li>Choose page size, fit mode, margins, compression, metadata, and numbering, then generate the PDF locally.</li>
+    </ol>
+  </section>
+</div>
+
+<canvas id="pp-canvas" class="hidden"></canvas>
 </div>

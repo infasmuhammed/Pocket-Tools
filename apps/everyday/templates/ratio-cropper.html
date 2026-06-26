@@ -1,75 +1,224 @@
-<div class="tool-header">
+<div class="image-tool-devskin ratio-cropper-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Photos</p>
   <h2>Aspect Ratio Cropper</h2>
-  <p>Crop images into a clean square, landscape, portrait, or story ratio.</p>
+  <p>Crop images with precise ratios, composition guides, rotation, flip controls, and multi-crop export. Everything runs locally.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Offline ready</span>
+    <span>No uploads</span>
+    <span>Precise ratios</span>
+    <span>Multi-crop ZIP</span>
+  </div>
 </div>
 
 <div class="image-workbench">
-  <section class="image-panel image-panel-primary">
-    <div class="drop-zone">
-      <input type="file" id="rc-upload" accept="image/*,.heic,.heif,image/heic,image/heif">
-      <div>
-        <strong>Select Image</strong>
-        <span>Choose one image, then drag the photo inside the crop frame before downloading.</span>
+  <section class="image-panel image-tool-workbench-panel">
+    <div class="image-tool-workbench-grid ratio-cropper-grid">
+      <div class="image-tool-source-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>Image source</h3>
+        </div>
+        <div id="rc-drop-zone" class="drop-zone rc-drop-zone" tabindex="0" role="button" aria-label="Choose, drop, or paste one image">
+          <input type="file" id="rc-upload" tabindex="-1" aria-hidden="true" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,image/bmp,.jpg,.jpeg,.png,.webp,.avif,.heic,.heif,.bmp">
+          <div>
+            <strong>Choose, drop, or paste one image</strong>
+            <span>JPEG, PNG, WebP, AVIF, HEIC, HEIF, and BMP. Your image never leaves this browser.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="image-tool-control-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>Aspect ratio presets</h3>
+        </div>
+        <div class="settings-grid image-tool-settings-grid">
+          <div class="input-group rc-wide">
+            <label for="rc-preset-search">Search presets</label>
+            <input id="rc-preset-search" type="search" placeholder="16:9, Instagram, A4, profile...">
+          </div>
+        </div>
+        <div id="rc-preset-list" class="rc-preset-list" aria-label="Aspect ratio presets"></div>
       </div>
     </div>
-    <div class="image-summary">
+
+    <details class="rc-optional-panel">
+      <summary>Custom ratio</summary>
+    <div class="settings-grid image-tool-settings-grid rc-settings-grid">
+      <div class="input-group">
+        <label for="rc-custom-w">Width ratio</label>
+        <input id="rc-custom-w" type="number" min="1" step="0.01" value="7" inputmode="decimal">
+      </div>
+      <div class="input-group">
+        <label for="rc-custom-h">Height ratio</label>
+        <input id="rc-custom-h" type="number" min="1" step="0.01" value="5" inputmode="decimal">
+      </div>
+      <div class="input-group rc-button-group">
+        <label>&nbsp;</label>
+        <button id="rc-apply-custom" class="btn btn-secondary" type="button">Apply Custom Ratio</button>
+      </div>
+      <label class="rc-check" for="rc-lock-ratio">
+        <input id="rc-lock-ratio" type="checkbox" checked>
+        <span>Lock aspect ratio</span>
+      </label>
+    </div>
+    </details>
+
+    <details class="rc-optional-panel">
+      <summary>Export settings</summary>
+    <div class="settings-grid image-tool-settings-grid rc-settings-grid">
+      <div class="input-group">
+        <label for="rc-interaction-mode">Canvas interaction</label>
+        <select id="rc-interaction-mode">
+          <option value="crop">Move / resize crop</option>
+          <option value="pan">Pan zoomed canvas</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="rc-view-zoom">Canvas zoom: <span id="rc-view-zoom-val">100%</span></label>
+        <input id="rc-view-zoom" type="range" min="0.5" max="4" step="0.05" value="1">
+      </div>
+      <div class="input-group">
+        <label for="rc-format">Export format</label>
+        <select id="rc-format">
+          <option value="image/jpeg">JPEG</option>
+          <option value="image/png">PNG</option>
+          <option value="image/webp">WebP</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="rc-quality">Export quality</label>
+        <select id="rc-quality">
+          <option value="high">High</option>
+          <option value="balanced">Balanced</option>
+          <option value="small">Small Size</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="rc-resolution-mode">Export resolution</label>
+        <select id="rc-resolution-mode">
+          <option value="original">Original crop resolution</option>
+          <option value="exact">Exact dimensions</option>
+        </select>
+      </div>
+      <div class="input-group">
+        <label for="rc-exact-w">Exact width</label>
+        <input id="rc-exact-w" type="number" min="1" step="1" value="1080" inputmode="numeric">
+      </div>
+      <div class="input-group">
+        <label for="rc-exact-h">Exact height</label>
+        <input id="rc-exact-h" type="number" min="1" step="1" value="1080" inputmode="numeric">
+      </div>
+    </div>
+    </details>
+
+    <details class="rc-optional-panel">
+      <summary>Composition guides</summary>
+    <div class="rc-overlay-grid" aria-label="Composition overlays">
+      <label class="rc-check" for="rc-overlay-thirds">
+        <input id="rc-overlay-thirds" type="checkbox" checked>
+        <span>Rule of thirds</span>
+      </label>
+      <label class="rc-check" for="rc-overlay-center">
+        <input id="rc-overlay-center" type="checkbox">
+        <span>Center lines</span>
+      </label>
+      <label class="rc-check" for="rc-overlay-golden">
+        <input id="rc-overlay-golden" type="checkbox">
+        <span>Golden ratio</span>
+      </label>
+      <label class="rc-check" for="rc-overlay-safe">
+        <input id="rc-overlay-safe" type="checkbox" checked>
+        <span>Safe margin</span>
+      </label>
+    </div>
+    </details>
+
+    <details class="rc-optional-panel">
+      <summary>Rotate, flip, and history</summary>
+    <div class="action-row image-tool-action-row rc-action-row" aria-label="Crop actions">
+      <button id="rc-rotate-90" class="btn btn-secondary" type="button" disabled>Rotate 90°</button>
+      <button id="rc-rotate-180" class="btn btn-secondary" type="button" disabled>Rotate 180°</button>
+      <button id="rc-rotate-270" class="btn btn-secondary" type="button" disabled>Rotate 270°</button>
+      <button id="rc-flip-h" class="btn btn-secondary" type="button" disabled>Flip Horizontal</button>
+      <button id="rc-flip-v" class="btn btn-secondary" type="button" disabled>Flip Vertical</button>
+      <button id="rc-reset" class="btn btn-secondary" type="button" disabled>Reset Crop</button>
+      <button id="rc-undo" class="btn btn-secondary" type="button" disabled>Undo</button>
+      <button id="rc-redo" class="btn btn-secondary" type="button" disabled>Redo</button>
+    </div>
+    </details>
+
+    <div class="action-row image-tool-action-row rc-export-row">
+      <button id="rc-export-current" class="btn" type="button" disabled>Export Current</button>
+      <button id="rc-save-crop" class="btn btn-secondary" type="button" disabled>Save Crop</button>
+      <button id="rc-export-session" class="btn btn-secondary" type="button" disabled>Export Session ZIP</button>
+    </div>
+
+    <div class="image-summary image-tool-summary-row rc-summary-row">
       <div>
         <span class="summary-label">Selected</span>
         <strong id="rc-selected">None</strong>
+      </div>
+      <div class="hidden" aria-hidden="true">
+        <span class="summary-label">Original</span>
+        <strong id="rc-original-size">No image</strong>
+      </div>
+      <div>
+        <span class="summary-label">Crop</span>
+        <strong id="rc-crop-size">-</strong>
+      </div>
+      <div class="hidden" aria-hidden="true">
+        <span class="summary-label">Output</span>
+        <strong id="rc-output-size">-</strong>
       </div>
       <div>
         <span class="summary-label">Ratio</span>
         <strong id="rc-ratio-label">1:1</strong>
       </div>
-      <div>
-        <span class="summary-label">Output</span>
-        <strong id="rc-output-size">-</strong>
+      <div class="hidden" aria-hidden="true">
+        <span class="summary-label">Saved crops</span>
+        <strong id="rc-session-count">0</strong>
       </div>
+    </div>
+    <p id="rc-warning" class="rc-warning hidden" role="alert"></p>
+    <p id="rc-status" class="rc-status" role="status" aria-live="polite">Select an image to begin. Files stay on this device.</p>
+  </section>
+
+  <section id="rc-controls" class="image-panel image-tool-preview-panel">
+    <div id="rc-empty" class="empty-state">Select an image to see the crop canvas.</div>
+    <div class="crop-stage hidden rc-stage" id="rc-stage">
+      <canvas id="rc-preview" tabindex="0" role="img" aria-label="Interactive crop canvas. Drag the crop frame or handles. Use arrow keys to move, Shift plus arrows to resize, plus and minus to zoom."></canvas>
+    </div>
+    <div class="rc-key-hints">
+      <span>Drag frame: move</span>
+      <span>Drag handles: resize</span>
+      <span>Pinch / slider: zoom canvas</span>
+      <span>Arrow keys: nudge crop</span>
     </div>
   </section>
 
-  <section id="rc-controls" class="image-panel">
-    <ul class="option-list option-list-compact">
-      <li>The preview is the crop. Drag to keep faces or important content inside the frame.</li>
-      <li>Use zoom for tighter crops. Export is JPEG with the selected aspect ratio.</li>
-    </ul>
-    <div class="settings-grid">
-      <div class="input-group">
-        <label>Aspect Ratio</label>
-        <select id="rc-ratio">
-          <option value="1">Square - 1:1</option>
-          <option value="0.8">Portrait - 4:5</option>
-          <option value="1.777">Landscape - 16:9</option>
-          <option value="1.333">Standard - 4:3</option>
-          <option value="0.5625">Story / Reel - 9:16</option>
-          <option value="custom">Custom</option>
-        </select>
-        <span class="field-hint">This chooses the final shape. The preview below shows exactly what downloads.</span>
-      </div>
-      <div class="input-group">
-        <label>Custom Width Ratio</label>
-        <input type="number" id="rc-custom-w" min="1" value="4">
-      </div>
-      <div class="input-group">
-        <label>Custom Height Ratio</label>
-        <input type="number" id="rc-custom-h" min="1" value="5">
-      </div>
-      <div class="input-group">
-        <label>Zoom: <span id="rc-zoom-val">100%</span></label>
-        <input type="range" id="rc-zoom" min="1" max="3" step="0.05" value="1">
-      </div>
+  <details class="image-panel rc-session-panel rc-optional-panel">
+    <summary>Multi-crop session</summary>
+    <div class="panel-title image-tool-panel-title">
+      <p>Save several crops from the same source, then export them together as a ZIP.</p>
     </div>
-    <div class="action-row">
-      <button id="rc-download" class="btn" disabled>Download Cropped Image</button>
-      <button id="rc-reset" class="btn btn-secondary">Center Image</button>
-    </div>
-  </section>
+    <div id="rc-session-list" class="rc-session-list"></div>
+  </details>
+</div>
 
-  <section class="image-panel">
-    <div id="rc-empty" class="empty-state">Select an image to see the crop preview.</div>
-    <div class="crop-stage hidden" id="rc-stage">
-      <canvas id="rc-preview"></canvas>
-    </div>
+<div class="tool-info">
+  <section class="tool-info-section">
+    <h3>What is an Aspect Ratio Cropper?</h3>
+    <p>Aspect Ratio Cropper creates exact ratio crops for social media, websites, print, profiles, and presentations without uploading the source image.</p>
+  </section>
+  <section class="tool-info-section">
+    <h3>How to use</h3>
+    <ol>
+      <li>Choose, drop, or paste an image from your device.</li>
+      <li>Select a ratio preset or enter a custom width and height ratio.</li>
+      <li>Move or resize the crop frame, add composition guides, rotate or flip if needed, then export one crop or a full session ZIP.</li>
+    </ol>
   </section>
 </div>
+
 <canvas id="rc-canvas" class="hidden"></canvas>
+</div>

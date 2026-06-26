@@ -1,296 +1,427 @@
 import { UI } from '../core/ui.js';
 
-const money = (value) => '₹' + (Math.round((Number(value) || 0) * 100) / 100).toFixed(2);
-const num = (el) => Math.max(0, Number.parseFloat(el.value) || 0);
-const makeId = () => (globalThis.crypto && typeof globalThis.crypto.randomUUID === 'function' ? globalThis.crypto.randomUUID() : String(Date.now()) + '-' + String(Math.random()));
+const CURRENCY = '₹';
+const MODE_LABELS = {
+  equal: 'Equal Split',
+  percent: 'Percentage Split',
+  shares: 'Share-Based Split',
+  manual: 'Exact Amount Split',
+};
+
+const MODE_HELP = {
+  equal: 'Equal Split divides the full total equally between all included people.',
+  percent: 'Percentage Split assigns the total using participant percentages. The total must equal 100%.',
+  shares: 'Share-Based Split uses weighted shares. More shares means a larger portion of the total.',
+  manual: 'Exact Amount Split lets you type each person’s final payable amount. The total must match exactly.',
+};
+
+const makeId = () => (
+  globalThis.crypto && typeof globalThis.crypto.randomUUID === 'function'
+    ? globalThis.crypto.randomUUID()
+    : `${Date.now()}-${Math.random()}`
+);
+
+const money = (value) => `${CURRENCY}${(Math.round((Number(value) || 0) * 100) / 100).toFixed(2)}`;
+const valueNum = (element) => Math.max(0, Number.parseFloat(element.value) || 0);
+
+function createPerson(index) {
+  return {
+    id: makeId(),
+    name: `Person ${index}`,
+    percent: 0,
+    shares: 1,
+    amount: 0,
+  };
+}
+
+function roundMoney(value) {
+  return Math.round((Number(value) || 0) * 100) / 100;
+}
+
+function buildSummaryLines({ bill, tax, service, tip, total, allocations }) {
+  return [
+    'Bill Splitter',
+    `Bill Amount: ${money(bill)}`,
+    `Tax: ${money(tax)}`,
+    `Service Charge: ${money(service)}`,
+    `Tip: ${money(tip)}`,
+    `Grand Total: ${money(total)}`,
+    '',
+    ...allocations.map((item) => `${item.name}: ${money(item.total)}`),
+  ];
+}
 
 export default {
   init() {
     const amountEl = document.getElementById('bs-amount');
-    const gstEl = document.getElementById('bs-gst');
-    const cgstEl = document.getElementById('bs-cgst');
-    const noteEl = document.getElementById('bs-note');
-    const totalEl = document.getElementById('bs-total');
-    const modeHelp = document.getElementById('bs-mode-help');
-    const peopleList = document.getElementById('bs-people-list');
-    const resultList = document.getElementById('bs-result-list');
-    const includedEl = document.getElementById('bs-included');
-    const taxPersonEl = document.getElementById('bs-tax-person');
-    const balanceEl = document.getElementById('bs-balance');
+    const taxEl = document.getElementById('bs-tax');
+    const serviceEl = document.getElementById('bs-service');
+    const tipEl = document.getElementById('bs-tip');
+    const personNameEl = document.getElementById('bs-person-name');
+    const peopleListEl = document.getElementById('bs-people-list');
+    const resultListEl = document.getElementById('bs-result-list');
+    const summaryOutputEl = document.getElementById('bs-summary-output');
     const statusEl = document.getElementById('bs-status');
+    const modeHelpEl = document.getElementById('bs-mode-help');
+    const modeLabelEl = document.getElementById('bs-mode-label');
+    const participantLabelEl = document.getElementById('bs-participant-label');
+    const balanceLabelEl = document.getElementById('bs-balance-label');
     const addBtn = document.getElementById('bs-add-person');
-    const copyBtn = document.getElementById('bs-copy');
-    const modeBtns = Array.from(document.querySelectorAll('[data-mode]'));
+    const quickAddBtn = document.getElementById('bs-quick-add');
+    const copySummaryBtn = document.getElementById('bs-copy-summary');
+    const shareSummaryBtn = document.getElementById('bs-share-summary');
+    const clearAllBtn = document.getElementById('bs-clear-all');
+    const modeButtons = Array.from(document.querySelectorAll('[data-mode]'));
 
-    let mode = 'equal';
-    let people = [
-      { id: makeId(), name: 'You', active: true, shares: 1, percent: 0, amount: 0 },
-      { id: makeId(), name: 'Friend 1', active: true, shares: 1, percent: 0, amount: 0 },
-      { id: makeId(), name: 'Friend 2', active: true, shares: 1, percent: 0, amount: 0 },
-    ];
-    let latestLines = [];
-
-    const helpText = () => {
-      if (mode === 'shares') return 'Shares work like portions. Two shares pays twice the base amount of one share. GST and CGST stay equally split.';
-      if (mode === 'percent') return 'Percent splits the base bill by percentage. Keep included people at 100% total. GST and CGST stay equally split.';
-      if (mode === 'manual') return "Amount lets you type each person's base bill amount manually. GST and CGST stay equally split.";
-      return "Equal divides the bill amount equally, then adds each person's equal tax share.";
+    const statEls = {
+      bill: document.getElementById('bs-stat-bill'),
+      charges: document.getElementById('bs-stat-charges'),
+      total: document.getElementById('bs-stat-total'),
+      people: document.getElementById('bs-stat-people'),
+      tax: document.getElementById('bs-result-tax'),
+      service: document.getElementById('bs-result-service'),
+      tip: document.getElementById('bs-result-tip'),
+      balance: document.getElementById('bs-result-balance'),
     };
 
-    const activePeople = () => people.filter((person) => person.active);
+    let mode = 'equal';
+    let people = [createPerson(1), createPerson(2), createPerson(3)];
+    let lastSummary = '';
 
-    const calculate = () => {
-      const base = num(amountEl);
-      const tax = num(gstEl) + num(cgstEl);
-      const active = activePeople();
-      const count = active.length || 1;
-      const taxEach = active.length ? tax / count : 0;
-      const totals = new Map();
-      let baseAllocated = 0;
+    const totalCharges = () => valueNum(taxEl) + valueNum(serviceEl) + valueNum(tipEl);
+    const billAmount = () => valueNum(amountEl);
+    const grandTotal = () => roundMoney(billAmount() + totalCharges());
+
+    const activeNames = () => people.map((person) => person.name.trim()).filter(Boolean);
+
+    const modeDefaultValues = () => {
+      if (mode !== 'percent') return;
+      const even = people.length ? roundMoney(100 / people.length) : 0;
+      let allocated = 0;
+      people.forEach((person, index) => {
+        const next = index === people.length - 1 ? roundMoney(100 - allocated) : even;
+        person.percent = next;
+        allocated = roundMoney(allocated + next);
+      });
+    };
+
+    const allocationState = () => {
+      const total = grandTotal();
+      let allocations = [];
       let status = '';
+      let validationBalance = 0;
 
-      if (!active.length) {
-        status = 'Turn on at least one person to create a split.';
-      } else if (mode === 'shares') {
-        const shareTotal = active.reduce((sum, person) => sum + Math.max(0, Number(person.shares) || 0), 0);
-        if (!shareTotal) status = 'Add at least one share.';
-        active.forEach((person) => {
-          const basePart = shareTotal ? base * ((Number(person.shares) || 0) / shareTotal) : 0;
-          baseAllocated += basePart;
-          totals.set(person.id, basePart + taxEach);
-        });
-      } else if (mode === 'percent') {
-        const percentTotal = active.reduce((sum, person) => sum + (Number(person.percent) || 0), 0);
-        if (Math.abs(percentTotal - 100) > 0.01) status = 'Percent total is ' + percentTotal.toFixed(2) + '%. Adjust it to 100% for an exact split.';
-        active.forEach((person) => {
-          const basePart = base * ((Number(person.percent) || 0) / 100);
-          baseAllocated += basePart;
-          totals.set(person.id, basePart + taxEach);
-        });
-      } else if (mode === 'manual') {
-        active.forEach((person) => {
-          const basePart = Number(person.amount) || 0;
-          baseAllocated += basePart;
-          totals.set(person.id, basePart + taxEach);
-        });
-        const remaining = base - baseAllocated;
-        if (Math.abs(remaining) > 0.01) status = 'Manual base amounts are off by ' + money(remaining) + '.';
-      } else {
-        active.forEach((person) => {
-          const basePart = base / count;
-          baseAllocated += basePart;
-          totals.set(person.id, basePart + taxEach);
-        });
+      if (!people.length) {
+        return { total, allocations, status: 'Add at least one person to split the bill.', validationBalance: total };
       }
 
-      const grandTotal = base + tax;
-      const resultTotal = Array.from(totals.values()).reduce((sum, value) => sum + value, 0);
-      const balance = active.length ? grandTotal - resultTotal : grandTotal;
-      totalEl.textContent = money(grandTotal);
-      includedEl.textContent = String(active.length);
-      taxPersonEl.textContent = money(taxEach);
-      balanceEl.textContent = money(balance);
-      statusEl.textContent = status || 'Split is balanced. Copy the result and paste it into WhatsApp or any group chat.';
-      statusEl.classList.toggle('status-warning', Boolean(status));
+      if (mode === 'equal') {
+        const equalShare = people.length ? total / people.length : 0;
+        allocations = people.map((person) => ({
+          ...person,
+          total: roundMoney(equalShare),
+          detail: 'Equal share',
+        }));
+      } else if (mode === 'percent') {
+        const percentTotal = roundMoney(people.reduce((sum, person) => sum + Math.max(0, Number(person.percent) || 0), 0));
+        validationBalance = roundMoney(100 - percentTotal);
+        allocations = people.map((person) => ({
+          ...person,
+          total: roundMoney(total * ((Math.max(0, Number(person.percent) || 0)) / 100)),
+          detail: `${roundMoney(person.percent)}%`,
+        }));
+        if (Math.abs(validationBalance) > 0.01) {
+          status = `Percent total is ${percentTotal.toFixed(2)}%. It must equal 100%.`;
+        }
+      } else if (mode === 'shares') {
+        const shareTotal = people.reduce((sum, person) => sum + Math.max(0, Number(person.shares) || 0), 0);
+        validationBalance = shareTotal;
+        allocations = people.map((person) => ({
+          ...person,
+          total: shareTotal ? roundMoney(total * ((Math.max(0, Number(person.shares) || 0)) / shareTotal)) : 0,
+          detail: `${Math.max(0, Number(person.shares) || 0)} shares`,
+        }));
+        if (!shareTotal) {
+          status = 'Add at least one share across the participants.';
+        }
+      } else {
+        const amountTotal = roundMoney(people.reduce((sum, person) => sum + Math.max(0, Number(person.amount) || 0), 0));
+        validationBalance = roundMoney(total - amountTotal);
+        allocations = people.map((person) => ({
+          ...person,
+          total: roundMoney(Math.max(0, Number(person.amount) || 0)),
+          detail: 'Exact amount',
+        }));
+        if (Math.abs(validationBalance) > 0.01) {
+          status = `Exact split is off by ${money(validationBalance)}.`;
+        }
+      }
 
-      people.forEach((person) => {
-        const amount = totals.get(person.id) || 0;
-        const totalNode = peopleList.querySelector(`[data-person-total="${person.id}"]`);
-        if (totalNode) totalNode.textContent = person.active ? money(amount) : 'Off';
-      });
+      const finalTotal = roundMoney(allocations.reduce((sum, person) => sum + person.total, 0));
+      const resultBalance = roundMoney(total - finalTotal);
 
-      resultList.replaceChildren();
-      latestLines = [];
-      const title = noteEl.value.trim() ? 'Bill split for ' + noteEl.value.trim() : 'Bill split';
-      latestLines.push(title);
-      latestLines.push('Total: ' + money(grandTotal));
-      if (tax) latestLines.push('GST + CGST: ' + money(tax));
+      if (!status && Math.abs(resultBalance) > 0.02) {
+        status = `Split total is off by ${money(resultBalance)}.`;
+      }
 
-      if (!active.length) {
+      return {
+        total,
+        allocations,
+        status,
+        validationBalance: mode === 'percent' ? validationBalance : resultBalance,
+      };
+    };
+
+    const renderResults = (state) => {
+      resultListEl.replaceChildren();
+
+      if (!people.length) {
         const empty = document.createElement('div');
         empty.className = 'empty-state';
-        empty.textContent = 'No people included yet.';
-        resultList.appendChild(empty);
+        empty.textContent = 'No participants added yet.';
+        resultListEl.appendChild(empty);
         return;
       }
 
-      active.forEach((person) => {
-        const amount = totals.get(person.id) || 0;
+      state.allocations.forEach((entry) => {
         const row = document.createElement('div');
-        row.className = 'split-result-row';
+        row.className = 'split-result-row bill-splitter-result-row';
+
+        const meta = document.createElement('div');
+        meta.className = 'bill-splitter-result-meta';
+
         const name = document.createElement('strong');
-        name.textContent = person.name || 'Unnamed';
+        name.textContent = entry.name.trim() || 'Unnamed';
+
         const detail = document.createElement('span');
-        detail.textContent = 'Pays ' + money(amount) + ' including ' + money(taxEach) + ' tax share';
-        row.append(name, detail);
-        resultList.appendChild(row);
-        latestLines.push((person.name || 'Unnamed') + ': ' + money(amount));
+        detail.textContent = entry.detail;
+
+        meta.append(name, detail);
+
+        const amount = document.createElement('strong');
+        amount.className = 'bill-splitter-result-amount';
+        amount.textContent = money(entry.total);
+
+        row.append(meta, amount);
+        resultListEl.appendChild(row);
       });
     };
 
     const renderPeople = () => {
-      peopleList.replaceChildren();
+      peopleListEl.replaceChildren();
+
+      if (!people.length) {
+        const empty = document.createElement('div');
+        empty.className = 'empty-state';
+        empty.textContent = 'Add your first participant to begin.';
+        peopleListEl.appendChild(empty);
+        return;
+      }
+
       people.forEach((person, index) => {
         const card = document.createElement('div');
-        card.className = 'split-person-card' + (person.active ? '' : ' inactive');
+        card.className = 'split-person-card bill-splitter-person-card';
 
-        const top = document.createElement('div');
-        top.className = 'split-person-main';
+        const main = document.createElement('div');
+        main.className = 'split-person-main bill-splitter-person-main';
 
-        const toggle = document.createElement('label');
-        toggle.className = 'split-person-toggle';
-        const check = document.createElement('input');
-        check.type = 'checkbox';
-        check.checked = person.active;
-        check.onchange = () => {
-          person.active = check.checked;
-          renderPeople();
-        };
-        const toggleText = document.createElement('span');
-        toggleText.textContent = 'Included';
-        toggle.append(check, toggleText);
+        const badge = document.createElement('span');
+        badge.className = 'bill-splitter-person-index';
+        badge.textContent = String(index + 1);
 
         const nameGroup = document.createElement('div');
         nameGroup.className = 'input-group split-person-name';
+
         const nameLabel = document.createElement('label');
-        nameLabel.textContent = 'Person ' + (index + 1);
+        nameLabel.textContent = 'Person';
+
         const nameInput = document.createElement('input');
         nameInput.type = 'text';
         nameInput.value = person.name;
-        nameInput.placeholder = 'Name';
-        nameInput.oninput = () => {
+        nameInput.placeholder = `Person ${index + 1}`;
+        nameInput.addEventListener('input', () => {
           person.name = nameInput.value;
-          calculate();
-        };
+          renderAll();
+        });
+
         nameGroup.append(nameLabel, nameInput);
 
-        const total = document.createElement('strong');
-        total.className = 'split-person-total';
-        total.dataset.personTotal = person.id;
-        total.textContent = person.active ? '₹0.00' : 'Off';
+        const valueGroup = document.createElement('div');
+        valueGroup.className = 'input-group bill-splitter-value-group';
 
-        top.append(toggle, nameGroup, total);
+        const valueLabel = document.createElement('label');
+        valueLabel.textContent = mode === 'percent'
+          ? 'Percent'
+          : mode === 'shares'
+            ? 'Shares'
+            : mode === 'manual'
+              ? 'Amount'
+              : 'Split';
 
-        const controls = document.createElement('div');
-        controls.className = 'split-person-controls';
+        const valueInput = document.createElement('input');
+        valueInput.type = 'number';
+        valueInput.min = '0';
+        valueInput.step = mode === 'shares' ? '1' : '0.01';
 
-        if (mode === 'shares') {
-          const shareGroup = document.createElement('div');
-          shareGroup.className = 'input-group';
-          const label = document.createElement('label');
-          label.textContent = 'Shares';
-          const stepper = document.createElement('div');
-          stepper.className = 'split-stepper';
-          const minus = document.createElement('button');
-          minus.className = 'btn btn-secondary';
-          minus.type = 'button';
-          minus.textContent = '-';
-          minus.onclick = () => {
-            person.shares = Math.max(0, (Number(person.shares) || 0) - 1);
-            renderPeople();
-          };
-          const input = document.createElement('input');
-          input.type = 'number';
-          input.min = '0';
-          input.step = '1';
-          input.value = person.shares;
-          input.oninput = () => {
-            person.shares = Math.max(0, Number.parseFloat(input.value) || 0);
-            calculate();
-          };
-          const plus = document.createElement('button');
-          plus.className = 'btn btn-secondary';
-          plus.type = 'button';
-          plus.textContent = '+';
-          plus.onclick = () => {
-            person.shares = (Number(person.shares) || 0) + 1;
-            renderPeople();
-          };
-          stepper.append(minus, input, plus);
-          shareGroup.append(label, stepper);
-          controls.append(shareGroup);
+        if (mode === 'equal') {
+          valueInput.value = '';
+          valueInput.placeholder = 'Auto';
+          valueInput.disabled = true;
         } else if (mode === 'percent') {
-          const valueGroup = document.createElement('div');
-          valueGroup.className = 'input-group';
-          const label = document.createElement('label');
-          label.textContent = 'Percent';
-          const input = document.createElement('input');
-          input.type = 'number';
-          input.min = '0';
-          input.step = '0.01';
-          input.value = person.percent;
-          input.oninput = () => {
-            person.percent = Math.max(0, Number.parseFloat(input.value) || 0);
-            calculate();
-          };
-          valueGroup.append(label, input);
-          controls.append(valueGroup);
-        } else if (mode === 'manual') {
-          const valueGroup = document.createElement('div');
-          valueGroup.className = 'input-group';
-          const label = document.createElement('label');
-          label.textContent = 'Base Amount';
-          const input = document.createElement('input');
-          input.type = 'number';
-          input.min = '0';
-          input.step = '0.01';
-          input.value = person.amount;
-          input.oninput = () => {
-            person.amount = Math.max(0, Number.parseFloat(input.value) || 0);
-            calculate();
-          };
-          valueGroup.append(label, input);
-          controls.append(valueGroup);
+          valueInput.value = String(person.percent || 0);
+        } else if (mode === 'shares') {
+          valueInput.value = String(person.shares || 0);
+        } else {
+          valueInput.value = String(person.amount || 0);
         }
 
+        valueInput.addEventListener('input', () => {
+          if (mode === 'percent') {
+            person.percent = Math.max(0, Number.parseFloat(valueInput.value) || 0);
+          } else if (mode === 'shares') {
+            person.shares = Math.max(0, Number.parseFloat(valueInput.value) || 0);
+          } else if (mode === 'manual') {
+            person.amount = Math.max(0, Number.parseFloat(valueInput.value) || 0);
+          }
+          renderAll();
+        });
+
+        valueGroup.append(valueLabel, valueInput);
+
         const actions = document.createElement('div');
-        actions.className = 'split-person-actions';
+        actions.className = 'split-person-actions bill-splitter-person-actions';
+
         const remove = document.createElement('button');
         remove.className = 'btn btn-secondary';
         remove.type = 'button';
         remove.textContent = 'Remove';
-        remove.onclick = () => {
+        remove.addEventListener('click', () => {
           people = people.filter((item) => item.id !== person.id);
-          renderPeople();
-        };
-        actions.append(remove);
-        controls.append(actions);
+          if (mode === 'percent') modeDefaultValues();
+          renderAll();
+        });
 
-        card.append(top, controls);
-        peopleList.appendChild(card);
+        actions.append(remove);
+        main.append(badge, nameGroup, valueGroup, actions);
+        card.append(main);
+        peopleListEl.appendChild(card);
       });
-      calculate();
     };
 
-    modeBtns.forEach((button) => {
-      button.onclick = () => {
-        mode = button.dataset.mode;
-        modeBtns.forEach((btn) => btn.classList.toggle('active', btn === button));
-        if (mode === 'percent') {
-          const active = activePeople();
-          const even = active.length ? 100 / active.length : 0;
-          people.forEach((person) => {
-            if (person.active) person.percent = even;
-          });
-        }
-        modeHelp.textContent = helpText();
-        renderPeople();
-      };
+    const renderAll = () => {
+      const bill = billAmount();
+      const tax = valueNum(taxEl);
+      const service = valueNum(serviceEl);
+      const tip = valueNum(tipEl);
+      const total = grandTotal();
+      const state = allocationState();
+
+      modeLabelEl.textContent = MODE_LABELS[mode];
+      participantLabelEl.textContent = `${people.length} participant${people.length === 1 ? '' : 's'}`;
+      balanceLabelEl.textContent = state.status ? 'Needs attention' : 'Balanced';
+      modeHelpEl.textContent = MODE_HELP[mode];
+
+      statEls.bill.textContent = money(bill);
+      statEls.charges.textContent = money(tax + service + tip);
+      statEls.total.textContent = money(total);
+      statEls.people.textContent = String(people.length);
+      statEls.tax.textContent = money(tax);
+      statEls.service.textContent = money(service);
+      statEls.tip.textContent = money(tip);
+      statEls.balance.textContent = mode === 'percent'
+        ? `${state.validationBalance.toFixed(2)}%`
+        : money(state.validationBalance);
+
+      if (!bill && !totalCharges()) {
+        statusEl.textContent = 'Enter the bill amount and add people to start splitting.';
+        statusEl.classList.remove('status-warning');
+      } else if (state.status) {
+        statusEl.textContent = state.status;
+        statusEl.classList.add('status-warning');
+      } else {
+        statusEl.textContent = 'Split is ready. Copy or share the summary.';
+        statusEl.classList.remove('status-warning');
+      }
+
+      renderPeople();
+      renderResults(state);
+
+      const summary = buildSummaryLines({
+        bill,
+        tax,
+        service,
+        tip,
+        total,
+        allocations: state.allocations,
+      }).join('\n');
+      lastSummary = summary;
+      summaryOutputEl.value = summary;
+    };
+
+    const addPerson = (name = '') => {
+      const nextIndex = people.length + 1;
+      const trimmed = name.trim();
+      people.push({
+        ...createPerson(nextIndex),
+        name: trimmed || `Person ${nextIndex}`,
+      });
+      if (mode === 'percent') modeDefaultValues();
+      personNameEl.value = '';
+      renderAll();
+    };
+
+    modeButtons.forEach((button) => {
+      button.addEventListener('click', () => {
+        mode = button.dataset.mode || 'equal';
+        modeButtons.forEach((item) => item.classList.toggle('is-active', item === button));
+        if (mode === 'percent') modeDefaultValues();
+        renderAll();
+      });
     });
 
-    [amountEl, gstEl, cgstEl, noteEl].forEach((el) => el.addEventListener('input', calculate));
+    [amountEl, taxEl, serviceEl, tipEl].forEach((element) => {
+      element.addEventListener('input', renderAll);
+    });
 
-    addBtn.onclick = () => {
-      people.push({ id: makeId(), name: 'Person ' + (people.length + 1), active: true, shares: 1, percent: 0, amount: 0 });
-      renderPeople();
+    addBtn.onclick = () => addPerson(personNameEl.value);
+    quickAddBtn.onclick = () => addPerson('');
+
+    personNameEl.addEventListener('keydown', (event) => {
+      if (event.key === 'Enter') {
+        event.preventDefault();
+        addPerson(personNameEl.value);
+      }
+    });
+
+    copySummaryBtn.onclick = () => {
+      if (!people.length) return UI.showError('Add at least one person first.');
+      return UI.copyText(lastSummary, 'Bill summary copied.');
     };
 
-    copyBtn.onclick = () => {
-      if (!latestLines.length || !activePeople().length) return UI.showError('Nothing to copy yet.');
-      return UI.copyText(latestLines.join('\n'), 'Split text copied.');
+    shareSummaryBtn.onclick = async () => {
+      if (!people.length) return UI.showError('Add at least one person first.');
+      if (navigator.share) {
+        try {
+          await navigator.share({ text: lastSummary, title: 'Bill Splitter' });
+          return;
+        } catch {}
+      }
+      return UI.copyText(lastSummary, 'Share is unavailable here. Summary copied instead.');
     };
 
-    modeHelp.textContent = helpText();
-    renderPeople();
-  }
+    clearAllBtn.onclick = () => {
+      amountEl.value = '';
+      taxEl.value = '';
+      serviceEl.value = '';
+      tipEl.value = '';
+      personNameEl.value = '';
+      mode = 'equal';
+      modeButtons.forEach((item) => item.classList.toggle('is-active', item.dataset.mode === 'equal'));
+      people = [createPerson(1), createPerson(2), createPerson(3)];
+      renderAll();
+    };
+
+    modeDefaultValues();
+    renderAll();
+  },
 };

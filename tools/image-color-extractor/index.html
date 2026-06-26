@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#121211">
+  <meta name="description" content="Extract accurate palettes from local images with Perceptual Median Cut, OKLCH, Display P3, CSS variables, Tailwind exports and no uploads.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="application-name" content="Pocket Tools">
+  <meta name="author" content="Pocket Tools">
+  <link rel="canonical" href="https://pockettools.in/tools/image-color-extractor/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pocket Tools">
+  <meta property="og:title" content="Image Color Extractor | Free Private Palette Tool">
+  <meta property="og:description" content="Extract modern palettes from images locally with OKLCH, Display P3, CSS variables and Tailwind exports.">
+  <meta property="og:url" content="https://pockettools.in/tools/image-color-extractor/">
+  <meta property="og:image" content="https://pockettools.in/apps/dev/assets/pocket-tools-logo-512.png">
+  <meta property="og:image:alt" content="Pocket Tools logo">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Image Color Extractor | Free Private Palette Tool">
+  <meta name="twitter:description" content="Extract modern palettes from images locally with OKLCH, Display P3, CSS variables and Tailwind exports.">
+  <meta name="twitter:image" content="https://pockettools.in/apps/dev/assets/pocket-tools-logo-512.png">
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+
+  <title>Image Color Extractor | Free Private Palette Tool | Pocket Tools</title>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Image Color Extractor",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any modern browser",
+    "url": "https://pockettools.in/tools/image-color-extractor/",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Extract accurate palettes from local images with Perceptual Median Cut, OKLCH, Display P3, CSS variables, Tailwind exports and no uploads.",
+    "featureList": [
+      "Perceptual Median Cut palette extraction",
+      "Preview selected image",
+      "Interactive loupe for manual pixel sampling",
+      "Copy HEX, RGB, HSL, OKLCH and Display P3 values",
+      "Export CSS variables, Tailwind variables, SVGs and moodboards",
+      "Runs locally in the browser",
+      "No uploads"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is this image color extractor free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Pocket Tools is free to use."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Are my images uploaded?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The image is processed locally in your browser."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use the colors in CSS?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The extracted colors are useful for CSS, design tokens, palettes and UI documentation."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" type="image/png" href="/apps/dev/assets/pocket-tools-logo-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apps/dev/assets/pocket-tools-logo-180.png">
+  <link rel="stylesheet" href="/tools/tool-page.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/home/" aria-label="Pocket Tools home">
+      <img src="/apps/dev/assets/pocket-tools-logo-192.png" alt="" aria-hidden="true">
+      <span>Pocket Tools</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/home/">Home</a>
+      <a href="/apps/dev/">Pocket Dev</a>
+      <a href="https://github.com/infasmuhammed/Pocket-Tools" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Free. Private. No uploads.</p>
+        <h1>Image Color Extractor</h1>
+        <p class="hero-copy">Extract accurate palettes from screenshots, logos, photos and UI mockups directly in your browser. Pocket Dev uses perceptual sampling, modern color spaces and local processing so your visual files stay private.</p>
+        <div class="actions">
+          <a class="button primary" href="/apps/dev/#/tool/image-color-extractor">Open Image Color Extractor</a>
+          <a class="button secondary" href="/apps/dev/">Open Pocket Dev</a>
+        </div>
+      </div>
+
+      <aside class="tool-card" aria-label="Image Color Extractor summary">
+        <div class="tool-card-inner">
+          <img src="/apps/dev/assets/pocket-tools-logo-192.png" alt="" aria-hidden="true">
+          <h2>Private palette extraction</h2>
+          <p>Choose, drop or paste an image, preview it and generate CSS, Tailwind, SVG or moodboard-ready palettes.</p>
+          <div class="metrics">
+            <div class="metric">
+              <span>Cost</span>
+              <strong>Free</strong>
+            </div>
+            <div class="metric">
+              <span>Upload</span>
+              <strong>None</strong>
+            </div>
+            <div class="metric">
+              <span>App</span>
+              <strong>PWA</strong>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <p class="label">What it does</p>
+      <h2>Turn an image into a practical developer palette.</h2>
+      <p class="section-copy">Image Color Extractor uses a Perceptual Median Cut algorithm to build mathematically accurate palettes from any local image. It supports OKLCH, Display P3, CSS variables, Tailwind exports, SVGs and manual pixel sampling without uploading the image anywhere.</p>
+
+      <div class="grid">
+        <article class="card">
+          <span>Preview</span>
+          <h3>Image preview</h3>
+          <p>See the selected image, hover with the loupe and click exact pixels when the automatic palette misses a detail.</p>
+        </article>
+        <article class="card">
+          <span>Palette</span>
+          <h3>Modern color output</h3>
+          <p>Generate swatches with copy-ready HEX, RGB, HSL, OKLCH and Display P3 values for CSS or design tokens.</p>
+        </article>
+        <article class="card">
+          <span>Private</span>
+          <h3>Local image processing</h3>
+          <p>The selected image is read in your browser and does not need a server upload.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="label">How to use</p>
+      <h2>Use Image Color Extractor in a few steps.</h2>
+      <ol class="steps">
+        <li>Open the Image Color Extractor tool inside Pocket Dev.</li>
+        <li>Choose, drop or paste an image from your device.</li>
+        <li>Adjust the palette size or background filter.</li>
+        <li>Extract colors, then use the loupe to sample specific pixels manually if needed.</li>
+        <li>Export the palette as CSS, Tailwind, SVG, JSON, swatches or a moodboard.</li>
+      </ol>
+    </section>
+
+    <section class="section">
+      <p class="label">FAQ</p>
+      <h2>Image Color Extractor questions</h2>
+      <div class="faq">
+        <article>
+          <h3>Is this image color extractor free?</h3>
+          <p>Yes. Pocket Tools is free to use.</p>
+        </article>
+        <article>
+          <h3>Are my images uploaded?</h3>
+          <p>No. The image is processed locally in your browser.</p>
+        </article>
+        <article>
+          <h3>Can I use the colors in CSS?</h3>
+          <p>Yes. The extracted colors can be copied as CSS variables, Tailwind variables, SVG swatches, OKLCH, Display P3, HEX, RGB and HSL values.</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Pocket Tools</span>
+    <div class="footer-links">
+      <a href="/home/">Home</a>
+      <a href="/apps/dev/">Pocket Dev</a>
+      <a href="https://buymeachai.ezee.li/infas" target="_blank" rel="noopener">Support</a>
+    </div>
+  </footer>
+</body>
+</html>

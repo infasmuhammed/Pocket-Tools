@@ -1,46 +1,70 @@
-<div class="tool-header">
-      <h2>JSONL Validator</h2>
-      <p>Validate JSON Lines datasets. Everything runs locally in this browser.</p>
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">AI & ML</p>
+  <h2>JSONL Validator</h2>
+  <p>Validate JSON Lines datasets for prompts, completions and chat-message records locally.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Dataset</span>
+  </div>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions" aria-label="JSONL actions">
+      <button id="jsonl-sample" class="btn-secondary" type="button">Load chat sample</button>
     </div>
-    <div class="tool-dashboard">
-    <div class="tool-layout">
-      <div class="tool-stack">
-        
-    <div class="panel">
-      <div class="panel-title">
-        <div>
-          <h3>Dataset</h3>
-          
-        </div>
+    <div class="formatter-options">
+      <div class="field">
+        <label for="jsonl-schema">Expected shape</label>
+        <select id="jsonl-schema" class="select">
+          <option value="any">Any object</option>
+          <option value="prompt">prompt + completion</option>
+          <option value="messages">messages array</option>
+        </select>
       </div>
-      
-          
-    <div class="field">
-      <label for="jsonl-input">JSON Lines</label>
-      <textarea id="jsonl-input" class="textarea" rows="10" spellcheck="false">{&quot;prompt&quot;:&quot;Hello&quot;,&quot;completion&quot;:&quot;Hi&quot;}
-{&quot;prompt&quot;:&quot;Offline&quot;,&quot;completion&quot;:&quot;Private&quot;}</textarea>
-    </div>
-  
-          <div class="control-grid">
-            <div class="field"><label for="jsonl-schema">Expected shape</label><select id="jsonl-schema" class="select"><option value="any">Any object</option><option value="prompt">prompt + completion</option><option value="messages">messages array</option></select></div>
-            <div class="field"><label for="jsonl-sample">Quick sample</label><button id="jsonl-sample" class="btn-secondary" type="button">Load chat sample</button></div>
-          </div>
-        
-    </div>
-  
-        <div id="jsonl-status" class="status-line"></div>
-      </div>
-      <div class="tool-stack">
-        <div id="jsonl-stats"></div>
-        
-    <div class="field">
-      <div class="row">
-        <span class="mini-label">Validation</span>
-        <button class="btn-secondary" type="button" data-copy-target="#jsonl-output">Copy</button>
-      </div>
-      <pre id="jsonl-output" class="output"></pre>
-    </div>
-  
-      </div>
+      <div id="jsonl-status" class="status-line formatter-status"></div>
     </div>
   </div>
+
+  <div class="formatter-grid">
+    <section class="formatter-pane" aria-label="JSONL input">
+      <div class="formatter-pane-header">
+        <h3>JSON Lines</h3>
+      </div>
+      <div class="field">
+        <label for="jsonl-input">JSON Lines</label>
+        <textarea id="jsonl-input" class="textarea" rows="14" spellcheck="false">{&quot;prompt&quot;:&quot;Hello&quot;,&quot;completion&quot;:&quot;Hi&quot;}
+{&quot;prompt&quot;:&quot;Offline&quot;,&quot;completion&quot;:&quot;Private&quot;}</textarea>
+      </div>
+    </section>
+
+    <section class="formatter-pane" aria-label="JSONL validation result">
+      <div class="formatter-pane-header">
+        <h3>Validation</h3>
+        <div class="formatter-pane-tools">
+          <button class="btn-secondary" type="button" data-copy-target="#jsonl-output">Copy</button>
+        </div>
+      </div>
+      <pre id="jsonl-output" class="output"></pre>
+    </section>
+  </div>
+
+  <div id="jsonl-stats" class="formatter-metrics"></div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is a JSONL Validator?</h3>
+      <p>JSONL Validator checks JSON Lines data where each line must be one valid JSON object. It is useful for AI datasets, prompt/completion exports, chat-message records and batch-processing files.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Paste JSON Lines data into the input editor.</li>
+        <li>Select the expected record shape or use the chat sample.</li>
+        <li>Fix any listed line errors before using the dataset.</li>
+      </ol>
+    </section>
+  </div>
+</div>

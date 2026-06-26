@@ -1,6 +1,6 @@
 // Pocket Tools — single source of truth for all tools.
 // Each entry: { id, name, category, description, icon (inline SVG path d), needsPdfLib?, needsPdfJs? }
-// Categories: photos, documents, text, math, time, utilities
+// Categories: photos, documents, text, math, time, security, fun, utilities
 
 export const CATEGORIES = [
   { id: 'photos',    label: 'Photos' },
@@ -8,6 +8,8 @@ export const CATEGORIES = [
   { id: 'text',      label: 'Text' },
   { id: 'math',      label: 'Money & Math' },
   { id: 'time',      label: 'Time' },
+  { id: 'security',  label: 'Security' },
+  { id: 'fun',       label: 'Fun & Groups' },
   { id: 'utilities', label: 'Utilities' },
 ];
 
@@ -30,11 +32,11 @@ const ICONS = {
   shield:   'M12 2l8 4v6c0 5-3.4 8.5-8 10-4.6-1.5-8-5-8-10V6z M9 12h6',
   pen:      'M4 20h16 M5 16l10-10 3 3L8 19H5z',
   cart:     'M4 5h2l2 10h9l3-7H7 M9 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z M17 20a1 1 0 1 0 0-2 1 1 0 0 0 0 2z',
+  wallet:   'M4 6h16a2 2 0 0 1 2 2v12H4a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z M6 6V4h12v2 M16 12h6 M18 15h.01',
   rotate:   'M3 12a9 9 0 1 0 3-6.7 M3 4v5h5',
   type:     'M4 7V4h16v3 M9 20h6 M12 4v16',
   case:     'M3 18l5-12 5 12 M5 14h6 M14 18V8h4a3 3 0 0 1 0 6h-4',
   trim:     'M5 8l14 0 M5 12l14 0 M5 16l14 0',
-  sort:     'M3 6h18 M3 12h12 M3 18h6',
   dedupe:   'M9 3h12v12H9z M3 9h12v12H3z',
   read:     'M2 5h9a3 3 0 0 1 3 3v13 a3 3 0 0 0-3-3H2zM22 5h-9a3 3 0 0 0-3 3v13 a3 3 0 0 1 3-3h9z',
   split2:   'M5 3v6h6 M5 9l6-6 M19 21v-6h-6 M19 15l-6 6',
@@ -49,6 +51,8 @@ const ICONS = {
   key:      'M21 2l-9.6 9.6a5 5 0 1 1-2 2L3 22 M16 7l3 3',
   qr:       'M3 3h7v7H3z M14 3h7v7h-7z M3 14h7v7H3z M14 14h3v3h-3z M20 14v3 M14 20h3 M20 20v1',
   dice:     'M5 3h14v14H5z M9 7l0 0 M15 7l0 0 M9 13l0 0 M15 13l0 0 M12 10l0 0',
+  spark:    'M12 2l2.2 6.2L20 10l-5.8 1.8L12 18l-2.2-6.2L4 10l5.8-1.8z M19 15l1 2 2 1-2 1-1 2-1-2-2-1 2-1z',
+  users:    'M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2 M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',
   contrast: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 2v20',
 };
 
@@ -62,46 +66,42 @@ export const TOOLS = [
   { id: 'photo-pdf',         name: 'Photo → PDF',          category: 'photos',    desc: 'Combine photos into one PDF',        icon: ICONS.filePdf, needsPdfLib: true },
   { id: 'color-picker',      name: 'Image Color Picker',   category: 'photos',    desc: 'Pick HEX/RGB from a photo',          icon: ICONS.drop },
   { id: 'watermark',         name: 'Text Watermark',       category: 'photos',    desc: 'Add a text watermark',               icon: ICONS.watermark },
-  { id: 'black-and-white',   name: 'Black & White',        category: 'photos',    desc: 'Convert image to grayscale',         icon: ICONS.sun },
+  { id: 'black-and-white',   name: 'Black & White',        category: 'photos',    desc: 'Convert images with B&W presets',    icon: ICONS.sun },
 
-  // DOCUMENTS (8 — bonus rotate-pdf, unprotect-pdf, receipt-enhancer)
-  { id: 'merge-pdf',         name: 'Merge PDF',            category: 'documents', desc: 'Combine multiple PDFs',              icon: ICONS.merge,  needsPdfLib: true },
-  { id: 'split-pdf',         name: 'Split PDF',            category: 'documents', desc: 'Split into separate pages',          icon: ICONS.split,  needsPdfLib: true },
-  { id: 'protect-pdf',       name: 'Password Protect PDF', category: 'documents', desc: 'Encrypt and download a PDF',          icon: ICONS.lock,   needsPdfLib: true },
+  // DOCUMENTS (7 — bonus rotate-pdf, unprotect-pdf, receipt-enhancer)
+  { id: 'merge-pdf',         name: 'Merge PDF',            category: 'documents', desc: 'Combine PDFs in order',              icon: ICONS.merge,  needsPdfLib: true },
+  { id: 'split-pdf',         name: 'Split PDF',            category: 'documents', desc: 'Extract pages or ranges',            icon: ICONS.split,  needsPdfLib: true },
+  { id: 'protect-pdf',       name: 'Password Protect PDF', category: 'documents', desc: 'Secure a PDF with a password',         icon: ICONS.lock,   needsPdfLib: true },
   { id: 'page-numbers',      name: 'PDF Page Numberer',    category: 'documents', desc: 'Add page numbers',                   icon: ICONS.hash,   needsPdfLib: true },
-  { id: 'extract-pdf',       name: 'Extract PDF Text',     category: 'documents', desc: 'Pull all text out of a PDF',         icon: ICONS.read,   needsPdfJs: true },
-  { id: 'rotate-pdf',        name: 'Rotate PDF',           category: 'documents', desc: 'Rotate pages 90°/180°/270°',         icon: ICONS.rotate, needsPdfLib: true },
-  { id: 'unprotect-pdf',     name: 'Unprotect PDF',        category: 'documents', desc: 'Remove a known password',            icon: ICONS.unlock, needsPdfLib: true },
-  { id: 'id-masker',         name: 'ID Masker',            category: 'documents', desc: 'Mask sensitive ID details',          icon: ICONS.shield, needsPdfJs: true },
-  { id: 'receipt-enhancer',  name: 'Receipt Enhancer',     category: 'documents', desc: 'B/W + contrast for receipts',        icon: ICONS.contrast },
+  { id: 'rotate-pdf',        name: 'Rotate PDF',           category: 'documents', desc: 'Fix PDF orientation quickly',         icon: ICONS.rotate, needsPdfLib: true },
+  { id: 'unprotect-pdf',     name: 'Remove PDF Password',  category: 'documents', desc: 'Remove known-password protection',   icon: ICONS.unlock, needsPdfLib: true },
+  { id: 'id-masker',         name: 'Document ID Masker', category: 'documents', desc: 'Hide sensitive document details',       icon: ICONS.shield },
+  { id: 'receipt-enhancer',  name: 'Receipt Enhancer',     category: 'photos',    desc: 'Clean blurry or faded receipts',    icon: ICONS.contrast, needsPdfLib: true },
 
-  // TEXT (6)
-  { id: 'word-counter',      name: 'Word & Char Counter',  category: 'text',      desc: 'Live count of words & chars',        icon: ICONS.type },
-  { id: 'case-converter',    name: 'Case Converter',       category: 'text',      desc: 'UPPER, lower, Title, etc.',          icon: ICONS.case },
-  { id: 'whitespace-remover',name: 'Whitespace Remover',   category: 'text',      desc: 'Trim extra spaces & breaks',         icon: ICONS.trim },
-  { id: 'alphabetical-sorter',name:'Alphabetical Sorter',  category: 'text',      desc: 'Sort lines A→Z',                     icon: ICONS.sort },
-  { id: 'duplicate-remover', name: 'Duplicate Remover',    category: 'text',      desc: 'Remove duplicate lines',             icon: ICONS.dedupe },
-  { id: 'reading-time',      name: 'Reading Time',         category: 'text',      desc: 'Estimate read & speak time',         icon: ICONS.read },
+  // TEXT (2)
+  { id: 'word-counter',      name: 'Word & Character Counter', category: 'text',   desc: 'Instant writing statistics',       icon: ICONS.type },
+  { id: 'case-converter',    name: 'Case Converter & Text Cleaner', category: 'text', desc: 'Fast case conversion and cleanup', icon: ICONS.case },
 
-  // MATH (5)
+  // MATH (6)
   { id: 'bill-splitter',     name: 'Bill Splitter',        category: 'math',      desc: 'Equal, shares, percent, amount',             icon: ICONS.split2 },
+  { id: 'pocket-split',       name: 'Trip Expense Tracker', category: 'math',      desc: 'Track shared trip expenses, balances, and settlements',    icon: ICONS.wallet },
   { id: 'discount-calculator',name:'Discount Calculator',  category: 'math',      desc: 'Final price after discount',         icon: ICONS.percent },
   { id: 'emi-calculator',    name: 'EMI Calculator',       category: 'math',      desc: 'Monthly loan EMI',                   icon: ICONS.emi },
   { id: 'percentage-change', name: 'Percentage Change',    category: 'math',      desc: 'Increase / decrease %',              icon: ICONS.delta },
-  { id: 'unit-converter',    name: 'Unit Converter',       category: 'math',      desc: 'Length, weight, temperature',        icon: ICONS.ruler },
-  { id: 'grocery-calculator',name: 'Grocery Calculator',    category: 'math',      desc: 'List items and total prices',        icon: ICONS.cart },
+  { id: 'unit-converter',    name: 'Unit Converter',       category: 'utilities', desc: 'Convert length, weight, time, data and more', icon: ICONS.ruler },
+  { id: 'grocery-calculator',name: 'Shopping List & Budget', category: 'math',      desc: 'Create shopping lists, estimate costs, and stay within budget', icon: ICONS.cart },
 
   // TIME (4)
   { id: 'pomodoro',          name: 'Pomodoro Timer',       category: 'time',      desc: 'Custom focus and break timer',                   icon: ICONS.timer },
   { id: 'days-between',      name: 'Days Between Dates',   category: 'time',      desc: 'Days between two dates',             icon: ICONS.cal },
   { id: 'timezone',          name: 'Timezone Matcher',     category: 'time',      desc: 'Compare timezones',                  icon: ICONS.globe },
-  { id: 'stopwatch',         name: 'Stopwatch',            category: 'time',      desc: 'Lap stopwatch',                      icon: ICONS.watch },
 
-  // UTILITIES (3)
-  { id: 'password-generator',name: 'Password Generator',   category: 'utilities', desc: 'Strong random passwords',            icon: ICONS.key },
-  { id: 'qr-generator',      name: 'QR Code Generator',    category: 'utilities', desc: 'Make a QR code',                     icon: ICONS.qr },
-  { id: 'random-decision',   name: 'Random Decision',      category: 'utilities', desc: 'Pick one from a list',               icon: ICONS.dice },
-  { id: 'signature-png',     name: 'Signature to PNG',      category: 'utilities', desc: 'Draw transparent signature',         icon: ICONS.pen },
+  // UTILITIES
+  { id: 'team-generator',      name: 'Team Generator',      category: 'fun',       desc: 'Split groups into fair teams',        icon: ICONS.users },
+  { id: 'password-generator',name: 'Password Generator',   category: 'security',  desc: 'Create strong, secure passwords instantly', icon: ICONS.key },
+  { id: 'qr-generator',      name: 'QR Code Generator',    category: 'utilities', desc: 'Create QR codes for links, Wi-Fi, contacts, and payments', icon: ICONS.qr },
+  { id: 'random-decision',   name: 'Random Decision Maker',category: 'fun',       desc: 'Wheel spin, random pick, shuffle, and elimination', icon: ICONS.dice },
+  { id: 'signature-png',     name: 'Signature to PNG',      category: 'photos',    desc: 'Create transparent PNG signatures from drawings or images', icon: ICONS.pen },
 ];
 
 const TOOL_MAP = new Map(TOOLS.map(t => [t.id, t]));

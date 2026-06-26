@@ -1,37 +1,94 @@
-<div class="tool-header">
-  <h2>Word & Character Counter</h2>
-  <p>Instantly count words, characters, sentences, and paragraphs in your text.</p>
+<div class="image-tool-devskin text-tool-devskin word-counter-devskin word-counter-v2">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Text</p>
+  <h2>Word &amp; Character Counter</h2>
+  <p>Paste or write text and get instant writing statistics. Your draft autosaves locally on this device.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>Autosave</span>
+    <span>Instant stats</span>
+  </div>
 </div>
 
-<div class="tool-dashboard">
-  <section class="tool-panel">
-    <div class="input-group">
-      <label for="wc-input">Input Text</label>
-      <textarea id="wc-input" placeholder="Type or paste your text here..."></textarea>
+<div class="tool-dashboard wc-dashboard wc-v2-dashboard">
+  <section class="tool-panel wc-editor-panel">
+    <div class="panel-title wc-panel-title">
+      <h3>Editor</h3>
+      <span id="wc-active-label" class="selected-file">Autosaved locally</span>
     </div>
-    <div class="button-row">
-      <button id="wc-clear" class="btn btn-secondary">Clear Text</button>
-      <button id="wc-copy" class="btn">Copy Text</button>
+    <div class="input-group image-tool-textarea-group">
+      <label for="wc-input">Text</label>
+      <textarea id="wc-input" class="textarea-tall wc-editor" placeholder="Start typing or paste your text here..." spellcheck="true"></textarea>
     </div>
+    <div id="wc-summary" class="inline-status wc-summary" role="status" aria-live="polite">Start typing or paste your text here...</div>
   </section>
-  <section class="tool-panel">
-    <div class="metric-grid">
-      <div class="metric">
-        <span>Words</span>
-        <strong id="wc-words">0</strong>
+
+  <section class="tool-panel wc-stats-panel">
+    <div class="panel-title wc-panel-title">
+      <h3>Statistics</h3>
+      <span id="wc-selection-label" class="selected-file">No selection</span>
+    </div>
+
+    <div class="metric-grid wc-primary-grid">
+      <div class="metric"><span>Words</span><strong id="wc-words">0</strong></div>
+      <div class="metric"><span>Characters</span><strong id="wc-chars">0</strong></div>
+      <div class="metric"><span>No Spaces</span><strong id="wc-chars-no-space">0</strong></div>
+      <div class="metric"><span>Sentences</span><strong id="wc-sentences">0</strong></div>
+      <div class="metric"><span>Paragraphs</span><strong id="wc-paragraphs">0</strong></div>
+      <div class="metric"><span>Reading Time</span><strong id="wc-reading-time">0 min</strong></div>
+    </div>
+
+    <div id="wc-selection-card" class="wc-selection-card hidden" aria-live="polite">
+      <div>
+        <span>Selected Words</span>
+        <strong id="wc-selected-words">0</strong>
       </div>
-      <div class="metric">
-        <span>Characters</span>
-        <strong id="wc-chars">0</strong>
-      </div>
-      <div class="metric">
-        <span>Without Spaces</span>
-        <strong id="wc-chars-no-spaces">0</strong>
-      </div>
-      <div class="metric">
-        <span>Paragraphs</span>
-        <strong id="wc-paragraphs">0</strong>
+      <div>
+        <span>Selected Characters</span>
+        <strong id="wc-selected-chars">0</strong>
       </div>
     </div>
+
+    <div class="button-row wc-quick-row">
+      <button class="btn btn-secondary" id="wc-copy" type="button">Copy Text</button>
+      <button class="btn btn-secondary" id="wc-copy-stats" type="button">Copy Statistics</button>
+      <button class="btn btn-secondary" id="wc-clear" type="button">Clear Text</button>
+    </div>
+
+    <details class="wc-advanced">
+      <summary>Advanced analytics <small>Goal, keyword finder, average sentence length</small></summary>
+      <div class="wc-advanced-body">
+        <div class="wc-goal-search-grid">
+          <div class="input-group">
+            <label for="wc-target">Target Word Goal</label>
+            <input id="wc-target" type="number" min="0" step="1" placeholder="1500">
+          </div>
+          <div class="input-group">
+            <label for="wc-find">Keyword Finder</label>
+            <input id="wc-find" type="text" placeholder="keyword">
+          </div>
+        </div>
+
+        <div class="wc-goal-card">
+          <div class="wc-goal-head">
+            <span>Goal Progress</span>
+            <strong id="wc-goal-label">No target</strong>
+          </div>
+          <div class="wc-goal-bar" aria-hidden="true">
+            <div id="wc-goal-fill" class="wc-goal-fill"></div>
+          </div>
+          <div class="wc-goal-meta">
+            <span id="wc-goal-meta">Set a target to track progress.</span>
+            <strong id="wc-find-count">Found 0 times</strong>
+          </div>
+        </div>
+
+        <div class="metric-grid wc-secondary-grid">
+          <div class="metric"><span>Avg Words / Sentence</span><strong id="wc-average-sentence">0</strong></div>
+        </div>
+      </div>
+    </details>
   </section>
+</div>
 </div>

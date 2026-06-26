@@ -1,34 +1,84 @@
-<div class="tool-header">
+<div class="image-tool-devskin time-tool-devskin days-between-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Time</p>
   <h2>Days Between Dates</h2>
-  <p>Calculate exactly how much time is between two dates.</p>
+  <p>Pick two dates and instantly see the total days plus a human-friendly duration. Everything runs locally.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No analytics</span>
+    <span>Dates</span>
+  </div>
 </div>
-<div class="tool-dashboard">
-  <section class="tool-panel">
-    <div class="settings-grid">
+
+<div class="tool-dashboard days-between-shell">
+  <section class="tool-panel days-between-main-panel" aria-labelledby="db-main-title">
+    <div class="panel-title days-between-panel-title">
+      <h3 id="db-main-title">Calculator</h3>
+      <span id="db-mode-label" class="selected-file">Days Between Dates</span>
+    </div>
+
+    <div class="days-between-mode-grid" role="tablist" aria-label="Date calculator mode">
+      <button class="btn btn-secondary is-active" type="button" data-db-mode="between" aria-pressed="true">Days Between Dates</button>
+      <button class="btn btn-secondary" type="button" data-db-mode="age" aria-pressed="false">Age Calculator</button>
+      <button class="btn btn-secondary" type="button" data-db-mode="countdown" aria-pressed="false">Countdown</button>
+    </div>
+
+    <div class="settings-grid days-between-input-grid">
       <div class="input-group">
-        <label for="db-start">Start Date</label>
+        <label id="db-start-label-text" for="db-start">Start Date</label>
         <input type="date" id="db-start">
       </div>
       <div class="input-group">
-        <label for="db-end">End Date</label>
+        <label id="db-end-label-text" for="db-end">End Date</label>
         <input type="date" id="db-end">
       </div>
+      <button id="db-calculate" class="btn" type="button">Calculate</button>
+    </div>
+
+    <div id="db-error" class="inline-status hidden" role="status">Select both dates to calculate.</div>
+  </section>
+
+  <section class="tool-panel days-between-result-panel" aria-live="polite">
+    <div class="panel-title days-between-panel-title">
+      <h3>Result</h3>
+      <span id="db-direction-label" class="selected-file">0 days</span>
+    </div>
+
+    <div class="days-between-hero-card">
+      <span id="db-main-label">Total Days</span>
+      <strong id="db-days">0 Days</strong>
+      <div class="days-between-duration" id="db-full-duration">
+        <span><strong id="db-years-part">0</strong> Years</span>
+        <span><strong id="db-months-part">0</strong> Months</span>
+        <span><strong id="db-days-part">0</strong> Days</span>
+      </div>
     </div>
   </section>
-  <section class="tool-panel">
-    <div class="metric-grid">
-      <div class="metric">
-        <span>Total Days</span>
-        <strong id="db-days">0</strong>
-      </div>
-      <div class="metric">
-        <span>Weeks</span>
-        <strong id="db-weeks">0</strong>
-      </div>
-      <div class="metric">
-        <span>Approx. Months</span>
-        <strong id="db-months">0</strong>
-      </div>
+
+  <details class="tool-panel days-between-advanced-panel" id="db-advanced">
+    <summary>
+      <span>Advanced Options</span>
+      <small>Business days, inclusive counting, hours, and minutes</small>
+    </summary>
+
+    <div class="settings-grid days-between-input-grid">
+      <label class="days-between-check" for="db-business-mode">
+        <input id="db-business-mode" type="checkbox">
+        <span>Business Days</span>
+      </label>
+      <label class="days-between-check" for="db-include-start">
+        <input id="db-include-start" type="checkbox">
+        <span>Include Start Date</span>
+      </label>
     </div>
-  </section>
+
+    <div class="metric-grid days-between-advanced-grid">
+      <div class="metric"><span>Business Days</span><strong id="db-business-days">0</strong></div>
+      <div class="metric"><span>Weekend Days</span><strong id="db-weekend-days">0</strong></div>
+      <div class="metric"><span>Hours</span><strong id="db-hours">0</strong></div>
+      <div class="metric"><span>Minutes</span><strong id="db-minutes">0</strong></div>
+    </div>
+  </details>
+</div>
 </div>

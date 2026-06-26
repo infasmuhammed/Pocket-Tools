@@ -1,44 +1,98 @@
-<div class="tool-header">
-      <h2>Palette Generator</h2>
-      <p>Generate UI palettes from a seed. Everything runs locally in this browser.</p>
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Colors & UI</p>
+  <h2>Palette Generator</h2>
+  <p>Generate UI-ready shade scales or harmony palettes from a locked seed color.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>CSS vars</span>
+  </div>
+</div>
+
+<div class="tool-dashboard">
+  <div class="panel palette-generator-controls">
+    <div class="panel-title">
+      <div>
+        <h3>Palette controls</h3>
+        <p>Pick a seed, choose shades or harmonies, then export production-ready CSS or Tailwind values.</p>
+      </div>
     </div>
-    <div class="tool-dashboard">
-    <div class="tool-layout">
-      <div class="tool-stack">
-        
-    <div class="panel">
-      <div class="panel-title">
-        <div>
-          <h3>Palette controls</h3>
-          
+    <div class="control-grid">
+      <div class="field">
+        <label for="pg-generator">Generator</label>
+        <select id="pg-generator" class="select">
+          <option value="shade" selected>Shade scale</option>
+          <option value="harmony">Harmony palette</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="pg-color">Seed color</label>
+        <div class="color-entry">
+          <input id="pg-color" class="input" type="text" value="#D77855" spellcheck="false">
+          <input id="pg-color-picker" class="input" type="color" value="#D77855" aria-label="Pick seed color">
         </div>
       </div>
-      
-          <div class="control-grid">
-            <div class="field"><label for="pg-color">Seed color</label><input id="pg-color" class="input" type="color" value="#111111"></div>
-            <div class="field"><label for="pg-mode">Harmony</label><select id="pg-mode" class="select"><option value="analogous">Analogous</option><option value="triadic">Triadic</option><option value="mono">Monochrome</option><option value="complement">Complement</option><option value="split">Split complement</option></select></div>
-            <div class="field"><label for="pg-count">Colors</label><input id="pg-count" class="input" type="number" min="3" max="12" value="6"></div>
-            <div class="field"><label for="pg-saturation">Saturation</label><input id="pg-saturation" class="input" type="range" min="10" max="100" value="70"></div>
-          </div>
-          <div class="action-row">
-            <button id="pg-random" class="btn-secondary" type="button">Random seed</button>
-            <button id="pg-copy-css" class="btn-secondary" type="button">Copy CSS vars</button>
-          </div>
-        
+      <div class="field" data-pg-field="mode">
+        <label for="pg-mode">Harmony</label>
+        <select id="pg-mode" class="select">
+          <option value="analogous">Analogous</option>
+          <option value="triadic">Triadic</option>
+          <option value="mono">Monochrome</option>
+          <option value="complement">Complement</option>
+          <option value="split">Split complement</option>
+        </select>
+      </div>
+      <div class="field" data-pg-field="count">
+        <label for="pg-count">Colors</label>
+        <input id="pg-count" class="input" type="number" min="2" max="5" value="3">
+      </div>
+      <div class="field" data-pg-field="seed-weight">
+        <label for="pg-seed-weight">Seed weight</label>
+        <select id="pg-seed-weight" class="select">
+          <option value="50">50</option>
+          <option value="100">100</option>
+          <option value="200">200</option>
+          <option value="300">300</option>
+          <option value="400">400</option>
+          <option value="500" selected>500</option>
+          <option value="600">600</option>
+          <option value="700">700</option>
+          <option value="800">800</option>
+          <option value="900">900</option>
+          <option value="950">950</option>
+        </select>
+      </div>
+      <div class="field" data-pg-field="spread">
+        <label for="pg-spread">Contrast spread</label>
+        <input id="pg-spread" class="input" type="range" min="3" max="12" value="7">
+      </div>
+      <div class="field">
+        <label for="pg-saturation">Saturation adjust</label>
+        <input id="pg-saturation" class="input" type="range" min="-20" max="20" value="0">
+      </div>
     </div>
-  
-      </div>
-      <div class="tool-stack">
-        <div id="pg-swatches" class="swatch-grid"></div>
-        
-    <div class="field">
-      <div class="row">
-        <span class="mini-label">Palette</span>
-        <button class="btn-secondary" type="button" data-copy-target="#pg-output">Copy</button>
-      </div>
-      <pre id="pg-output" class="output"></pre>
-    </div>
-  
-      </div>
+    <div class="action-row">
+      <button id="pg-random" class="btn-secondary" type="button">Random seed</button>
+      <button id="pg-copy-css" class="btn-secondary" type="button">Copy CSS vars</button>
+      <button id="pg-copy-tailwind" class="btn-secondary" type="button">Copy Tailwind</button>
     </div>
   </div>
+
+  <div id="pg-swatches" class="swatch-grid palette-generator-grid"></div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is a Palette Generator?</h3>
+      <p>Palette Generator creates UI-ready shade scales or flat harmony sets from one seed color. Shade mode is for design tokens; harmony mode is for brand and accent relationships.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose shade scale or harmony palette mode.</li>
+        <li>Lock the seed color to a weight or tune harmony count.</li>
+        <li>Copy CSS variables or a Tailwind config snippet.</li>
+      </ol>
+    </section>
+  </div>
+</div>

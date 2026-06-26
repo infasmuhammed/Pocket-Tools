@@ -1,45 +1,65 @@
-<div class="tool-header">
-      <h2>Regex Tester</h2>
-      <p>Test patterns and groups. Everything runs locally in this browser.</p>
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Testing</p>
+  <h2>Regex Tester</h2>
+  <p>Test JavaScript regular expressions with live matches and groups, fully on-device.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Worker-safe</span>
+  </div>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-options">
+      <div class="field">
+        <label for="rx-pattern">Regex</label>
+        <input id="rx-pattern" class="input" value="\b\w{5,}\b" spellcheck="false">
+      </div>
+      <div class="field">
+        <label for="rx-flags">Flags</label>
+        <input id="rx-flags" class="input" value="gi" spellcheck="false">
+      </div>
     </div>
-    <div class="tool-dashboard">
-    <div class="tool-layout">
-      <div class="tool-stack">
-        
-    <div class="panel">
-      <div class="panel-title">
-        <div>
-          <h3>Pattern</h3>
-          
+    <div id="rx-status" class="status-line formatter-status"></div>
+  </div>
+
+  <div class="formatter-grid">
+    <section class="formatter-pane" aria-label="Regex test text">
+      <div class="formatter-pane-header">
+        <h3>Test text</h3>
+      </div>
+      <div class="field">
+        <label for="rx-text">Test text</label>
+        <textarea id="rx-text" class="textarea" rows="14" spellcheck="false">Pocket Dev formats JSON, validates JSONL, and tests regex offline.</textarea>
+      </div>
+    </section>
+
+    <section class="formatter-pane" aria-label="Regex matches">
+      <div class="formatter-pane-header">
+        <h3>Matches</h3>
+        <div class="formatter-pane-tools">
+          <button class="btn-secondary" type="button" data-copy-target="#rx-output">Copy</button>
         </div>
       </div>
-      
-          <div class="grid-2">
-            <div class="field"><label for="rx-pattern">Regex</label><input id="rx-pattern" class="input" value="\b\w{5,}\b" spellcheck="false"></div>
-            <div class="field"><label for="rx-flags">Flags</label><input id="rx-flags" class="input" value="gi" spellcheck="false"></div>
-          </div>
-          
-    <div class="field">
-      <label for="rx-text">Test text</label>
-      <textarea id="rx-text" class="textarea" rows="10" spellcheck="false">Pocket Dev formats JSON, validates JSONL, and tests regex offline.</textarea>
-    </div>
-  
-        
-    </div>
-  
-        <div id="rx-status" class="status-line"></div>
-      </div>
-      <div class="tool-stack">
-        <div id="rx-preview" class="match-preview"></div>
-        
-    <div class="field">
-      <div class="row">
-        <span class="mini-label">Matches</span>
-        <button class="btn-secondary" type="button" data-copy-target="#rx-output">Copy</button>
-      </div>
+      <div id="rx-preview" class="match-preview"></div>
       <pre id="rx-output" class="output"></pre>
-    </div>
-  
-      </div>
-    </div>
+    </section>
   </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is a Regex Tester?</h3>
+      <p>Regex Tester helps you check JavaScript patterns against sample text before using them in code. It shows matches and captured groups while keeping the text inside your browser.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Enter a regular expression and flags such as g, i or m.</li>
+        <li>Paste test text into the editor.</li>
+        <li>Review the highlighted matches and copy the match details if needed.</li>
+      </ol>
+    </section>
+  </div>
+</div>

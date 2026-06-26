@@ -1,24 +1,20 @@
 // Pocket Tools — service worker.
 // Strategy: full app precache for offline-first install, plus runtime refreshes.
 
-const VERSION = 'pocket-everyday-v15';
+const VERSION = 'pocket-everyday-v146';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME  = `${VERSION}-runtime`;
+const RUNTIME_MAX_ENTRIES = 120;
 
 const PRECACHE_URLS = [
   './',
   './index.html',
-  './manifest.json',
   './manifest.json?v=4',
-  './css/styles.css',
-  './css/styles.css?v=3',
-  './js/theme.js',
+  './css/styles.css?v=102',
   './js/theme.js?v=1',
-  './js/app.js',
-  './js/app.js?v=30',
-  './js/router.js',
-  './js/router.js?v=4',
-  './js/registry.js',
+  './js/app.js?v=110',
+  './js/router.js?v=84',
+  './js/registry.js?v=17',
   './js/core/ui.js',
   './js/core/file.js',
   './js/core/validate.js',
@@ -58,18 +54,14 @@ const PRECACHE_URLS = [
   './templates/split-pdf.html',
   './templates/protect-pdf.html',
   './templates/page-numbers.html',
-  './templates/extract-pdf.html',
   './templates/rotate-pdf.html',
   './templates/unprotect-pdf.html',
   './templates/id-masker.html',
   './templates/receipt-enhancer.html',
   './templates/word-counter.html',
   './templates/case-converter.html',
-  './templates/whitespace-remover.html',
-  './templates/alphabetical-sorter.html',
-  './templates/duplicate-remover.html',
-  './templates/reading-time.html',
   './templates/bill-splitter.html',
+  './templates/pocket-split.html',
   './templates/discount-calculator.html',
   './templates/emi-calculator.html',
   './templates/percentage-change.html',
@@ -78,7 +70,7 @@ const PRECACHE_URLS = [
   './templates/pomodoro.html',
   './templates/days-between.html',
   './templates/timezone.html',
-  './templates/stopwatch.html',
+  './templates/team-generator.html',
   './templates/password-generator.html',
   './templates/qr-generator.html',
   './templates/random-decision.html',
@@ -98,18 +90,14 @@ const PRECACHE_URLS = [
   './js/tools/split-pdf.js',
   './js/tools/protect-pdf.js',
   './js/tools/page-numbers.js',
-  './js/tools/extract-pdf.js',
   './js/tools/rotate-pdf.js',
   './js/tools/unprotect-pdf.js',
   './js/tools/id-masker.js',
   './js/tools/receipt-enhancer.js',
   './js/tools/word-counter.js',
   './js/tools/case-converter.js',
-  './js/tools/whitespace-remover.js',
-  './js/tools/alphabetical-sorter.js',
-  './js/tools/duplicate-remover.js',
-  './js/tools/reading-time.js',
   './js/tools/bill-splitter.js',
+  './js/tools/pocket-split.js',
   './js/tools/discount-calculator.js',
   './js/tools/emi-calculator.js',
   './js/tools/percentage-change.js',
@@ -118,7 +106,7 @@ const PRECACHE_URLS = [
   './js/tools/pomodoro.js',
   './js/tools/days-between.js',
   './js/tools/timezone.js',
-  './js/tools/stopwatch.js',
+  './js/tools/team-generator.js',
   './js/tools/password-generator.js',
   './js/tools/qr-generator.js',
   './js/tools/random-decision.js',
@@ -193,6 +181,16 @@ async function matchAppCache(request, options = {}) {
   return precache.match(request, { ignoreSearch: true });
 }
 
+async function putRuntime(request, response) {
+  const cache = await caches.open(RUNTIME);
+  await cache.put(request, response);
+  const keys = await cache.keys();
+  const overflow = keys.length - RUNTIME_MAX_ENTRIES;
+  if (overflow > 0) {
+    await Promise.all(keys.slice(0, overflow).map((key) => cache.delete(key)));
+  }
+}
+
 self.addEventListener('fetch', (event) => {
   const req = event.request;
 
@@ -206,7 +204,7 @@ self.addEventListener('fetch', (event) => {
     const networkTask = fetch(req)
       .then(async (fresh) => {
         if (fresh.ok) {
-          const cache = await caches.open(RUNTIME);
+          const cache = await caches.open(PRECACHE);
           await cache.put('./index.html', fresh.clone());
         }
         return fresh;
@@ -215,7 +213,7 @@ self.addEventListener('fetch', (event) => {
 
     event.waitUntil(networkTask);
     event.respondWith((async () => {
-      const cached = await matchAppCache('./index.html', { runtimeFirst: true });
+      const cached = await matchAppCache('./index.html');
       if (cached) {
         return cached;
       }
@@ -235,8 +233,7 @@ self.addEventListener('fetch', (event) => {
         try {
           const fresh = await fetch(req);
           if (fresh.ok) {
-            const cache = await caches.open(RUNTIME);
-            await cache.put(req, fresh.clone());
+            await putRuntime(req, fresh.clone());
           }
         } catch { /* offline — ignore */ }
       })());
@@ -245,8 +242,7 @@ self.addEventListener('fetch', (event) => {
     try {
       const fresh = await fetch(req);
       if (fresh.ok) {
-        const cache = await caches.open(RUNTIME);
-        cache.put(req, fresh.clone());
+        await putRuntime(req, fresh.clone());
       }
       return fresh;
     } catch (err) {

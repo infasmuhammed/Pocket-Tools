@@ -22,6 +22,9 @@ function spawnToast(message, type) {
   recentToasts.set(key, now);
 
   const container = ensureToastContainer();
+  while (container.children.length >= 2) {
+    container.firstElementChild?.remove();
+  }
   const toast = document.createElement('div');
   toast.className = `toast ${type || ''}`.trim();
   toast.textContent = String(message);
@@ -38,6 +41,9 @@ export const UI = {
   showToast(message, type = 'info') { spawnToast(message, type); },
   showError(message) { spawnToast(message, 'error'); },
   showSuccess(message) { spawnToast(message, 'success'); },
+  clearToasts() {
+    document.getElementById('toast-container')?.replaceChildren();
+  },
 
   async copyText(text, successMessage = 'Copied to clipboard.') {
     const value = String(text || '');

@@ -1,43 +1,64 @@
-<div class="tool-header">
-      <h2>Timestamp Converter</h2>
-      <p>Unix, ISO and local time. Everything runs locally in this browser.</p>
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Data & Time</p>
+  <h2>Timestamp Converter</h2>
+  <p>Convert Unix seconds, milliseconds, ISO strings and local dates without leaving the browser.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Local time</span>
+  </div>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions" aria-label="Timestamp actions">
+      <button id="ts-now" class="btn" type="button">Use current time</button>
+      <button id="ts-iso" class="btn-secondary" type="button">Use ISO now</button>
     </div>
-    <div class="tool-dashboard">
-    <div class="tool-layout">
-      <div class="tool-stack">
-        
-    <div class="panel">
-      <div class="panel-title">
-        <div>
-          <h3>Time input</h3>
-          
-        </div>
+    <div class="formatter-options">
+      <div class="field">
+        <label for="ts-input">Timestamp / ISO / date text</label>
+        <input id="ts-input" class="input" value="1779100459">
       </div>
-      
-          <div class="control-grid">
-            <div class="field"><label for="ts-input">Timestamp / ISO / date text</label><input id="ts-input" class="input" value="1779100459"></div>
-            <div class="field"><label for="ts-format">Assume numeric as</label><select id="ts-format" class="select"><option value="auto">Auto detect</option><option value="seconds">Unix seconds</option><option value="millis">Unix milliseconds</option></select></div>
-          </div>
-          <div class="action-row">
-            <button id="ts-now" class="btn" type="button">Use current time</button>
-            <button id="ts-iso" class="btn-secondary" type="button">Use ISO now</button>
-          </div>
-        
-    </div>
-  
-        <div id="ts-status" class="status-line"></div>
-      </div>
-      <div class="tool-stack">
-        <div id="ts-cards"></div>
-        
-    <div class="field">
-      <div class="row">
-        <span class="mini-label">Output</span>
-        <button class="btn-secondary" type="button" data-copy-target="#ts-output">Copy</button>
-      </div>
-      <pre id="ts-output" class="output"></pre>
-    </div>
-  
+      <div class="field">
+        <label for="ts-format">Assume numeric as</label>
+        <select id="ts-format" class="select">
+          <option value="auto">Auto detect</option>
+          <option value="seconds">Unix seconds</option>
+          <option value="millis">Unix milliseconds</option>
+        </select>
       </div>
     </div>
   </div>
+
+  <div id="ts-status" class="status-line formatter-status"></div>
+  <div id="ts-cards" class="formatter-metrics"></div>
+
+  <div class="formatter-grid single">
+    <section class="formatter-pane" aria-label="Timestamp output">
+      <div class="formatter-pane-header">
+        <h3>Output</h3>
+        <div class="formatter-pane-tools">
+          <button class="btn-secondary" type="button" data-copy-target="#ts-output">Copy</button>
+        </div>
+      </div>
+      <pre id="ts-output" class="output"></pre>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is a Timestamp Converter?</h3>
+      <p>Timestamp Converter turns Unix timestamps and date strings into readable local, UTC and ISO values. It is useful when checking logs, API payloads, database fields and scheduled events.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Paste a timestamp, ISO string or date text into the input.</li>
+        <li>Choose how numeric values should be read, or leave it on auto detect.</li>
+        <li>Review Unix seconds, milliseconds, local time and UTC output.</li>
+      </ol>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,183 @@
+<div class="image-tool-devskin math-tool-devskin pocket-split-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Money &amp; Math</p>
+  <h2>Trip Expense Tracker</h2>
+  <p>Track shared trip expenses, balances, and settlements locally in your browser without sending anything online.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No login</span>
+    <span>Local cache</span>
+  </div>
+</div>
+
+<div class="tool-dashboard pocket-split-dashboard">
+  <section class="tool-panel">
+    <div class="panel-title">
+      <h3>Trip</h3>
+    </div>
+    <div class="settings-grid pocket-split-trip-grid">
+      <div class="input-group">
+        <label for="ps-trip-name">Trip Name</label>
+        <input type="text" id="ps-trip-name" placeholder="Munnar Trip 2026" autocomplete="off">
+      </div>
+      <div class="input-group">
+        <label for="ps-start-date">Start Date</label>
+        <input type="date" id="ps-start-date">
+      </div>
+      <div class="input-group">
+        <label for="ps-end-date">End Date</label>
+        <input type="date" id="ps-end-date">
+      </div>
+    </div>
+    <div id="ps-storage-status" class="inline-status pocket-split-status">Stored in this browser.</div>
+  </section>
+
+  <section class="tool-panel">
+    <div class="panel-title">
+      <h3>Members</h3>
+      <button id="ps-add-member" class="btn btn-secondary" type="button">Add Member</button>
+    </div>
+    <div class="settings-grid pocket-split-member-entry">
+      <div class="input-group">
+        <label for="ps-member-name">Member Name</label>
+        <input type="text" id="ps-member-name" placeholder="Infas" autocomplete="off">
+      </div>
+    </div>
+    <div id="ps-members-list" class="pocket-split-members-list"></div>
+  </section>
+
+  <section class="tool-panel">
+    <div class="panel-title">
+      <h3>Add Expense</h3>
+      <button id="ps-cancel-edit" class="btn btn-secondary hidden" type="button">Cancel Edit</button>
+    </div>
+    <div class="settings-grid pocket-split-expense-grid">
+      <div class="input-group">
+        <label for="ps-expense-name">Expense Name</label>
+        <input type="text" id="ps-expense-name" placeholder="Lunch" autocomplete="off">
+      </div>
+      <div class="input-group">
+        <label for="ps-expense-amount">Amount</label>
+        <input type="number" id="ps-expense-amount" min="0" step="0.01" placeholder="2000">
+      </div>
+      <div class="input-group">
+        <label for="ps-paid-by">Paid By</label>
+        <select id="ps-paid-by"></select>
+      </div>
+      <div class="input-group">
+        <label for="ps-category">Category</label>
+        <select id="ps-category">
+          <option value="Travel">Travel</option>
+          <option value="Food">Food</option>
+          <option value="Fuel">Fuel</option>
+          <option value="Accommodation">Accommodation</option>
+          <option value="Shopping">Shopping</option>
+          <option value="Tickets">Tickets</option>
+          <option value="Miscellaneous">Miscellaneous</option>
+        </select>
+      </div>
+    </div>
+    <div class="pocket-split-mode-group" role="radiogroup" aria-label="Split Mode">
+      <label>
+        <input type="radio" name="ps-split-mode" value="equal" checked>
+        <span>Equal</span>
+      </label>
+      <label>
+        <input type="radio" name="ps-split-mode" value="custom">
+        <span>Custom</span>
+      </label>
+    </div>
+    <div class="pocket-split-participant-head">
+      <h4>Participants</h4>
+      <div class="button-row pocket-split-participant-actions">
+        <button id="ps-select-all-participants" class="btn btn-secondary" type="button">Select All</button>
+        <button id="ps-clear-participants" class="btn btn-secondary" type="button">Clear</button>
+      </div>
+    </div>
+    <div id="ps-participants-list" class="checkbox-grid pocket-split-participants-list"></div>
+    <div id="ps-allocation-status" class="inline-status pocket-split-status pocket-split-allocation-status hidden">Allocated: ₹0.00 / ₹0.00 · Remaining: ₹0.00</div>
+    <div class="button-row">
+      <button id="ps-add-expense" class="btn" type="button">Add Expense</button>
+    </div>
+    <div id="ps-expense-status" class="inline-status pocket-split-status">Add members before logging expenses.</div>
+  </section>
+
+  <section class="tool-panel">
+    <div class="metric-grid">
+      <div class="metric">
+        <span>Members</span>
+        <strong id="ps-member-count">0</strong>
+      </div>
+      <div class="metric">
+        <span>Expenses</span>
+        <strong id="ps-expense-count">0</strong>
+      </div>
+      <div class="metric">
+        <span>Total Expense</span>
+        <strong id="ps-total-expense">₹0.00</strong>
+      </div>
+    </div>
+  </section>
+
+  <details class="tool-panel pocket-split-optional-panel">
+    <summary>
+      <span>Statistics</span>
+      <small>Spending categories and highest spender</small>
+    </summary>
+    <div class="metric-grid">
+      <div class="metric">
+        <span>Total Expense</span>
+        <strong id="ps-stat-total">₹0.00</strong>
+      </div>
+      <div class="metric">
+        <span>Highest Spender</span>
+        <strong id="ps-stat-highest">None</strong>
+      </div>
+      <div class="metric">
+        <span>Most Shared Category</span>
+        <strong id="ps-stat-category">None</strong>
+      </div>
+    </div>
+    <div id="ps-category-list" class="pocket-split-category-list"></div>
+  </details>
+
+  <section class="tool-panel">
+    <div class="panel-title">
+      <h3>Expense History</h3>
+      <button id="ps-clear-expenses" class="btn btn-secondary" type="button">Clear Expenses</button>
+    </div>
+    <div id="ps-history-list" class="pocket-split-history-list"></div>
+  </section>
+
+  <section class="tool-panel">
+    <div class="panel-title">
+      <h3>Current Balance</h3>
+      <button id="ps-reset-trip" class="btn btn-secondary" type="button">Reset</button>
+    </div>
+    <div id="ps-balance-list" class="pocket-split-balance-list"></div>
+  </section>
+
+  <section class="tool-panel">
+    <div class="panel-title">
+      <h3>Settlement</h3>
+    </div>
+    <div id="ps-settlement-list" class="pocket-split-settlement-list"></div>
+  </section>
+
+  <details class="tool-panel pocket-split-optional-panel">
+    <summary>
+      <span>Export summary</span>
+      <small>Copy WhatsApp or detailed report</small>
+    </summary>
+    <div class="button-row">
+      <button id="ps-copy-summary" class="btn" type="button">Copy WhatsApp Summary</button>
+      <button id="ps-copy-detail" class="btn btn-secondary" type="button">Copy Detailed Report</button>
+    </div>
+    <div class="input-group pocket-split-export-output-group">
+      <label for="ps-export-output">Generated Report</label>
+      <textarea id="ps-export-output" readonly></textarea>
+    </div>
+  </details>
+</div>
+</div>

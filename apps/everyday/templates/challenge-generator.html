@@ -1,0 +1,155 @@
+<div class="image-tool-devskin utility-tool-devskin challenge-generator-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Fun &amp; Groups</p>
+  <h2>Challenge Generator</h2>
+  <p>Create offline group challenges for trips, hangouts, hostel nights, camps, and casual gatherings.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No login</span>
+    <span>Groups</span>
+  </div>
+</div>
+
+<div class="tool-dashboard">
+  <section class="tool-panel challenge-setup-panel">
+    <div class="settings-grid challenge-top-grid">
+      <div class="input-group">
+        <label for="cg-group-name">Group Name</label>
+        <input id="cg-group-name" type="text" placeholder="Goa 2026" autocomplete="off">
+      </div>
+      <div class="input-group">
+        <label for="cg-participant-name">Participant</label>
+        <input id="cg-participant-name" type="text" placeholder="Add a name" autocomplete="off">
+      </div>
+      <button id="cg-add-participant" class="btn" type="button">Add Participant</button>
+    </div>
+
+    <div class="button-row challenge-action-row">
+      <button id="cg-shuffle" class="btn btn-secondary" type="button">Shuffle Order</button>
+      <button id="cg-clear-participants" class="btn btn-secondary" type="button">Clear Participants</button>
+    </div>
+
+    <div class="inline-status challenge-privacy">Everything stays on your device. No accounts, no uploads, no tracking.</div>
+
+    <div id="cg-participants" class="challenge-participant-list" aria-live="polite">
+      <div class="empty-state">No participants added yet.</div>
+    </div>
+  </section>
+
+  <section class="tool-panel challenge-mode-panel">
+    <div class="panel-title challenge-panel-title">
+      <h3>Challenge mode</h3>
+      <span id="cg-mode-label" class="selected-file">Mixed</span>
+    </div>
+
+    <div id="cg-mode-grid" class="challenge-mode-grid" role="radiogroup" aria-label="Challenge mode">
+      <button class="btn btn-secondary" type="button" data-mode="travel">Travel</button>
+      <button class="btn btn-secondary" type="button" data-mode="friends">Friends</button>
+      <button class="btn btn-secondary" type="button" data-mode="truth">Truth</button>
+      <button class="btn btn-secondary" type="button" data-mode="dare">Dare</button>
+      <button class="btn btn-secondary is-active" type="button" data-mode="mixed">Mixed</button>
+      <button class="btn btn-secondary" type="button" data-mode="custom">Custom</button>
+    </div>
+
+    <div class="settings-grid challenge-option-grid">
+      <label class="challenge-check" for="cg-extreme">
+        <input id="cg-extreme" type="checkbox">
+        <span>Allow extreme challenges</span>
+      </label>
+      <div class="input-group">
+        <label for="cg-timer">Timer</label>
+        <select id="cg-timer">
+          <option value="">No timer</option>
+          <option value="30 seconds">30 seconds</option>
+          <option value="1 minute">1 minute</option>
+          <option value="5 minutes">5 minutes</option>
+        </select>
+      </div>
+    </div>
+
+    <div id="cg-custom-wrap" class="input-group challenge-custom-wrap hidden">
+      <label for="cg-custom-list">Custom Challenges</label>
+      <textarea id="cg-custom-list" class="textarea-medium" placeholder="One challenge per line"></textarea>
+    </div>
+  </section>
+
+  <section class="tool-panel challenge-result-panel">
+    <div class="panel-title challenge-panel-title">
+      <h3>Current challenge</h3>
+      <span id="cg-generated-at" class="selected-file">Not generated yet</span>
+    </div>
+
+    <div class="challenge-result-card" id="cg-result-card">
+      <div class="challenge-person">
+        <span>Selected Person</span>
+        <strong id="cg-person">Waiting</strong>
+      </div>
+      <div class="challenge-meta-grid">
+        <div>
+          <span>Category</span>
+          <strong id="cg-category">-</strong>
+        </div>
+        <div>
+          <span>Difficulty</span>
+          <strong id="cg-difficulty">-</strong>
+        </div>
+        <div>
+          <span>Timer</span>
+          <strong id="cg-timer-label">None</strong>
+        </div>
+      </div>
+      <p id="cg-challenge-text">Add at least two participants, then generate a challenge.</p>
+    </div>
+
+    <div class="button-row challenge-generate-row">
+      <button id="cg-generate" class="btn" type="button">Generate Challenge</button>
+      <button id="cg-spin" class="btn btn-secondary" type="button">Spin Wheel</button>
+    </div>
+
+    <div class="button-row challenge-result-actions">
+      <button id="cg-copy" class="btn btn-secondary" type="button">Copy</button>
+      <button id="cg-share" class="btn btn-secondary" type="button">Share</button>
+      <button id="cg-complete" class="btn btn-secondary" type="button">Mark Completed</button>
+      <button id="cg-skip" class="btn btn-secondary" type="button">Skip</button>
+      <button id="cg-save" class="btn btn-secondary" type="button">Save Memory</button>
+    </div>
+  </section>
+
+  <section class="tool-panel challenge-stats-panel">
+    <div class="metric-grid challenge-stats-grid">
+      <div class="metric">
+        <span>Completed</span>
+        <strong id="cg-stat-completed">0</strong>
+      </div>
+      <div class="metric">
+        <span>Skipped</span>
+        <strong id="cg-stat-skipped">0</strong>
+      </div>
+      <div class="metric">
+        <span>Success Rate</span>
+        <strong id="cg-stat-rate">0%</strong>
+      </div>
+      <div class="metric">
+        <span>Champion</span>
+        <strong id="cg-stat-champion">-</strong>
+      </div>
+    </div>
+  </section>
+
+  <section class="tool-panel challenge-history-panel">
+    <div class="panel-title challenge-panel-title">
+      <h3>Challenge history</h3>
+      <span id="cg-history-count" class="selected-file">0 saved</span>
+    </div>
+    <div id="cg-history" class="challenge-history-list">
+      <div class="empty-state">No challenges generated yet.</div>
+    </div>
+    <div class="button-row challenge-history-actions">
+      <button id="cg-copy-history" class="btn btn-secondary" type="button">Copy History</button>
+      <button id="cg-export-history" class="btn btn-secondary" type="button">Export History</button>
+      <button id="cg-clear-history" class="btn btn-secondary" type="button">Clear History</button>
+    </div>
+  </section>
+</div>
+</div>

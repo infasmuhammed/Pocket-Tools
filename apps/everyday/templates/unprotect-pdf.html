@@ -1,25 +1,83 @@
-<div class="tool-header">
+<div class="image-tool-devskin document-tool-devskin unprotect-pdf-devskin unprotect-pdf-v2">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Documents</p>
   <h2>Remove PDF Password</h2>
-  <p>Unlock a PDF by providing its current password.</p>
+  <p>Create an unlocked copy of a PDF you are authorized to open. The current password is required and everything runs locally.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Known password only</span>
+  </div>
 </div>
 
-<div class="tool-dashboard">
-  <section class="tool-panel">
-    <div class="drop-zone">
-      <input type="file" id="up-upload" accept="application/pdf">
-      <div>
-        <strong>Select Protected PDF</strong>
-        <span>Enter the known password to create an unlocked copy.</span>
+<div class="image-workbench unprotect-pdf-flow">
+  <section class="image-panel unprotect-pdf-primary-panel">
+    <div class="unprotect-pdf-hero-grid">
+      <div class="unprotect-pdf-upload-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>1. Upload Protected PDF</h3>
+        </div>
+        <label id="up-drop-zone" class="drop-zone unprotect-pdf-upload-zone" for="up-upload">
+          <input type="file" id="up-upload" accept="application/pdf">
+          <div>
+            <strong>Select PDF</strong>
+            <span>Click or drag and drop one protected PDF. Nothing leaves this device.</span>
+          </div>
+        </label>
+        <div id="up-status" class="inline-status unprotect-pdf-status" role="status" aria-live="polite">Select a PDF to begin.</div>
+      </div>
+
+      <div class="unprotect-pdf-password-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>2. Enter Current Password</h3>
+          <span id="up-file-label" class="selected-file">No PDF selected</span>
+        </div>
+        <div class="input-group">
+          <label for="up-pass">Current PDF password</label>
+          <input type="password" id="up-pass" placeholder="Enter current password" autocomplete="current-password" aria-describedby="up-validation">
+        </div>
+        <div class="button-row unprotect-pdf-action-row">
+          <button id="up-toggle" class="btn btn-secondary" type="button">Show Password</button>
+        </div>
+        <div id="up-validation" class="unprotect-pdf-validation" role="status" aria-live="polite">Select a PDF and enter the current password.</div>
+        <button id="up-generate" class="btn unprotect-pdf-primary-cta" type="button" disabled>Unlock PDF</button>
       </div>
     </div>
   </section>
 
-  <section id="up-controls" class="tool-panel">
-    <div class="input-group">
-      <label>Current Password</label>
-      <input type="password" id="up-pass" placeholder="Enter current password...">
-      <span class="field-hint">The unlocked output is rebuilt as a normal PDF. Complex PDFs may be flattened visually.</span>
+  <details class="image-panel unprotect-pdf-advanced">
+    <summary>Advanced options <small>Custom filename</small></summary>
+    <div class="unprotect-pdf-advanced-body">
+      <div class="input-group">
+        <label for="up-output-name">Output filename</label>
+        <input type="text" id="up-output-name" value="Unlocked-PDF.pdf" autocomplete="off">
+      </div>
     </div>
-    <button id="up-generate" class="btn">Remove Password</button>
+  </details>
+
+  <section id="up-result" class="image-panel unprotect-pdf-result hidden" aria-live="polite">
+    <div>
+      <p class="tool-kicker">Download Area</p>
+      <h3>Unlocked PDF downloaded</h3>
+      <p>The new PDF should open without asking for a password.</p>
+      <strong id="up-result-name" class="selected-file">Unlocked-PDF.pdf</strong>
+    </div>
   </section>
+</div>
+
+<div class="tool-info">
+  <section class="tool-info-section">
+    <h3>What is Remove PDF Password?</h3>
+    <p>This tool removes password protection only when you provide the current password for a PDF you are authorized to open. It does not crack, recover, or bypass passwords.</p>
+  </section>
+  <section class="tool-info-section">
+    <h3>How to use</h3>
+    <ol>
+      <li>Select or drop the protected PDF.</li>
+      <li>Enter the current password.</li>
+      <li>Unlock and download the new PDF copy.</li>
+    </ol>
+  </section>
+</div>
 </div>

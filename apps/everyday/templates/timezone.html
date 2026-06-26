@@ -1,28 +1,99 @@
-<div class="tool-header">
+<div class="image-tool-devskin time-tool-devskin timezone-devskin">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Time</p>
   <h2>Timezone Matcher</h2>
-  <p>Convert time easily across different global timezones.</p>
+  <p>Convert a meeting time between two timezones and find the cleanest overlap window. No dashboards, no uploads.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No analytics</span>
+    <span>DST aware</span>
+  </div>
 </div>
-<div class="tool-dashboard">
-  <section class="tool-panel">
-    <div class="settings-grid">
+
+<div class="tool-dashboard timezone-shell">
+  <section class="tool-panel timezone-main-panel" aria-labelledby="tz-main-title">
+    <div class="panel-title timezone-panel-title">
+      <h3 id="tz-main-title">Convert Time</h3>
+      <span id="tz-route-label" class="selected-file">India to New York</span>
+    </div>
+
+    <div class="settings-grid timezone-conversion-grid">
       <div class="input-group">
-        <label for="tz-time">Time</label>
-        <input type="time" id="tz-time" value="12:00">
+        <label for="tz-zone-a">Timezone A</label>
+        <select id="tz-zone-a"></select>
       </div>
       <div class="input-group">
-        <label for="tz-from">From Timezone</label>
-        <select id="tz-from"></select>
+        <label for="tz-zone-b">Timezone B</label>
+        <select id="tz-zone-b"></select>
       </div>
       <div class="input-group">
-        <label for="tz-to">To Timezone</label>
-        <select id="tz-to"></select>
+        <label for="tz-meeting-date">Meeting Date</label>
+        <input type="date" id="tz-meeting-date">
+      </div>
+      <div class="input-group">
+        <label for="tz-meeting-time">Meeting Time</label>
+        <input type="time" id="tz-meeting-time" value="20:00">
       </div>
     </div>
+
+    <div id="tz-error" class="inline-status hidden" role="status">Choose a valid date and time.</div>
   </section>
-  <section class="tool-panel">
-    <div class="metric">
-      <span id="tz-date-offset">Same Day</span>
-      <strong id="tz-result">00:00</strong>
+
+  <section class="tool-panel timezone-result-panel" aria-live="polite">
+    <div class="panel-title timezone-panel-title">
+      <h3>Converted Time</h3>
+      <span id="tz-converted-zone" class="selected-file">New York</span>
+    </div>
+
+    <div class="timezone-hero-card">
+      <span id="tz-converted-label">Converted Time</span>
+      <strong id="tz-converted-time">10:30 AM</strong>
+      <em id="tz-converted-detail">8:00 PM India → 10:30 AM New York</em>
     </div>
   </section>
+
+  <section class="tool-panel timezone-result-panel">
+    <div class="panel-title timezone-panel-title">
+      <h3>Best Overlap Window</h3>
+      <span id="tz-overlap-label" class="selected-file">Meeting-friendly hours</span>
+    </div>
+
+    <div class="timezone-hero-card">
+      <span id="tz-best-label">Suggested Window</span>
+      <strong id="tz-best-window">-</strong>
+      <em id="tz-best-window-detail">Pick two timezones to compare availability.</em>
+    </div>
+  </section>
+
+  <details class="tool-panel timezone-advanced-panel" id="tz-advanced">
+    <summary>
+      <span>Advanced Options</span>
+      <small>Work hours, business-only matching, and a third timezone</small>
+    </summary>
+
+    <div class="settings-grid timezone-advanced-grid">
+      <div class="input-group">
+        <label for="tz-work-start">Work Start Time</label>
+        <input type="time" id="tz-work-start" value="09:00">
+      </div>
+      <div class="input-group">
+        <label for="tz-work-end">Work End Time</label>
+        <input type="time" id="tz-work-end" value="17:00">
+      </div>
+      <label class="timezone-check" for="tz-business-only">
+        <input id="tz-business-only" type="checkbox">
+        <span>Business Hours Only</span>
+      </label>
+      <label class="timezone-check" for="tz-third-enabled">
+        <input id="tz-third-enabled" type="checkbox">
+        <span>Add Third Timezone</span>
+      </label>
+      <div id="tz-third-group" class="input-group timezone-third-group hidden">
+        <label for="tz-zone-c">Third Timezone</label>
+        <select id="tz-zone-c"></select>
+      </div>
+    </div>
+  </details>
+</div>
 </div>

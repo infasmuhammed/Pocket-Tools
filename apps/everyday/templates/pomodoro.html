@@ -1,60 +1,88 @@
-<div class="tool-header">
-  <h2>Pomodoro Timer</h2>
-  <p>Build a focus cycle that matches your day instead of being locked to 25 and 5.</p>
+<div class="image-tool-devskin time-tool-devskin pomodoro-devskin">
+  <div class="tool-header tool-header-compact">
+    <p class="tool-kicker">Time</p>
+    <h2>Pomodoro Timer</h2>
+    <p>Set focus time, set break time, and start. A timer, not a productivity dashboard.</p>
+    <div class="tool-badges" aria-label="Tool facts">
+      <span>Free</span>
+      <span>Offline</span>
+      <span>No analytics</span>
+      <span>Timer</span>
+    </div>
+  </div>
+
+  <div class="tool-dashboard pomo-shell">
+    <section class="tool-panel pomo-settings-panel" aria-labelledby="pomo-settings-title">
+      <div class="panel-title pomo-panel-title">
+        <h3 id="pomo-settings-title">Timer Settings</h3>
+        <span id="pomo-settings-label" class="selected-file">25 / 5</span>
+      </div>
+
+      <div class="settings-grid pomo-settings-grid">
+        <div class="input-group">
+          <label for="pomo-focus-min">Focus Minutes</label>
+          <input type="number" id="pomo-focus-min" min="1" max="180" value="25" inputmode="numeric">
+        </div>
+        <div class="input-group">
+          <label for="pomo-short-break-min">Short Break Minutes</label>
+          <input type="number" id="pomo-short-break-min" min="1" max="90" value="5" inputmode="numeric">
+        </div>
+        <div class="input-group">
+          <label for="pomo-long-break-min">Long Break Minutes</label>
+          <input type="number" id="pomo-long-break-min" min="1" max="120" value="15" inputmode="numeric">
+        </div>
+        <label class="ic-check pomo-check" for="pomo-sound-enabled">
+          <input type="checkbox" id="pomo-sound-enabled" checked>
+          <span>Notification Sound</span>
+        </label>
+      </div>
+
+      <div class="pomo-preset-grid" aria-label="Quick presets">
+        <button type="button" class="btn btn-secondary" data-pomo-preset="25-5">25 / 5</button>
+        <button type="button" class="btn btn-secondary" data-pomo-preset="45-15">45 / 15</button>
+        <button type="button" class="btn btn-secondary" data-pomo-preset="50-10">50 / 10</button>
+        <button type="button" class="btn btn-secondary" data-pomo-preset="90-20">90 / 20</button>
+      </div>
+    </section>
+
+    <section class="tool-panel pomo-main-panel" aria-labelledby="pomo-main-title">
+      <div class="panel-title pomo-panel-title">
+        <h3 id="pomo-main-title">Timer</h3>
+        <span id="pomo-state-label" class="selected-file">FOCUS</span>
+      </div>
+
+      <div class="pomo-hero-card" aria-live="polite">
+        <span id="pomo-status">FOCUS</span>
+        <strong id="pomo-display">25:00</strong>
+        <em id="pomo-progress-label">Ready to start</em>
+      </div>
+
+      <div class="pomo-progress-wrap">
+        <div class="pomo-progress-track" aria-hidden="true">
+          <div id="pomo-progress-bar" class="pomo-progress-bar"></div>
+        </div>
+      </div>
+
+      <div class="button-row pomo-control-row">
+        <button id="btn-pomo-start" class="btn" type="button">Start</button>
+        <button id="btn-pomo-pause" class="btn btn-secondary" type="button">Pause</button>
+        <button id="btn-pomo-reset" class="btn btn-secondary" type="button">Reset</button>
+        <button id="btn-pomo-fullscreen" class="btn btn-secondary" type="button">Fullscreen</button>
+      </div>
+    </section>
+  </div>
+
+  <div id="pomo-fullscreen" class="pomo-fullscreen hidden" aria-hidden="true">
+    <button id="btn-pomo-exit-fullscreen" class="btn btn-secondary pomo-fullscreen-exit" type="button">Exit</button>
+    <div class="pomo-fullscreen-inner" aria-live="polite">
+      <span id="pomo-fullscreen-state">FOCUS</span>
+      <strong id="pomo-fullscreen-display">25:00</strong>
+      <em id="pomo-fullscreen-label">Ready to start</em>
+      <div class="button-row pomo-fullscreen-controls">
+        <button id="btn-pomo-fullscreen-start" class="btn" type="button">Start</button>
+        <button id="btn-pomo-fullscreen-pause" class="btn btn-secondary" type="button">Pause</button>
+        <button id="btn-pomo-fullscreen-reset" class="btn btn-secondary" type="button">Reset</button>
+      </div>
+    </div>
+  </div>
 </div>
-<div class="tool-dashboard">
-  <section class="tool-panel timer-panel">
-    <div id="pomo-display" class="timer-display">25:00</div>
-    <div id="pomo-status" class="timer-status">Work Time</div>
-    <div class="metric-grid" style="margin-top:16px;">
-      <div class="metric">
-        <span>Completed Work Sessions</span>
-        <strong id="pomo-cycles">0</strong>
-      </div>
-      <div class="metric">
-        <span>Current Plan</span>
-        <strong id="pomo-plan">25 / 5 / 15</strong>
-      </div>
-    </div>
-  </section>
-
-  <section class="tool-panel">
-    <div class="segmented-control" aria-label="Pomodoro presets">
-      <button type="button" class="active" data-pomo-preset="25,5,15,4">Classic</button>
-      <button type="button" data-pomo-preset="50,10,20,3">Deep Work</button>
-      <button type="button" data-pomo-preset="15,3,10,4">Sprint</button>
-    </div>
-
-    <div class="settings-grid">
-      <div class="input-group">
-        <label for="pomo-work-min">Work Minutes</label>
-        <input type="number" id="pomo-work-min" min="1" max="180" value="25">
-      </div>
-      <div class="input-group">
-        <label for="pomo-break-min">Short Break</label>
-        <input type="number" id="pomo-break-min" min="1" max="60" value="5">
-      </div>
-      <div class="input-group">
-        <label for="pomo-long-break-min">Long Break</label>
-        <input type="number" id="pomo-long-break-min" min="1" max="90" value="15">
-      </div>
-      <div class="input-group">
-        <label for="pomo-cycle-count">Long Break After</label>
-        <input type="number" id="pomo-cycle-count" min="1" max="12" value="4">
-        <span class="field-hint">Number of work sessions before the long break.</span>
-      </div>
-    </div>
-
-    <div class="button-row">
-      <button id="btn-pomo-start" class="btn">Start</button>
-      <button id="btn-pomo-pause" class="btn btn-secondary hidden">Pause</button>
-      <button id="btn-pomo-reset" class="btn btn-secondary">Reset</button>
-    </div>
-    <div class="button-row" aria-label="Timer mode">
-      <button id="btn-pomo-work" class="btn btn-secondary">Work</button>
-      <button id="btn-pomo-break" class="btn btn-secondary">Short Break</button>
-      <button id="btn-pomo-long-break" class="btn btn-secondary">Long Break</button>
-    </div>
-  </section>
-</div>
-

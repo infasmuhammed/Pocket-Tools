@@ -1,76 +1,100 @@
-<div class="tool-header">
-  <h2>Bulk Photo Renamer</h2>
-  <p>Rename many photos into a clean numbered set and download them as one ZIP file.</p>
+<div class="image-tool-devskin bulk-renamer-devskin">
+  <div class="tool-header tool-header-compact br-header">
+    <p class="tool-kicker">Photos</p>
+    <h2>Bulk Photo Renamer</h2>
+    <p>Rename image batches locally and download the renamed files as one ZIP.</p>
+  </div>
+
+  <div class="image-workbench br-workbench">
+    <section class="image-panel br-workbench-panel" aria-labelledby="br-tool-title">
+      <div class="br-core-grid">
+        <div class="br-source-column">
+          <div class="panel-title image-tool-panel-title">
+            <h3 id="br-tool-title">Add Images</h3>
+          </div>
+          <label class="drop-zone br-drop-zone" id="br-drop-zone" for="br-upload">
+            <input type="file" id="br-upload" accept="image/*,image/jpeg,image/png,image/webp,image/bmp,image/gif,image/avif,image/heic,image/heif,.jpg,.jpeg,.png,.webp,.bmp,.gif,.avif,.heic,.heif" multiple>
+            <span class="br-drop-content">
+              <strong>Select, drop, or paste images</strong>
+              <span>Up to 500 local image files.</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="br-control-column">
+          <div class="panel-title image-tool-panel-title">
+            <h3>Rename</h3>
+          </div>
+
+          <div class="settings-grid image-tool-settings-grid br-settings-grid">
+            <div class="input-group br-wide">
+              <label for="br-pattern">Naming pattern</label>
+              <input type="text" id="br-pattern" value="photo-{n}" placeholder="photo-{n}" autocomplete="off" spellcheck="false">
+            </div>
+
+            <div class="input-group">
+              <label for="br-prefix">Prefix</label>
+              <input type="text" id="br-prefix" value="" placeholder="Trip-" autocomplete="off" spellcheck="false">
+            </div>
+
+            <div class="input-group">
+              <label for="br-start">Start number</label>
+              <input type="number" id="br-start" value="1" min="0" step="1" inputmode="numeric">
+            </div>
+
+            <div class="input-group">
+              <label for="br-padding">Number padding</label>
+              <input type="number" id="br-padding" value="3" min="0" max="8" step="1" inputmode="numeric">
+            </div>
+          </div>
+
+          <details class="br-advanced">
+            <summary>Advanced options</summary>
+            <div class="settings-grid image-tool-settings-grid br-settings-grid">
+              <div class="input-group">
+                <label for="br-suffix">Suffix</label>
+                <input type="text" id="br-suffix" value="" placeholder="-edited" autocomplete="off" spellcheck="false">
+              </div>
+
+              <div class="input-group">
+                <label for="br-step">Number step</label>
+                <input type="number" id="br-step" value="1" min="1" step="1" inputmode="numeric">
+              </div>
+
+              <div class="input-group">
+                <label for="br-find">Find</label>
+                <input type="text" id="br-find" value="" placeholder="IMG" autocomplete="off" spellcheck="false">
+              </div>
+
+              <div class="input-group">
+                <label for="br-replace">Replace with</label>
+                <input type="text" id="br-replace" value="" placeholder="Vacation" autocomplete="off" spellcheck="false">
+              </div>
+            </div>
+            <p class="br-token-help">Pattern tokens: {n}, {name}, {yyyy}, {mm}, {dd}.</p>
+            <ul id="br-collision-details" class="br-collision-details hidden"></ul>
+          </details>
+
+          <div class="action-row image-tool-action-row br-action-row">
+            <button id="br-download" class="btn" type="button">Download ZIP</button>
+            <button id="br-clear" class="btn btn-secondary" type="button">Clear</button>
+          </div>
+        </div>
+      </div>
+
+      <p id="br-status" class="inline-status image-tool-status-line br-status" role="status" aria-live="polite">Add images to begin.</p>
+      <ul id="br-issues" class="br-issues hidden" aria-live="polite"></ul>
+    </section>
+
+    <section class="image-panel image-tool-queue-panel br-preview-panel" aria-labelledby="br-preview-title">
+      <div class="panel-title br-preview-title">
+        <div>
+          <h3 id="br-preview-title">Preview</h3>
+          <p id="br-count" class="panel-copy">0 images</p>
+        </div>
+      </div>
+      <div id="br-empty" class="empty-state">Add images to preview old name -> new name.</div>
+      <div id="br-list" class="image-list br-list" aria-label="Bulk photo rename preview"></div>
+    </section>
+  </div>
 </div>
-
-<div class="image-workbench">
-  <section class="image-panel image-panel-primary">
-    <div class="drop-zone">
-      <input type="file" id="br-upload" accept="image/*,.heic,.heif,image/heic,image/heif" multiple>
-      <div>
-        <strong>Select Photos</strong>
-        <span>Up to 100 images. Files are copied into a ZIP with new names; originals are not changed.</span>
-      </div>
-    </div>
-
-    <div class="image-summary">
-      <div>
-        <span class="summary-label">Selected</span>
-        <strong id="br-count">0</strong>
-      </div>
-      <div>
-        <span class="summary-label">Download</span>
-        <strong>ZIP</strong>
-      </div>
-      <div>
-        <span class="summary-label">Duplicates</span>
-        <strong id="br-dupes">0</strong>
-      </div>
-    </div>
-  </section>
-
-  <section class="image-panel">
-    <div class="settings-grid">
-      <div class="input-group">
-        <label>Base Name</label>
-        <input type="text" id="br-base" value="vacation" placeholder="vacation">
-        <span class="field-hint">Example output: vacation1.jpg, vacation2.jpg, vacation3.jpg.</span>
-      </div>
-      <div class="input-group">
-        <label>Start Number</label>
-        <input type="number" id="br-start" value="1" min="0" step="1">
-      </div>
-      <div class="input-group">
-        <label>Number Padding</label>
-        <input type="number" id="br-padding" value="0" min="0" max="6" step="1">
-        <span class="field-hint">Use 3 for 001, 002, 003.</span>
-      </div>
-      <div class="input-group">
-        <label>Output Format</label>
-        <select id="br-format">
-          <option value="original">Keep original file format</option>
-          <option value="image/jpeg">Convert to JPEG</option>
-          <option value="image/png">Convert to PNG</option>
-          <option value="image/webp">Convert to WebP</option>
-        </select>
-        <span class="field-hint">Conversion needs browser image support. HEIC works only where the browser can decode it.</span>
-      </div>
-    </div>
-
-    <div class="action-row">
-      <button id="br-download" class="btn">Download Renamed ZIP</button>
-      <button id="br-clear" class="btn btn-secondary">Clear</button>
-    </div>
-  </section>
-
-  <section class="image-panel">
-    <div class="panel-title">
-      <h3>Preview</h3>
-      <span class="small muted" id="br-preview-note">No files selected</span>
-    </div>
-    <div id="br-empty" class="empty-state">Select photos to see the new names before downloading.</div>
-    <div id="br-list" class="image-list"></div>
-  </section>
-</div>
-
-<canvas id="br-canvas" class="hidden"></canvas>

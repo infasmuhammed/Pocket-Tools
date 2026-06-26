@@ -1,46 +1,75 @@
-<div class="tool-header">
-  <h2>Case Converter</h2>
-  <p>Convert text casing and see how much of the text changed.</p>
+<div class="image-tool-devskin text-tool-devskin case-converter-devskin case-converter-v2">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Text</p>
+  <h2>Case Converter &amp; Text Cleaner</h2>
+  <p>Paste messy text, choose a format, and copy the cleaned result. Everything runs locally.</p>
+  <div class="tool-badges" aria-label="Tool facts">
+    <span>Free</span>
+    <span>Offline</span>
+    <span>No uploads</span>
+    <span>Instant</span>
+  </div>
 </div>
 
-<div class="tool-dashboard">
-  <section class="tool-panel">
-    <div class="input-group">
-      <label for="cc-input">Input Text</label>
-      <textarea id="cc-input" placeholder="Type or paste your text here..."></textarea>
-    </div>
-    <div class="button-row">
-      <button class="btn btn-secondary" id="btn-upper">UPPERCASE</button>
-      <button class="btn btn-secondary" id="btn-lower">lowercase</button>
-      <button class="btn btn-secondary" id="btn-title">Title Case</button>
-      <button class="btn btn-secondary" id="btn-sentence">Sentence case</button>
+<div class="tool-dashboard case-cleaner-dashboard case-converter-v2-dashboard">
+  <section class="tool-panel case-cleaner-editor-panel">
+    <div class="case-cleaner-editor-grid">
+      <div class="input-group image-tool-textarea-group">
+        <label for="cc-input">Input Text</label>
+        <textarea id="cc-input" placeholder="Paste, type, or drop text here..."></textarea>
+      </div>
+      <div class="input-group image-tool-textarea-group">
+        <label for="cc-output">Output Text</label>
+        <textarea id="cc-output" readonly placeholder="Your transformed text appears here instantly..."></textarea>
+      </div>
     </div>
   </section>
 
-  <section class="tool-panel">
-    <div class="metric-grid">
-      <div class="metric">
-        <span>Characters</span>
-        <strong id="cc-char-count">0</strong>
-      </div>
-      <div class="metric">
-        <span>Letters Changed</span>
-        <strong id="cc-change-count">0</strong>
-      </div>
-      <div class="metric">
-        <span>Words</span>
-        <strong id="cc-word-count">0</strong>
-      </div>
+  <section class="tool-panel case-cleaner-actions-panel">
+    <div class="panel-title case-cleaner-panel-title">
+      <h3>Quick Actions</h3>
+      <span id="cc-active-label" class="selected-file">Live preview</span>
     </div>
-    <div id="cc-summary" class="inline-status">Choose a case action to see the change count.</div>
-  </section>
+    <div class="case-cleaner-action-grid case-converter-primary-actions" id="cc-case-actions">
+      <button class="btn btn-secondary" data-action="UPPERCASE" type="button">UPPERCASE</button>
+      <button class="btn btn-secondary" data-action="lowercase" type="button">lowercase</button>
+      <button class="btn btn-secondary" data-action="Title Case" type="button">Title Case</button>
+      <button class="btn btn-secondary" data-action="Sentence case" type="button">Sentence Case</button>
+      <button class="btn btn-secondary" data-action="Clean Formatting" type="button">Clean Formatting</button>
+    </div>
 
-  <section class="tool-panel">
-    <div class="input-group">
-      <label for="cc-output">Result</label>
-      <textarea id="cc-output" readonly placeholder="Converted text will appear here..."></textarea>
+    <div class="button-row case-cleaner-quick-row case-converter-copy-row">
+      <button class="btn" id="cc-copy" type="button">Copy Output</button>
+      <button class="btn btn-secondary" id="cc-clear" type="button">Clear Text</button>
     </div>
-    <button id="cc-copy" class="btn">Copy Result</button>
+    <div id="cc-summary" class="inline-status" role="status" aria-live="polite">Paste or type text, then choose an action.</div>
+
+    <details class="case-converter-advanced">
+      <summary>Advanced Options <small>Developer cases, cleanup actions, and swap</small></summary>
+      <div class="case-converter-advanced-body">
+        <div>
+          <h4>Developer Cases</h4>
+          <div class="case-cleaner-action-grid">
+            <button class="btn btn-secondary" data-action="camelCase" type="button">camelCase</button>
+            <button class="btn btn-secondary" data-action="PascalCase" type="button">PascalCase</button>
+            <button class="btn btn-secondary" data-action="snake_case" type="button">snake_case</button>
+            <button class="btn btn-secondary" data-action="kebab-case" type="button">kebab-case</button>
+            <button class="btn btn-secondary" data-action="CONSTANT_CASE" type="button">CONSTANT_CASE</button>
+          </div>
+        </div>
+        <div>
+          <h4>Advanced Cleanup</h4>
+          <div class="case-cleaner-action-grid">
+            <button class="btn btn-secondary" data-action="Remove Tabs" type="button">Remove Tabs</button>
+            <button class="btn btn-secondary" data-action="Remove Empty Lines" type="button">Remove Empty Lines</button>
+            <button class="btn btn-secondary" data-action="Normalize Line Breaks" type="button">Normalize Line Breaks</button>
+            <button class="btn btn-secondary" data-action="Trim Leading Spaces" type="button">Trim Leading Spaces</button>
+            <button class="btn btn-secondary" data-action="Trim Trailing Spaces" type="button">Trim Trailing Spaces</button>
+          </div>
+        </div>
+        <button class="btn btn-secondary case-converter-swap" id="cc-swap" type="button">Swap Input / Output</button>
+      </div>
+    </details>
   </section>
 </div>
-
+</div>
