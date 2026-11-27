@@ -7,16 +7,25 @@
   Cross-Origin-Resource-Policy: same-origin
   Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
 
-/apps/*/sw.js
+/apps/everyday/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
+/apps/dev/sw.js
   Cache-Control: public, max-age=0, must-revalidate
 
 /sw.js
   Cache-Control: public, max-age=0, must-revalidate
 
-/apps/*/lib/*
+/apps/everyday/lib/*
   Cache-Control: public, max-age=31536000
 
-/apps/*/assets/*
+/apps/dev/lib/*
+  Cache-Control: public, max-age=31536000
+
+/apps/everyday/assets/*
+  Cache-Control: public, max-age=2592000
+
+/apps/dev/assets/*
   Cache-Control: public, max-age=2592000
 
 /shared/*
