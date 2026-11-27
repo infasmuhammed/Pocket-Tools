@@ -15,15 +15,17 @@
   <meta property="og:title" content="Semver Compare | Free Version Comparison Tool">
   <meta property="og:description" content="Compare semantic versions locally in your browser. Free and private.">
   <meta property="og:url" content="https://pockettools.in/tools/semver-compare/">
-  <meta property="og:image" content="https://pockettools.in/apps/dev/assets/pocket-tools-logo-512.png">
-  <meta property="og:image:alt" content="Pocket Tools logo">
+  <meta property="og:image" content="https://pockettools.in/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pocket Tools: free, private browser tools">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Semver Compare | Free Version Comparison Tool">
   <meta name="twitter:description" content="Compare semantic versions locally in your browser. Free and private.">
-  <meta name="twitter:image" content="https://pockettools.in/apps/dev/assets/pocket-tools-logo-512.png">
+  <meta name="twitter:image" content="https://pockettools.in/og-image.png">
 
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 
   <title>Semver Compare | Free Version Comparison Tool | Pocket Tools</title>
 
@@ -86,9 +88,37 @@
   }
   </script>
 
-  <link rel="icon" type="image/png" href="/apps/dev/assets/pocket-tools-logo-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apps/dev/assets/pocket-tools-logo-180.png">
-  <link rel="stylesheet" href="/tools/tool-page.css">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/tools/tool-page.css?v=2">
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Pocket Tools",
+            "item": "https://pockettools.in/home/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pocket Dev",
+            "item": "https://pockettools.in/apps/dev/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Semver Compare",
+            "item": "https://pockettools.in/tools/semver-compare/"
+        }
+    ]
+}
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -180,6 +210,36 @@
           <h3>Does it query npm or another registry?</h3>
           <p>No. It compares the version strings locally in your browser.</p>
         </article>
+      </div>
+    </section>
+    <section class="section related" aria-labelledby="related-title">
+      <p class="label">Related tools</p>
+      <h2 id="related-title">More free private tools</h2>
+      <div class="related-grid">
+        <a class="related-link" href="/tools/developer-case-converter/">
+          <strong>Developer Case Converter</strong>
+          <span>camel, Pascal, snake, kebab</span>
+        </a>
+        <a class="related-link" href="/tools/dummy-json-generator/">
+          <strong>Dummy JSON Generator</strong>
+          <span>Generate fake users, products and events</span>
+        </a>
+        <a class="related-link" href="/tools/lorem-ipsum-generator/">
+          <strong>Lorem Ipsum Generator</strong>
+          <span>Generate placeholder copy</span>
+        </a>
+        <a class="related-link" href="/tools/timestamp-converter/">
+          <strong>Timestamp Converter</strong>
+          <span>Unix, ISO and local time</span>
+        </a>
+        <a class="related-link" href="/tools/uuid-generator/">
+          <strong>UUID Generator</strong>
+          <span>UUID v4 and short IDs</span>
+        </a>
+        <a class="related-link" href="/tools/token-estimator/">
+          <strong>Token Estimator</strong>
+          <span>Rough tokens, words and characters</span>
+        </a>
       </div>
     </section>
   </main>

@@ -21,7 +21,10 @@ const makeId = () => (
     : `${Date.now()}-${Math.random()}`
 );
 
-const money = (value) => `${CURRENCY}${(Math.round((Number(value) || 0) * 100) / 100).toFixed(2)}`;
+const money = (value) => `${CURRENCY}${(Math.round((Number(value) || 0) * 100) / 100).toLocaleString('en-IN', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+})}`;
 const valueNum = (element) => Math.max(0, Number.parseFloat(element.value) || 0);
 
 function createPerson(index) {

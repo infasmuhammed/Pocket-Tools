@@ -66,9 +66,8 @@ function safeNamePart(value) {
 
 function outputName(file, mime, id, customStem = '', batchSize = 1) {
   const custom = safeNamePart(customStem);
-  const stem = custom
-    ? `${custom}${batchSize > 1 ? `-${id.slice(-6)}` : ''}`
-    : `${safeNamePart(baseName(file.name)) || 'image'}-${id}-optimized`;
+  // Duplicate names inside a batch ZIP are numbered by FileHelper.createZip.
+  const stem = custom || `${safeNamePart(baseName(file.name)) || 'image'}-optimized`;
   return `${stem}.${MIME_EXTENSIONS[mime] || 'png'}`;
 }
 
@@ -837,8 +836,27 @@ export default {
           result.blob = await preserveJpegExif(item.file, result.blob);
         }
 
+        // Re-encoding an already optimized file (PNG especially, which canvas
+        // cannot compress further) can make it bigger. Keep the original then.
+        let keptOriginal = false;
+        if (
+          settings.compressionMode !== 'target'
+          && result.blob.size >= item.file.size
+          && output.mime === item.inspection.mime
+          && result.width === item.width
+          && result.height === item.height
+          && (output.mime === 'image/png' || !settings.stripMetadata)
+        ) {
+          result.blob = item.file.slice(0, item.file.size, output.mime);
+          keptOriginal = true;
+        }
+
         releaseOutput(item);
-        const outputNote = [output.note, dimensions.safetyScaled ? '(Scaled down to safe 16MP limit)' : '']
+        const outputNote = [
+          output.note,
+          dimensions.safetyScaled ? '(Scaled down to safe 16MP limit)' : '',
+          keptOriginal ? 'Original kept: it was already smaller than a re-encoded copy.' : '',
+        ]
           .filter(Boolean)
           .join(' ');
         item.output = {

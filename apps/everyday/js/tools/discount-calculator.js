@@ -2,7 +2,10 @@ import { UI } from '../core/ui.js';
 
 const CURRENCY = '₹';
 
-const money = (value) => `${CURRENCY}${(Math.round((Number(value) || 0) * 100) / 100).toFixed(2)}`;
+const money = (value) => `${CURRENCY}${(Math.round((Number(value) || 0) * 100) / 100).toLocaleString('en-IN', {
+  minimumFractionDigits: 2,
+  maximumFractionDigits: 2,
+})}`;
 const round2 = (value) => Math.round((Number(value) || 0) * 100) / 100;
 const percentText = (value) => `${round2(value).toFixed(2).replace(/\.00$/, '')}%`;
 const numberFrom = (el) => Math.max(0, Number.parseFloat(el?.value) || 0);

@@ -15,15 +15,17 @@
   <meta property="og:title" content="Image Color Extractor | Free Private Palette Tool">
   <meta property="og:description" content="Extract modern palettes from images locally with OKLCH, Display P3, CSS variables and Tailwind exports.">
   <meta property="og:url" content="https://pockettools.in/tools/image-color-extractor/">
-  <meta property="og:image" content="https://pockettools.in/apps/dev/assets/pocket-tools-logo-512.png">
-  <meta property="og:image:alt" content="Pocket Tools logo">
+  <meta property="og:image" content="https://pockettools.in/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pocket Tools: free, private browser tools">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Image Color Extractor | Free Private Palette Tool">
   <meta name="twitter:description" content="Extract modern palettes from images locally with OKLCH, Display P3, CSS variables and Tailwind exports.">
-  <meta name="twitter:image" content="https://pockettools.in/apps/dev/assets/pocket-tools-logo-512.png">
+  <meta name="twitter:image" content="https://pockettools.in/og-image.png">
 
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 
   <title>Image Color Extractor | Free Private Palette Tool | Pocket Tools</title>
 
@@ -87,9 +89,37 @@
   }
   </script>
 
-  <link rel="icon" type="image/png" href="/apps/dev/assets/pocket-tools-logo-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apps/dev/assets/pocket-tools-logo-180.png">
-  <link rel="stylesheet" href="/tools/tool-page.css">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/tools/tool-page.css?v=2">
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Pocket Tools",
+            "item": "https://pockettools.in/home/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pocket Dev",
+            "item": "https://pockettools.in/apps/dev/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Image Color Extractor",
+            "item": "https://pockettools.in/tools/image-color-extractor/"
+        }
+    ]
+}
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -191,6 +221,36 @@
           <h3>Can I use the colors in CSS?</h3>
           <p>Yes. The extracted colors can be copied as CSS variables, Tailwind variables, SVG swatches, OKLCH, Display P3, HEX, RGB and HSL values.</p>
         </article>
+      </div>
+    </section>
+    <section class="section related" aria-labelledby="related-title">
+      <p class="label">Related tools</p>
+      <h2 id="related-title">More free private tools</h2>
+      <div class="related-grid">
+        <a class="related-link" href="/tools/color-converter/">
+          <strong>HEX RGB HSL Converter</strong>
+          <span>Convert colors both ways</span>
+        </a>
+        <a class="related-link" href="/tools/contrast-checker/">
+          <strong>Contrast Checker</strong>
+          <span>WCAG contrast ratio</span>
+        </a>
+        <a class="related-link" href="/tools/gradient-generator/">
+          <strong>Gradient Generator</strong>
+          <span>Build CSS gradients visually</span>
+        </a>
+        <a class="related-link" href="/tools/palette-generator/">
+          <strong>Palette Generator</strong>
+          <span>Generate UI palettes from a seed</span>
+        </a>
+        <a class="related-link" href="/tools/json-formatter/">
+          <strong>JSON Formatter</strong>
+          <span>Format, minify and sort JSON</span>
+        </a>
+        <a class="related-link" href="/tools/jsonl-validator/">
+          <strong>JSONL Validator</strong>
+          <span>Validate JSON Lines datasets</span>
+        </a>
       </div>
     </section>
   </main>

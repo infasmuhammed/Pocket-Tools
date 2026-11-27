@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#121211">
-  <meta name="description" content="Convert text case, clean formatting, and view live text statistics privately in your browser.">
+  <meta name="description" content="Convert text case, change naming styles and clean copied formatting privately in your browser.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta name="application-name" content="Pocket Tools">
   <meta name="author" content="Pocket Tools">
@@ -13,19 +13,21 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pocket Tools">
   <meta property="og:title" content="Case Converter & Text Cleaner | Free Private Text Formatter">
-  <meta property="og:description" content="Convert text case, clean formatting, and view live text statistics privately in your browser.">
+  <meta property="og:description" content="Convert text case, change naming styles and clean copied formatting privately in your browser.">
   <meta property="og:url" content="https://pockettools.in/tools/case-converter/">
-  <meta property="og:image" content="https://pockettools.in/apps/everyday/assets/pocket-tools-logo-512.png">
-  <meta property="og:image:alt" content="Pocket Tools logo">
+  <meta property="og:image" content="https://pockettools.in/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pocket Tools: free, private browser tools">
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Case Converter & Text Cleaner | Free Private Text Formatter">
-  <meta name="twitter:description" content="Convert text case, clean formatting, and view live text statistics privately in your browser.">
-  <meta name="twitter:image" content="https://pockettools.in/apps/everyday/assets/pocket-tools-logo-512.png">
+  <meta name="twitter:description" content="Convert text case, change naming styles and clean copied formatting privately in your browser.">
+  <meta name="twitter:image" content="https://pockettools.in/og-image.png">
 
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 
-  <title>Case Converter & Text Cleaner | Case, Cleanup and Stats</title>
+  <title>Case Converter &amp; Text Cleaner | Free &amp; Private | Pocket Tools</title>
 
   <script type="application/ld+json">
 {
@@ -41,13 +43,12 @@
         "price": "0",
         "priceCurrency": "USD"
     },
-    "description": "Convert text case, clean formatting, and view live text statistics privately in your browser.",
+    "description": "Convert text case, change naming styles and clean copied formatting privately in your browser.",
     "featureList": [
         "Uppercase converter",
         "Lowercase converter",
         "Title case converter",
         "Sentence case converter",
-        "Toggle case",
         "camelCase converter",
         "PascalCase converter",
         "snake_case converter",
@@ -58,8 +59,6 @@
         "Remove empty lines",
         "Normalize line breaks",
         "Trim leading and trailing spaces",
-        "Word and character statistics",
-        "Reading time and speaking time",
         "Copy converted text",
         "Private text processing"
     ]
@@ -89,19 +88,47 @@
           },
           {
               "@type": "Question",
-              "name": "Does it include text statistics too?",
+              "name": "Can it convert developer naming styles?",
               "acceptedAnswer": {
                   "@type": "Answer",
-                  "text": "Yes. The tool also shows words, characters, lines, paragraphs, reading time, speaking time, and cleanup counters."
+                  "text": "Yes. It converts text to camelCase, PascalCase, snake_case, kebab-case and CONSTANT_CASE."
               }
           }
       ]
   }
   </script>
 
-  <link rel="icon" type="image/png" href="/apps/everyday/assets/pocket-tools-logo-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apps/everyday/assets/pocket-tools-logo-180.png">
-  <link rel="stylesheet" href="/tools/tool-page.css">
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/tools/tool-page.css?v=2">
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Pocket Tools",
+            "item": "https://pockettools.in/home/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pocket Everyday",
+            "item": "https://pockettools.in/apps/everyday/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Case Converter & Text Cleaner",
+            "item": "https://pockettools.in/tools/case-converter/"
+        }
+    ]
+}
+  </script>
 </head>
 <body>
   <header class="topbar">
@@ -121,7 +148,7 @@
       <div>
         <p class="eyebrow">Free. Private. No uploads.</p>
         <h1>Case Converter &amp; Text Cleaner</h1>
-        <p class="hero-copy">Convert text case, clean copied formatting, and view live statistics directly in your browser. Fix spaces, tabs, empty lines, naming styles, and line breaks without sending text anywhere.</p>
+        <p class="hero-copy">Convert text case and clean copied formatting directly in your browser. Fix spaces, tabs, empty lines, naming styles, and line breaks without sending text anywhere.</p>
         <div class="actions">
           <a class="button primary" href="/apps/everyday/#/tool/case-converter">Open Case Converter &amp; Text Cleaner</a>
           <a class="button secondary" href="/apps/everyday/">Open Pocket Everyday</a>
@@ -153,13 +180,13 @@
 
     <section class="section">
       <p class="label">What it does</p>
-      <h2>Convert text case, clean formatting, and track live stats.</h2>
-      <p class="section-copy">Case Converter &amp; Text Cleaner helps clean up text that is all caps, all lowercase, inconsistently formatted, or full of copied whitespace. It combines case changes, formatting cleanup, and live statistics in one tool so you can fix content faster.</p>
+      <h2>Convert text case and clean formatting in one place.</h2>
+      <p class="section-copy">Case Converter &amp; Text Cleaner helps clean up text that is all caps, all lowercase, inconsistently formatted, or full of copied whitespace. It combines case changes and formatting cleanup in one tool so you can fix content faster.</p>
 
       <div class="grid">
         <article class="card">
           <span>Case</span>
-          <h3>Convert to uppercase, lowercase, title case, sentence case, toggle case, and naming styles.</h3>
+          <h3>Convert to uppercase, lowercase, title case, sentence case, and naming styles.</h3>
           <p>Switch between writing styles for notes, headings, labels, slugs, and developer-friendly names in one click.</p>
         </article>
         <article class="card">
@@ -168,8 +195,8 @@
           <p>Clean pasted PDF text, notes, drafts and copied document content without switching tools.</p>
         </article>
         <article class="card">
-          <span>Stats</span>
-          <h3>View words, characters, paragraphs, reading time, speaking time, and cleanup counts live.</h3>
+          <span>Copy</span>
+          <h3>Copy the cleaned result with one tap.</h3>
           <p>Everything runs inside your browser, so your files and text stay on your own device.</p>
         </article>
       </div>
@@ -182,7 +209,7 @@
         <li>Open the Case Converter &amp; Text Cleaner tool inside Pocket Everyday.</li>
         <li>Paste or type the text you want to convert.</li>
         <li>Choose a case change or text cleanup action.</li>
-        <li>Copy the converted result or the live statistics.</li>
+        <li>Copy the converted result.</li>
       </ol>
     </section>
 
@@ -199,9 +226,39 @@
           <p>No. Your text stays in your browser.</p>
         </article>
         <article>
-          <h3>Does it include text statistics too?</h3>
-          <p>Yes. The tool also shows words, characters, lines, paragraphs, reading time, speaking time, and cleanup counters.</p>
+          <h3>Can it convert developer naming styles?</h3>
+          <p>Yes. It converts text to camelCase, PascalCase, snake_case, kebab-case and CONSTANT_CASE.</p>
         </article>
+      </div>
+    </section>
+    <section class="section related" aria-labelledby="related-title">
+      <p class="label">Related tools</p>
+      <h2 id="related-title">More free private tools</h2>
+      <div class="related-grid">
+        <a class="related-link" href="/tools/word-counter/">
+          <strong>Word &amp; Character Counter</strong>
+          <span>Instant writing statistics</span>
+        </a>
+        <a class="related-link" href="/tools/color-picker/">
+          <strong>Image Color Picker</strong>
+          <span>Pick HEX/RGB from a photo</span>
+        </a>
+        <a class="related-link" href="/tools/days-between/">
+          <strong>Days Between Dates</strong>
+          <span>Days between two dates</span>
+        </a>
+        <a class="related-link" href="/tools/discount-calculator/">
+          <strong>Discount Calculator</strong>
+          <span>Final price after discount</span>
+        </a>
+        <a class="related-link" href="/tools/emi-calculator/">
+          <strong>EMI Calculator</strong>
+          <span>Monthly loan EMI</span>
+        </a>
+        <a class="related-link" href="/tools/format-converter/">
+          <strong>Image Format Converter</strong>
+          <span>Batch convert PNG, JPG, WebP, AVIF</span>
+        </a>
       </div>
     </section>
   </main>

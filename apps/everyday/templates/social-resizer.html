@@ -1,0 +1,125 @@
+<div class="image-tool-devskin social-resizer-devskin">
+  <div class="tool-header tool-header-compact sr-header">
+    <p class="tool-kicker">Photos</p>
+    <h2>Social Media Resizer</h2>
+    <p>Upload an image, choose a platform size, and download a ready-to-post file.</p>
+  </div>
+
+  <div class="sr-workbench">
+    <section class="image-panel sr-main-panel" aria-labelledby="sr-tool-title">
+      <div class="sr-core-grid">
+        <div class="sr-source-column">
+          <div class="panel-title image-tool-panel-title">
+            <h3 id="sr-tool-title">Upload</h3>
+          </div>
+          <label class="drop-zone sr-drop-zone" id="sr-drop-zone" for="sr-upload">
+            <input type="file" id="sr-upload" accept="image/*,.jpg,.jpeg,.png,.webp,.avif,.heic,.heif,image/heic,image/heif">
+            <span class="sr-drop-content">
+              <strong>Select, drop, or paste image</strong>
+              <span>Processed locally on this device.</span>
+            </span>
+          </label>
+        </div>
+
+        <div class="sr-control-column">
+          <div class="panel-title image-tool-panel-title">
+            <h3>Resize</h3>
+          </div>
+
+          <div class="settings-grid image-tool-settings-grid sr-settings-grid">
+            <div class="input-group sr-wide">
+              <label for="sr-preset">Platform preset</label>
+              <select id="sr-preset"></select>
+            </div>
+
+            <fieldset class="sr-mode-group" aria-label="Resize mode">
+              <legend>Mode</legend>
+              <label>
+                <input type="radio" name="sr-mode" value="fit" checked>
+                <span>Fit</span>
+              </label>
+              <label>
+                <input type="radio" name="sr-mode" value="fill">
+                <span>Fill</span>
+              </label>
+            </fieldset>
+          </div>
+
+          <details class="sr-advanced">
+            <summary>Advanced options</summary>
+
+            <div class="settings-grid image-tool-settings-grid sr-settings-grid">
+              <label class="sr-check sr-wide">
+                <input type="checkbox" id="sr-multi-enabled">
+                <span>Export multiple platform sizes</span>
+              </label>
+
+              <div id="sr-multi-list" class="sr-multi-list sr-wide" aria-label="Multi-platform export presets"></div>
+
+              <label class="sr-check sr-wide">
+                <input type="checkbox" id="sr-guides">
+                <span>Show safe-area guides in preview</span>
+              </label>
+
+              <label class="sr-check sr-wide">
+                <input type="checkbox" id="sr-custom-enabled">
+                <span>Use custom dimensions</span>
+              </label>
+
+              <div class="input-group">
+                <label for="sr-custom-width">Width</label>
+                <input type="number" id="sr-custom-width" value="1080" min="16" max="8192" step="1" inputmode="numeric">
+              </div>
+
+              <div class="input-group">
+                <label for="sr-custom-height">Height</label>
+                <input type="number" id="sr-custom-height" value="1080" min="16" max="8192" step="1" inputmode="numeric">
+              </div>
+
+              <div class="input-group">
+                <label for="sr-background">Background</label>
+                <input type="color" id="sr-background" value="#ffffff">
+              </div>
+
+              <div class="input-group">
+                <label for="sr-format">Output format</label>
+                <select id="sr-format">
+                  <option value="image/jpeg">JPEG</option>
+                  <option value="image/png">PNG</option>
+                  <option value="image/webp">WebP</option>
+                </select>
+              </div>
+
+              <div class="input-group sr-wide">
+                <label for="sr-quality">Quality: <span id="sr-quality-value">90%</span></label>
+                <input type="range" id="sr-quality" min="0.6" max="0.98" step="0.01" value="0.9">
+              </div>
+            </div>
+          </details>
+
+          <div class="action-row image-tool-action-row sr-action-row">
+            <button id="sr-download" class="btn" type="button" disabled>Download</button>
+            <button id="sr-clear" class="btn btn-secondary" type="button" disabled>Clear</button>
+          </div>
+
+          <p id="sr-status" class="inline-status image-tool-status-line sr-status" role="status" aria-live="polite">Upload an image to begin.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="image-panel sr-preview-panel" aria-labelledby="sr-preview-title">
+      <div class="panel-title sr-preview-title">
+        <div>
+          <h3 id="sr-preview-title">Preview</h3>
+          <p id="sr-size-label" class="panel-copy">Instagram Post Square - 1080 x 1080</p>
+        </div>
+      </div>
+      <div id="sr-empty" class="empty-state">Your resized image preview appears here.</div>
+      <div id="sr-preview-wrap" class="sr-preview-wrap hidden">
+        <canvas id="sr-preview"></canvas>
+      </div>
+    </section>
+  </div>
+
+  <canvas id="sr-canvas" class="hidden"></canvas>
+</div>

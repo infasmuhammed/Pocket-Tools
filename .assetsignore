@@ -7,3 +7,7 @@ wrangler.jsonc
 .gitignore
 .DS_Store
 .assetsignore
+*.md
+docs
+scripts
+tmp-*.pdf

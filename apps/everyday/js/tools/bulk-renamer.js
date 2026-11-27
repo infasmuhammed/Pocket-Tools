@@ -474,7 +474,7 @@ export default {
       UI.setLoading(btnDownload, true, 'Download ZIP');
       setStatus(`Creating ZIP for ${items.length} renamed image${items.length === 1 ? '' : 's'}...`);
 
-      const zipBase = sanitizeStem(readSettings().prefix || 'renamed-photos').value;
+      const zipBase = sanitizeStem(readSettings().prefix || 'photos').value || 'photos';
       const entries = preview.rows.map(row => ({
         name: row.newName,
         blob: row.item.file,

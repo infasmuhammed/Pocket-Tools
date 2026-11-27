@@ -1,4 +1,4 @@
-import { appRouter } from './router.js?v=84';
+import { appRouter } from './router.js?v=88';
 import { TOOLS, CATEGORIES, getTool } from './registry.js?v=17';
 
 const RECENT_KEY = 'pt-recent';
@@ -140,11 +140,33 @@ function initInstallPrompt() {
 function initServiceWorker() {
   if (!('serviceWorker' in navigator) || !location.protocol.startsWith('http')) return;
 
+  // Reload only when this app's own worker is replaced by a newer version.
+  // The first install (or a hand-over from the site-wide /sw.js) must not
+  // reload, otherwise work the user has just started in a tool is lost.
+  const ownWorkerUrl = new URL('sw.js', location.href).href;
+  let activeWorkerUrl = navigator.serviceWorker.controller?.scriptURL || '';
   let refreshPending = false;
+  const reloadWhenIdle = () => {
+    if (refreshPending) return;
+    if (!location.hash.startsWith('#/tool/')) {
+      refreshPending = true;
+      window.location.reload();
+      return;
+    }
+    // Inside a tool: wait until the user goes back home before refreshing.
+    window.addEventListener('hashchange', function onHashChange() {
+      if (location.hash.startsWith('#/tool/')) return;
+      window.removeEventListener('hashchange', onHashChange);
+      refreshPending = true;
+      window.location.reload();
+    });
+  };
   navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (refreshPending || !navigator.onLine) return;
-    refreshPending = true;
-    window.location.reload();
+    const previousUrl = activeWorkerUrl;
+    activeWorkerUrl = navigator.serviceWorker.controller?.scriptURL || '';
+    if (!navigator.onLine) return;
+    if (previousUrl.split('?')[0] !== ownWorkerUrl) return;
+    reloadWhenIdle();
   });
 
   navigator.serviceWorker.register('sw.js')

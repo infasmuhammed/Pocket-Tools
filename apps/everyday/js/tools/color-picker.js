@@ -279,6 +279,7 @@ function makeColorFromData(data, offset, extra = {}) {
 }
 
 function drawCheckerboard(ctx, width, height, size = 12) {
+  size = Math.max(1, Math.round(size) || 1);
   ctx.fillStyle = '#ffffff';
   ctx.fillRect(0, 0, width, height);
   ctx.fillStyle = '#d8d8d8';
@@ -962,7 +963,7 @@ export default {
       resetCanvas(els.sourceCanvas);
       resetCanvas(els.analysisCanvas);
       resetCanvas(els.canvas);
-      resetCanvas(els.magnifier);
+      magnifierCtx.clearRect(0, 0, els.magnifier.width, els.magnifier.height);
       state.file = null;
       state.selectedColor = null;
       state.selectionLabel = '';

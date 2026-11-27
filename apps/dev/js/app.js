@@ -468,11 +468,33 @@ function initInstallPrompt() {
 function initServiceWorker() {
   if (!("serviceWorker" in navigator) || !location.protocol.startsWith("http")) return;
 
+  // Reload only when this app's own worker is replaced by a newer version.
+  // The first install (or a hand-over from the site-wide /sw.js) must not
+  // reload, otherwise work the user has just started in a tool is lost.
+  const ownWorkerUrl = new URL("sw.js", location.href).href;
+  let activeWorkerUrl = navigator.serviceWorker.controller?.scriptURL || "";
   let refreshPending = false;
+  const reloadWhenIdle = () => {
+    if (refreshPending) return;
+    if (!location.hash.startsWith("#/tool/")) {
+      refreshPending = true;
+      window.location.reload();
+      return;
+    }
+    // Inside a tool: wait until the user goes back home before refreshing.
+    window.addEventListener("hashchange", function onHashChange() {
+      if (location.hash.startsWith("#/tool/")) return;
+      window.removeEventListener("hashchange", onHashChange);
+      refreshPending = true;
+      window.location.reload();
+    });
+  };
   navigator.serviceWorker.addEventListener("controllerchange", () => {
-    if (refreshPending || !navigator.onLine) return;
-    refreshPending = true;
-    window.location.reload();
+    const previousUrl = activeWorkerUrl;
+    activeWorkerUrl = navigator.serviceWorker.controller?.scriptURL || "";
+    if (!navigator.onLine) return;
+    if (previousUrl.split("?")[0] !== ownWorkerUrl) return;
+    reloadWhenIdle();
   });
 
   navigator.serviceWorker.register("sw.js")
@@ -1247,6 +1269,40 @@ function serializeHtmlDoctype(node) {
   return `${value}>`;
 }
 
+const HTML_PRESERVE_WS_TAGS = new Set(["pre", "textarea", "listing", "plaintext", "xmp"]);
+const HTML_BLOCK_TAGS = new Set([
+  "address", "article", "aside", "blockquote", "body", "br", "canvas", "caption", "col", "colgroup", "dd", "details", "dialog",
+  "div", "dl", "dt", "fieldset", "figcaption", "figure", "footer", "form", "h1", "h2", "h3", "h4", "h5", "h6", "head",
+  "header", "hgroup", "hr", "html", "li", "link", "main", "menu", "meta", "nav", "noscript", "ol", "optgroup", "option",
+  "p", "pre", "script", "section", "style", "summary", "table", "tbody", "td", "template", "tfoot", "th", "thead", "title",
+  "tr", "ul", "video", "audio", "source", "track"
+]);
+
+function isBlockHtmlNode(node) {
+  return Boolean(node) && node.nodeType === Node.ELEMENT_NODE && HTML_BLOCK_TAGS.has(node.tagName.toLowerCase());
+}
+
+function insidePreservedWhitespace(node) {
+  for (let current = node.parentNode; current && current.nodeType === Node.ELEMENT_NODE; current = current.parentNode) {
+    if (HTML_PRESERVE_WS_TAGS.has(current.tagName.toLowerCase())) return true;
+  }
+  return false;
+}
+
+function minifyHtmlText(node) {
+  const text = node.textContent || "";
+  if (insidePreservedWhitespace(node)) return escapeHtml(text);
+  let value = text.replace(/\s+/g, " ");
+  const parentIsBlock = !node.parentNode || node.parentNode.nodeType !== Node.ELEMENT_NODE || isBlockHtmlNode(node.parentNode);
+  const previous = node.previousSibling;
+  const next = node.nextSibling;
+  // Whitespace next to block boundaries is not rendered, so it can go.
+  // Whitespace between inline content is significant and becomes one space.
+  if ((!previous && parentIsBlock) || isBlockHtmlNode(previous)) value = value.replace(/^ /, "");
+  if ((!next && parentIsBlock) || isBlockHtmlNode(next)) value = value.replace(/ $/, "");
+  return escapeHtml(value);
+}
+
 function serializeHtmlNode(node, depth = 0, pretty = true) {
   const indent = pretty ? "  ".repeat(depth) : "";
   if (node.nodeType === Node.DOCUMENT_TYPE_NODE) {
@@ -1254,10 +1310,10 @@ function serializeHtmlNode(node, depth = 0, pretty = true) {
   }
   if (node.nodeType === Node.TEXT_NODE) {
     const isRawText = HTML_RAW_TEXT_TAGS.has(node.parentNode?.tagName?.toLowerCase());
-    const text = node.textContent || "";
-    const value = isRawText ? text : (pretty ? text.replace(/\s+/g, " ").trim() : text);
-    if (!value) return "";
-    return `${indent}${isRawText ? value : escapeHtml(value)}`;
+    if (isRawText) return node.textContent ? `${indent}${node.textContent}` : "";
+    if (!pretty) return minifyHtmlText(node);
+    const value = (node.textContent || "").replace(/\s+/g, " ").trim();
+    return value ? `${indent}${escapeHtml(value)}` : "";
   }
   if (node.nodeType === Node.COMMENT_NODE) {
     return pretty ? `${indent}<!--${node.textContent || ""}-->` : "";
@@ -1268,15 +1324,22 @@ function serializeHtmlNode(node, depth = 0, pretty = true) {
   const open = `<${tag}${htmlAttrs(node)}>`;
   if (HTML_VOID_TAGS.has(tag)) return `${indent}<${tag}${htmlAttrs(node)}>`;
   if (HTML_RAW_TEXT_TAGS.has(tag)) return `${indent}${open}${node.textContent || ""}</${tag}>`;
+  if (HTML_PRESERVE_WS_TAGS.has(tag)) {
+    // Keep pre/textarea content byte-for-byte; only the opening tag is indented.
+    const inner = [...node.childNodes].map((child) => serializeHtmlNode(child, 0, false)).join("");
+    const leadingNewline = tag !== "textarea" && /^\n/.test(node.textContent || "") ? "\n" : "";
+    return `${indent}${open}${leadingNewline}${inner}</${tag}>`;
+  }
 
-  const children = [...node.childNodes].map((child) => serializeHtmlNode(child, depth + 1, pretty)).filter(Boolean);
+  if (!pretty) {
+    return `${open}${[...node.childNodes].map((child) => serializeHtmlNode(child, 0, false)).join("")}</${tag}>`;
+  }
+  const children = [...node.childNodes].map((child) => serializeHtmlNode(child, depth + 1, true)).filter(Boolean);
   if (!children.length) return `${indent}${open}</${tag}>`;
-  if (pretty && children.length === 1 && node.childNodes[0]?.nodeType === Node.TEXT_NODE) {
+  if (children.length === 1 && node.childNodes.length === 1 && node.childNodes[0]?.nodeType === Node.TEXT_NODE) {
     return `${indent}${open}${children[0].trim()}</${tag}>`;
   }
-  return pretty
-    ? `${indent}${open}\n${children.join("\n")}\n${indent}</${tag}>`
-    : `${open}${children.map((child) => child.trim()).join("")}</${tag}>`;
+  return `${indent}${open}\n${children.join("\n")}\n${indent}</${tag}>`;
 }
 
 function shouldSerializeFullHtmlDocument(input) {
@@ -1417,15 +1480,43 @@ function formatCss(input) {
 }
 
 function formatXml(input) {
+  // Tokenise into markup (comments, CDATA, processing instructions, doctype,
+  // tags with quoted attributes) and text, then indent by element depth.
+  const tokenPattern = /(<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<\?[\s\S]*?\?>|<!DOCTYPE(?:[^>[]|\[[\s\S]*?\])*>|<\/?[A-Za-z_:][^>"']*(?:(?:"[^"]*"|'[^']*')[^>"']*)*>)/i;
+  const parts = input.split(tokenPattern).filter((part) => part && part.trim());
+  const isOpen = (part) => /^<[A-Za-z_:]/.test(part) && !/\/>$/.test(part);
+  const isClose = (part) => /^<\//.test(part);
+  const isMarkup = (part) => part.startsWith("<") && tokenPattern.test(part);
+  const lines = [];
   let depth = 0;
-  return input.replace(/>\s*</g, ">\n<").split("\n").reduce((lines, raw) => {
-    const line = raw.trim();
-    if (!line) return lines;
-    if (/^<\//.test(line)) depth = Math.max(0, depth - 1);
-    lines.push(`${"  ".repeat(depth)}${line}`);
-    if (/^<[^!?/][^>]*[^/]?>$/.test(line)) depth += 1;
-    return lines;
-  }, []);
+  for (let i = 0; i < parts.length; i += 1) {
+    const part = parts[i].trim();
+    const indent = "  ".repeat(depth);
+    if (isOpen(part)) {
+      const next = parts[i + 1]?.trim();
+      const after = parts[i + 2]?.trim();
+      if (next && isClose(next)) {
+        lines.push(`${indent}${part}${next}`);
+        i += 1;
+        continue;
+      }
+      if (next && !isMarkup(next) && after && isClose(after)) {
+        lines.push(`${indent}${part}${next}${after}`);
+        i += 2;
+        continue;
+      }
+      lines.push(`${indent}${part}`);
+      depth += 1;
+      continue;
+    }
+    if (isClose(part)) {
+      depth = Math.max(0, depth - 1);
+      lines.push(`${"  ".repeat(depth)}${part}`);
+      continue;
+    }
+    lines.push(`${indent}${part}`);
+  }
+  return lines;
 }
 
 function parseCsv(input, delimiter = ",") {
@@ -1481,31 +1572,106 @@ function csvEscape(value, delimiter = ",") {
 }
 
 function markdownToHtml(markdown) {
-  const lines = escapeHtml(markdown).split("\n");
-  let inList = false;
+  const lines = String(markdown).replace(/\r\n?/g, "\n").split("\n");
   const html = [];
-  const inline = (text) => text
-    .replace(/`([^`]+)`/g, "<code>$1</code>")
-    .replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>")
-    .replace(/\*([^*]+)\*/g, "<em>$1</em>")
-    .replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener">$1</a>');
-  for (const line of lines) {
-    if (/^\s*[-*]\s+/.test(line)) {
-      if (!inList) html.push("<ul>");
-      inList = true;
-      html.push(`<li>${inline(line.replace(/^\s*[-*]\s+/, ""))}</li>`);
+  const codeSpans = [];
+  const inline = (raw) => {
+    let text = escapeHtml(raw).replace(/`([^`]+)`/g, (_, code) => {
+      codeSpans.push(`<code>${code}</code>`);
+      return `\u0000${codeSpans.length - 1}\u0000`;
+    });
+    text = text
+      .replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, '<a href="$2">$1</a>')
+      .replace(/\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;[^&]*&quot;)?\)/g, '<a href="$2">$1</a>')
+      .replace(/(\*\*|__)(?=\S)([\s\S]*?\S)\1/g, "<strong>$2</strong>")
+      .replace(/(^|[^*\w])\*(?=\S)([^*]*?\S)\*(?!\*)/g, "$1<em>$2</em>")
+      .replace(/(^|[^_\w])_(?=\S)([^_]*?\S)_(?![_\w])/g, "$1<em>$2</em>")
+      .replace(/~~(?=\S)([\s\S]*?\S)~~/g, "<del>$1</del>")
+      .replace(/ {2,}$/, "<br>");
+    return text.replace(/\u0000(\d+)\u0000/g, (_, index) => codeSpans[Number(index)]);
+  };
+  const listPattern = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+  let paragraph = [];
+  const flushParagraph = () => {
+    if (paragraph.length) html.push(`<p>${paragraph.map(inline).join("\n")}</p>`);
+    paragraph = [];
+  };
+  for (let i = 0; i < lines.length; i += 1) {
+    const line = lines[i];
+    const fence = line.match(/^\s*(```|~~~)\s*([\w+-]*)\s*$/);
+    if (fence) {
+      flushParagraph();
+      const code = [];
+      i += 1;
+      while (i < lines.length && !lines[i].trim().startsWith(fence[1])) {
+        code.push(lines[i]);
+        i += 1;
+      }
+      const language = fence[2] ? ` class="language-${escapeAttr(fence[2])}"` : "";
+      html.push(`<pre><code${language}>${escapeHtml(code.join("\n"))}</code></pre>`);
       continue;
     }
-    if (inList) {
-      html.push("</ul>");
-      inList = false;
+    if (!line.trim()) {
+      flushParagraph();
+      continue;
     }
-    if (/^###\s+/.test(line)) html.push(`<h3>${inline(line.replace(/^###\s+/, ""))}</h3>`);
-    else if (/^##\s+/.test(line)) html.push(`<h2>${inline(line.replace(/^##\s+/, ""))}</h2>`);
-    else if (/^#\s+/.test(line)) html.push(`<h1>${inline(line.replace(/^#\s+/, ""))}</h1>`);
-    else if (line.trim()) html.push(`<p>${inline(line)}</p>`);
+    const heading = line.match(/^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/);
+    if (heading) {
+      flushParagraph();
+      html.push(`<h${heading[1].length}>${inline(heading[2])}</h${heading[1].length}>`);
+      continue;
+    }
+    if (/^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(line)) {
+      flushParagraph();
+      html.push("<hr>");
+      continue;
+    }
+    if (/^\s{0,3}>/.test(line)) {
+      flushParagraph();
+      const quote = [];
+      while (i < lines.length && /^\s{0,3}>/.test(lines[i])) {
+        quote.push(lines[i].replace(/^\s{0,3}>\s?/, ""));
+        i += 1;
+      }
+      i -= 1;
+      html.push(`<blockquote>${markdownToHtml(quote.join("\n"))}</blockquote>`);
+      continue;
+    }
+    if (listPattern.test(line)) {
+      flushParagraph();
+      const ordered = /^\d/.test(line.match(listPattern)[2]);
+      const items = [];
+      while (i < lines.length && listPattern.test(lines[i])) {
+        const match = lines[i].match(listPattern);
+        if (/^\d/.test(match[2]) !== ordered) break;
+        const task = match[3].match(/^\[([ xX])\]\s+(.*)$/);
+        items.push(task
+          ? `<li>${task[1].trim() ? "&#9745;" : "&#9744;"} ${inline(task[2])}</li>`
+          : `<li>${inline(match[3])}</li>`);
+        i += 1;
+      }
+      i -= 1;
+      const tag = ordered ? "ol" : "ul";
+      html.push(`<${tag}>${items.join("")}</${tag}>`);
+      continue;
+    }
+    if (line.includes("|") && /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/.test(lines[i + 1] || "")) {
+      flushParagraph();
+      const cells = (row) => row.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map((cell) => cell.trim());
+      const head = cells(line).map((cell) => `<th>${inline(cell)}</th>`).join("");
+      const body = [];
+      i += 2;
+      while (i < lines.length && lines[i].includes("|") && lines[i].trim()) {
+        body.push(`<tr>${cells(lines[i]).map((cell) => `<td>${inline(cell)}</td>`).join("")}</tr>`);
+        i += 1;
+      }
+      i -= 1;
+      html.push(`<table><thead><tr>${head}</tr></thead><tbody>${body.join("")}</tbody></table>`);
+      continue;
+    }
+    paragraph.push(line);
   }
-  if (inList) html.push("</ul>");
+  flushParagraph();
   return html.join("\n");
 }
 
@@ -1670,6 +1836,7 @@ function wordsFromText(text) {
 
 function toWords(value) {
   return String(value)
+    .replace(/([A-Z]+)([A-Z][a-z])/g, "$1 $2")
     .replace(/([a-z0-9])([A-Z])/g, "$1 $2")
     .replace(/[_\-.]+/g, " ")
     .toLowerCase()
@@ -3352,7 +3519,11 @@ window.init_json_formatter = (root) => {
       const outputValue = JSON.stringify(value, null, mode === "minify" ? 0 : 2);
       setText("#jf-output", outputValue, root);
       $("#jf-status", root).className = "status-line";
-      $("#jf-status", root).innerHTML = "<strong>Valid JSON</strong> Ready to copy or keep editing.";
+      const unsafeNumbers = (input.value.replace(/"(?:[^"\\]|\\.)*"/g, '""').match(/-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?/g) || [])
+        .filter((token) => /^-?\d+$/.test(token) && !Number.isSafeInteger(Number(token)));
+      $("#jf-status", root).innerHTML = unsafeNumbers.length
+        ? `<strong>Valid JSON</strong> Warning: ${unsafeNumbers.length} large integer${unsafeNumbers.length === 1 ? "" : "s"} (for example ${escapeHtml(unsafeNumbers[0])}) cannot be represented exactly in JavaScript and ${unsafeNumbers.length === 1 ? "was" : "were"} rounded in the output.`
+        : "<strong>Valid JSON</strong> Ready to copy or keep editing.";
       $("#jf-metrics", root).innerHTML = statGrid([
         ["Type", Array.isArray(value) ? "Array" : typeof value],
         ["Keys", String(jsonKeyCount(value))],

@@ -239,7 +239,7 @@ export const FileHelper = {
       const localView = new DataView(local);
       writeU32(localView, 0, 0x04034b50);
       writeU16(localView, 4, 20);
-      writeU16(localView, 6, 0);
+      writeU16(localView, 6, 0x0800); // general purpose flag: file name is UTF-8
       writeU16(localView, 8, 0);
       writeU16(localView, 10, time);
       writeU16(localView, 12, date);
@@ -255,7 +255,7 @@ export const FileHelper = {
       writeU32(centralView, 0, 0x02014b50);
       writeU16(centralView, 4, 20);
       writeU16(centralView, 6, 20);
-      writeU16(centralView, 8, 0);
+      writeU16(centralView, 8, 0x0800); // general purpose flag: file name is UTF-8
       writeU16(centralView, 10, 0);
       writeU16(centralView, 12, time);
       writeU16(centralView, 14, date);

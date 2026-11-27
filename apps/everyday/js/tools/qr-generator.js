@@ -408,14 +408,18 @@ export default {
           if (!upiId || !name) throw new Error('Enter the UPI ID and name.');
           const amount = String(els.upiAmount.value || '').trim();
           const note = String(els.upiNote.value || '').trim();
-          const params = new URLSearchParams({
-            pa: upiId,
-            pn: name,
-            cu: 'INR',
-          });
-          if (amount) params.set('am', amount);
-          if (note) params.set('tn', note);
-          return { payload: `upi://pay?${params.toString()}`, fileBase: 'upi-payment-qr', subtitle: 'Payment-ready UPI QR generated locally.' };
+          if (!/^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z][a-zA-Z0-9.\-]{1,63}$/.test(upiId)) {
+            throw new Error('Enter a valid UPI ID, for example name@bank.');
+          }
+          if (amount && !(Number(amount) > 0)) throw new Error('Enter a valid amount greater than 0.');
+          // UPI apps expect the "@" in the VPA and %20 for spaces (not "+"),
+          // so build the query by hand instead of using URLSearchParams.
+          const encode = (value) => encodeURIComponent(value).replace(/%40/g, '@');
+          const parts = [`pa=${encode(upiId)}`, `pn=${encode(name)}`];
+          if (amount) parts.push(`am=${encode(Number(amount).toFixed(2))}`);
+          parts.push('cu=INR');
+          if (note) parts.push(`tn=${encode(note)}`);
+          return { payload: `upi://pay?${parts.join('&')}`, fileBase: 'upi-payment-qr', subtitle: 'Payment-ready UPI QR generated locally.' };
         }
         case 'custom': {
           const payload = String(els.custom.value || '').trim();

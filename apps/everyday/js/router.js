@@ -120,7 +120,7 @@ const TOOL_INFO_STEPS = {
   ],
 };
 
-const TOOL_INFO_DISABLED = new Set(['format-converter', 'bulk-renamer']);
+const TOOL_INFO_DISABLED = new Set(['format-converter', 'bulk-renamer', 'social-resizer']);
 
 function toolInfoAboutText(toolName, description) {
   const cleanDescription = (description || '').trim().replace(/\s+/g, ' ');
@@ -354,13 +354,13 @@ class Router {
     let module = this.moduleCache.get(toolId);
     if (!module) {
       const toolVersion = {
-        'image-compressor': 14,
+        'image-compressor': 15,
         'format-converter': 4,
-        'bulk-renamer': 5,
-        'social-resizer': 1,
+        'bulk-renamer': 6,
+        'social-resizer': 4,
         'ratio-cropper': 1,
         'photo-pdf': 1,
-        'color-picker': 1,
+        'color-picker': 2,
         'watermark': 1,
         'black-and-white': 1,
         'case-converter': 3,
@@ -370,13 +370,13 @@ class Router {
         'page-numbers': 2,
         'rotate-pdf': 2,
         'unprotect-pdf': 2,
-        'bill-splitter': 2,
+        'bill-splitter': 3,
   'days-between': 3,
-  'discount-calculator': 4,
+  'discount-calculator': 5,
   'emi-calculator': 3,
   'grocery-calculator': 2,
   'password-generator': 7,
-  'qr-generator': 3,
+  'qr-generator': 4,
   'random-decision': 3,
   'signature-png': 3,
   'id-masker': 4,

@@ -1,4 +1,4 @@
-const VERSION = "pocket-dev-v112";
+const VERSION = "pocket-dev-v113";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -7,9 +7,9 @@ const PRECACHE_URLS = [
   "./",
   "./index.html",
   "./manifest.json?v=7",
-  "./css/styles.css?v=67",
+  "./css/styles.css?v=68",
   "./js/theme.js?v=13",
-  "./js/app.js?v=79",
+  "./js/app.js?v=80",
   "./js/regex-worker.js?v=1",
   "./js/color-worker.js?v=2",
   "./assets/pocket-tools-logo.png",
@@ -86,9 +86,9 @@ self.addEventListener("install", (event) => {
     const requiredUrls = new Set([
       "./",
       "./index.html",
-      "./css/styles.css?v=67",
+      "./css/styles.css?v=68",
       "./js/theme.js?v=13",
-      "./js/app.js?v=79",
+      "./js/app.js?v=80",
       "./js/color-worker.js?v=2",
     ]);
     const results = await Promise.allSettled(PRECACHE_URLS.map(async (url) => {
