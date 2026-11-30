@@ -1,4 +1,4 @@
-import { appRouter } from './router.js?v=88';
+import { appRouter } from './router.js?v=89';
 import { TOOLS, CATEGORIES, getTool } from './registry.js?v=17';
 
 const RECENT_KEY = 'pt-recent';

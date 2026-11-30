@@ -372,11 +372,11 @@ class Router {
         'unprotect-pdf': 2,
         'bill-splitter': 3,
   'days-between': 3,
-  'discount-calculator': 5,
+  'discount-calculator': 6,
   'emi-calculator': 3,
   'grocery-calculator': 2,
   'password-generator': 7,
-  'qr-generator': 4,
+  'qr-generator': 5,
   'random-decision': 3,
   'signature-png': 3,
   'id-masker': 4,
@@ -387,7 +387,7 @@ class Router {
         'team-generator': 2,
         'timezone': 3,
         'unit-converter': 3,
-        'word-counter': 3,
+        'word-counter': 4,
       }[toolId];
       const moduleUrl = toolVersion
         ? `./tools/${toolId}.js?v=${toolVersion}`

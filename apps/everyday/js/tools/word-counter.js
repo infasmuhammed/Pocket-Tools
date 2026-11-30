@@ -10,7 +10,9 @@ function formatNumber(value) {
 
 function formatMinutes(words) {
   if (!words) return '0 min';
-  return `${Math.max(1, Math.round(words / READING_WPM))} min`;
+  const seconds = Math.round((words / READING_WPM) * 60);
+  if (seconds < 60) return `${Math.max(1, seconds)} sec`;
+  return `${Math.round(seconds / 60)} min`;
 }
 
 function escapeRegex(text) {

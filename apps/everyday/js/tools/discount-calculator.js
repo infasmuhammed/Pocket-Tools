@@ -119,7 +119,10 @@ export default {
           statusEl.textContent = `Other deal is better by ${money(difference)}.`;
         }
       } else if (current.originalPrice > 0) {
-        statusEl.textContent = 'Final price and savings are ready.';
+        const rawDiscount = Number(discountEl.value);
+        statusEl.textContent = discountEl.value !== '' && (rawDiscount < 0 || rawDiscount > 100)
+          ? 'Discount must be between 0% and 100%. The result uses the nearest valid value.'
+          : 'Final price and savings are ready.';
       } else {
         statusEl.textContent = 'Enter original price and discount to see the result instantly.';
       }

@@ -386,6 +386,12 @@ export default {
           const lines = [
             'BEGIN:VCARD',
             'VERSION:3.0',
+            // N (structured name) is required by vCard 3.0; some phones ignore cards without it.
+            `N:${(() => {
+              const parts = name.split(/\s+/);
+              const last = parts.length > 1 ? parts.pop() : '';
+              return `${escapeVCard(last)};${escapeVCard(parts.join(' '))};;;`;
+            })()}`,
             `FN:${escapeVCard(name)}`,
           ];
           if (els.vPhone.value.trim()) lines.push(`TEL:${escapeVCard(els.vPhone.value.trim())}`);
