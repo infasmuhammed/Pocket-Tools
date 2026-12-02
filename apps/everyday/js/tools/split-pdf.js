@@ -307,7 +307,7 @@ export default {
 
       pageStates.forEach((page) => {
         const card = document.createElement('label');
-        card.className = 'split-pdf-page-card';
+        card.className = 'split-pdf-page-card ui-card';
         card.dataset.pageIndex = String(page.index);
         card.htmlFor = makePageId(page.index);
 

@@ -203,6 +203,55 @@ test('Dockerfile copies every public folder', () => {
   }
 });
 
+// ---------- Shared tool UI (shared/css/ui.css) ----------
+
+const everydayTemplates = fs.readdirSync(path.join(root, 'apps/everyday/templates')).filter((f) => f.endsWith('.html'));
+const uiTools = everydayTemplates
+  .filter((f) => /^<div class="[^"]*\bui-tool\b/.test(read(`apps/everyday/templates/${f}`)))
+  .map((f) => f.replace(/\.html$/, ''));
+const LITERAL_COLOUR = /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|\boklch\(|gradient\(/;
+
+test('tools on the shared UI have no old skin, badges or decoration left', () => {
+  assert.ok(uiTools.length >= 7, `expected at least 7 tools on ui.css, found ${uiTools.length}`);
+  const styles = read('apps/everyday/css/styles.css');
+  for (const id of uiTools) {
+    const html = read(`apps/everyday/templates/${id}.html`);
+    const rootClass = /^<div class="([^"]*)"/.exec(html)[1];
+    assert.doesNotMatch(rootClass, /-devskin\b/, `${id}: root still has a devskin class`);
+    assert.doesNotMatch(html, /class="tool-badges"/, `${id}: decorative badges are not used inside tools`);
+    assert.doesNotMatch(styles, new RegExp(`\\.${id}-devskin\\b`), `${id}: old skin rules are still in styles.css`);
+    assert.doesNotMatch(styles, new RegExp(`(^|[\\s,>+~])\\.${id}-[\\w-]+`, 'm'), `${id}: tool rules are still in styles.css (move layout to tool-layouts.css)`);
+  }
+});
+
+test('tool-layouts.css holds layout only: no colours, fonts, shadows or backgrounds', () => {
+  const css = read('apps/everyday/css/tool-layouts.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  css.split('\n').forEach((line, i) => {
+    assert.doesNotMatch(line, LITERAL_COLOUR, `tool-layouts.css:${i + 1} has a colour: ${line.trim()}`);
+    assert.doesNotMatch(line, /^\s*(color|background(-color|-image)?|border(-top|-right|-bottom|-left)?(-color)?|box-shadow|font-family|letter-spacing|text-transform)\s*:/, `tool-layouts.css:${i + 1} sets a visual style; use ui.css: ${line.trim()}`);
+    assert.doesNotMatch(line, /^\s*(body|html|:root)[^{]*\{/, `tool-layouts.css:${i + 1} styles the whole page`);
+  });
+});
+
+test('ui.css uses literal colours only to define its tokens', () => {
+  const css = read('shared/css/ui.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  css.split('\n').forEach((line, i) => {
+    if (LITERAL_COLOUR.test(line)) assert.match(line, /^\s*--ui-[\w-]+\s*:/, `ui.css:${i + 1} uses a colour outside a --ui-* token: ${line.trim()}`);
+  });
+});
+
+test('Pocket Everyday loads and precaches ui.css and tool-layouts.css at the same versions', () => {
+  const index = read('apps/everyday/index.html');
+  const ui = /\/shared\/css\/ui\.css\?v=(\d+)/.exec(index)?.[1];
+  const layouts = /css\/tool-layouts\.css\?v=(\d+)/.exec(index)?.[1];
+  assert.ok(ui && layouts, 'index.html must load ui.css and tool-layouts.css');
+  assert.ok(index.indexOf('ui.css') > index.indexOf('css/styles.css') && index.indexOf('tool-layouts.css') > index.indexOf('ui.css'), 'load order must be styles.css, ui.css, tool-layouts.css');
+  assert.ok(read('apps/everyday/sw.js').includes(`'../../shared/css/ui.css?v=${ui}'`), 'everyday sw.js must precache ui.css');
+  assert.ok(read('apps/everyday/sw.js').includes(`'./css/tool-layouts.css?v=${layouts}'`), 'everyday sw.js must precache tool-layouts.css');
+  assert.ok(read('sw.js').includes(`'/shared/css/ui.css?v=${ui}'`), 'root sw.js must precache ui.css');
+  assert.ok(read('sw.js').includes(`'/apps/everyday/css/tool-layouts.css?v=${layouts}'`), 'root sw.js must precache tool-layouts.css');
+});
+
 // ---------- Security headers ----------
 
 test('no page allows inline scripts', () => {

@@ -179,7 +179,7 @@ export default {
   init() {
     cleanupCurrentInstance?.();
 
-    const root = document.querySelector('.image-compressor-devskin');
+    const root = document.querySelector('.image-compressor-tool');
     const upload = document.getElementById('ic-upload');
     const dropZone = document.getElementById('ic-drop-zone');
     const compressionModeEl = document.getElementById('ic-compression-mode');

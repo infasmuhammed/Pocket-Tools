@@ -191,7 +191,7 @@ export default {
 
     const makePreviewCard = (label, canvas) => {
       const card = document.createElement('figure');
-      card.className = 'rotate-pdf-preview-card';
+      card.className = 'rotate-pdf-preview-card ui-card';
       const caption = document.createElement('figcaption');
       caption.textContent = label;
       card.append(caption, canvas);
@@ -300,7 +300,7 @@ export default {
 
       pageStates.forEach((page) => {
         const card = document.createElement('article');
-        card.className = 'rotate-pdf-page-card';
+        card.className = 'rotate-pdf-page-card ui-card';
         card.dataset.pageIndex = String(page.index);
 
         const thumb = document.createElement('button');
