@@ -10,7 +10,6 @@ const TYPE_META = {
   wifi: { label: 'Wi-Fi', form: 'Network details' },
   vcard: { label: 'Contact Card', form: 'vCard details' },
   location: { label: 'Location', form: 'Coordinates or map link' },
-  upi: { label: 'UPI Payment', form: 'UPI payment details' },
   custom: { label: 'Custom', form: 'Custom payload' },
 };
 
@@ -30,20 +29,11 @@ const TEMPLATES = {
       wifiHidden: false,
     },
   },
-  upi: {
-    type: 'upi',
-    values: {
-      upiId: 'infas@upi',
-      upiName: 'Infas',
-      upiAmount: '500',
-      upiNote: 'Trip expense',
-    },
-  },
   business: {
     type: 'vcard',
     values: {
-      vName: 'Infas Muhammed',
-      vPhone: '+91 98765 43210',
+      vName: 'Alex Morgan',
+      vPhone: '+1 555 010 0199',
       vEmail: 'hello@example.com',
       vCompany: 'Pocket Everyday',
       vWebsite: 'https://pockettools.in',
@@ -52,14 +42,14 @@ const TEMPLATES = {
   event: {
     type: 'text',
     values: {
-      text: 'Pocket Everyday Meetup\nSaturday, 7:00 PM\nCalicut Beach\nBring your friends.',
+      text: 'Pocket Everyday Meetup\nSaturday, 7:00 PM\nCity Park\nBring your friends.',
     },
   },
   location: {
     type: 'location',
     values: {
-      locationLat: '11.2588',
-      locationLng: '75.7804',
+      locationLat: '51.4779',
+      locationLng: '-0.0015',
       locationLink: '',
     },
   },
@@ -91,7 +81,7 @@ function escapeWifi(value) {
 function ensureUrl(value) {
   const text = String(value || '').trim();
   if (!text) return '';
-  if (/^(https?:|mailto:|tel:|sms:|smsto:|geo:|upi:)/i.test(text)) return text;
+  if (/^(https?:|mailto:|tel:|sms:|smsto:|geo:)/i.test(text)) return text;
   return `https://${text}`;
 }
 
@@ -249,10 +239,6 @@ export default {
       locationLat: document.getElementById('qr-location-lat'),
       locationLng: document.getElementById('qr-location-lng'),
       locationLink: document.getElementById('qr-location-link'),
-      upiId: document.getElementById('qr-upi-id'),
-      upiName: document.getElementById('qr-upi-name'),
-      upiAmount: document.getElementById('qr-upi-amount'),
-      upiNote: document.getElementById('qr-upi-note'),
       custom: document.getElementById('qr-custom'),
     };
 
@@ -319,7 +305,7 @@ export default {
       [
         'url', 'text', 'emailTo', 'emailSubject', 'emailBody', 'phone', 'smsPhone', 'smsMessage',
         'wifiName', 'wifiPassword', 'vName', 'vPhone', 'vEmail', 'vCompany', 'vWebsite',
-        'locationLat', 'locationLng', 'locationLink', 'upiId', 'upiName', 'upiAmount', 'upiNote', 'custom',
+        'locationLat', 'locationLng', 'locationLink', 'custom',
       ].forEach((key) => {
         if (els[key]) els[key].value = '';
       });
@@ -407,25 +393,6 @@ export default {
           const lng = parsed?.lng || String(els.locationLng.value || '').trim();
           if (!lat || !lng) throw new Error('Enter latitude and longitude or paste a map link.');
           return { payload: `geo:${lat},${lng}`, fileBase: 'location-qr', subtitle: 'Location QR ready for navigation.' };
-        }
-        case 'upi': {
-          const upiId = String(els.upiId.value || '').trim();
-          const name = String(els.upiName.value || '').trim();
-          if (!upiId || !name) throw new Error('Enter the UPI ID and name.');
-          const amount = String(els.upiAmount.value || '').trim();
-          const note = String(els.upiNote.value || '').trim();
-          if (!/^[a-zA-Z0-9.\-_]{2,256}@[a-zA-Z][a-zA-Z0-9.\-]{1,63}$/.test(upiId)) {
-            throw new Error('Enter a valid UPI ID, for example name@bank.');
-          }
-          if (amount && !(Number(amount) > 0)) throw new Error('Enter a valid amount greater than 0.');
-          // UPI apps expect the "@" in the VPA and %20 for spaces (not "+"),
-          // so build the query by hand instead of using URLSearchParams.
-          const encode = (value) => encodeURIComponent(value).replace(/%40/g, '@');
-          const parts = [`pa=${encode(upiId)}`, `pn=${encode(name)}`];
-          if (amount) parts.push(`am=${encode(Number(amount).toFixed(2))}`);
-          parts.push('cu=INR');
-          if (note) parts.push(`tn=${encode(note)}`);
-          return { payload: `upi://pay?${parts.join('&')}`, fileBase: 'upi-payment-qr', subtitle: 'Payment-ready UPI QR generated locally.' };
         }
         case 'custom': {
           const payload = String(els.custom.value || '').trim();

@@ -16,10 +16,15 @@
     <div class="panel-title">
       <h3>Trip</h3>
     </div>
+    <div class="input-group currency-picker">
+      <label for="ps-currency">Currency</label>
+      <select id="ps-currency"></select>
+    </div>
+
     <div class="settings-grid pocket-split-trip-grid">
       <div class="input-group">
         <label for="ps-trip-name">Trip Name</label>
-        <input type="text" id="ps-trip-name" placeholder="Munnar Trip 2026" autocomplete="off">
+        <input type="text" id="ps-trip-name" placeholder="Weekend Trip 2026" autocomplete="off">
       </div>
       <div class="input-group">
         <label for="ps-start-date">Start Date</label>
@@ -41,7 +46,7 @@
     <div class="settings-grid pocket-split-member-entry">
       <div class="input-group">
         <label for="ps-member-name">Member Name</label>
-        <input type="text" id="ps-member-name" placeholder="Infas" autocomplete="off">
+        <input type="text" id="ps-member-name" placeholder="Alex" autocomplete="off">
       </div>
     </div>
     <div id="ps-members-list" class="pocket-split-members-list"></div>
@@ -96,7 +101,7 @@
       </div>
     </div>
     <div id="ps-participants-list" class="checkbox-grid pocket-split-participants-list"></div>
-    <div id="ps-allocation-status" class="inline-status pocket-split-status pocket-split-allocation-status hidden">Allocated: ₹0.00 / ₹0.00 · Remaining: ₹0.00</div>
+    <div id="ps-allocation-status" class="inline-status pocket-split-status pocket-split-allocation-status hidden">Allocated: 0.00 / 0.00 · Remaining: 0.00</div>
     <div class="button-row">
       <button id="ps-add-expense" class="btn" type="button">Add Expense</button>
     </div>
@@ -115,7 +120,7 @@
       </div>
       <div class="metric">
         <span>Total Expense</span>
-        <strong id="ps-total-expense">₹0.00</strong>
+        <strong id="ps-total-expense">0.00</strong>
       </div>
     </div>
   </section>
@@ -128,7 +133,7 @@
     <div class="metric-grid">
       <div class="metric">
         <span>Total Expense</span>
-        <strong id="ps-stat-total">₹0.00</strong>
+        <strong id="ps-stat-total">0.00</strong>
       </div>
       <div class="metric">
         <span>Highest Spender</span>

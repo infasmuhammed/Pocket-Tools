@@ -17577,3 +17577,13 @@ main:has(.format-converter-devskin) {
     box-shadow: none;
   }
 }
+
+/* Shared currency picker used by the money tools */
+.currency-picker {
+  max-width: 22rem;
+  margin-bottom: 14px;
+}
+
+.currency-picker select {
+  width: 100%;
+}

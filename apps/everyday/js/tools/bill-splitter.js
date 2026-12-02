@@ -1,6 +1,6 @@
 import { UI } from '../core/ui.js';
+import { formatMoney, mountCurrencyPicker } from '../core/currency.js?v=1';
 
-const CURRENCY = '₹';
 const MODE_LABELS = {
   equal: 'Equal Split',
   percent: 'Percentage Split',
@@ -21,10 +21,7 @@ const makeId = () => (
     : `${Date.now()}-${Math.random()}`
 );
 
-const money = (value) => `${CURRENCY}${(Math.round((Number(value) || 0) * 100) / 100).toLocaleString('en-IN', {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-})}`;
+const money = (value) => formatMoney(value);
 const valueNum = (element) => Math.max(0, Number.parseFloat(element.value) || 0);
 
 function createPerson(index) {
@@ -144,6 +141,8 @@ function buildSummaryLines({ bill, tax, service, tip, total, allocations }) {
     ...allocations.map((item) => `${item.name}: ${money(item.total)}`),
   ];
 }
+
+let stopCurrencyPicker = null;
 
 export default {
   init() {
@@ -451,6 +450,13 @@ export default {
     };
 
     modeDefaultValues();
+    stopCurrencyPicker?.();
+    stopCurrencyPicker = mountCurrencyPicker(document.getElementById('bs-currency'), { onChange: () => renderAll() });
     renderAll();
+  },
+
+  destroy() {
+    stopCurrencyPicker?.();
+    stopCurrencyPicker = null;
   },
 };

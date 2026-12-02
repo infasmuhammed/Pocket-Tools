@@ -86,7 +86,7 @@ export const TOOLS = [
   { id: 'bill-splitter',     name: 'Bill Splitter',        category: 'math',      desc: 'Equal, shares, percent, amount',             icon: ICONS.split2 },
   { id: 'pocket-split',       name: 'Trip Expense Tracker', category: 'math',      desc: 'Track shared trip expenses, balances, and settlements',    icon: ICONS.wallet },
   { id: 'discount-calculator',name:'Discount Calculator',  category: 'math',      desc: 'Final price after discount',         icon: ICONS.percent },
-  { id: 'emi-calculator',    name: 'EMI Calculator',       category: 'math',      desc: 'Monthly loan EMI',                   icon: ICONS.emi },
+  { id: 'emi-calculator',    name: 'Loan / EMI Calculator', category: 'math',     desc: 'Monthly loan payment (EMI)',                   icon: ICONS.emi },
   { id: 'percentage-change', name: 'Percentage Change',    category: 'math',      desc: 'Increase / decrease %',              icon: ICONS.delta },
   { id: 'unit-converter',    name: 'Unit Converter',       category: 'utilities', desc: 'Convert length, weight, time, data and more', icon: ICONS.ruler },
   { id: 'grocery-calculator',name: 'Shopping List & Budget', category: 'math',      desc: 'Create shopping lists, estimate costs, and stay within budget', icon: ICONS.cart },

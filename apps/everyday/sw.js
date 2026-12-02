@@ -1,7 +1,7 @@
 // Pocket Tools — service worker.
 // Strategy: full app precache for offline-first install, plus runtime refreshes.
 
-const VERSION = 'pocket-everyday-v153';
+const VERSION = 'pocket-everyday-v154';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME  = `${VERSION}-runtime`;
 const RUNTIME_MAX_ENTRIES = 120;
@@ -10,15 +10,21 @@ const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json?v=4',
-  './css/styles.css?v=104',
+  './css/styles.css?v=105',
   './js/theme.js?v=1',
-  './js/app.js?v=116',
-  './js/router.js?v=90',
-  './js/registry.js?v=17',
+  './js/app.js?v=117',
+  './js/router.js?v=91',
+  './js/registry.js?v=18',
   './js/core/ui.js',
   './js/core/file.js',
   './js/core/validate.js',
   './js/core/lazy.js',
+  './js/core/currency.js?v=1',
+
+  // Shared site search (served from outside this app's folder)
+  '../../shared/js/command-palette.js?v=1',
+  '../../shared/css/site.css?v=1',
+  '../../tools/tools.json',
 
   // Libraries
   './lib/qrcode.min.js',
@@ -96,20 +102,20 @@ const PRECACHE_URLS = [
   './js/tools/receipt-enhancer.js?v=3',
   './js/tools/word-counter.js?v=4',
   './js/tools/case-converter.js?v=3',
-  './js/tools/bill-splitter.js?v=4',
-  './js/tools/pocket-split.js?v=3',
-  './js/tools/discount-calculator.js?v=7',
-  './js/tools/emi-calculator.js?v=3',
-  './js/tools/percentage-change.js?v=3',
+  './js/tools/bill-splitter.js?v=5',
+  './js/tools/pocket-split.js?v=4',
+  './js/tools/discount-calculator.js?v=8',
+  './js/tools/emi-calculator.js?v=4',
+  './js/tools/percentage-change.js?v=4',
   './js/tools/unit-converter.js?v=3',
   './js/tools/grocery-calculator.js?v=2',
   './js/tools/pomodoro.js?v=4',
   './js/tools/days-between.js?v=3',
-  './js/tools/timezone.js?v=3',
+  './js/tools/timezone.js?v=4',
   './js/tools/team-generator.js?v=2',
   './js/tools/password-generator.js?v=7',
-  './js/tools/qr-generator.js?v=5',
-  './js/tools/random-decision.js?v=3',
+  './js/tools/qr-generator.js?v=6',
+  './js/tools/random-decision.js?v=4',
   './js/tools/signature-png.js?v=3',
 ];
 

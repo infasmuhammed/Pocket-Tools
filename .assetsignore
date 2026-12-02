@@ -14,3 +14,7 @@ tmp-*.pdf
 Claude outputs
 *.tgz
 tests
+Dockerfile
+.dockerignore
+docker
+.github

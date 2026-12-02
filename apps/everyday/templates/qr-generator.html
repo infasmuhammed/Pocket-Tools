@@ -26,7 +26,6 @@
       <button class="btn btn-secondary" type="button" data-qr-type="wifi">Wi-Fi</button>
       <button class="btn btn-secondary" type="button" data-qr-type="vcard">Contact Card</button>
       <button class="btn btn-secondary" type="button" data-qr-type="location">Location</button>
-      <button class="btn btn-secondary" type="button" data-qr-type="upi">UPI Payment</button>
       <button class="btn btn-secondary" type="button" data-qr-type="custom">Custom</button>
     </div>
     <div class="inline-status">Your QR codes are generated entirely on your device. No data is uploaded.</div>
@@ -35,12 +34,11 @@
   <details class="tool-panel qr-generator-optional-panel">
     <summary>
       <span>Quick templates</span>
-      <small>Website, Wi-Fi, UPI, business card</small>
+      <small>Website, Wi-Fi, business card, event</small>
     </summary>
     <div class="qr-generator-template-row">
       <button class="btn btn-secondary" type="button" data-qr-template="website">Website</button>
       <button class="btn btn-secondary" type="button" data-qr-template="wifi">Wi-Fi</button>
-      <button class="btn btn-secondary" type="button" data-qr-template="upi">UPI Payment</button>
       <button class="btn btn-secondary" type="button" data-qr-template="business">Business Card</button>
       <button class="btn btn-secondary" type="button" data-qr-template="event">Event</button>
       <button class="btn btn-secondary" type="button" data-qr-template="location">Location</button>
@@ -87,7 +85,7 @@
     <div class="qr-mode-panel hidden" data-qr-panel="phone">
       <div class="input-group">
         <label for="qr-phone">Phone Number</label>
-        <input id="qr-phone" type="text" placeholder="+91 98765 43210">
+        <input id="qr-phone" type="text" placeholder="+1 555 010 0199">
       </div>
     </div>
 
@@ -95,7 +93,7 @@
       <div class="settings-grid qr-generator-two-col">
         <div class="input-group">
           <label for="qr-sms-phone">Phone Number</label>
-          <input id="qr-sms-phone" type="text" placeholder="+91 98765 43210">
+          <input id="qr-sms-phone" type="text" placeholder="+1 555 010 0199">
         </div>
         <div class="input-group">
           <label for="qr-sms-message">Message</label>
@@ -133,11 +131,11 @@
       <div class="settings-grid qr-generator-two-col">
         <div class="input-group">
           <label for="qr-v-name">Name</label>
-          <input id="qr-v-name" type="text" placeholder="Infas Muhammed">
+          <input id="qr-v-name" type="text" placeholder="Alex Morgan">
         </div>
         <div class="input-group">
           <label for="qr-v-phone">Phone</label>
-          <input id="qr-v-phone" type="text" placeholder="+91 98765 43210">
+          <input id="qr-v-phone" type="text" placeholder="+1 555 010 0199">
         </div>
         <div class="input-group">
           <label for="qr-v-email">Email</label>
@@ -158,37 +156,16 @@
       <div class="settings-grid qr-generator-two-col">
         <div class="input-group">
           <label for="qr-location-lat">Latitude</label>
-          <input id="qr-location-lat" type="number" step="any" placeholder="11.2588">
+          <input id="qr-location-lat" type="number" step="any" placeholder="51.4779">
         </div>
         <div class="input-group">
           <label for="qr-location-lng">Longitude</label>
-          <input id="qr-location-lng" type="number" step="any" placeholder="75.7804">
+          <input id="qr-location-lng" type="number" step="any" placeholder="-0.0015">
         </div>
       </div>
       <div class="input-group">
         <label for="qr-location-link">Google Maps Link</label>
         <input id="qr-location-link" type="text" placeholder="Paste a Google Maps link instead">
-      </div>
-    </div>
-
-    <div class="qr-mode-panel hidden" data-qr-panel="upi">
-      <div class="settings-grid qr-generator-two-col">
-        <div class="input-group">
-          <label for="qr-upi-id">UPI ID</label>
-          <input id="qr-upi-id" type="text" placeholder="infas@upi">
-        </div>
-        <div class="input-group">
-          <label for="qr-upi-name">Name</label>
-          <input id="qr-upi-name" type="text" placeholder="Infas">
-        </div>
-        <div class="input-group">
-          <label for="qr-upi-amount">Amount (Optional)</label>
-          <input id="qr-upi-amount" type="number" step="0.01" min="0" placeholder="500">
-        </div>
-        <div class="input-group">
-          <label for="qr-upi-note">Note</label>
-          <input id="qr-upi-note" type="text" placeholder="Dinner split">
-        </div>
       </div>
     </div>
 
