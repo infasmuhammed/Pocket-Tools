@@ -80,7 +80,7 @@ export default {
   init() {
     cleanupCurrentInstance?.();
 
-    const root = document.querySelector('.social-resizer-devskin');
+    const root = document.querySelector('.social-resizer-tool');
     const upload = document.getElementById('sr-upload');
     const dropZone = document.getElementById('sr-drop-zone');
     const presetEl = document.getElementById('sr-preset');

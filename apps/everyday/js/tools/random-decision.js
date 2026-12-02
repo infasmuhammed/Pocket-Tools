@@ -79,7 +79,19 @@ function drawWheel(ctx, canvas, options, rotation = 0) {
   const cx = width / 2;
   const cy = height / 2;
   const radius = Math.min(width, height) / 2 - 18;
-  const palette = ['#f4a47c', '#f08f6a', '#da7b57', '#cf6f50', '#e4a57a', '#ba6346', '#915339', '#6f4331'];
+  // Colours come from the shared UI tokens, so the wheel is gray and follows light/dark mode.
+  const tokens = getComputedStyle(canvas.closest('.ui-tool') || canvas);
+  const token = (name, fallback) => tokens.getPropertyValue(name).trim() || fallback;
+  const surface2 = token('--ui-surface-2', '#f5f5f5');
+  const surface3 = token('--ui-surface-3', '#ececec');
+  const border = token('--ui-border-strong', '#c9c9c9');
+  const text = token('--ui-text', '#0a0a0a');
+  const muted = token('--ui-muted', '#676767');
+  const inverseBg = token('--ui-inverse-bg', '#0a0a0a');
+  const inverseText = token('--ui-inverse-text', '#ffffff');
+  const font = token('--ui-font', 'system-ui, sans-serif');
+  // Alternate two shades; with an odd count, the last slice uses a third so neighbours never match.
+  const sliceFill = (index, count) => (count % 2 === 1 && index === count - 1 && count > 1 ? border : index % 2 === 0 ? surface2 : surface3);
 
   ctx.clearRect(0, 0, width, height);
   ctx.save();
@@ -88,14 +100,14 @@ function drawWheel(ctx, canvas, options, rotation = 0) {
 
   if (!options.length) {
     ctx.beginPath();
-    ctx.fillStyle = '#141311';
-    ctx.strokeStyle = 'rgba(215, 120, 85, 0.22)';
+    ctx.fillStyle = surface2;
+    ctx.strokeStyle = border;
     ctx.lineWidth = 2;
     ctx.arc(0, 0, radius, 0, Math.PI * 2);
     ctx.fill();
     ctx.stroke();
-    ctx.fillStyle = '#a9a39a';
-    ctx.font = '700 20px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+    ctx.fillStyle = muted;
+    ctx.font = `700 20px ${font}`;
     ctx.textAlign = 'center';
     ctx.textBaseline = 'middle';
     ctx.fillText('Add options', 0, 0);
@@ -112,28 +124,28 @@ function drawWheel(ctx, canvas, options, rotation = 0) {
     ctx.moveTo(0, 0);
     ctx.arc(0, 0, radius, start, end);
     ctx.closePath();
-    ctx.fillStyle = palette[index % palette.length];
+    ctx.fillStyle = sliceFill(index, options.length);
     ctx.fill();
-    ctx.strokeStyle = 'rgba(20, 15, 11, 0.18)';
+    ctx.strokeStyle = border;
     ctx.lineWidth = 1.5;
     ctx.stroke();
 
     ctx.save();
     ctx.rotate(start + slice / 2);
     ctx.textAlign = 'right';
-    ctx.fillStyle = '#160f0c';
-    ctx.font = '800 16px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace';
+    ctx.fillStyle = text;
+    ctx.font = `700 16px ${font}`;
     const label = option.length > 18 ? `${option.slice(0, 18)}…` : option;
     ctx.fillText(label, radius - 20, 0);
     ctx.restore();
   });
 
   ctx.beginPath();
-  ctx.fillStyle = '#0f0f0d';
+  ctx.fillStyle = inverseBg;
   ctx.arc(0, 0, radius * 0.14, 0, Math.PI * 2);
   ctx.fill();
   ctx.lineWidth = 3;
-  ctx.strokeStyle = '#f0c6ac';
+  ctx.strokeStyle = inverseText;
   ctx.stroke();
   ctx.restore();
 }
