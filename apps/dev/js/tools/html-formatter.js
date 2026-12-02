@@ -9,7 +9,7 @@ import {
   setActiveAction,
   setText,
   statGrid,
-} from "../core.js?v=1";
+} from "../core.js?v=2";
 
 const init = (root) => {
   const run = (mode) => {

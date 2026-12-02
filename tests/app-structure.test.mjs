@@ -256,6 +256,40 @@ test('Pocket Everyday loads and precaches ui.css and tool-layouts.css at the sam
   assert.ok(read('sw.js').includes(`'/apps/everyday/css/tool-layouts.css?v=${layouts}'`), 'root sw.js must precache tool-layouts.css');
 });
 
+test('Pocket Dev tools use ui.css: container, buttons, no badges, no tool skin left', () => {
+  const index = read('apps/dev/index.html');
+  assert.match(index, /id="tool-container" class="[^"]*\bui-tool\b/, 'Dev #tool-container must have the ui-tool class');
+  const styles = read('apps/dev/css/styles.css');
+  assert.doesNotMatch(styles, /[.#]tool-container\b/, 'tool-area rules belong in apps/dev/css/tool-layouts.css (layout only)');
+  assert.doesNotMatch(styles, /215,\s*120,\s*85|#d77855/i, 'no orange left in Pocket Dev styles');
+  for (const file of fs.readdirSync(path.join(root, 'apps/dev/templates'))) {
+    const html = read(`apps/dev/templates/${file}`);
+    assert.doesNotMatch(html, /class="tool-badges"/, `${file}: decorative badges are not used inside tools`);
+    for (const m of html.matchAll(/<button\b[^>]*class="([^"]*)"/g)) {
+      const classes = m[1].split(/\s+/);
+      if (classes.includes('btn-secondary')) assert.ok(classes.includes('btn'), `${file}: secondary buttons need class="btn btn-secondary"`);
+    }
+  }
+});
+
+test('Pocket Dev tool-layouts.css holds layout only and is loaded and precached', () => {
+  const css = read('apps/dev/css/tool-layouts.css').replace(/\/\*[\s\S]*?\*\//g, '');
+  css.split('\n').forEach((line, i) => {
+    assert.doesNotMatch(line, LITERAL_COLOUR, `apps/dev/css/tool-layouts.css:${i + 1} has a colour: ${line.trim()}`);
+    assert.doesNotMatch(line, /^\s*(color|background(-color|-image)?|border(-top|-right|-bottom|-left)?(-color)?|box-shadow|font-family|letter-spacing|text-transform)\s*:/, `apps/dev/css/tool-layouts.css:${i + 1} sets a visual style: ${line.trim()}`);
+  });
+  const index = read('apps/dev/index.html');
+  const ui = /\/shared\/css\/ui\.css\?v=(\d+)/.exec(index)?.[1];
+  const layouts = /css\/tool-layouts\.css\?v=(\d+)/.exec(index)?.[1];
+  assert.ok(ui && layouts, 'Dev index.html must load ui.css and tool-layouts.css');
+  assert.ok(index.indexOf('tool-layouts.css') > index.indexOf('ui.css') && index.indexOf('ui.css') > index.indexOf('css/styles.css'), 'load order: styles.css, ui.css, tool-layouts.css');
+  const sw = read('apps/dev/sw.js');
+  assert.ok(sw.includes(`"../../shared/css/ui.css?v=${ui}"`), 'dev sw.js must precache ui.css');
+  assert.ok(sw.includes(`"./css/tool-layouts.css?v=${layouts}"`), 'dev sw.js must precache tool-layouts.css');
+  assert.ok(sw.includes(`"./css/styles.css?v=${/css\/styles\.css\?v=(\d+)/.exec(index)[1]}"`), 'dev sw.js must precache the styles.css version index.html loads');
+  assert.equal(/\/shared\/css\/ui\.css\?v=(\d+)/.exec(read('apps/everyday/index.html'))[1], ui, 'both apps must load the same ui.css version');
+});
+
 // ---------- Security headers ----------
 
 test('no page allows inline scripts', () => {

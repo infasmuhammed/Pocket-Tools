@@ -2,21 +2,15 @@
   <p class="tool-kicker">Formatters</p>
   <h2>JSON Formatter</h2>
   <p>Format, minify and sort JSON locally. Compare input and output side by side.</p>
-  <div class="tool-badges" aria-label="Tool facts">
-    <span>Free</span>
-    <span>Offline</span>
-    <span>No uploads</span>
-    <span>Private</span>
-  </div>
 </div>
 
 <div class="tool-dashboard formatter-dashboard">
   <div class="formatter-toolbar">
     <div class="formatter-actions" aria-label="JSON actions">
       <button id="jf-format" class="btn" type="button">Format</button>
-      <button id="jf-minify" class="btn-secondary" type="button">Minify</button>
-      <button id="jf-sort" class="btn-secondary" type="button">Sort keys</button>
-      <button id="jf-sample" class="btn-secondary" type="button">Sample</button>
+      <button id="jf-minify" class="btn btn-secondary" type="button">Minify</button>
+      <button id="jf-sort" class="btn btn-secondary" type="button">Sort keys</button>
+      <button id="jf-sample" class="btn btn-secondary" type="button">Sample</button>
     </div>
     <div id="jf-status" class="status-line formatter-status"></div>
   </div>
@@ -36,7 +30,7 @@
       <div class="formatter-pane-header">
         <h3>Output</h3>
         <div class="formatter-pane-tools">
-          <button class="btn-secondary" type="button" data-copy-target="#jf-output">Copy</button>
+          <button class="btn btn-secondary" type="button" data-copy-target="#jf-output">Copy</button>
         </div>
       </div>
       <pre id="jf-output" class="output"></pre>

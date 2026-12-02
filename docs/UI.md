@@ -60,14 +60,26 @@ The look lives in one file, `shared/css/ui.css`, used by both apps.
    `npm test` checks they match the service worker lists.
 
 For the last batch, pass `--final`: shared skin layers are moved instead of
-copied, and any leftover skin rules are deleted. (Pocket Everyday is done; this is
-here for Pocket Dev.)
+copied, and any leftover skin rules are deleted.
+
+## Pocket Dev
+
+Pocket Dev puts `ui-tool` on `#tool-container` itself, so every tool template is
+inside it automatically. Tool layout lives in `apps/dev/css/tool-layouts.css`
+(layout only, checked by `npm test`).
+
+- Buttons: `class="btn"` for the main action, `class="btn btn-secondary"` for the
+  rest (a test fails if a secondary button is missing `btn`).
+- Pocket Dev's own names map onto the same look: `.field` (label + control),
+  `.panel` / `.formatter-pane`, `.output` / `pre` (code result), `.status-line`,
+  `.stat` / `.result-card`, `.mini-label`, `mark` (inverted highlight).
+- Monospace is used only for code: `.textarea`, `.output`, `pre`, `code`.
 
 ## Status
 
-- **Pocket Everyday:** all 34 tools use `ui.css` (phase 1: Image Compressor and
-  the six PDF tools; phase 2: the other 27). The old per-tool skins and the shared
-  skin layers are gone from `styles.css`.
-- **Pocket Dev:** next (phase 3).
-- `templates/challenge-generator.html` is an unregistered, unreachable tool. Its
-  old styles were removed; migrate it with the steps above if it's ever revived.
+- **Pocket Everyday:** all 34 tools use `ui.css` (phases 1 and 2).
+- **Pocket Dev:** all 27 tools use `ui.css` (phase 3).
+- The old per-tool skins are gone from both apps' `styles.css`.
+- `apps/everyday/templates/challenge-generator.html` is an unregistered,
+  unreachable tool. Its old styles were removed; migrate it with the steps above
+  if it's ever revived.

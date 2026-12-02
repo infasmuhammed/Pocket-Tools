@@ -12,7 +12,7 @@ import {
   setText,
   sortObject,
   statGrid,
-} from "../core.js?v=1";
+} from "../core.js?v=2";
 
 const init = (root) => {
   const input = $("#jf-input", root);

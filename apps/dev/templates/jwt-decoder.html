@@ -2,19 +2,13 @@
   <p class="tool-kicker">Security</p>
   <h2>JWT Decoder</h2>
   <p>Decode JWT header and payload locally so you can inspect claims without uploading a token.</p>
-  <div class="tool-badges" aria-label="Tool facts">
-    <span>Free</span>
-    <span>Offline</span>
-    <span>No uploads</span>
-    <span>Decode only</span>
-  </div>
 </div>
 
 <div class="tool-dashboard formatter-dashboard">
   <div class="formatter-toolbar">
     <div class="formatter-actions" aria-label="JWT actions">
       <button id="jwt-decode" class="btn" type="button">Decode token</button>
-      <button id="jwt-clear" class="btn-secondary" type="button">Clear</button>
+      <button id="jwt-clear" class="btn btn-secondary" type="button">Clear</button>
     </div>
     <div id="jwt-status" class="status-line formatter-status"></div>
   </div>
@@ -34,7 +28,7 @@
       <div class="formatter-pane-header">
         <h3>Payload</h3>
         <div class="formatter-pane-tools">
-          <button class="btn-secondary" type="button" data-copy-target="#jwt-payload">Copy</button>
+          <button class="btn btn-secondary" type="button" data-copy-target="#jwt-payload">Copy</button>
         </div>
       </div>
       <pre id="jwt-payload" class="output"></pre>
@@ -48,7 +42,7 @@
       <div class="formatter-pane-header">
         <h3>Header</h3>
         <div class="formatter-pane-tools">
-          <button class="btn-secondary" type="button" data-copy-target="#jwt-header">Copy</button>
+          <button class="btn btn-secondary" type="button" data-copy-target="#jwt-header">Copy</button>
         </div>
       </div>
       <pre id="jwt-header" class="output"></pre>
@@ -58,7 +52,7 @@
       <div class="formatter-pane-header">
         <h3>Signature segment</h3>
         <div class="formatter-pane-tools">
-          <button class="btn-secondary" type="button" data-copy-target="#jwt-signature">Copy</button>
+          <button class="btn btn-secondary" type="button" data-copy-target="#jwt-signature">Copy</button>
         </div>
       </div>
       <pre id="jwt-signature" class="output"></pre>
