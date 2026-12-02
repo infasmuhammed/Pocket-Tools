@@ -1,0 +1,94 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    name: Tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm test
+
+  docker:
+    name: Docker image
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Build image
+        run: docker build -t pocket-tools:ci .
+
+      - name: Smoke test the running container
+        run: |
+          set -eu
+          docker run -d --name pt -p 8080:8080 pocket-tools:ci
+          for i in $(seq 1 30); do curl -fsS http://localhost:8080/home/ >/dev/null && break; sleep 1; done
+
+          fail() { echo "FAIL: $*"; docker logs pt; exit 1; }
+          status() { curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$1"; }
+          header() { curl -sI "http://localhost:8080$1" | tr -d '\r' | grep -i "^$2:" || true; }
+
+          for path in /home/ /apps/everyday/ /apps/dev/ /tools/ /tools/tools.json /tools/pdf-merge/ /sponsor/ \
+                      /shared/js/command-palette.js?v=1 /apps/everyday/lib/qpdf.wasm /apps/dev/js/core.js?v=1; do
+            [ "$(status "$path")" = 200 ] || fail "$path is not 200"
+          done
+          for path in /does-not-exist /package.json /Dockerfile /tests/money.test.mjs /docker/nginx.conf; do
+            [ "$(status "$path")" = 404 ] || fail "$path should be 404"
+          done
+          curl -s http://localhost:8080/does-not-exist | grep -qi '<html' || fail "404 page missing"
+
+          header / location | grep -q '/home/' || fail "/ should redirect to /home/"
+          header /everyday location | grep -q '/apps/everyday/' || fail "/everyday should redirect"
+          header /home/ content-security-policy | grep -q "script-src 'self' 'wasm-unsafe-eval'" || fail "CSP header missing"
+          header /home/ x-frame-options | grep -qi deny || fail "X-Frame-Options missing"
+          header /apps/everyday/lib/qpdf.wasm content-type | grep -q 'application/wasm' || fail "wasm content type"
+          header /apps/everyday/lib/qpdf.wasm cache-control | grep -q 'max-age=31536000' || fail "lib cache header"
+          header /sw.js cache-control | grep -q 'max-age=0' || fail "sw.js must not be cached"
+          header /apps/everyday/lib/qpdf.wasm content-security-policy | grep -q "default-src 'self'" || fail "CSP missing on cached paths"
+          [ "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:8080/home/)" = 405 ] || fail "POST should be 405"
+          echo "Docker smoke test passed."
+
+  publish:
+    name: Publish image
+    # Only for version tags, e.g. `git tag v1.0.0 && git push origin v1.0.0`.
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [test, docker]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: docker/setup-qemu-action@v3
+      - uses: docker/setup-buildx-action@v3
+      - uses: docker/login-action@v3
+        with:
+          registry: ghcr.io
+          username: ${{ github.actor }}
+          password: ${{ secrets.GITHUB_TOKEN }}
+      - id: meta
+        uses: docker/metadata-action@v5
+        with:
+          images: ghcr.io/${{ github.repository_owner }}/pocket-tools
+          tags: |
+            type=semver,pattern={{version}}
+            type=semver,pattern={{major}}.{{minor}}
+            type=raw,value=latest
+      - uses: docker/build-push-action@v6
+        with:
+          context: .
+          push: true
+          platforms: linux/amd64,linux/arm64
+          tags: ${{ steps.meta.outputs.tags }}
+          labels: ${{ steps.meta.outputs.labels }}

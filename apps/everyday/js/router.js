@@ -1,5 +1,5 @@
 import { UI } from './core/ui.js';
-import { getTool, isValidToolId } from './registry.js?v=17';
+import { getTool, isValidToolId } from './registry.js?v=18';
 
 const HOME_SCROLL_KEY = 'pt-home-scroll';
 const HOME_RETURN_TOOL_KEY = 'pt-home-return-tool';
@@ -84,7 +84,7 @@ const TOOL_INFO_STEPS = {
     'Start, pause, reset, or expand the timer into a distraction-free fullscreen view.',
   ],
   'qr-generator': [
-    'Choose the QR type such as URL, Wi-Fi, contact card, UPI, or location.',
+    'Choose the QR type such as URL, Wi-Fi, contact card, event, or location.',
     'Fill in the matching form fields and adjust size, margin, or error correction if needed.',
     'Generate the QR code, preview it, and download or share the final export.',
   ],
@@ -370,22 +370,22 @@ class Router {
         'page-numbers': 2,
         'rotate-pdf': 2,
         'unprotect-pdf': 2,
-        'bill-splitter': 4,
+        'bill-splitter': 5,
   'days-between': 3,
-  'discount-calculator': 7,
-  'emi-calculator': 3,
+  'discount-calculator': 8,
+  'emi-calculator': 4,
   'grocery-calculator': 2,
   'password-generator': 7,
-  'qr-generator': 5,
-  'random-decision': 3,
+  'qr-generator': 6,
+  'random-decision': 4,
   'signature-png': 3,
   'id-masker': 4,
   'pomodoro': 4,
-        'percentage-change': 3,
-        'pocket-split': 3,
+        'percentage-change': 4,
+        'pocket-split': 4,
         'receipt-enhancer': 3,
         'team-generator': 2,
-        'timezone': 3,
+        'timezone': 4,
         'unit-converter': 3,
         'word-counter': 4,
       }[toolId];

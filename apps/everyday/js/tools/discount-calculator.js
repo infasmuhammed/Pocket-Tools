@@ -1,11 +1,7 @@
 import { UI } from '../core/ui.js';
+import { formatMoney, mountCurrencyPicker } from '../core/currency.js?v=1';
 
-const CURRENCY = '₹';
-
-const money = (value) => `${CURRENCY}${(Math.round((Number(value) || 0) * 100) / 100).toLocaleString('en-IN', {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-})}`;
+const money = (value) => formatMoney(value);
 const round2 = (value) => Math.round((Number(value) || 0) * 100) / 100;
 const percentText = (value) => `${round2(value).toFixed(2).replace(/\.00$/, '')}%`;
 const numberFrom = (el) => Math.max(0, Number.parseFloat(el?.value) || 0);
@@ -55,6 +51,8 @@ function buildCopyText(result, bestDealText) {
     `Best Deal: ${bestDealText}`,
   ].join('\n');
 }
+
+let stopCurrencyPicker = null;
 
 export default {
   init() {
@@ -172,6 +170,13 @@ export default {
     });
 
     priceEl?.focus();
+    stopCurrencyPicker?.();
+    stopCurrencyPicker = mountCurrencyPicker(document.getElementById('dc-currency'), { onChange: () => render() });
     render();
+  },
+
+  destroy() {
+    stopCurrencyPicker?.();
+    stopCurrencyPicker = null;
   },
 };

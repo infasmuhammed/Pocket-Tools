@@ -3,7 +3,7 @@ export const round2 = (value) => Math.round((Number(value) || 0) * 1_000_000) / 
 export function formatNumber(value) {
   const rounded = round2(value);
   if (!Number.isFinite(rounded)) return 'Not defined';
-  return rounded.toLocaleString('en-IN', {
+  return rounded.toLocaleString(undefined, {
     maximumFractionDigits: 6,
     minimumFractionDigits: Number.isInteger(rounded) ? 0 : 2,
   });

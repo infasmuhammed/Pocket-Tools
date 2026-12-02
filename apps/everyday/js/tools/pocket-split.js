@@ -1,13 +1,10 @@
 import { UI } from '../core/ui.js';
+import { browserLocale, formatMoney, mountCurrencyPicker } from '../core/currency.js?v=1';
 
 const STORAGE_KEY = 'pocket-split-state-v1';
 const CATEGORIES = ['Travel', 'Food', 'Fuel', 'Accommodation', 'Shopping', 'Tickets', 'Miscellaneous'];
 const SPLIT_EQUAL = 'equal';
 const SPLIT_CUSTOM = 'custom';
-const CURRENCY_SYMBOL = '₹';
-const LOCALE_STRING = 'en-IN';
-let activeCurrencySymbol = CURRENCY_SYMBOL;
-let activeLocaleString = LOCALE_STRING;
 
 function createSafeStorage(storageName) {
   const memory = new Map();
@@ -61,19 +58,8 @@ const makeId = () => (
     : String(Date.now()) + '-' + String(Math.random())
 );
 
-const configureFormat = (trip = {}) => {
-  activeCurrencySymbol = typeof trip.currencySymbol === 'string' && trip.currencySymbol
-    ? trip.currencySymbol
-    : CURRENCY_SYMBOL;
-  activeLocaleString = typeof trip.localeString === 'string' && trip.localeString
-    ? trip.localeString
-    : LOCALE_STRING;
-};
-
-const money = (value) => activeCurrencySymbol + (Math.round((Number(value) || 0) * 100) / 100).toLocaleString(activeLocaleString, {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-});
+// Amounts follow the shared currency setting (see core/currency.js).
+const money = (value) => formatMoney(value);
 
 const toCents = (value) => Math.round((Number(value) || 0) * 100);
 const fromCents = (value) => value / 100;
@@ -142,7 +128,7 @@ export function expenseShareRows(expense, participantIds, amountCents) {
 function formatDateTime(value) {
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return 'Saved expense';
-  return new Intl.DateTimeFormat(activeLocaleString, {
+  return new Intl.DateTimeFormat(browserLocale(), {
     day: '2-digit',
     month: 'short',
     year: 'numeric',
@@ -158,8 +144,6 @@ function blankState() {
       name: '',
       startDate: '',
       endDate: '',
-      currencySymbol: CURRENCY_SYMBOL,
-      localeString: LOCALE_STRING,
     },
     members: [],
     expenses: [],
@@ -175,12 +159,6 @@ function sanitizeState(input) {
   next.trip.name = typeof trip.name === 'string' ? trip.name : '';
   next.trip.startDate = typeof trip.startDate === 'string' ? trip.startDate : '';
   next.trip.endDate = typeof trip.endDate === 'string' ? trip.endDate : '';
-  next.trip.currencySymbol = typeof trip.currencySymbol === 'string' && trip.currencySymbol
-    ? trip.currencySymbol
-    : CURRENCY_SYMBOL;
-  next.trip.localeString = typeof trip.localeString === 'string' && trip.localeString
-    ? trip.localeString
-    : LOCALE_STRING;
 
   if (Array.isArray(input.members)) {
     next.members = input.members.map((member) => ({
@@ -333,6 +311,8 @@ function calculateStats(members, expenses) {
     topCategory: topCategory && topCategory.cents > 0 ? topCategory : null,
   };
 }
+
+let stopCurrencyPicker = null;
 
 export default {
   init() {
@@ -1242,7 +1222,6 @@ export default {
     };
 
     const renderAll = () => {
-      configureFormat(state.trip);
       tripNameEl.value = state.trip.name;
       startDateEl.value = state.trip.startDate;
       endDateEl.value = state.trip.endDate;
@@ -1362,6 +1341,13 @@ export default {
       UI.showSuccess('Trip Expense Tracker reset.');
     };
 
+    stopCurrencyPicker?.();
+    stopCurrencyPicker = mountCurrencyPicker(document.getElementById('ps-currency'), { onChange: () => renderAll() });
     renderAll();
-  }
+  },
+
+  destroy() {
+    stopCurrencyPicker?.();
+    stopCurrencyPicker = null;
+  },
 };

@@ -1,9 +1,6 @@
-const CURRENCY = '₹';
+import { formatMoney, mountCurrencyPicker } from '../core/currency.js?v=1';
 
-export const money = (value) => `${CURRENCY}${(Math.round((Number(value) || 0) * 100) / 100).toLocaleString('en-IN', {
-  minimumFractionDigits: 2,
-  maximumFractionDigits: 2,
-})}`;
+export const money = (value) => formatMoney(value);
 
 export const round2 = (value) => Math.round((Number(value) || 0) * 100) / 100;
 
@@ -147,6 +144,8 @@ const hasNegativeValue = (els) => els.some((el) => Number.parseFloat(el?.value) 
 function setText(el, value) {
   if (el) el.textContent = value;
 }
+
+let stopCurrencyPicker = null;
 
 export default {
   init() {
@@ -296,6 +295,13 @@ export default {
 
     els.scheduleDetails?.addEventListener('toggle', render);
     els.principal?.focus();
+    stopCurrencyPicker?.();
+    stopCurrencyPicker = mountCurrencyPicker(document.getElementById('emi-currency'), { onChange: () => render() });
     render();
+  },
+
+  destroy() {
+    stopCurrencyPicker?.();
+    stopCurrencyPicker = null;
   },
 };

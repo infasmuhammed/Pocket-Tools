@@ -1,0 +1,12 @@
+# Keep the build context small. The Dockerfile copies only the public site.
+.git
+.github
+.claude
+.wrangler
+node_modules
+Claude outputs
+tests
+scripts
+docs
+*.md
+tmp-*

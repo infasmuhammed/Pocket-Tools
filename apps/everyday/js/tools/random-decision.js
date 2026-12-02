@@ -15,8 +15,8 @@ const TEMPLATES = {
   food: ['Pizza', 'Burger', 'Mandi', 'Shawarma', 'Fried Rice', 'Biriyani'],
   movie: ['Movie A', 'Movie B', 'Movie C', 'Movie D'],
   weekend: ['Beach', 'Mall', 'Road Trip', 'Stay Home', 'Cafe Hop'],
-  travel: ['Goa', 'Ooty', 'Munnar', 'Wayanad', 'Pondicherry'],
-  pay: ['Infas', 'Nasim', 'Rahul', 'Nihal', 'Ryan'],
+  travel: ['Beach', 'Mountains', 'City break', 'Lake cabin', 'Road trip'],
+  pay: ['Alex', 'Sam', 'Jordan', 'Taylor', 'Riley'],
   'truth-dare': ['Truth', 'Dare', 'Truth', 'Dare', 'Truth'],
 };
 

@@ -82,6 +82,127 @@ test('root service worker precaches the Pocket Dev app.js and core.js versions a
   assert.ok(shell.includes(`'/apps/dev/js/${coreImport.replace('./', '')}'`), `root sw.js must precache dev ${coreImport}`);
 });
 
+test('money tools import the shared currency module by one URL, and it is precached', () => {
+  const sw = read('apps/everyday/sw.js');
+  const urls = new Set();
+  for (const file of fs.readdirSync(path.join(root, 'apps/everyday/js/tools'))) {
+    const m = read(`apps/everyday/js/tools/${file}`).match(/from '(\.\.\/core\/currency\.js[^']*)'/);
+    if (m) urls.add(m[1]);
+  }
+  assert.equal(urls.size, 1, `currency.js imported by several URLs: ${[...urls].join(', ')}`);
+  const url = [...urls][0];
+  assert.ok(sw.includes(`'${url.replace('../', './js/')}'`), `apps/everyday/sw.js must precache ${url}`);
+});
+
+// ---------- Shared site files (⌘K search, site.css) ----------
+
+const htmlFiles = (() => {
+  const out = [];
+  const walk = (dir) => {
+    for (const entry of fs.readdirSync(path.join(root, dir), { withFileTypes: true })) {
+      if (['node_modules', '.git', '.wrangler', 'lib', '.claude'].includes(entry.name)) continue;
+      const rel = path.join(dir, entry.name);
+      if (entry.isDirectory()) walk(rel);
+      else if (entry.name.endsWith('.html')) out.push(rel);
+    }
+  };
+  walk('.');
+  return out;
+})();
+
+test('search loads only on the home page and the two app home pages, at one version', () => {
+  const withSearch = ['home/index.html', 'apps/everyday/index.html', 'apps/dev/index.html'];
+  const versions = new Set();
+  for (const file of htmlFiles) {
+    const m = read(file).match(/\/shared\/js\/command-palette\.js\?v=(\d+)/);
+    if (withSearch.includes(file)) {
+      assert.ok(m, `${file} must load the search script`);
+      versions.add(m[1]);
+    } else {
+      assert.equal(m, null, `${file} must not load the search script (search is only on the home pages)`);
+    }
+  }
+  assert.equal(versions.size, 1, `search script loaded at several versions: ${[...versions].join(', ')}`);
+  const v = [...versions][0];
+  assert.ok(read('sw.js').includes(`'/shared/js/command-palette.js?v=${v}'`), `root sw.js must precache command-palette.js?v=${v}`);
+  assert.ok(read('apps/everyday/sw.js').includes(`'../../shared/js/command-palette.js?v=${v}'`), 'everyday sw.js must precache the search script');
+  assert.ok(read('apps/dev/sw.js').includes(`"../../shared/js/command-palette.js?v=${v}"`), 'dev sw.js must precache the search script');
+  assert.match(read('home/index.html'), /data-tool-search/, 'home page needs the search box');
+});
+
+test('pages that use the shared stylesheet all load the same version', () => {
+  const versions = new Set();
+  for (const file of ['home/index.html', 'apps/everyday/index.html', 'apps/dev/index.html', 'tools/index.html', 'sponsor/index.html']) {
+    const m = read(file).match(/\/shared\/css\/site\.css\?v=(\d+)/);
+    assert.ok(m, `${file} must load /shared/css/site.css`);
+    versions.add(m[1]);
+  }
+  assert.equal(versions.size, 1, `site.css loaded at several versions: ${[...versions].join(', ')}`);
+  const v = [...versions][0];
+  assert.ok(read('sw.js').includes(`'/shared/css/site.css?v=${v}'`), 'root sw.js must precache site.css');
+  assert.ok(read('apps/everyday/sw.js').includes(`'../../shared/css/site.css?v=${v}'`), 'everyday sw.js must precache site.css');
+  assert.ok(read('apps/dev/sw.js').includes(`"../../shared/css/site.css?v=${v}"`), 'dev sw.js must precache site.css');
+});
+
+test('the ⌘K search loads the generated tool list', () => {
+  const palette = read('shared/js/command-palette.js');
+  assert.match(palette, /const TOOLS_URL = '\/tools\/tools\.json';/);
+  const data = JSON.parse(read('tools/tools.json'));
+  assert.equal(data.count, 61);
+  assert.ok(data.tools.every((t) => t.pageUrl && t.appUrl && t.name && t.desc), 'every tool has a page, app link, name and description');
+});
+
+test('no India-specific or old donation content remains', () => {
+  // Case-insensitive words, plus case-sensitive acronyms (so "between-input" isn't "en-IN").
+  // "Dubai (GST)" is Gulf Standard Time and India stays in the timezone list, so both are allowed.
+  const bannedWords = /aadhaar|aadhar|buymeachai|ezee\.li|₹/i;
+  const bannedAcronyms = /\bUPI\b|\ben-IN\b|\bGST\b(?!\))/;
+  const banned = { test: (line) => bannedWords.test(line) || bannedAcronyms.test(line) };
+  const files = [
+    ...htmlFiles.filter((f) => !f.startsWith('node_modules')),
+    ...['apps/everyday/js', 'apps/dev/js', 'shared/js', 'home'].flatMap((dir) => {
+      const out = [];
+      const walk = (d) => fs.readdirSync(path.join(root, d), { withFileTypes: true }).forEach((e) => {
+        const rel = path.join(d, e.name);
+        if (e.isDirectory()) walk(rel);
+        else if (rel.endsWith('.js')) out.push(rel);
+      });
+      walk(dir);
+      return out;
+    }),
+  ].filter((f) => !f.endsWith('core/currency.js')); // INR stays as one option in the currency list
+  for (const file of files) {
+    const hit = read(file).split('\n').find((line) => banned.test(line));
+    assert.equal(hit, undefined, `${file}: ${hit && hit.trim().slice(0, 120)}`);
+  }
+});
+
+// ---------- Docker self-hosting ----------
+
+test('Docker nginx config sends the same CSP as _headers', () => {
+  const cloudflare = /Content-Security-Policy: (.+)/.exec(read('_headers'))[1].trim();
+  const nginx = /add_header Content-Security-Policy "([^"]+)"/.exec(read('docker/pocket-security-headers.conf'))[1];
+  assert.equal(nginx, cloudflare);
+});
+
+test('Docker nginx config has every redirect from _redirects', () => {
+  const nginx = read('docker/nginx.conf');
+  const rules = read('_redirects').split('\n').map((l) => l.trim().split(/\s+/)).filter((p) => p.length >= 2 && p[0].startsWith('/'));
+  for (const [from, to] of rules) {
+    assert.ok(new RegExp(`location = ${from.replace(/[/.]/g, '\\$&')}\\s+\\{ return 301 ${to.replace(/[/.]/g, '\\$&')}; \\}`).test(nginx), `nginx.conf is missing ${from} -> ${to}`);
+  }
+});
+
+test('Dockerfile copies every public folder', () => {
+  const dockerfile = read('Dockerfile');
+  const publicDirs = fs.readdirSync(root, { withFileTypes: true })
+    .filter((e) => e.isDirectory() && !e.name.startsWith('.') && !['node_modules', 'docs', 'scripts', 'tests', 'docker', 'Claude outputs'].includes(e.name))
+    .map((e) => e.name);
+  for (const dir of publicDirs) {
+    assert.match(dockerfile, new RegExp(`^COPY ${dir} \\./${dir}$`, 'm'), `Dockerfile does not copy ${dir}/`);
+  }
+});
+
 // ---------- Security headers ----------
 
 test('no page allows inline scripts', () => {

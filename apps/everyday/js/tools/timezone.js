@@ -1,10 +1,10 @@
 export const ZONES = [
-  { id: 'Asia/Kolkata', label: 'India (IST)', city: 'India' },
   { id: 'America/New_York', label: 'New York (EST/EDT)', city: 'New York' },
   { id: 'Europe/London', label: 'London (GMT/BST)', city: 'London' },
   { id: 'Asia/Dubai', label: 'Dubai (GST)', city: 'Dubai' },
   { id: 'Australia/Sydney', label: 'Sydney (AEST/AEDT)', city: 'Sydney' },
   { id: 'Asia/Singapore', label: 'Singapore (SGT)', city: 'Singapore' },
+  { id: 'Asia/Kolkata', label: 'India (IST)', city: 'India' },
   { id: 'America/Toronto', label: 'Toronto (EST/EDT)', city: 'Toronto' },
   { id: 'America/Vancouver', label: 'Vancouver (PST/PDT)', city: 'Vancouver' },
   { id: 'Europe/Berlin', label: 'Berlin (CET/CEST)', city: 'Berlin' },
@@ -20,8 +20,33 @@ const STEP_MS = 15 * 60 * 1000;
 const DEFAULT_WINDOW = { start: 7 * 60, end: 22 * 60 };
 const MEETING_MINUTES = 90;
 
+// The visitor's own IANA timezone (e.g. "Europe/Paris"); UTC if the browser won't say.
+// Old IANA names some browsers still report, mapped to their current names.
+const ZONE_ALIASES = {
+  'Asia/Calcutta': 'Asia/Kolkata',
+  'Asia/Katmandu': 'Asia/Kathmandu',
+  'Asia/Saigon': 'Asia/Ho_Chi_Minh',
+  'Asia/Rangoon': 'Asia/Yangon',
+  'Europe/Kiev': 'Europe/Kyiv',
+  'America/Buenos_Aires': 'America/Argentina/Buenos_Aires',
+  'Pacific/Truk': 'Pacific/Chuuk',
+  'Atlantic/Faeroe': 'Atlantic/Faroe',
+};
+
+export function localTimeZone() {
+  try {
+    const reported = Intl.DateTimeFormat().resolvedOptions().timeZone;
+    const zone = ZONE_ALIASES[reported] || reported;
+    if (zone) {
+      new Intl.DateTimeFormat('en', { timeZone: zone });
+      return zone;
+    }
+  } catch { /* unsupported */ }
+  return 'UTC';
+}
+
 export function zoneMeta(id) {
-  return ZONES.find((zone) => zone.id === id) || ZONES[0];
+  return ZONES.find((zone) => zone.id === id) || ZONES.find((zone) => zone.id === 'UTC');
 }
 
 export function dateIso(date = new Date()) {
@@ -259,13 +284,20 @@ export default {
     };
 
     function populateZones() {
+      const local = localTimeZone();
+      if (!ZONES.some((zone) => zone.id === local)) {
+        const city = local.split('/').pop().replace(/_/g, ' ');
+        ZONES.unshift({ id: local, label: `${city} (your time)`, city });
+      }
       [els.zoneA, els.zoneB, els.zoneC].forEach((select) => {
         select.replaceChildren();
         ZONES.forEach((zone) => select.add(new Option(zone.label, zone.id)));
       });
-      els.zoneA.value = 'Asia/Kolkata';
-      els.zoneB.value = 'America/New_York';
-      els.zoneC.value = 'Europe/London';
+      // Start from the visitor's own timezone, then pick two others that differ from it.
+      const others = ['America/New_York', 'Europe/London', 'Asia/Tokyo'].filter((id) => id !== local);
+      els.zoneA.value = local;
+      els.zoneB.value = others[0];
+      els.zoneC.value = others[1];
     }
 
     function activeZones() {
