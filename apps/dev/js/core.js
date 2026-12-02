@@ -206,7 +206,7 @@ export function output(id, label = "Output") {
     <div class="field">
       <div class="row">
         <span class="mini-label">${label}</span>
-        <button class="btn-secondary" type="button" data-copy-target="#${id}">Copy</button>
+        <button class="btn btn-secondary" type="button" data-copy-target="#${id}">Copy</button>
       </div>
       <pre id="${id}" class="output"></pre>
     </div>

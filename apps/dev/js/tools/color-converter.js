@@ -13,7 +13,7 @@ import {
   rgbToHex,
   rgbToHsl,
   rgbToOklch,
-} from "../core.js?v=1";
+} from "../core.js?v=2";
 
 const init = (root) => {
   let alphaState = 1;

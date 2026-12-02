@@ -666,6 +666,133 @@
   background: var(--ui-success);
 }
 
+/* ---------- Pocket Dev building blocks ---------- */
+
+/* Label + control pair (Pocket Dev's name for .input-group). */
+.ui-tool .field {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+}
+
+/* Panels. */
+.ui-tool .panel,
+.ui-tool .formatter-pane {
+  padding: 14px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow);
+  color: var(--ui-text);
+}
+
+.ui-tool .formatter-pane-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px 12px;
+  margin: 0 0 10px;
+}
+
+/* Code: editors and results use the monospace font; everything else does not. */
+.ui-tool .textarea,
+.ui-tool .output,
+.ui-tool pre {
+  font-family: var(--ui-mono);
+  font-size: 13px;
+  line-height: 1.55;
+}
+
+.ui-tool .output,
+.ui-tool pre {
+  min-height: 120px;
+  max-height: 60vh;
+  margin: 0;
+  padding: 12px;
+  overflow: auto;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface-2);
+  color: var(--ui-text);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* One-line status after an action ("Valid JSON — ready to copy"). */
+.ui-tool .status-line {
+  min-height: 20px;
+  color: var(--ui-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.ui-tool .status-line strong {
+  color: var(--ui-text);
+  font-weight: 740;
+}
+
+.ui-tool .status-line.is-error,
+.ui-tool .status-line.error {
+  color: var(--ui-danger);
+}
+
+/* Result and stat cards. */
+.ui-tool .stat,
+.ui-tool .result-card {
+  padding: 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface-2);
+  color: var(--ui-text);
+  box-shadow: none;
+}
+
+.ui-tool .stat span,
+.ui-tool .result-card span,
+.ui-tool .mini-label {
+  color: var(--ui-muted);
+  font-size: 11px;
+  font-weight: 740;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.ui-tool .stat strong,
+.ui-tool .result-card strong {
+  color: var(--ui-text);
+  font-size: 15px;
+  font-weight: 760;
+  overflow-wrap: anywhere;
+}
+
+/* Highlighted text (regex matches, search hits): inverted, not coloured. */
+.ui-tool mark {
+  padding: 0 2px;
+  border-radius: 3px;
+  background: var(--ui-inverse-bg);
+  color: var(--ui-inverse-text);
+}
+
+.ui-tool .slider-value {
+  color: var(--ui-muted);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+}
+
+/* "What is this tool / How to use" text under a tool (both apps). */
+.ui-tool .tool-info-section h3 {
+  margin: 0 0 6px;
+  font-size: 14px;
+}
+
+.ui-tool .tool-info-section :is(p, li) {
+  color: var(--ui-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
 /* ---------- Disclosure (Advanced options) ---------- */
 
 .ui-tool details {

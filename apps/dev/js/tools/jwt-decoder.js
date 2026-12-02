@@ -5,7 +5,7 @@ import {
   resultGrid,
   setActiveAction,
   setText,
-} from "../core.js?v=1";
+} from "../core.js?v=2";
 
 const init = (root) => {
   const run = () => {

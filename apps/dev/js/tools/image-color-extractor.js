@@ -26,7 +26,7 @@ import {
   sample,
   statGrid,
   toast,
-} from "../core.js?v=1";
+} from "../core.js?v=2";
 
 const init = (root) => {
   const input = $("#ice-file", root);
@@ -298,7 +298,7 @@ const init = (root) => {
 		      ? `<span class="contrast-warning" title="Fails 4.5:1 against both white and black text">!</span>`
 		      : "";
 		    return `
-		      <div class="color-chip${darkText ? " dark-text" : ""}${selected ? " is-selected" : ""}" draggable="true" data-palette-index="${index}" data-palette-id="${escapeAttr(entry.id)}" style="background:${escapeAttr(entry.value)}">
+		      <div class="color-chip${darkText ?" dark-text" : ""}${selected ? " is-selected" : ""}" draggable="true" data-palette-index="${index}" data-palette-id="${escapeAttr(entry.id)}" style="background:${escapeAttr(entry.value)}">
 		        <button class="chip-remove" type="button" data-remove-id="${escapeAttr(entry.id)}" aria-label="Remove ${escapeAttr(label)}">×</button>
 		        <div class="chip-move-controls" aria-label="Move ${escapeAttr(label)}">
 		          <button class="chip-move" type="button" data-move-id="${escapeAttr(entry.id)}" data-move-direction="-1" aria-label="Move ${escapeAttr(label)} left">‹</button>
@@ -510,9 +510,9 @@ const init = (root) => {
 		            <option value="p3"${paletteDisplayFormat === "p3" ? " selected" : ""}>Display P3</option>
 		          </select>
 			        </div>
-			        <button id="ice-copy-css" class="btn-secondary" type="button">Copy CSS variables</button>
-			        <button id="ice-copy-all-format" class="btn-secondary" type="button">Copy all ${escapeHtml(copyFormatLabel)}</button>
-			        <button id="ice-test-contrast" class="btn-secondary" type="button"${selectedContrastIds.length === 2 ? "" : " disabled"}>Test contrast</button>
+			        <button id="ice-copy-css" class="btn btn-secondary" type="button">Copy CSS variables</button>
+			        <button id="ice-copy-all-format" class="btn btn-secondary" type="button">Copy all ${escapeHtml(copyFormatLabel)}</button>
+			        <button id="ice-test-contrast" class="btn btn-secondary" type="button"${selectedContrastIds.length === 2 ? "" : " disabled"}>Test contrast</button>
 		        <div class="field">
 		          <label for="ice-export-format">Export format</label>
 		          <select id="ice-export-format" class="select">
@@ -523,7 +523,7 @@ const init = (root) => {
 		            <option value="json">JSON</option>
 		          </select>
 		        </div>
-			        <button id="ice-export-btn" class="btn-secondary" type="button">Download / Export</button>
+			        <button id="ice-export-btn" class="btn btn-secondary" type="button">Download / Export</button>
 			      </div>
 			      <div class="swatch-grid">${displayColors.map((entry, index) => imageColorBlock(entry, `Color ${String(index + 1).padStart(2, "0")}`, index)).join("")}</div>
 			    `;
