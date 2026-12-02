@@ -1,19 +1,32 @@
 // Phase tool: moves Pocket Everyday tools from their old per-tool "devskin" CSS onto shared/css/ui.css.
-// Usage: node scripts/migrate-tool-ui.mjs apps/everyday <tool-id> [<tool-id>…]
+// Usage: node scripts/migrate-tool-ui.mjs apps/everyday [--final] <tool-id> [<tool-id>…]
+//   --final  the last batch: shared skin layers are moved (deleted from styles.css),
+//            and any leftover *-devskin rules are removed as dead code.
 // Then switch each tool's root element to class="ui-tool …" (see docs/UI.md) and check it in the browser.
 
 import fs from 'node:fs';
 import path from 'node:path';
 
-const [appDir, ...tools] = process.argv.slice(2);
+const args = process.argv.slice(2);
+const FINAL = args.includes('--final');
+const [appDir, ...tools] = args.filter((a) => a !== '--final');
 const cssPath = path.join(appDir, 'css/styles.css');
 const layoutPath = path.join(appDir, 'css/tool-layouts.css');
 const src = fs.readFileSync(cssPath, 'utf8');
 const registry = fs.readFileSync(path.join(appDir, 'js/registry.js'), 'utf8');
-const allIds = [...registry.matchAll(/id: '([a-z-]+)',\s+name:/g)].map((m) => m[1]);
+const allIds = [...registry.matchAll(/id: '([a-z-]+)',\s*name:/g)].map((m) => m[1]);
 const otherIds = allIds.filter((id) => !tools.includes(id));
 
-const SHARED = { 'image-tool-devskin': 'ui-workbench', 'document-tool-devskin': 'ui-docs' };
+const SHARED = {
+  'image-tool-devskin': 'ui-workbench',
+  'document-tool-devskin': 'ui-docs',
+  'text-tool-devskin': 'ui-text',
+  'math-tool-devskin': 'ui-math',
+  'time-tool-devskin': 'ui-time',
+  'utility-tool-devskin': 'ui-utility',
+};
+// Whole-page skinning (body:has(.x-devskin) {...}) is never carried over.
+const PAGE_LEVEL = /^(?:body|html|:root|main|#tool-container)[^,]*:has\(/;
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 const classRe = (name) => new RegExp(`\\.${esc(name)}(?![\\w-])`);
 const prefixRe = (id) => new RegExp(`\\.${esc(id)}-[\\w-]+`);
@@ -147,8 +160,11 @@ function handleRules(list, mediaPrelude) {
     const keepParts = []; const moveParts = []; const copyParts = [];
     for (const part of parts) {
       if (ownedBy(part)) moveParts.push(part);
-      else if (usesShared(part) && !mentionsOtherTool(part)) { copyParts.push(part); keepParts.push(part); }
-      else keepParts.push(part);
+      else if (usesShared(part) && !mentionsOtherTool(part)) {
+        if (FINAL) moveParts.push(part); else { copyParts.push(part); keepParts.push(part); }
+      } else if (FINAL && /-devskin(?![\w-])/.test(part)) {
+        stats.deadDevskin = (stats.deadDevskin || 0) + 1; // a skin no tool uses any more
+      } else keepParts.push(part);
     }
     const toLayout = [...moveParts, ...copyParts];
     if (toLayout.length) {
@@ -157,6 +173,7 @@ function handleRules(list, mediaPrelude) {
       if (kept.length) {
         stats.keptDecls += kept.length;
         for (const sel of new Set(toLayout.map(rewrite))) {
+          if (PAGE_LEVEL.test(sel)) continue;
           collected.push({ media: mediaPrelude || '', sel, decls: kept.map((d) => { const m = d.trim().match(/^([^:]+):\s*(.*);$/); return [m[1], m[2]]; }) });
         }
       }
@@ -192,7 +209,7 @@ for (const r of collected) {
   }
 }
 // Drop rules that mention a class used nowhere in these tools (dead CSS from older versions).
-const live = new Set(['ui-tool', 'ui-workbench', 'ui-docs', ...tools.map((id) => `${id}-tool`)]);
+const live = new Set(['ui-tool', ...Object.values(SHARED), ...tools.map((id) => `${id}-tool`)]);
 const sources = [
   ...tools.map((id) => path.join(appDir, 'templates', `${id}.html`)),
   ...tools.map((id) => path.join(appDir, 'js/tools', `${id}.js`)),
@@ -213,9 +230,26 @@ for (const r of collected) {
 stats.prunedDead = prunedDead;
 stats.sourcesScanned = sourcesFound;
 
+// Existing layout rules (from earlier batches) are merged with the new ones.
+const existingEntries = [];
+if (fs.existsSync(layoutPath)) {
+  const walk = (list, media) => {
+    for (const node of list) {
+      if (node.type === 'group') walk(node.children, node.prelude);
+      else if (node.type === 'rule') {
+        const decls = splitTop(node.body.replace(/\/\*[\s\S]*?\*\//g, ''), ';').map((d) => d.trim()).filter(Boolean)
+          .map((d) => { const i = d.indexOf(':'); return [d.slice(0, i).trim(), d.slice(i + 1).trim()]; });
+        for (const sel of splitTop(node.prelude, ',').map((x) => x.trim()).filter(Boolean)) existingEntries.push({ media: media || '', sel, decls });
+      }
+    }
+  };
+  walk(parse(fs.readFileSync(layoutPath, 'utf8')), null);
+}
+const all = [...existingEntries, ...collected];
+
 // Merge rules with the same media + selector into their last position (later values win).
 const merged = new Map();
-collected.forEach((r, index) => {
+all.forEach((r, index) => {
   const key = `${r.media}\u0000${r.sel}`;
   const prev = merged.get(key);
   const decls = new Map(prev ? prev.decls : []);
@@ -252,10 +286,8 @@ for (const e of edits) next = next.slice(0, e.start) + e.text + next.slice(e.end
 next = next.replace(/\n{3,}/g, '\n\n');
 
 // dedupe identical chunks (shared-layer copies can repeat across runs)
-const existing = fs.existsSync(layoutPath) ? fs.readFileSync(layoutPath, 'utf8') : '';
-const header = existing || '/* Pocket Everyday: layout rules for tools that use shared/css/ui.css.\n   Layout only (grids, sizes, spacing). No colours: those come from ui.css tokens. */\n';
-const chunks = layoutChunks.filter((c) => !existing.includes(c));
-const section = `\n/* ---------- ${tools.join(', ')} ---------- */\n\n${chunks.join('\n\n')}\n`;
+const header = '/* Pocket Everyday: layout rules for tools that use shared/css/ui.css.\n   Layout only (grids, sizes, spacing). No colours: those come from ui.css tokens.\n   Generated by scripts/migrate-tool-ui.mjs, then hand-tuned. */\n\n';
+const section = `${layoutChunks.join('\n\n')}\n`;
 
 fs.writeFileSync(cssPath, next);
 fs.writeFileSync(layoutPath, header + section);

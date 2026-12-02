@@ -229,7 +229,7 @@ export default {
   async init() {
     destroyPhotoPdf();
 
-    const root = document.querySelector('.photo-pdf-devskin');
+    const root = document.querySelector('.photo-pdf-tool');
     const upload = document.getElementById('pp-upload');
     const dropZone = document.getElementById('pp-drop-zone');
     const countEl = document.getElementById('pp-count');

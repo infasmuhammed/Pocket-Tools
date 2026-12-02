@@ -162,7 +162,7 @@ export default {
   init() {
     cleanupCurrentInstance?.();
 
-    const root = document.querySelector('.bulk-renamer-devskin');
+    const root = document.querySelector('.bulk-renamer-tool');
     const upload = document.getElementById('br-upload');
     const dropZone = document.getElementById('br-drop-zone');
     const patternEl = document.getElementById('br-pattern');

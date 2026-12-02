@@ -36,9 +36,6 @@ The look lives in one file, `shared/css/ui.css`, used by both apps.
 
 ## Moving a tool onto ui.css
 
-The old per-tool styling ("devskins") is still in `apps/everyday/css/styles.css`
-for tools that haven't moved yet.
-
 1. `node scripts/migrate-tool-ui.mjs apps/everyday <tool-id> [...]`
    - moves the tool's rules out of `styles.css`
    - keeps only layout properties
@@ -46,28 +43,31 @@ for tools that haven't moved yet.
    - writes the result to `css/tool-layouts.css`
 2. In `templates/<tool-id>.html`, replace the root's `*-devskin` classes:
    - start with `ui-tool <tool-id>-tool`
-   - add `ui-workbench` if it had `image-tool-devskin`
-   - add `ui-docs` if it had `document-tool-devskin`
+   - add the class each shared skin it had maps to:
+
+     | Old shared skin | New class |
+     |---|---|
+     | `image-tool-devskin` | `ui-workbench` |
+     | `document-tool-devskin` | `ui-docs` |
+     | `text-tool-devskin` | `ui-text` |
+     | `math-tool-devskin` | `ui-math` |
+     | `time-tool-devskin` | `ui-time` |
+     | `utility-tool-devskin` | `ui-utility` |
 3. Remove decoration (badges, step chips). Use `ui-choice`, `ui-card` and
    `ui-meter` where the tool has its own versions of those.
 4. Check the tool in the browser in light and dark mode, at desktop and phone
    width, with a real file. Bump the `?v=` numbers of every file you changed.
    `npm test` checks they match the service worker lists.
 
-When no tool uses `image-tool-devskin` or `document-tool-devskin` any more,
-delete those shared layers from `styles.css`.
+For the last batch, pass `--final`: shared skin layers are moved instead of
+copied, and any leftover skin rules are deleted. (Pocket Everyday is done; this is
+here for Pocket Dev.)
 
 ## Status
 
-On ui.css (phase 1):
-- Image Compressor
-- Merge PDF
-- Split PDF
-- Password Protect PDF
-- PDF Page Numberer
-- Rotate PDF
-- Remove PDF Password
-
-Next:
-- Phase 2: the other 27 Pocket Everyday tools.
-- Phase 3: Pocket Dev.
+- **Pocket Everyday:** all 34 tools use `ui.css` (phase 1: Image Compressor and
+  the six PDF tools; phase 2: the other 27). The old per-tool skins and the shared
+  skin layers are gone from `styles.css`.
+- **Pocket Dev:** next (phase 3).
+- `templates/challenge-generator.html` is an unregistered, unreachable tool. Its
+  old styles were removed; migrate it with the steps above if it's ever revived.

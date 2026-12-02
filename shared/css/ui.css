@@ -429,6 +429,86 @@
   padding: 6px 8px;
 }
 
+/* Plain <button>s used as option cards (presets, modes, sources, copy values).
+   Neutral by default; the selected one gets an outline, like .ui-choice. */
+.ui-tool button:not(.btn):not(.btn-icon):not(.theme-toggle) {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  background-image: none;
+  color: var(--ui-text);
+  font: inherit;
+  font-size: 13px;
+  font-weight: 650;
+  text-transform: none;
+  box-shadow: none;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ui-tool button:not(.btn):not(.btn-icon):not(.theme-toggle):hover:not(:disabled) {
+  border-color: var(--ui-border-strong);
+  background: var(--ui-surface-2);
+}
+
+.ui-tool button:not(.btn):not(.btn-icon):not(.theme-toggle):is(.is-active, .active, .is-selected, [aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]) {
+  border-color: var(--ui-text);
+  background: var(--ui-surface-2);
+  box-shadow: 0 0 0 1px var(--ui-text);
+}
+
+.ui-tool button:not(.btn):not(.btn-icon):disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+.ui-tool button:not(.btn) :is(span, small) {
+  color: var(--ui-muted);
+}
+
+.ui-tool button:not(.btn) strong {
+  color: var(--ui-text);
+}
+
+/* Groups of options: no browser frame; the legend reads like a field label. */
+.ui-tool fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.ui-tool legend {
+  margin: 0 0 6px;
+  padding: 0;
+  color: var(--ui-muted);
+  font-size: 11px;
+  font-weight: 740;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* Sliders and colour pickers. */
+.ui-tool input[type="range"] {
+  width: 100%;
+  min-height: 0;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.ui-tool input[type="color"] {
+  width: 48px;
+  min-width: 48px;
+  height: var(--ui-control-h);
+  padding: 4px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-bg);
+  cursor: pointer;
+}
+
 /* ---------- Status, empty states, results ---------- */
 
 .ui-tool .inline-status {

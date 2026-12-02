@@ -247,7 +247,7 @@ export default {
       editorCtx.save();
       masks.forEach((mask) => {
         editorCtx.lineWidth = Math.max(2, radius * 0.14);
-        editorCtx.strokeStyle = mask.id === selectedMaskId ? '#f0a078' : 'rgba(255,255,255,0.62)';
+        editorCtx.strokeStyle = mask.id === selectedMaskId ? '#ffffff' : 'rgba(255,255,255,0.62)';
         editorCtx.setLineDash(mask.id === selectedMaskId ? [] : [10, 6]);
         editorCtx.strokeRect(mask.x, mask.y, mask.w, mask.h);
         if (mask.id === selectedMaskId) {
@@ -257,7 +257,7 @@ export default {
             [mask.x, mask.y + mask.h],
             [mask.x + mask.w, mask.y + mask.h],
           ].forEach(([hx, hy]) => {
-            editorCtx.fillStyle = '#f0a078';
+            editorCtx.fillStyle = '#ffffff';
             editorCtx.strokeStyle = '#121211';
             editorCtx.lineWidth = Math.max(2, radius * 0.16);
             editorCtx.beginPath();
@@ -269,7 +269,7 @@ export default {
       });
       if (draftMask) {
         editorCtx.lineWidth = Math.max(2, radius * 0.14);
-        editorCtx.strokeStyle = '#f0a078';
+        editorCtx.strokeStyle = '#ffffff';
         editorCtx.setLineDash([10, 6]);
         editorCtx.strokeRect(draftMask.x, draftMask.y, draftMask.w, draftMask.h);
       }

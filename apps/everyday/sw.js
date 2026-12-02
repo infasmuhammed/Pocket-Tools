@@ -1,7 +1,7 @@
 // Pocket Tools — service worker.
 // Strategy: full app precache for offline-first install, plus runtime refreshes.
 
-const VERSION = 'pocket-everyday-v155';
+const VERSION = 'pocket-everyday-v156';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME  = `${VERSION}-runtime`;
 const RUNTIME_MAX_ENTRIES = 120;
@@ -10,12 +10,12 @@ const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json?v=4',
-  './css/styles.css?v=106',
-  './css/tool-layouts.css?v=1',
-  '../../shared/css/ui.css?v=1',
+  './css/styles.css?v=107',
+  './css/tool-layouts.css?v=2',
+  '../../shared/css/ui.css?v=2',
   './js/theme.js?v=1',
-  './js/app.js?v=118',
-  './js/router.js?v=92',
+  './js/app.js?v=119',
+  './js/router.js?v=93',
   './js/registry.js?v=18',
   './js/core/ui.js',
   './js/core/file.js',
@@ -87,10 +87,10 @@ const PRECACHE_URLS = [
   // Tool scripts
   './js/tools/image-compressor.js?v=16',
   './js/tools/format-converter.js?v=4',
-  './js/tools/bulk-renamer.js?v=6',
-  './js/tools/social-resizer.js?v=4',
-  './js/tools/ratio-cropper.js?v=1',
-  './js/tools/photo-pdf.js?v=1',
+  './js/tools/bulk-renamer.js?v=7',
+  './js/tools/social-resizer.js?v=5',
+  './js/tools/ratio-cropper.js?v=2',
+  './js/tools/photo-pdf.js?v=2',
   './js/tools/color-picker.js?v=2',
   './js/tools/watermark.js?v=1',
   './js/tools/black-and-white.js?v=1',
@@ -100,7 +100,7 @@ const PRECACHE_URLS = [
   './js/tools/page-numbers.js?v=2',
   './js/tools/rotate-pdf.js?v=3',
   './js/tools/unprotect-pdf.js?v=2',
-  './js/tools/id-masker.js?v=4',
+  './js/tools/id-masker.js?v=5',
   './js/tools/receipt-enhancer.js?v=3',
   './js/tools/word-counter.js?v=4',
   './js/tools/case-converter.js?v=3',
@@ -117,7 +117,7 @@ const PRECACHE_URLS = [
   './js/tools/team-generator.js?v=2',
   './js/tools/password-generator.js?v=7',
   './js/tools/qr-generator.js?v=6',
-  './js/tools/random-decision.js?v=4',
+  './js/tools/random-decision.js?v=5',
   './js/tools/signature-png.js?v=3',
 ];
 

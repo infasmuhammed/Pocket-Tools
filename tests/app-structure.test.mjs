@@ -212,8 +212,12 @@ const uiTools = everydayTemplates
 const LITERAL_COLOUR = /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|\boklch\(|gradient\(/;
 
 test('tools on the shared UI have no old skin, badges or decoration left', () => {
-  assert.ok(uiTools.length >= 7, `expected at least 7 tools on ui.css, found ${uiTools.length}`);
+  const registryIds = [...read('apps/everyday/js/registry.js').matchAll(/id: '([a-z-]+)',\s*name:/g)].map((m) => m[1]);
+  assert.equal(registryIds.length, 34);
+  const notMigrated = registryIds.filter((id) => !uiTools.includes(id));
+  assert.deepEqual(notMigrated, [], `every Pocket Everyday tool must use ui.css; not yet: ${notMigrated.join(', ')}`);
   const styles = read('apps/everyday/css/styles.css');
+  assert.doesNotMatch(styles, /-devskin\b/, 'old per-tool skins must not come back to styles.css');
   for (const id of uiTools) {
     const html = read(`apps/everyday/templates/${id}.html`);
     const rootClass = /^<div class="([^"]*)"/.exec(html)[1];

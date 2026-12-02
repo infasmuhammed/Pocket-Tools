@@ -118,7 +118,7 @@ export default {
   init() {
     destroyRatioCropper();
 
-    const root = document.querySelector('.ratio-cropper-devskin');
+    const root = document.querySelector('.ratio-cropper-tool');
     const upload = document.getElementById('rc-upload');
     const dropZone = document.getElementById('rc-drop-zone');
     const searchEl = document.getElementById('rc-preset-search');
@@ -611,12 +611,12 @@ export default {
       stageCtx.rect(0, 0, stageCanvas.width, stageCanvas.height);
       stageCtx.rect(rect.x, rect.y, rect.width, rect.height);
       stageCtx.fill('evenodd');
-      stageCtx.strokeStyle = '#fff0d8';
+      stageCtx.strokeStyle = '#ffffff';
       stageCtx.lineWidth = 2;
       stageCtx.setLineDash([]);
       stageCtx.strokeRect(rect.x, rect.y, rect.width, rect.height);
       drawOverlays(stageCtx, rect);
-      stageCtx.fillStyle = '#fff0d8';
+      stageCtx.fillStyle = '#ffffff';
       const handlePoints = [
         [rect.x, rect.y], [rect.x + rect.width / 2, rect.y], [rect.x + rect.width, rect.y],
         [rect.x + rect.width, rect.y + rect.height / 2], [rect.x + rect.width, rect.y + rect.height],
@@ -628,7 +628,7 @@ export default {
       }
       stageCtx.fillStyle = 'rgba(0, 0, 0, 0.66)';
       stageCtx.fillRect(rect.x + 10, rect.y + 10, Math.min(220, rect.width - 20), 28);
-      stageCtx.fillStyle = '#fff6ea';
+      stageCtx.fillStyle = '#ffffff';
       stageCtx.font = '13px sans-serif';
       stageCtx.fillText(`${Math.round(state.crop.width)} x ${Math.round(state.crop.height)}`, rect.x + 18, rect.y + 29);
       stageCtx.restore();
