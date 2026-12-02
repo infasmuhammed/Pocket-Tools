@@ -1,7 +1,7 @@
 // Pocket Tools — service worker.
 // Strategy: full app precache for offline-first install, plus runtime refreshes.
 
-const VERSION = 'pocket-everyday-v151';
+const VERSION = 'pocket-everyday-v152';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME  = `${VERSION}-runtime`;
 const RUNTIME_MAX_ENTRIES = 120;
@@ -77,40 +77,40 @@ const PRECACHE_URLS = [
   './templates/signature-png.html',
 
   // Tool scripts
-  './js/tools/image-compressor.js',
-  './js/tools/format-converter.js',
-  './js/tools/bulk-renamer.js',
-  './js/tools/social-resizer.js',
-  './js/tools/ratio-cropper.js',
-  './js/tools/photo-pdf.js',
-  './js/tools/color-picker.js',
-  './js/tools/watermark.js',
-  './js/tools/black-and-white.js',
-  './js/tools/merge-pdf.js',
-  './js/tools/split-pdf.js',
-  './js/tools/protect-pdf.js',
-  './js/tools/page-numbers.js',
-  './js/tools/rotate-pdf.js',
-  './js/tools/unprotect-pdf.js',
-  './js/tools/id-masker.js',
-  './js/tools/receipt-enhancer.js',
-  './js/tools/word-counter.js',
-  './js/tools/case-converter.js',
-  './js/tools/bill-splitter.js',
-  './js/tools/pocket-split.js',
-  './js/tools/discount-calculator.js',
-  './js/tools/emi-calculator.js',
-  './js/tools/percentage-change.js',
-  './js/tools/unit-converter.js',
-  './js/tools/grocery-calculator.js',
-  './js/tools/pomodoro.js',
-  './js/tools/days-between.js',
-  './js/tools/timezone.js',
-  './js/tools/team-generator.js',
-  './js/tools/password-generator.js',
-  './js/tools/qr-generator.js',
-  './js/tools/random-decision.js',
-  './js/tools/signature-png.js',
+  './js/tools/image-compressor.js?v=15',
+  './js/tools/format-converter.js?v=4',
+  './js/tools/bulk-renamer.js?v=6',
+  './js/tools/social-resizer.js?v=4',
+  './js/tools/ratio-cropper.js?v=1',
+  './js/tools/photo-pdf.js?v=1',
+  './js/tools/color-picker.js?v=2',
+  './js/tools/watermark.js?v=1',
+  './js/tools/black-and-white.js?v=1',
+  './js/tools/merge-pdf.js?v=2',
+  './js/tools/split-pdf.js?v=2',
+  './js/tools/protect-pdf.js?v=2',
+  './js/tools/page-numbers.js?v=2',
+  './js/tools/rotate-pdf.js?v=2',
+  './js/tools/unprotect-pdf.js?v=2',
+  './js/tools/id-masker.js?v=4',
+  './js/tools/receipt-enhancer.js?v=3',
+  './js/tools/word-counter.js?v=4',
+  './js/tools/case-converter.js?v=3',
+  './js/tools/bill-splitter.js?v=3',
+  './js/tools/pocket-split.js?v=2',
+  './js/tools/discount-calculator.js?v=6',
+  './js/tools/emi-calculator.js?v=3',
+  './js/tools/percentage-change.js?v=3',
+  './js/tools/unit-converter.js?v=3',
+  './js/tools/grocery-calculator.js?v=2',
+  './js/tools/pomodoro.js?v=4',
+  './js/tools/days-between.js?v=3',
+  './js/tools/timezone.js?v=3',
+  './js/tools/team-generator.js?v=2',
+  './js/tools/password-generator.js?v=7',
+  './js/tools/qr-generator.js?v=5',
+  './js/tools/random-decision.js?v=3',
+  './js/tools/signature-png.js?v=3',
 ];
 
 function offlinePage() {
@@ -224,9 +224,11 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // Cache-first for everything else (templates, tool JS, lib, assets)
+  // Cache-first for everything else (templates, tool JS, lib, assets).
+  // Only exact URL matches are served while online; a different ?v= copy is
+  // used solely as an offline fallback, so old and new modules never mix.
   event.respondWith((async () => {
-    const cached = await matchAppCache(req, { ignoreSearchFallback: true });
+    const cached = await matchAppCache(req);
     if (cached) {
       // Stale-while-revalidate: refresh in background
       event.waitUntil((async () => {
@@ -246,6 +248,8 @@ self.addEventListener('fetch', (event) => {
       }
       return fresh;
     } catch (err) {
+      const offlineCopy = await matchAppCache(req, { ignoreSearchFallback: true });
+      if (offlineCopy) return offlineCopy;
       return new Response('', { status: 504, statusText: 'Offline' });
     }
   })());

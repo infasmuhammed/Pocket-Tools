@@ -11,3 +11,5 @@ wrangler.jsonc
 docs
 scripts
 tmp-*.pdf
+Claude outputs
+*.tgz

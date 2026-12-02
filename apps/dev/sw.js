@@ -1,4 +1,4 @@
-const VERSION = "pocket-dev-v114";
+const VERSION = "pocket-dev-v115";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -177,13 +177,15 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Only exact URL matches are served while online; a different ?v= copy is
+  // used solely as an offline fallback, so old and new modules never mix.
   event.respondWith((async () => {
     const precache = await caches.open(PRECACHE);
-    const staticMatch = await precache.match(request) || await precache.match(request, { ignoreSearch: true });
+    const staticMatch = await precache.match(request);
     if (staticMatch) return staticMatch;
 
     const runtime = await caches.open(RUNTIME);
-    const runtimeMatch = await runtime.match(request) || await runtime.match(request, { ignoreSearch: true });
+    const runtimeMatch = await runtime.match(request);
     if (runtimeMatch) {
       event.waitUntil((async () => {
         try {
@@ -205,6 +207,8 @@ self.addEventListener("fetch", (event) => {
       }
       return fresh;
     } catch {
+      const offlineCopy = await matchAppCache(request, { ignoreSearchFallback: true });
+      if (offlineCopy) return offlineCopy;
       return new Response("", { status: 504, statusText: "Offline" });
     }
   })());
