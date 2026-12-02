@@ -260,7 +260,7 @@ export default {
 
         item.pages.forEach((page, index) => {
           const card = document.createElement('article');
-          card.className = 'merge-pdf-page-card';
+          card.className = 'merge-pdf-page-card ui-card';
           card.classList.toggle('is-muted', !page.selected);
           card.draggable = !merging && !importing;
           card.addEventListener('dragstart', () => { draggedPageId = page.id; });
@@ -554,6 +554,9 @@ export default {
       } finally {
         importing = false;
         upload.value = '';
+        // Re-draw the rows: they were drawn while importing, with their buttons disabled.
+        renderFileList();
+        renderPageList();
         updateControls();
       }
     };
@@ -660,6 +663,8 @@ export default {
       } finally {
         merging = false;
         UI.setLoading(btnMerge, false, 'Merge PDFs');
+        renderFileList();
+        renderPageList();
         updateControls();
       }
     });

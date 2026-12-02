@@ -354,7 +354,7 @@ class Router {
     let module = this.moduleCache.get(toolId);
     if (!module) {
       const toolVersion = {
-        'image-compressor': 15,
+        'image-compressor': 16,
         'format-converter': 4,
         'bulk-renamer': 6,
         'social-resizer': 4,
@@ -364,11 +364,11 @@ class Router {
         'watermark': 1,
         'black-and-white': 1,
         'case-converter': 3,
-        'merge-pdf': 2,
-        'split-pdf': 2,
+        'merge-pdf': 3,
+        'split-pdf': 3,
         'protect-pdf': 2,
         'page-numbers': 2,
-        'rotate-pdf': 2,
+        'rotate-pdf': 3,
         'unprotect-pdf': 2,
         'bill-splitter': 5,
   'days-between': 3,

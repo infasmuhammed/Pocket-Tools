@@ -1,7 +1,7 @@
 // Pocket Tools — service worker.
 // Strategy: full app precache for offline-first install, plus runtime refreshes.
 
-const VERSION = 'pocket-everyday-v154';
+const VERSION = 'pocket-everyday-v155';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME  = `${VERSION}-runtime`;
 const RUNTIME_MAX_ENTRIES = 120;
@@ -10,10 +10,12 @@ const PRECACHE_URLS = [
   './',
   './index.html',
   './manifest.json?v=4',
-  './css/styles.css?v=105',
+  './css/styles.css?v=106',
+  './css/tool-layouts.css?v=1',
+  '../../shared/css/ui.css?v=1',
   './js/theme.js?v=1',
-  './js/app.js?v=117',
-  './js/router.js?v=91',
+  './js/app.js?v=118',
+  './js/router.js?v=92',
   './js/registry.js?v=18',
   './js/core/ui.js',
   './js/core/file.js',
@@ -83,7 +85,7 @@ const PRECACHE_URLS = [
   './templates/signature-png.html',
 
   // Tool scripts
-  './js/tools/image-compressor.js?v=15',
+  './js/tools/image-compressor.js?v=16',
   './js/tools/format-converter.js?v=4',
   './js/tools/bulk-renamer.js?v=6',
   './js/tools/social-resizer.js?v=4',
@@ -92,11 +94,11 @@ const PRECACHE_URLS = [
   './js/tools/color-picker.js?v=2',
   './js/tools/watermark.js?v=1',
   './js/tools/black-and-white.js?v=1',
-  './js/tools/merge-pdf.js?v=2',
-  './js/tools/split-pdf.js?v=2',
+  './js/tools/merge-pdf.js?v=3',
+  './js/tools/split-pdf.js?v=3',
   './js/tools/protect-pdf.js?v=2',
   './js/tools/page-numbers.js?v=2',
-  './js/tools/rotate-pdf.js?v=2',
+  './js/tools/rotate-pdf.js?v=3',
   './js/tools/unprotect-pdf.js?v=2',
   './js/tools/id-masker.js?v=4',
   './js/tools/receipt-enhancer.js?v=3',

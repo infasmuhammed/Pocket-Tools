@@ -1,0 +1,681 @@
+/* Pocket Tools UI: one look for every tool, in both apps.
+ *
+ * Black, white and gray only. Red and green appear only for errors and success.
+ * Add the class "ui-tool" to a tool's root element to use it. Tools keep their
+ * own layout rules (grids, sizes) in their app's tool-layouts.css, but never
+ * their own colours: every colour comes from the tokens below.
+ */
+
+/* ---------- Tokens ---------- */
+
+.ui-tool {
+  --ui-bg: #ffffff;
+  --ui-surface: #ffffff;
+  --ui-surface-2: #f5f5f5;
+  --ui-surface-3: #ececec;
+  --ui-border: #e7e7e7;
+  --ui-border-strong: #c9c9c9;
+  --ui-text: #0a0a0a;
+  --ui-muted: #676767;
+  --ui-inverse-bg: #0a0a0a;
+  --ui-inverse-text: #ffffff;
+  --ui-focus: #0a0a0a;
+  --ui-danger: #b42318;
+  --ui-danger-bg: #fef3f2;
+  --ui-success: #1f7a3a;
+  --ui-success-bg: #effaf3;
+  --ui-shadow: 0 1px 2px rgba(0, 0, 0, 0.035);
+
+  --ui-radius: 8px;
+  --ui-radius-lg: 12px;
+  --ui-control-h: 44px;
+  --ui-gap: 12px;
+  --ui-pad: 16px;
+  --ui-font: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --ui-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .ui-tool {
+    --ui-bg: #050505;
+    --ui-surface: #101010;
+    --ui-surface-2: #161616;
+    --ui-surface-3: #1f1f1f;
+    --ui-border: #202020;
+    --ui-border-strong: #343434;
+    --ui-text: #f2f2f2;
+    --ui-muted: #969696;
+    --ui-inverse-bg: #f2f2f2;
+    --ui-inverse-text: #0a0a0a;
+    --ui-focus: #f2f2f2;
+    --ui-danger: #f97066;
+    --ui-danger-bg: #2a1210;
+    --ui-success: #47cd89;
+    --ui-success-bg: #0d2318;
+    --ui-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+  }
+}
+
+:root[data-theme="dark"] .ui-tool {
+  --ui-bg: #050505;
+  --ui-surface: #101010;
+  --ui-surface-2: #161616;
+  --ui-surface-3: #1f1f1f;
+  --ui-border: #202020;
+  --ui-border-strong: #343434;
+  --ui-text: #f2f2f2;
+  --ui-muted: #969696;
+  --ui-inverse-bg: #f2f2f2;
+  --ui-inverse-text: #0a0a0a;
+  --ui-focus: #f2f2f2;
+  --ui-danger: #f97066;
+  --ui-danger-bg: #2a1210;
+  --ui-success: #47cd89;
+  --ui-success-bg: #0d2318;
+  --ui-shadow: 0 1px 2px rgba(0, 0, 0, 0.45);
+}
+
+/* ---------- Base ---------- */
+
+.ui-tool {
+  color: var(--ui-text);
+  font-family: var(--ui-font);
+  font-size: 14px;
+  line-height: 1.5;
+  letter-spacing: normal;
+}
+
+.ui-tool *,
+.ui-tool *::before,
+.ui-tool *::after {
+  font-family: inherit;
+  letter-spacing: normal;
+}
+
+.ui-tool code,
+.ui-tool pre,
+.ui-tool kbd,
+.ui-tool .ui-mono {
+  font-family: var(--ui-mono);
+}
+
+.ui-tool :focus-visible {
+  outline: 2px solid var(--ui-focus);
+  outline-offset: 2px;
+}
+
+.ui-tool h3,
+.ui-tool h4 {
+  margin: 0;
+  color: var(--ui-text);
+  font-size: 14px;
+  font-weight: 760;
+  line-height: 1.2;
+  text-transform: none;
+}
+
+.ui-tool p {
+  color: inherit;
+}
+
+.ui-tool a {
+  color: var(--ui-text);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+/* ---------- Page header ---------- */
+
+.ui-tool .tool-header {
+  margin: 0 0 14px;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.ui-tool .tool-kicker {
+  margin: 0 0 5px;
+  color: var(--ui-muted);
+  font-size: 11px;
+  font-weight: 750;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.ui-tool .tool-header h2 {
+  margin: 0 0 5px;
+  color: var(--ui-text);
+  font-size: 25px;
+  font-weight: 780;
+  line-height: 1.1;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.ui-tool .tool-header p:not(.tool-kicker) {
+  max-width: 760px;
+  margin: 0;
+  color: var(--ui-muted);
+  font-size: 14px;
+  line-height: 1.45;
+}
+
+/* Decorative badges ("Free", "Offline"…) are not shown inside tools. */
+.ui-tool .tool-badges {
+  display: none !important;
+}
+
+/* ---------- Panels ---------- */
+
+.ui-tool .image-workbench {
+  display: grid;
+  gap: var(--ui-gap);
+}
+
+.ui-tool .image-panel,
+.ui-tool .tool-panel {
+  padding: 14px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  box-shadow: var(--ui-shadow);
+  color: var(--ui-text);
+}
+
+.ui-tool .panel-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 4px 12px;
+  margin: 0 0 12px;
+}
+
+.ui-tool .panel-title h3 {
+  font-size: 14px;
+  font-weight: 760;
+}
+
+.ui-tool .panel-copy,
+.ui-tool .selected-file,
+.ui-tool .field-hint,
+.ui-tool small {
+  color: var(--ui-muted);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.ui-tool .selected-file {
+  display: inline-block;
+  padding: 0;
+  border: 0;
+  background: none;
+}
+
+/* ---------- Upload box ---------- */
+
+.ui-tool .drop-zone {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 148px;
+  padding: var(--ui-pad);
+  border: 1.5px dashed var(--ui-border-strong);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface-2);
+  color: var(--ui-text);
+  text-align: center;
+  cursor: pointer;
+  transform: none;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ui-tool .drop-zone:hover,
+.ui-tool .drop-zone.dragging,
+.ui-tool .drop-zone.is-dragging {
+  border-color: var(--ui-text);
+  background: var(--ui-surface-3);
+  transform: none;
+}
+
+.ui-tool .drop-zone strong {
+  display: block;
+  margin: 0 0 4px;
+  color: var(--ui-text);
+  font-size: 17px;
+  font-weight: 780;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+.ui-tool .drop-zone span {
+  display: block;
+  color: var(--ui-muted);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* ---------- Fields ---------- */
+
+.ui-tool .settings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: var(--ui-gap);
+}
+
+.ui-tool .input-group {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+  margin: 0;
+}
+
+.ui-tool label,
+.ui-tool .summary-label {
+  color: var(--ui-muted);
+  font-size: 11px;
+  font-weight: 740;
+  letter-spacing: 0.06em;
+  line-height: 1.2;
+  text-transform: uppercase;
+}
+
+.ui-tool input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):not([type="range"]):not([type="color"]),
+.ui-tool select,
+.ui-tool textarea {
+  width: 100%;
+  min-height: var(--ui-control-h);
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-bg);
+  color: var(--ui-text);
+  font-size: 14px;
+  font-weight: 400;
+  box-shadow: none;
+}
+
+.ui-tool textarea {
+  min-height: 120px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
+.ui-tool input::placeholder,
+.ui-tool textarea::placeholder {
+  color: var(--ui-muted);
+  opacity: 0.8;
+}
+
+.ui-tool input:not([type="checkbox"]):not([type="radio"]):focus,
+.ui-tool select:focus,
+.ui-tool textarea:focus {
+  border-color: var(--ui-text);
+  outline: none;
+  box-shadow: 0 0 0 1px var(--ui-text);
+}
+
+.ui-tool input[aria-invalid="true"],
+.ui-tool .input-error {
+  border-color: var(--ui-danger) !important;
+}
+
+.ui-tool input[type="checkbox"],
+.ui-tool input[type="radio"],
+.ui-tool input[type="range"] {
+  accent-color: var(--ui-text);
+}
+
+.ui-tool .drop-zone input[type="file"] {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  cursor: pointer;
+}
+
+/* Checkbox / radio rows: the label reads as normal text, not a field label. */
+.ui-tool label:has(> input[type="checkbox"]),
+.ui-tool label:has(> input[type="radio"]) {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--ui-text);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
+/* ---------- Buttons ---------- */
+
+.ui-tool .btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: var(--ui-control-h);
+  padding: 10px 16px;
+  border: 1px solid var(--ui-inverse-bg);
+  border-radius: var(--ui-radius);
+  background: var(--ui-inverse-bg);
+  background-image: none;
+  color: var(--ui-inverse-text);
+  font-size: 14px;
+  font-weight: 740;
+  letter-spacing: normal;
+  line-height: 1.2;
+  text-transform: none;
+  text-decoration: none;
+  box-shadow: none;
+  transform: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease, opacity 0.15s ease;
+}
+
+.ui-tool .btn:hover:not(:disabled):not(.is-disabled) {
+  opacity: 0.88;
+  transform: none;
+}
+
+.ui-tool .btn-secondary {
+  border-color: var(--ui-border);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+}
+
+.ui-tool .btn-secondary:hover:not(:disabled):not(.is-disabled) {
+  border-color: var(--ui-border-strong);
+  background: var(--ui-surface-2);
+  opacity: 1;
+}
+
+/* Selected option in a group of buttons (modes, presets, positions…). */
+.ui-tool .btn-secondary.is-active,
+.ui-tool .btn-secondary[aria-pressed="true"],
+.ui-tool .btn-secondary[aria-checked="true"],
+.ui-tool .btn-secondary[aria-selected="true"] {
+  border-color: var(--ui-inverse-bg);
+  background: var(--ui-inverse-bg);
+  color: var(--ui-inverse-text);
+}
+
+.ui-tool .btn:disabled,
+.ui-tool .btn.is-disabled {
+  border-color: var(--ui-border);
+  background: var(--ui-surface-2);
+  color: var(--ui-muted);
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.ui-tool .btn-danger {
+  border-color: var(--ui-danger);
+  background: var(--ui-surface);
+  color: var(--ui-danger);
+}
+
+.ui-tool .btn-icon {
+  min-height: 32px;
+  padding: 6px 8px;
+}
+
+/* ---------- Status, empty states, results ---------- */
+
+.ui-tool .inline-status {
+  margin: 10px 0 0;
+  padding: 10px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface-2);
+  color: var(--ui-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.ui-tool .inline-status.status-error,
+.ui-tool .inline-status.is-error,
+.ui-tool .status-error {
+  border-color: var(--ui-danger);
+  background: var(--ui-danger-bg);
+  color: var(--ui-danger);
+}
+
+.ui-tool .inline-status.status-success,
+.ui-tool .inline-status.is-success,
+.ui-tool .inline-status.valid,
+.ui-tool .status-success {
+  border-color: var(--ui-success);
+  background: var(--ui-success-bg);
+  color: var(--ui-success);
+}
+
+.ui-tool .empty-state {
+  padding: 14px;
+  border: 1px dashed var(--ui-border-strong);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface-2);
+  color: var(--ui-muted);
+  font-size: 13px;
+  text-align: center;
+}
+
+.ui-tool .metric,
+.ui-tool .image-summary > div {
+  padding: 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface-2);
+  box-shadow: none;
+}
+
+.ui-tool .metric span,
+.ui-tool .image-summary .summary-label {
+  color: var(--ui-muted);
+}
+
+.ui-tool .metric strong,
+.ui-tool .image-summary strong {
+  color: var(--ui-text);
+  font-size: 18px;
+  font-weight: 780;
+}
+
+/* A row or card for one item in a list (a file, a page, an image). */
+.ui-tool .ui-card,
+.ui-tool .image-row,
+.ui-tool .file-order-row {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface-2);
+  color: var(--ui-text);
+  box-shadow: none;
+}
+
+.ui-tool .ui-card.is-selected,
+.ui-tool .is-selected.ui-card {
+  border-color: var(--ui-text);
+  box-shadow: 0 0 0 1px var(--ui-text);
+}
+
+.ui-tool .file-thumb,
+.ui-tool canvas,
+.ui-tool img {
+  border-radius: calc(var(--ui-radius) - 2px);
+}
+
+/* A selectable card wrapping a radio or checkbox (split method, presets…).
+   <label class="ui-choice"><input type="radio"> <span>Title</span> <small>Hint</small></label> */
+.ui-tool .ui-choice {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: start;
+  gap: 2px 10px;
+  padding: 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  color: var(--ui-text);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+}
+
+.ui-tool .ui-choice > input {
+  grid-row: 1 / span 2;
+  margin: 2px 0 0;
+}
+
+.ui-tool .ui-choice > small {
+  grid-column: 2;
+  color: var(--ui-muted);
+  font-size: 12px;
+  font-weight: 500;
+}
+
+.ui-tool .ui-choice:hover {
+  border-color: var(--ui-border-strong);
+}
+
+.ui-tool .ui-choice:has(input:checked),
+.ui-tool .ui-choice.is-active {
+  border-color: var(--ui-text);
+  box-shadow: 0 0 0 1px var(--ui-text);
+}
+
+.ui-tool .ui-choice:has(input:disabled) {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* A bar showing an amount (password strength, progress).
+   <div class="ui-meter"><span style="width: 50%" data-level="fair"></span></div> */
+.ui-tool .ui-meter {
+  height: 6px;
+  overflow: hidden;
+  border-radius: 999px;
+  background: var(--ui-surface-3);
+}
+
+.ui-tool .ui-meter > span {
+  display: block;
+  height: 100%;
+  width: 0;
+  border-radius: inherit;
+  background: var(--ui-text);
+  transition: width 0.2s ease;
+}
+
+.ui-tool .ui-meter > span[data-level="weak"] {
+  background: var(--ui-danger);
+}
+
+.ui-tool .ui-meter > span[data-level="strong"],
+.ui-tool .ui-meter > span[data-level="excellent"] {
+  background: var(--ui-success);
+}
+
+/* ---------- Disclosure (Advanced options) ---------- */
+
+.ui-tool details {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+}
+
+.ui-tool details > summary {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 10px;
+  min-height: 42px;
+  padding: 10px 12px;
+  color: var(--ui-text);
+  font-size: 13px;
+  font-weight: 740;
+  letter-spacing: normal;
+  text-transform: none;
+  cursor: pointer;
+  list-style: none;
+}
+
+.ui-tool details > summary::-webkit-details-marker {
+  display: none;
+}
+
+.ui-tool details > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  margin-left: auto;
+  border-right: 1.5px solid var(--ui-muted);
+  border-bottom: 1.5px solid var(--ui-muted);
+  transform: rotate(45deg);
+  transition: transform 0.15s ease;
+}
+
+.ui-tool details[open] > summary::after {
+  transform: rotate(-135deg);
+}
+
+.ui-tool details > summary small {
+  font-weight: 500;
+}
+
+.ui-tool details[open] > :not(summary) {
+  padding: 0 12px 12px;
+}
+
+.ui-tool .image-panel > details,
+.ui-tool details.image-panel {
+  padding: 0;
+}
+
+/* ---------- Tables ---------- */
+
+.ui-tool table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.ui-tool th,
+.ui-tool td {
+  padding: 8px 10px;
+  border-bottom: 1px solid var(--ui-border);
+  text-align: left;
+}
+
+.ui-tool th {
+  color: var(--ui-muted);
+  font-size: 11px;
+  font-weight: 740;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+/* ---------- Helpers ---------- */
+
+.ui-tool .hidden {
+  display: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-tool *,
+  .ui-tool *::before,
+  .ui-tool *::after {
+    transition: none !important;
+    animation: none !important;
+  }
+}
