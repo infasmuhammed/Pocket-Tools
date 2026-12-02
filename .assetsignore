@@ -13,3 +13,4 @@ scripts
 tmp-*.pdf
 Claude outputs
 *.tgz
+tests

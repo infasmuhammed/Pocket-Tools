@@ -3,16 +3,17 @@ const fs = require("node:fs");
 const path = require("node:path");
 const vm = require("node:vm");
 
-const appPath = path.join(__dirname, "..", "apps", "dev", "js", "app.js");
+const appPath = path.join(__dirname, "..", "apps", "dev", "js", "core.js");
 const appSource = fs.readFileSync(appPath, "utf8");
 const start = appSource.indexOf("function componentToHex");
 const end = appSource.indexOf("function colorBlock");
 
 if (start === -1 || end === -1 || end <= start) {
-  throw new Error("Could not locate color utility block in apps/dev/js/app.js");
+  throw new Error("Could not locate color utility block in apps/dev/js/core.js");
 }
 
-const colorUtilities = appSource.slice(start, end);
+// core.js is an ES module; drop the export keywords so the slice runs in a plain vm context.
+const colorUtilities = appSource.slice(start, end).replace(/^export /gm, "").replace(/export\s*$/, "");
 const sandbox = {
   Math,
   Number,

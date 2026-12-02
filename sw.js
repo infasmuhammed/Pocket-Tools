@@ -1,4 +1,4 @@
-const VERSION = 'pocket-shell-v136';
+const VERSION = 'pocket-shell-v137';
 const CACHE = `${VERSION}-cache`;
 
 const PRECACHE_URLS = [
@@ -13,8 +13,8 @@ const PRECACHE_URLS = [
   '/apps/everyday/manifest.json?v=4',
   '/apps/everyday/css/styles.css?v=104',
   '/apps/everyday/js/theme.js?v=1',
-  '/apps/everyday/js/app.js?v=115',
-  '/apps/everyday/js/router.js?v=89',
+  '/apps/everyday/js/app.js?v=116',
+  '/apps/everyday/js/router.js?v=90',
   '/apps/everyday/js/registry.js?v=17',
   '/apps/everyday/js/core/ui.js',
   '/apps/everyday/js/core/file.js',
@@ -33,7 +33,8 @@ const PRECACHE_URLS = [
   '/apps/dev/manifest.json?v=7',
   '/apps/dev/css/styles.css?v=68',
   '/apps/dev/js/theme.js?v=13',
-  '/apps/dev/js/app.js?v=81',
+  '/apps/dev/js/app.js?v=82',
+  '/apps/dev/js/core.js?v=1',
   '/apps/dev/js/regex-worker.js?v=1',
   '/apps/dev/js/color-worker.js?v=2',
   '/apps/dev/assets/pocket-tools-logo-192.png',

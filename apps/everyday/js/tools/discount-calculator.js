@@ -11,7 +11,7 @@ const percentText = (value) => `${round2(value).toFixed(2).replace(/\.00$/, '')}
 const numberFrom = (el) => Math.max(0, Number.parseFloat(el?.value) || 0);
 const clampPercent = (value) => Math.max(0, Math.min(100, Number(value) || 0));
 
-function computeDeal({ originalPrice, discountPercent, couponValue, cashbackValue, taxPercent }) {
+export function computeDeal({ originalPrice, discountPercent, couponValue, cashbackValue, taxPercent }) {
   const original = Math.max(0, Number(originalPrice) || 0);
   const discount = clampPercent(discountPercent);
   const coupon = Math.max(0, Number(couponValue) || 0);

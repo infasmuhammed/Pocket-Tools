@@ -90,7 +90,7 @@ const signedMoney = (cents) => {
 
 const cleanString = (value) => (typeof value === 'string' ? value.trim() : '');
 
-function distributeCents(totalCents, ids) {
+export function distributeCents(totalCents, ids) {
   const shares = new Map();
   if (!ids.length) return shares;
 
@@ -122,7 +122,7 @@ function normalizeShareMap(rawShareCents, participantIds, amountCents) {
   return shares;
 }
 
-function expenseShareRows(expense, participantIds, amountCents) {
+export function expenseShareRows(expense, participantIds, amountCents) {
   if (expense.splitMode === SPLIT_CUSTOM && expense.shareCents && typeof expense.shareCents === 'object') {
     const rows = participantIds.map((memberId) => ({
       memberId,
@@ -239,7 +239,7 @@ function uniqueValidIds(ids, validIds) {
   return result;
 }
 
-function calculateBalances(members, expenses) {
+export function calculateBalances(members, expenses) {
   const validIds = new Set(members.map((member) => member.id));
   const balances = new Map(members.map((member) => [member.id, 0]));
 
@@ -263,7 +263,7 @@ function calculateBalances(members, expenses) {
   }));
 }
 
-function calculateSettlements(balanceRows) {
+export function calculateSettlements(balanceRows) {
   const debtors = balanceRows
     .filter((row) => row.cents < 0)
     .map((row) => ({ member: row.member, cents: Math.abs(row.cents) }))

@@ -7,7 +7,7 @@
     "lib": "lib"
   },
   "scripts": {
-    "test": "node scripts/test-color-converter.js"
+    "test": "node --test tests/*.test.mjs && node scripts/test-color-converter.cjs"
   },
   "repository": {
     "type": "git",
@@ -16,7 +16,7 @@
   "keywords": [],
   "author": "",
   "license": "ISC",
-  "type": "commonjs",
+  "type": "module",
   "bugs": {
     "url": "https://github.com/infasmuhammed/Pocket-Tools/issues"
   },
