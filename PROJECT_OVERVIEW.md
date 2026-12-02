@@ -326,7 +326,9 @@ Pocket Tools/
 │       ├── manifest.json
 │       ├── sw.js
 │       ├── css/styles.css
-│       ├── js/app.js
+│       ├── js/app.js           App shell: registry, routing, home, theme, install
+│       ├── js/core.js          Shared helpers used by the shell and every tool
+│       ├── js/tools/           One ES module per tool (lazy-loaded)
 │       ├── js/regex-worker.js
 │       ├── js/color-worker.js
 │       ├── templates/
@@ -334,7 +336,8 @@ Pocket Tools/
 ├── tools/                      Individual static SEO pages
 ├── shared/                     Reserved reusable shared assets/helpers
 ├── docs/ARCHITECTURE.md
-├── scripts/test-color-converter.js
+├── scripts/test-color-converter.cjs
+├── tests/                      Node tests (npm test)
 ├── sw.js                       Root shell service worker
 ├── _headers                    Cloudflare security and cache headers
 ├── _redirects                  Friendly redirects
@@ -361,15 +364,16 @@ Tool IDs are whitelisted before template or module loading to prevent arbitrary 
 
 ### Pocket Dev Architecture
 
-Pocket Dev has a registry and router inside one main file:
+Pocket Dev follows the same pattern as Pocket Everyday: a small shell plus one lazily loaded module per tool.
 
-- `apps/dev/js/app.js` contains the tool catalog, routing, shared helpers, most tool logic, and global tool initializer functions.
+- `apps/dev/js/app.js` is the app shell: the tool registry (`TOOLS`), routing, home grid, recent tools, theme, install prompt and service worker registration.
+- `apps/dev/js/core.js` holds the shared helpers (DOM, copy, color math, formatters, sanitizer, workers). Every file imports it as `./core.js?v=N` / `../core.js?v=N`; the URL must be identical everywhere or the browser loads a second, separate copy.
+- `apps/dev/js/tools/<tool-id>.js` default-exports the tool's `init(root)` function. A tool route loads the template and the module together, then calls `init`.
 - `apps/dev/templates/<tool-id>.html` contains each tool's static interface.
-- A tool route loads its template and calls a function named like `window.init_json_formatter`.
 - `apps/dev/js/regex-worker.js` isolates regex execution and allows timeout handling.
 - `apps/dev/js/color-worker.js` performs color extraction work away from the main UI thread.
 
-Pocket Dev is functional but more monolithic than Pocket Everyday. Its main JavaScript file is currently about 4,000 lines.
+HTML and Markdown previews go through one allowlist sanitizer, `sanitizePreviewHtml` in `core.js`. It returns a DocumentFragment built with `createElement`, so the cleaned output is never re-parsed from a string.
 
 ### Routing
 
@@ -513,13 +517,13 @@ The current automated test command is:
 npm test
 ```
 
-It currently runs only:
+It runs:
 
-```text
-scripts/test-color-converter.js
-```
+- `tests/money.test.mjs`: EMI, discount, percentage change, bill splitter and trip expense calculations (including that every split adds up to the bill exactly).
+- `tests/app-structure.test.mjs`: every Dev tool has a module and template, all files import `core.js` by the same URL, service worker precache lists match the `?v=` versions the apps actually load, and no page allows inline scripts.
+- `scripts/test-color-converter.cjs`: the color parser.
 
-The color-converter parser test passes. Broader automated coverage is not yet present.
+`package.json` uses `"type": "module"` so the tests can import the app's ES modules directly. PDF tools are not covered; they would need a browser test setup.
 
 ## Current Repository State
 
@@ -605,10 +609,8 @@ When changing app files:
 ### Maintainability and Test Coverage
 
 - `apps/everyday/css/styles.css` is currently over 11,000 lines.
-- `apps/dev/js/app.js` is currently over 4,000 lines.
 - `apps/dev/css/styles.css` is currently over 3,600 lines.
-- Pocket Dev keeps most behavior in one large JavaScript file.
-- Automated test coverage is currently limited to the color converter parser.
+- Version numbers (`?v=`) are still maintained by hand; `tests/app-structure.test.mjs` catches mismatches.
 
 This does not prevent the apps from working, but future work should avoid making these files harder to maintain without a clear reason.
 
@@ -668,10 +670,11 @@ Then verify:
 
 Typically update:
 
-- Tool registry in `apps/dev/js/app.js`
+- Tool registry (`TOOLS`) in `apps/dev/js/app.js`
 - `apps/dev/templates/<tool-id>.html`
-- Matching `window.init_<tool_id>()` implementation in `apps/dev/js/app.js`
-- `apps/dev/sw.js`
+- `apps/dev/js/tools/<tool-id>.js`, default-exporting `init(root)` and importing helpers from `../core.js?v=N`
+- `apps/dev/sw.js` (precache the template and `js/tools/<tool-id>.js?v=<DEV_TOOLS_VERSION>`)
+- Run `npm test`
 - `home/index.html`
 - `tools/<public-slug>/index.html`
 - `sitemap.xml`

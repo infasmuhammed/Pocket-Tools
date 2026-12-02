@@ -41,6 +41,97 @@ function roundMoney(value) {
   return Math.round((Number(value) || 0) * 100) / 100;
 }
 
+// Splits totalCents in proportion to weights so the parts always add up to
+// totalCents exactly (largest-remainder method; ties go to the earlier person).
+export function distributeByWeights(totalCents, weights) {
+  const weightSum = weights.reduce((sum, weight) => sum + weight, 0);
+  if (!weightSum || totalCents <= 0) return weights.map(() => 0);
+  const exact = weights.map((weight) => (totalCents * weight) / weightSum);
+  const parts = exact.map((value) => Math.floor(value));
+  let remainder = totalCents - parts.reduce((sum, part) => sum + part, 0);
+  const order = exact
+    .map((value, index) => ({ index, fraction: value - Math.floor(value) }))
+    .sort((a, b) => b.fraction - a.fraction || a.index - b.index);
+  for (let i = 0; remainder > 0 && i < order.length; i += 1, remainder -= 1) {
+    parts[order[i].index] += 1;
+  }
+  return parts;
+}
+
+export function computeAllocations(people, mode, total) {
+  let allocations = [];
+  let status = '';
+  let validationBalance = 0;
+  const totalCents = Math.round((Number(total) || 0) * 100);
+  const nonNegative = (value) => Math.max(0, Number(value) || 0);
+
+  if (!people.length) {
+    return { total, allocations, status: 'Add at least one person to split the bill.', validationBalance: total };
+  }
+
+  if (mode === 'equal') {
+    const parts = distributeByWeights(totalCents, people.map(() => 1));
+    allocations = people.map((person, index) => ({
+      ...person,
+      total: parts[index] / 100,
+      detail: 'Equal share',
+    }));
+  } else if (mode === 'percent') {
+    const percentTotal = roundMoney(people.reduce((sum, person) => sum + nonNegative(person.percent), 0));
+    validationBalance = roundMoney(100 - percentTotal);
+    const percentValid = Math.abs(validationBalance) <= 0.01;
+    // Only spread rounding pennies when the percentages really add up to 100%;
+    // otherwise show each person's raw share so the mismatch stays visible.
+    const parts = percentValid ? distributeByWeights(totalCents, people.map((person) => nonNegative(person.percent))) : null;
+    allocations = people.map((person, index) => ({
+      ...person,
+      total: parts ? parts[index] / 100 : roundMoney(total * (nonNegative(person.percent) / 100)),
+      detail: `${roundMoney(person.percent)}%`,
+    }));
+    if (!percentValid) {
+      status = `Percent total is ${percentTotal.toFixed(2)}%. It must equal 100%.`;
+    }
+  } else if (mode === 'shares') {
+    const weights = people.map((person) => nonNegative(person.shares));
+    const shareTotal = weights.reduce((sum, weight) => sum + weight, 0);
+    validationBalance = shareTotal;
+    const parts = distributeByWeights(totalCents, weights);
+    allocations = people.map((person, index) => ({
+      ...person,
+      total: parts[index] / 100,
+      detail: `${weights[index]} shares`,
+    }));
+    if (!shareTotal) {
+      status = 'Add at least one share across the participants.';
+    }
+  } else {
+    const amountTotal = roundMoney(people.reduce((sum, person) => sum + nonNegative(person.amount), 0));
+    validationBalance = roundMoney(total - amountTotal);
+    allocations = people.map((person) => ({
+      ...person,
+      total: roundMoney(nonNegative(person.amount)),
+      detail: 'Exact amount',
+    }));
+    if (Math.abs(validationBalance) > 0.01) {
+      status = `Exact split is off by ${money(validationBalance)}.`;
+    }
+  }
+
+  const finalTotal = roundMoney(allocations.reduce((sum, person) => sum + person.total, 0));
+  const resultBalance = roundMoney(total - finalTotal);
+
+  if (!status && Math.abs(resultBalance) > 0.02) {
+    status = `Split total is off by ${money(resultBalance)}.`;
+  }
+
+  return {
+    total,
+    allocations,
+    status,
+    validationBalance: mode === 'percent' ? validationBalance : resultBalance,
+  };
+}
+
 function buildSummaryLines({ bill, tax, service, tip, total, allocations }) {
   return [
     'Bill Splitter',
@@ -108,72 +199,7 @@ export default {
       });
     };
 
-    const allocationState = () => {
-      const total = grandTotal();
-      let allocations = [];
-      let status = '';
-      let validationBalance = 0;
-
-      if (!people.length) {
-        return { total, allocations, status: 'Add at least one person to split the bill.', validationBalance: total };
-      }
-
-      if (mode === 'equal') {
-        const equalShare = people.length ? total / people.length : 0;
-        allocations = people.map((person) => ({
-          ...person,
-          total: roundMoney(equalShare),
-          detail: 'Equal share',
-        }));
-      } else if (mode === 'percent') {
-        const percentTotal = roundMoney(people.reduce((sum, person) => sum + Math.max(0, Number(person.percent) || 0), 0));
-        validationBalance = roundMoney(100 - percentTotal);
-        allocations = people.map((person) => ({
-          ...person,
-          total: roundMoney(total * ((Math.max(0, Number(person.percent) || 0)) / 100)),
-          detail: `${roundMoney(person.percent)}%`,
-        }));
-        if (Math.abs(validationBalance) > 0.01) {
-          status = `Percent total is ${percentTotal.toFixed(2)}%. It must equal 100%.`;
-        }
-      } else if (mode === 'shares') {
-        const shareTotal = people.reduce((sum, person) => sum + Math.max(0, Number(person.shares) || 0), 0);
-        validationBalance = shareTotal;
-        allocations = people.map((person) => ({
-          ...person,
-          total: shareTotal ? roundMoney(total * ((Math.max(0, Number(person.shares) || 0)) / shareTotal)) : 0,
-          detail: `${Math.max(0, Number(person.shares) || 0)} shares`,
-        }));
-        if (!shareTotal) {
-          status = 'Add at least one share across the participants.';
-        }
-      } else {
-        const amountTotal = roundMoney(people.reduce((sum, person) => sum + Math.max(0, Number(person.amount) || 0), 0));
-        validationBalance = roundMoney(total - amountTotal);
-        allocations = people.map((person) => ({
-          ...person,
-          total: roundMoney(Math.max(0, Number(person.amount) || 0)),
-          detail: 'Exact amount',
-        }));
-        if (Math.abs(validationBalance) > 0.01) {
-          status = `Exact split is off by ${money(validationBalance)}.`;
-        }
-      }
-
-      const finalTotal = roundMoney(allocations.reduce((sum, person) => sum + person.total, 0));
-      const resultBalance = roundMoney(total - finalTotal);
-
-      if (!status && Math.abs(resultBalance) > 0.02) {
-        status = `Split total is off by ${money(resultBalance)}.`;
-      }
-
-      return {
-        total,
-        allocations,
-        status,
-        validationBalance: mode === 'percent' ? validationBalance : resultBalance,
-      };
-    };
+    const allocationState = () => computeAllocations(people, mode, grandTotal());
 
     const renderResults = (state) => {
       resultListEl.replaceChildren();

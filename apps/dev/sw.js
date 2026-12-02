@@ -1,4 +1,4 @@
-const VERSION = "pocket-dev-v115";
+const VERSION = "pocket-dev-v116";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -9,7 +9,8 @@ const PRECACHE_URLS = [
   "./manifest.json?v=7",
   "./css/styles.css?v=68",
   "./js/theme.js?v=13",
-  "./js/app.js?v=81",
+  "./js/app.js?v=82",
+  "./js/core.js?v=1",
   "./js/regex-worker.js?v=1",
   "./js/color-worker.js?v=2",
   "./assets/pocket-tools-logo.png",
@@ -49,6 +50,33 @@ const PRECACHE_URLS = [
   "./templates/url-encoder.html",
   "./templates/uuid-generator.html",
   "./templates/xml-formatter.html",
+  "./js/tools/app-icon-sizes.js?v=1",
+  "./js/tools/base64.js?v=1",
+  "./js/tools/case-converter.js?v=1",
+  "./js/tools/color-converter.js?v=1",
+  "./js/tools/contrast-checker.js?v=1",
+  "./js/tools/css-minifier.js?v=1",
+  "./js/tools/csv-json-converter.js?v=1",
+  "./js/tools/dummy-json.js?v=1",
+  "./js/tools/flutter-color.js?v=1",
+  "./js/tools/gradient-generator.js?v=1",
+  "./js/tools/hash-generator.js?v=1",
+  "./js/tools/html-formatter.js?v=1",
+  "./js/tools/image-color-extractor.js?v=1",
+  "./js/tools/json-formatter.js?v=1",
+  "./js/tools/jsonl-validator.js?v=1",
+  "./js/tools/jwt-decoder.js?v=1",
+  "./js/tools/lorem-ipsum.js?v=1",
+  "./js/tools/markdown-preview.js?v=1",
+  "./js/tools/mobile-density.js?v=1",
+  "./js/tools/palette-generator.js?v=1",
+  "./js/tools/regex-tester.js?v=1",
+  "./js/tools/semver-compare.js?v=1",
+  "./js/tools/timestamp-converter.js?v=1",
+  "./js/tools/token-estimator.js?v=1",
+  "./js/tools/url-encoder.js?v=1",
+  "./js/tools/uuid-generator.js?v=1",
+  "./js/tools/xml-formatter.js?v=1",
 ];
 
 function offlinePage() {
@@ -88,7 +116,8 @@ self.addEventListener("install", (event) => {
       "./index.html",
       "./css/styles.css?v=68",
       "./js/theme.js?v=13",
-      "./js/app.js?v=81",
+      "./js/app.js?v=82",
+      "./js/core.js?v=1",
       "./js/color-worker.js?v=2",
     ]);
     const results = await Promise.allSettled(PRECACHE_URLS.map(async (url) => {
