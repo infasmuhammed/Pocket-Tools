@@ -7,19 +7,21 @@ import {
   createSafeStorage,
   currentTheme,
   escapeHtml,
+  installErrorSafetyNet,
   SafeSessionStorage,
   showManualCopy,
   toast,
-} from "./core.js?v=fec78b0adb";
+} from "./core.js?v=347ad4c8fe";
 
 // Set by scripts/stamp-versions.mjs from the tool files' contents (npm run stamp).
-const DEV_TOOLS_VERSION = "1cd64b0bb0";
+const DEV_TOOLS_VERSION = "0fb6024c3b";
 
 const THEME_KEY = "pt-dev-theme";
 const RECENT_KEY = "pt-dev-recent";
 const HOME_SCROLL_KEY = "pt-dev-home-scroll";
 const HOME_RETURN_TOOL_KEY = "pt-dev-home-return-tool";
 const RECENT_MAX = 4;
+const OFFLINE_READY_KEY = "pt-dev-offline-ready";
 
 const SafeStorage = createSafeStorage("localStorage");
 const CATEGORIES = [
@@ -246,7 +248,14 @@ function initServiceWorker() {
     const previousUrl = activeWorkerUrl;
     activeWorkerUrl = navigator.serviceWorker.controller?.scriptURL || "";
     if (!navigator.onLine) return;
-    if (previousUrl.split("?")[0] !== ownWorkerUrl) return;
+    if (previousUrl.split("?")[0] !== ownWorkerUrl) {
+      // First time this app's own worker takes over: everything is now saved.
+      if (activeWorkerUrl.split("?")[0] === ownWorkerUrl && !SafeStorage.getItem(OFFLINE_READY_KEY)) {
+        SafeStorage.setItem(OFFLINE_READY_KEY, "1");
+        toast("Ready to work offline.");
+      }
+      return;
+    }
     reloadWhenIdle();
   });
 
@@ -565,6 +574,8 @@ function rgbToCmyk(r, g, b) {
   };
 }
 
+installErrorSafetyNet();
+
 document.addEventListener("DOMContentLoaded", () => {
   if ("scrollRestoration" in window.history) {
     window.history.scrollRestoration = "manual";
@@ -576,6 +587,21 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("drop", preventWindowFileDrop, false);
   initTheme();
   initInstallPrompt();
+  // Number fields: a value outside the field's min/max is pulled back to the
+  // limit, and the user is told, instead of being changed silently.
+  $("#tool-container")?.addEventListener("change", (event) => {
+    const input = event.target;
+    if (!(input instanceof HTMLInputElement) || input.type !== "number" || input.value === "") return;
+    const value = Number(input.value);
+    const min = input.min === "" ? -Infinity : Number(input.min);
+    const max = input.max === "" ? Infinity : Number(input.max);
+    if (!Number.isFinite(value) || (value >= min && value <= max)) return;
+    const limit = value < min ? min : max;
+    input.value = String(limit);
+    const label = input.labels?.[0]?.textContent.trim() || "This value";
+    toast(`${label}: ${value < min ? "the minimum" : "the most allowed"} is ${limit}, so ${limit} is used.`, "error");
+    input.dispatchEvent(new Event("input", { bubbles: true }));
+  }, true);
   $("#btn-back")?.addEventListener("click", () => {
     replaceWithHomeRoute();
   });

@@ -142,7 +142,12 @@ const WordCounter = {
   flushSave() {
     try {
       localStorage.setItem(STORAGE_KEY, this.inputEl.value || '');
-    } catch {}
+      this.saveFailed = false;
+    } catch {
+      this.saveFailed = true;
+      if (this.activeLabelEl && this.inputEl.value) this.activeLabelEl.textContent = 'Not saved in this browser';
+      UI.storageFailed();
+    }
   },
 
   handleShortcut(event) {
@@ -154,6 +159,15 @@ const WordCounter = {
   },
 
   clearText() {
+    const before = this.inputEl.value;
+    if (before) {
+      UI.showUndo('Text cleared.', () => {
+        this.inputEl.value = before;
+        this.flushSave();
+        this.analyzeText();
+        this.updateSelectionStats();
+      });
+    }
     this.inputEl.value = '';
     this.findEl.value = '';
     this.targetEl.value = '';
@@ -228,7 +242,7 @@ const WordCounter = {
       ? `Found ${formatNumber(stats.occurrences)} times`
       : 'Found 0 times';
 
-    this.activeLabelEl.textContent = stats.chars ? 'Autosaved locally' : 'Ready to write';
+    this.activeLabelEl.textContent = !stats.chars ? 'Ready to write' : this.saveFailed ? 'Not saved in this browser' : 'Autosaved locally';
     this.summaryEl.textContent = stats.chars
       ? `${formatNumber(stats.wordCount)} words, ${formatNumber(stats.chars)} characters, ${stats.readingTime} reading time.`
       : 'Start typing or paste your text here...';

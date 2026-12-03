@@ -737,10 +737,16 @@ export default {
     };
 
     const addFiles = async (fileList) => {
-      const incoming = Array.from(fileList || []).filter(isImageCandidate);
+      const all = Array.from(fileList || []);
+      const incoming = all.filter(isImageCandidate);
       if (!incoming.length) {
         upload.value = '';
+        if (all.length) UI.showError(all.length === 1 ? `${all[0].name} isn't an image. Choose a photo of a receipt.` : "None of those files are images. Choose photos of receipts.");
         return;
+      }
+      if (incoming.length < all.length) {
+        const skipped = all.length - incoming.length;
+        UI.showError(`${skipped} file${skipped === 1 ? " isn't an image and was" : "s aren't images and were"} skipped.`);
       }
 
       const available = Math.max(0, MAX_FILES - items.length);
@@ -758,7 +764,7 @@ export default {
             setStatus(`Loaded ${items.length} receipt${items.length === 1 ? '' : 's'}.`);
             await yieldToMain();
           } catch (error) {
-            console.error(error);
+            console.warn(error);
             UI.showError(`${file.name}: ${error.message || 'Could not load receipt.'}`);
           }
         }

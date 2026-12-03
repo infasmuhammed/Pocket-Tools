@@ -939,7 +939,7 @@ export default {
         extractPalettes();
         setStatus(`${file.name} loaded (${inspection.format.toUpperCase()}, ${formatBytes(file.size)}).${downscaleNote}`);
       } catch (error) {
-        console.error('[color-picker] load failed:', error);
+        console.warn('[color-picker] load failed:', error);
         UI.showError(error.message || 'The selected image appears corrupted.');
         setStatus('Unable to analyze image colors.');
       } finally {

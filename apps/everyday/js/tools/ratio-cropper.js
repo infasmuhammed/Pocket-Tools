@@ -1060,7 +1060,7 @@ export default {
         await loadSource(file);
         render();
       } catch (error) {
-        console.error(error);
+        console.warn(error);
         UI.showError(error.message || 'The selected image appears corrupted.');
         announce(error.message || 'The selected image appears corrupted.');
       }

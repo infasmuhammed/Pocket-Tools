@@ -72,9 +72,17 @@ export function escapeAttr(value) {
   return escapeHtml(value).replaceAll("`", "&#096;");
 }
 
+const recentToasts = new Map();
+
+// Errors stay longer than success messages; the same message twice in a row
+// within 1.8s is shown once.
 export function toast(message, type = "success") {
   const wrap = $("#toast-container");
   if (!wrap) return;
+  const key = `${type}:${message}`;
+  const now = Date.now();
+  if ((recentToasts.get(key) || 0) + 1800 > now) return;
+  recentToasts.set(key, now);
   while (wrap.children.length >= 2) {
     wrap.firstElementChild?.remove();
   }
@@ -82,7 +90,29 @@ export function toast(message, type = "success") {
   item.className = `toast ${type}`;
   item.textContent = message;
   wrap.appendChild(item);
-  window.setTimeout(() => item.remove(), 2600);
+  window.setTimeout(() => item.remove(), type === "error" || type === "warning" ? 4500 : 2600);
+}
+
+// Last line of defence: an error no tool caught still gets a friendly message
+// instead of a button that silently does nothing.
+export function installErrorSafetyNet() {
+  const ignore = (err, file) => {
+    const msg = String(err?.message || err || "");
+    if (err?.name === "AbortError") return true;
+    if (/ResizeObserver loop|^Script error\.?$/.test(msg)) return true;
+    if (file && !file.startsWith(window.location.origin)) return true;
+    return false;
+  };
+  const show = () => toast("Something went wrong. Try again, or reload the page.", "error");
+  window.addEventListener("error", (event) => {
+    if (event.target && event.target !== window) return;
+    if (ignore(event.error || event.message, event.filename)) return;
+    show();
+  });
+  window.addEventListener("unhandledrejection", (event) => {
+    if (ignore(event.reason)) return;
+    show();
+  });
 }
 
 export function fallbackCopyText(text) {
@@ -147,6 +177,10 @@ export function showManualCopy(text) {
 
 export async function copyText(text, source = null, message = "Copied") {
   const value = String(text ?? "");
+  if (!value.trim()) {
+    toast("Nothing to copy yet.", "error");
+    return;
+  }
   try {
     if (window.isSecureContext && navigator.clipboard?.writeText) {
       await navigator.clipboard.writeText(value);
@@ -180,6 +214,19 @@ export function bindCopy(container) {
   });
 }
 
+// One status line per tool: kind is "ok", "warn" or "error".
+export function setStatus(el, kind, title, text = "") {
+  if (!el) return;
+  el.className = `status-line formatter-status${kind === "error" ? " error" : kind === "warn" ? " warn" : ""}`;
+  el.innerHTML = `<strong>${escapeHtml(title)}</strong> ${escapeHtml(text)}`;
+}
+
+// Big files are read fully into memory; past this size the tab can freeze or crash.
+export const MAX_FILE_MB = 200;
+export function fileTooLarge(file, maxMb = MAX_FILE_MB) {
+  return file.size > maxMb * 1024 * 1024 ? `${file.name} is ${formatBytes(file.size)}. The limit here is ${maxMb} MB.` : "";
+}
+
 export function downloadTextFile(filename, text, type = "text/plain") {
   const blob = new Blob([text], { type });
   const url = URL.createObjectURL(blob);
@@ -189,7 +236,8 @@ export function downloadTextFile(filename, text, type = "text/plain") {
   document.body.appendChild(link);
   link.click();
   link.remove();
-  window.setTimeout(() => URL.revokeObjectURL(url), 0);
+  // Revoking straight away can cancel the download in Safari and Firefox.
+  window.setTimeout(() => URL.revokeObjectURL(url), 1500);
 }
 
 export function textarea(id, label, value = "", rows = 10) {

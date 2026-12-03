@@ -8,7 +8,7 @@ import {
   setText,
   statGrid,
   wordsFromText,
-} from "../core.js?v=fec78b0adb";
+} from "../core.js?v=347ad4c8fe";
 
 const init = (root) => {
   const update = () => {

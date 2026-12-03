@@ -1,4 +1,5 @@
-import { appRouter } from './router.js?v=8b7b031eac';
+import { appRouter } from './router.js?v=d59c20e6f6';
+import { UI, installErrorSafetyNet } from './core/ui.js';
 import { TOOLS, CATEGORIES, getTool } from './registry.js?v=4baa93defa';
 
 const RECENT_KEY = 'pt-recent';
@@ -6,6 +7,7 @@ const THEME_KEY = 'pt-theme';
 const HOME_SCROLL_KEY = 'pt-home-scroll';
 const HOME_RETURN_TOOL_KEY = 'pt-home-return-tool';
 const RECENT_MAX = 4;
+const OFFLINE_READY_KEY = 'pt-offline-ready';
 const CATEGORY_COLORS = Object.fromEntries(CATEGORIES.map(cat => [cat.id, 'var(--category-dot)']));
 
 function createSafeStorage(storageName) {
@@ -165,7 +167,14 @@ function initServiceWorker() {
     const previousUrl = activeWorkerUrl;
     activeWorkerUrl = navigator.serviceWorker.controller?.scriptURL || '';
     if (!navigator.onLine) return;
-    if (previousUrl.split('?')[0] !== ownWorkerUrl) return;
+    if (previousUrl.split('?')[0] !== ownWorkerUrl) {
+      // First time this app's own worker takes over: everything is now saved.
+      if (activeWorkerUrl.split('?')[0] === ownWorkerUrl && !SafeStorage.getItem(OFFLINE_READY_KEY)) {
+        SafeStorage.setItem(OFFLINE_READY_KEY, '1');
+        UI.showSuccess('Ready to work offline.');
+      }
+      return;
+    }
     reloadWhenIdle();
   });
 
@@ -382,6 +391,8 @@ function restoreHomePosition() {
   }
   window.scrollTo(0, Number(SafeSessionStorage.getItem(HOME_SCROLL_KEY) || 0));
 }
+
+installErrorSafetyNet();
 
 document.addEventListener('DOMContentLoaded', () => {
   if ('scrollRestoration' in window.history) {

@@ -258,6 +258,9 @@ export default {
       ])) {
         els.status.textContent = 'Negative values are treated as 0.';
         els.status.classList.add('status-warning');
+      } else if ([els.rate, els.compareARate, els.compareBRate].some((el) => el && Number(el.value) > 100)) {
+        els.status.textContent = 'An interest rate above 100% a year is unusual. Check the rate.';
+        els.status.classList.add('status-warning');
       } else if (!baseInputs.principal || !baseInputs.months) {
         els.status.textContent = 'Enter loan amount and tenure to calculate EMI instantly.';
         els.status.classList.remove('status-warning');

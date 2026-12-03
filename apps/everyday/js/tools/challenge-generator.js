@@ -74,7 +74,9 @@ const safeStorage = {
   set(state) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {}
+    } catch {
+      UI.storageFailed();
+    }
   },
 };
 
@@ -402,6 +404,9 @@ export default {
       render();
     });
     els.clearParticipants.addEventListener('click', () => {
+      if (!state.participants.length) return UI.showToast('No participants to clear.');
+      const before = state.participants;
+      UI.showUndo('Participants cleared.', () => { state.participants = before; save(); render(); });
       state.participants = [];
       save();
       render();
@@ -480,6 +485,9 @@ export default {
       downloadText('challenge-history.txt', `${title}\n\n${state.history.map(formatEntry).join('\n\n')}`);
     });
     els.clearHistory.addEventListener('click', () => {
+      if (!state.history.length) return UI.showToast('History is already empty.');
+      const before = { history: state.history, currentId: state.currentId };
+      UI.showUndo('History cleared.', () => { Object.assign(state, before); save(); render(); });
       state.history = [];
       state.currentId = null;
       save();
