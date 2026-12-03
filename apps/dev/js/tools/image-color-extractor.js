@@ -26,7 +26,7 @@ import {
   sample,
   statGrid,
   toast,
-} from "../core.js?v=2";
+} from "../core.js?v=fec78b0adb";
 
 const init = (root) => {
   const input = $("#ice-file", root);
@@ -798,7 +798,7 @@ const init = (root) => {
 	        colorWorker.terminate();
 	        colorWorker = null;
 	      }
-	      const worker = new Worker("js/color-worker.js?v=2");
+	      const worker = new Worker("js/color-worker.js?v=99fb7232bc");
 	      colorWorker = worker;
 	      worker.onmessage = (event) => {
 	        const payload = event.data || {};

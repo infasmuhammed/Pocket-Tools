@@ -10,7 +10,7 @@ import {
   setActiveAction,
   setText,
   statGrid,
-} from "../core.js?v=2";
+} from "../core.js?v=fec78b0adb";
 
 const init = (root) => {
   const setResult = (value, sourceBytes = 0, label = "Ready") => {

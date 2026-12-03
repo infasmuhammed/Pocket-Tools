@@ -28,15 +28,17 @@ export function loadPdfLib() {
   return pdfLibPromise;
 }
 
-// pdf.js (reading PDFs) → global pdfjsLib
+// pdf.js (reading PDFs, rendering page previews). An ES module since PDF.js 4,
+// loaded with import() so it's only downloaded when a tool needs it.
+// Paths are relative to this file; ?v= tokens come from scripts/stamp-versions.mjs.
+const PDFJS_URL = new URL('../../lib/pdf.min.mjs?v=b81367e3dc', import.meta.url).href;
+const PDFJS_WORKER_URL = new URL('../../lib/pdf.worker.min.mjs?v=2de140386d', import.meta.url).href;
+
 export function loadPdfJs() {
-  const get = () => window.pdfjsLib || window['pdfjs-dist/build/pdf'];
-  if (get()) return Promise.resolve(get());
   if (!pdfJsPromise) {
-    pdfJsPromise = loadScript('lib/pdf.min.js').then(() => {
-      const lib = get();
-      if (!lib) throw new Error('pdf.js failed to register.');
-      lib.GlobalWorkerOptions.workerSrc = 'lib/pdf.worker.min.js';
+    pdfJsPromise = import(PDFJS_URL).then((lib) => {
+      if (!lib?.getDocument) throw new Error('pdf.js failed to load.');
+      lib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
       return lib;
     }).catch(err => { pdfJsPromise = null; throw err; });
   }

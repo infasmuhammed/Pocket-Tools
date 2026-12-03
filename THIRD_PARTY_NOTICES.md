@@ -4,7 +4,7 @@ Pocket Tools is MIT licensed (see `LICENSE`).
 
 Third-party files in `apps/everyday/lib/` keep their own licenses:
 
-- pdf.min.js, pdf.worker.min.js: PDF.js, Apache License 2.0
+- pdf.min.mjs, pdf.worker.min.mjs: PDF.js 6.5.438, Apache License 2.0
 - pdf-lib.min.js: pdf-lib, MIT License
 - qpdf.js, qpdf.wasm: QPDF, Apache License 2.0
 - qrcode.min.js: MIT License

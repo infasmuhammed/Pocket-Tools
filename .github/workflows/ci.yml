@@ -20,6 +20,18 @@ jobs:
           node-version: 22
       - run: npm test
 
+  browser:
+    name: Browser smoke test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - run: npm run test:browser
+
   docker:
     name: Docker image
     runs-on: ubuntu-latest
@@ -53,6 +65,7 @@ jobs:
           header /home/ content-security-policy | grep -q "script-src 'self' 'wasm-unsafe-eval'" || fail "CSP header missing"
           header /home/ x-frame-options | grep -qi deny || fail "X-Frame-Options missing"
           header /apps/everyday/lib/qpdf.wasm content-type | grep -q 'application/wasm' || fail "wasm content type"
+          header /apps/everyday/lib/pdf.min.mjs content-type | grep -qi 'javascript' || fail "mjs must be served as JavaScript"
           header /apps/everyday/lib/qpdf.wasm cache-control | grep -q 'max-age=31536000' || fail "lib cache header"
           header /sw.js cache-control | grep -q 'max-age=0' || fail "sw.js must not be cached"
           header /apps/everyday/lib/qpdf.wasm content-security-policy | grep -q "default-src 'self'" || fail "CSP missing on cached paths"
