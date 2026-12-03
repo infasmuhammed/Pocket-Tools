@@ -1,0 +1,60 @@
+# Contributing to Pocket Tools
+
+Thanks for helping! Pocket Tools is a set of free browser tools that run entirely on the user's device. Every contribution should keep it that way.
+
+## Ground rules
+
+- **On-device only.** Files and text are processed in the browser. No uploads, no backend calls with user data.
+- **No third-party scripts or trackers.** Everything is served from pockettools.in, and the Content Security Policy enforces it.
+- **Works offline.** New files must be cached by the app's service worker (`npm run stamp` handles versions).
+- **Phone first.** Check your change at phone width; `npm run test:layout` checks 13 widths for you.
+
+## Reporting bugs and ideas
+
+- Use **Report a problem** at the bottom of any tool: it fills in the tool and browser for you.
+- Or [open an issue](https://github.com/infasmuhammed/Pocket-Tools/issues/new/choose) using a template.
+- Please don't attach private files. A screenshot or a made-up example is enough.
+
+## Making a change
+
+```bash
+git clone https://github.com/infasmuhammed/Pocket-Tools.git
+cd Pocket-Tools
+npm install
+npx playwright install chromium   # for the browser tests
+python3 -m http.server 8080       # then open http://localhost:8080/home/
+```
+
+There's no build step: edit the HTML, CSS and JavaScript directly.
+
+Before you open a pull request:
+
+```bash
+npm run stamp          # always, after changing any file
+npm test
+npm run test:browser
+npm run test:tools     # if you touched a tool
+npm run test:layout    # if you touched layout or CSS
+npm run test:a11y      # if you touched markup
+```
+
+CI runs all of these on every pull request.
+
+## Where things live
+
+| Path | What's there |
+|---|---|
+| `apps/everyday/`, `apps/dev/` | The two apps: `templates/` (HTML), `js/tools/` (logic), `css/` |
+| `tools/` | One landing page per tool, and `tools.json` (generated) |
+| `shared/` | UI styles and scripts used by both apps |
+| `tests/browser/tools/` | End-to-end tests for every tool, grouped by category |
+
+See [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) and [docs/UI.md](../docs/UI.md) for more.
+
+## Adding a new tool
+
+1. Add the template, script and styles in the right app, following an existing tool in the same category.
+2. Register it in the app's `js/registry.js`, then run `npm run stamp` (this regenerates `tools/tools.json` and the landing pages).
+3. Add an end-to-end test in `tests/browser/tools/` that uses the tool with a real input and checks the result.
+
+By contributing, you agree that your contribution is licensed under the [MIT License](../LICENSE).

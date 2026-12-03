@@ -410,7 +410,9 @@
   color: var(--ui-text);
 }
 
-.ui-tool .btn-secondary:hover:not(:disabled):not(.is-disabled) {
+/* Not on a selected option: its light background would turn dark under its
+   dark text, hiding the label. */
+.ui-tool .btn-secondary:hover:not(:disabled):not(.is-disabled):not(.is-active):not([aria-pressed="true"]):not([aria-checked="true"]):not([aria-selected="true"]) {
   border-color: var(--ui-border-strong);
   background: var(--ui-surface-2);
   opacity: 1;

@@ -1,0 +1,44 @@
+name: 🐞 Bug report
+description: Something in a tool doesn't work or looks wrong.
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting! Please **don't attach private files**: a screenshot or a made-up example is enough.
+  - type: input
+    id: tool
+    attributes:
+      label: Tool
+      description: Which tool? (A link to its page is perfect.)
+      placeholder: e.g. Merge PDF, https://pockettools.in/tools/pdf-merge/
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: And what did you expect instead?
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce
+      placeholder: |
+        1. Open the tool
+        2. Drop in a 3-page PDF
+        3. Click ...
+  - type: input
+    id: browser
+    attributes:
+      label: Browser and device
+      placeholder: e.g. Chrome 131 on Android, Safari on iPhone 15
+  - type: dropdown
+    id: installed
+    attributes:
+      label: Were you using the installed app?
+      options:
+        - "No, in the browser"
+        - "Yes, installed app"
+        - "Not sure"
