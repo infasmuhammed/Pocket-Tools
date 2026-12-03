@@ -1,7 +1,7 @@
 // Pocket Tools — service worker.
 // Strategy: full app precache for offline-first install, plus runtime refreshes.
 
-const VERSION = 'pocket-everyday-eaf7b8506a';
+const VERSION = 'pocket-everyday-6ba96cfb7e';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME  = `${VERSION}-runtime`;
 const RUNTIME_MAX_ENTRIES = 120;
@@ -14,8 +14,8 @@ const PRECACHE_URLS = [
   './css/tool-layouts.css?v=ea0568438c',
   '../../shared/css/ui.css?v=6108e6236c',
   './js/theme.js?v=778bf8ced5',
-  './js/app.js?v=1ccd6afdaf',
-  './js/router.js?v=e4ff724640',
+  './js/app.js?v=a8edd4d85d',
+  './js/router.js?v=039d9bdbf3',
   './js/registry.js?v=4baa93defa',
   './js/core/ui.js',
   './js/core/file.js',
@@ -93,7 +93,7 @@ const PRECACHE_URLS = [
   './js/tools/social-resizer.js?v=1f0af568df',
   './js/tools/ratio-cropper.js?v=cdd630c843',
   './js/tools/photo-pdf.js?v=8113cc0fa0',
-  './js/tools/color-picker.js?v=5abf99321c',
+  './js/tools/color-picker.js?v=0b3d90bd09',
   './js/tools/watermark.js?v=7618d11259',
   './js/tools/black-and-white.js?v=619daf2499',
   './js/tools/merge-pdf.js?v=c60ad61dd1',
@@ -118,7 +118,7 @@ const PRECACHE_URLS = [
   './js/tools/timezone.js?v=decb2cd2da',
   './js/tools/team-generator.js?v=7da2d64c66',
   './js/tools/password-generator.js?v=bf2f157a86',
-  './js/tools/qr-generator.js?v=2172720d48',
+  './js/tools/qr-generator.js?v=e6e328a1e8',
   './js/tools/random-decision.js?v=66b9698e39',
   './js/tools/signature-png.js?v=53128e2787',
 ];

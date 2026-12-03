@@ -12,8 +12,15 @@ const init = (root) => {
     try {
       const parts = $("#jwt-input", root).value.trim().split(".");
       if (parts.length < 2) throw new Error("JWT should contain at least header and payload segments.");
-      const header = JSON.parse(base64UrlDecode(parts[0] || ""));
-      const payload = JSON.parse(base64UrlDecode(parts[1] || ""));
+      const segment = (index, name) => {
+        try {
+          const value = JSON.parse(base64UrlDecode(parts[index] || ""));
+          if (value && typeof value === "object") return value;
+        } catch { /* reported below */ }
+        throw new Error(`Invalid JWT: the ${name} isn't base64url-encoded JSON.`);
+      };
+      const header = segment(0, "header");
+      const payload = segment(1, "payload");
       const now = Math.floor(Date.now() / 1000);
       const expires = payload.exp ? new Date(payload.exp * 1000) : null;
       const issued = payload.iat ? new Date(payload.iat * 1000) : null;

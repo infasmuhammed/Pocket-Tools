@@ -10,7 +10,8 @@
     "stamp": "node scripts/build-tools-index.mjs && node scripts/build-sponsors.mjs && node scripts/stamp-versions.mjs",
     "test:browser": "node tests/browser/smoke.mjs",
     "test:a11y": "node tests/browser/a11y.mjs",
-    "test": "node scripts/build-tools-index.mjs --check && node scripts/build-sponsors.mjs --check && node scripts/stamp-versions.mjs --check && node --test tests/*.test.mjs && node scripts/test-color-converter.cjs"
+    "test": "node scripts/build-tools-index.mjs --check && node scripts/build-sponsors.mjs --check && node scripts/stamp-versions.mjs --check && node --test tests/*.test.mjs && node scripts/test-color-converter.cjs",
+    "test:tools": "node tests/browser/tools.mjs"
   },
   "repository": {
     "type": "git",

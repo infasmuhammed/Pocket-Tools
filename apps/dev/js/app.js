@@ -13,7 +13,7 @@ import {
 } from "./core.js?v=fec78b0adb";
 
 // Set by scripts/stamp-versions.mjs from the tool files' contents (npm run stamp).
-const DEV_TOOLS_VERSION = "7e5734ca14";
+const DEV_TOOLS_VERSION = "1cd64b0bb0";
 
 const THEME_KEY = "pt-dev-theme";
 const RECENT_KEY = "pt-dev-recent";

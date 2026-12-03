@@ -186,13 +186,17 @@ function createModel(text, correction) {
 
 export default {
   async init() {
+    // The library loads asynchronously; if the visitor has moved to another
+    // tool (or reopened this one) by then, this copy of the page is gone.
+    const mounted = document.getElementById('qr-type-grid');
     try {
       await loadQRCodeLibrary();
     } catch (error) {
-      UI.showError('Could not load QR module offline.');
+      if (mounted?.isConnected) UI.showError('Could not load QR module offline.');
       console.error(error);
       return;
     }
+    if (!mounted?.isConnected) return;
 
     const els = {
       typeLabel: document.getElementById('qr-type-label'),

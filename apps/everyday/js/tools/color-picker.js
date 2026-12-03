@@ -26,12 +26,10 @@ function formatBytes(bytes) {
   return `${value >= 10 || index === 0 ? value.toFixed(0) : value.toFixed(1)} ${units[index]}`;
 }
 
+// sRGB on purpose: HEX, RGB, HSL and CMYK are sRGB values. A display-p3 canvas
+// would hand back P3 numbers (a #3366CC pixel read as #4065C5).
 function createCanvasContext(canvas, alpha = true) {
-  try {
-    return canvas.getContext('2d', { alpha, colorSpace: 'display-p3' }) || canvas.getContext('2d', { alpha });
-  } catch {
-    return canvas.getContext('2d', { alpha });
-  }
+  return canvas.getContext('2d', { alpha, colorSpace: 'srgb' }) || canvas.getContext('2d', { alpha });
 }
 
 function resetCanvas(canvas) {
