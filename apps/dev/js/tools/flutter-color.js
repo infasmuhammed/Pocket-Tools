@@ -2,6 +2,7 @@ import {
   $,
   $all,
   componentToHex,
+  contrastRatio,
   hexToRgb,
   output,
   parseColor,
@@ -21,8 +22,19 @@ const init = (root) => {
     const alphaHex = componentToHex(Math.round(alpha * 2.55)).toUpperCase();
     const name = ($("#fc-name", root).value || "brand").replace(/[^a-z0-9_]/gi, "_").toLowerCase();
     const argb = `${alphaHex}${hex.slice(1)}`;
-    $("#fc-preview", root).style.background = hex;
-    $("#fc-preview", root).style.opacity = Math.max(0.18, alpha / 100);
+    // Show alpha on the swatch only (not the text), and pick readable text
+    // for the colour as it appears over the page background.
+    const preview = $("#fc-preview", root);
+    const a = Math.max(0.18, alpha / 100);
+    let page = [255, 255, 255];
+    for (let el = preview.parentElement; el; el = el.parentElement) {
+      const [r, g, b, alphaBg = 1] = (getComputedStyle(el).backgroundColor.match(/[\d.]+/g) || []).map(Number);
+      if (alphaBg > 0 && r !== undefined) { page = [r, g, b]; break; }
+    }
+    const shown = { r: rgb.r * a + page[0] * (1 - a), g: rgb.g * a + page[1] * (1 - a), b: rgb.b * a + page[2] * (1 - a) };
+    preview.style.background = `rgba(${rgb.r}, ${rgb.g}, ${rgb.b}, ${a})`;
+    preview.style.opacity = "";
+    preview.style.color = contrastRatio(shown, { r: 255, g: 255, b: 255 }) >= contrastRatio(shown, { r: 10, g: 10, b: 10 }) ? "#fff" : "#0a0a0a";
     $("#fc-preview", root).innerHTML = `<strong>${hex}</strong><span>${alpha}% alpha · ${name}</span>`;
     $("#fc-cards", root).innerHTML = resultGrid([
       ["Flutter ARGB", `0x${argb}`],

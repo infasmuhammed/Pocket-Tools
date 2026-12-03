@@ -12,7 +12,7 @@
         <div class="panel-title image-tool-panel-title">
           <h3>Image source</h3>
         </div>
-        <div id="pp-drop-zone" class="drop-zone pp-drop-zone" tabindex="0" role="button" aria-label="Choose, drop, or paste images">
+        <div id="pp-drop-zone" class="drop-zone pp-drop-zone" tabindex="0" role="button">
           <input type="file" id="pp-upload" class="hidden" tabindex="-1" aria-hidden="true" accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,image/bmp,.jpg,.jpeg,.png,.webp,.avif,.heic,.heif,.bmp" multiple>
           <div>
             <strong>Choose, drop, or paste images</strong>
@@ -182,7 +182,7 @@
       <span id="pp-note" class="small muted">No photos selected</span>
     </div>
     <div id="pp-empty" class="empty-state">Select photos to see the PDF page order.</div>
-    <div id="pp-list" class="pp-page-list" aria-label="PDF pages"></div>
+    <div id="pp-list" class="pp-page-list" role="group" aria-label="PDF pages"></div>
   </section>
 </div>
 

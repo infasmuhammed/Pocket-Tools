@@ -73,6 +73,7 @@ More in [docs/SELF-HOSTING.md](docs/SELF-HOSTING.md).
 npm install
 npm test               # structure, version and unit tests
 npm run test:browser   # opens every page and tool in Chromium
+npm run test:a11y      # accessibility audit (axe), light and dark
 npm run stamp          # regenerate ?v= tokens, service worker versions and generated pages
 ```
 
