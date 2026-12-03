@@ -33,6 +33,8 @@ jobs:
       - run: npm run test:browser
       - name: Accessibility audit (axe)
         run: npm run test:a11y
+      - name: Every tool, end to end
+        run: npm run test:tools
 
   docker:
     name: Docker image
