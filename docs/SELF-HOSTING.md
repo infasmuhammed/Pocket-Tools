@@ -28,7 +28,7 @@ headers, so no extra configuration is needed for the host name or port.
 
 ## What the image contains
 
-Only the public site: `home/`, `apps/`, `tools/`, `shared/`, `sponsor/` and the
+Only the public site: `home/`, `apps/`, `tools/`, `shared/`, `sponsor/`, `privacy/` and the
 root files (`404.html`, `sw.js`, icons, `robots.txt`, `sitemap.xml`). Tests,
 scripts, docs and repo config are not copied.
 

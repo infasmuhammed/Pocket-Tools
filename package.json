@@ -7,7 +7,7 @@
     "lib": "lib"
   },
   "scripts": {
-    "test": "node scripts/build-tools-index.mjs --check && node --test tests/*.test.mjs && node scripts/test-color-converter.cjs"
+    "test": "node scripts/build-tools-index.mjs --check && node scripts/build-sponsors.mjs --check && node --test tests/*.test.mjs && node scripts/test-color-converter.cjs"
   },
   "repository": {
     "type": "git",

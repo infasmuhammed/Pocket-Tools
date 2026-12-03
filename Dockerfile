@@ -24,6 +24,7 @@ COPY apps ./apps
 COPY tools ./tools
 COPY shared ./shared
 COPY sponsor ./sponsor
+COPY privacy ./privacy
 RUN chown -R nginx:nginx /usr/share/nginx/html
 
 USER nginx

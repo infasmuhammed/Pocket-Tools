@@ -1,0 +1,39 @@
+{
+  "_help": [
+    "Edit this file, then run: node scripts/build-sponsors.mjs (npm test checks it was run).",
+    "contact: email for sponsor questions. Leave empty to use a GitHub issue link instead.",
+    "rows[].checkout: the monthly subscription checkout link from your payment provider (e.g. Dodo Payments). Leave empty to show 'Ask to book'.",
+    "rows[].price: monthly price in the currency below, shown on /sponsor/.",
+    "sponsors: one entry per active sponsor. Remove the entry when their subscription is cancelled.",
+    "sponsors[].logo: put the file in sponsor/logos/ (square SVG or PNG, at least 128x128) and reference it as /sponsor/logos/<file>."
+  ],
+  "operator": "Pocket Tools",
+  "contact": "",
+  "currency": "USD",
+  "rows": [
+    {
+      "id": "top",
+      "name": "Top row",
+      "summary": "Four larger tiles, first in line above the tools",
+      "slots": 4,
+      "price": 79,
+      "checkout": ""
+    },
+    {
+      "id": "second",
+      "name": "Second row",
+      "summary": "Four standard tiles, right below the top row",
+      "slots": 4,
+      "price": 49,
+      "checkout": ""
+    }
+  ],
+  "sponsors": [],
+  "_example_sponsor": {
+    "name": "Acme Invoices",
+    "url": "https://example.com/?utm_source=pockettools",
+    "logo": "/sponsor/logos/acme.svg",
+    "row": "top",
+    "since": "2026-12"
+  }
+}

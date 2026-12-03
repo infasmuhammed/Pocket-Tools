@@ -282,7 +282,8 @@ html[data-theme="light"] .pt-palette {
   color: var(--pt-accent);
 }
 
-/* ---------- Sponsor slots (home) ---------- */
+/* ---------- Sponsor rows (home) ----------
+   Generated from sponsor/sponsors.json by scripts/build-sponsors.mjs. */
 
 .sponsor-strip .label {
   text-align: center;
@@ -290,15 +291,21 @@ html[data-theme="light"] .pt-palette {
 
 .sponsor-grid {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 12px;
   margin-top: 14px;
+}
+
+.sponsor-grid + .sponsor-grid {
+  margin-top: 10px;
 }
 
 .sponsor-slot {
   display: grid;
   place-items: center;
-  min-height: 74px;
+  align-content: center;
+  gap: 8px;
+  min-height: 64px;
   padding: 12px;
   border: 1px dashed var(--pt-line-strong);
   border-radius: 12px;
@@ -308,27 +315,37 @@ html[data-theme="light"] .pt-palette {
   text-align: center;
 }
 
+.sponsor-grid-top .sponsor-slot {
+  min-height: 92px;
+}
+
 .sponsor-slot:hover,
 .sponsor-slot:focus-visible {
   border-color: var(--pt-accent);
   color: var(--pt-text);
 }
 
-.sponsor-slot-cta {
-  border-style: solid;
-  background: var(--pt-accent-soft);
-  color: var(--pt-accent);
-}
-
-/* A real sponsor slot: <a class="sponsor-slot sponsor-slot-filled" href="…" rel="sponsored noopener"><img src="/shared/sponsors/name.svg" alt="Name"></a> */
+/* A booked slot: logo + name, linking to the sponsor (rel="sponsored"). */
 .sponsor-slot-filled {
   border-style: solid;
   background: var(--pt-panel);
+  color: var(--pt-text);
 }
 
 .sponsor-slot-filled img {
-  max-width: 80%;
-  max-height: 40px;
+  width: 40px;
+  height: 40px;
+  object-fit: contain;
+}
+
+.sponsor-grid-top .sponsor-slot-filled img {
+  width: 48px;
+  height: 48px;
+}
+
+.sponsor-slot-filled span {
+  font-size: 12px;
+  font-weight: 800;
 }
 
 .sponsor-note {
@@ -338,6 +355,11 @@ html[data-theme="light"] .pt-palette {
   text-align: center;
 }
 
+.sponsor-note a {
+  color: var(--pt-accent);
+  font-weight: 800;
+}
+
 @media (max-width: 580px) {
   .sponsor-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -345,6 +367,66 @@ html[data-theme="light"] .pt-palette {
 }
 
 /* ---------- Sponsor page ---------- */
+
+.sponsor-plans {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  margin-top: 18px;
+}
+
+.sponsor-plan {
+  display: grid;
+  align-content: start;
+  gap: 10px;
+  padding: 20px;
+  border: 1px solid var(--pt-line-strong);
+  border-radius: 14px;
+  background: var(--pt-panel);
+  scroll-margin-top: 24px;
+}
+
+.sponsor-plan:target {
+  border-color: var(--pt-accent);
+}
+
+.sponsor-plan h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.sponsor-plan-summary,
+.sponsor-plan li {
+  color: var(--pt-muted);
+  font-size: 13px;
+  line-height: 1.6;
+}
+
+.sponsor-plan-price {
+  color: var(--pt-muted);
+  font-size: 14px;
+}
+
+.sponsor-plan-price strong {
+  color: var(--pt-text);
+  font-size: 30px;
+  font-weight: 800;
+}
+
+.sponsor-plan ul {
+  margin: 0;
+  padding-left: 18px;
+}
+
+.sponsor-plan-open {
+  color: var(--pt-soft);
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.sponsor-plan .button {
+  justify-self: start;
+}
 
 .sponsor-rules {
   display: grid;
@@ -371,19 +453,50 @@ html[data-theme="light"] .pt-palette {
   line-height: 1.6;
 }
 
-.sponsor-rules a {
+.sponsor-rules a,
+.section-copy a {
   color: var(--pt-accent);
-}
-
-#donate p + p,
-#sponsor .sponsor-rules + p {
-  margin-top: 16px;
 }
 
 @media (max-width: 580px) {
   .sponsor-rules {
     grid-template-columns: 1fr;
   }
+}
+
+/* ---------- Legal pages (terms, privacy) ---------- */
+
+.legal {
+  max-width: 760px;
+}
+
+.legal h1 {
+  margin: 6px 0 12px;
+}
+
+.legal h2 {
+  margin: 28px 0 8px;
+  font-size: 18px;
+}
+
+.legal p,
+.legal li {
+  color: var(--pt-muted);
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.legal ul {
+  margin: 0;
+  padding-left: 20px;
+}
+
+.legal strong {
+  color: var(--pt-text);
+}
+
+.legal a {
+  color: var(--pt-accent);
 }
 
 /* ---------- All tools page ---------- */
