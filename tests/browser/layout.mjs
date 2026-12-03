@@ -5,6 +5,7 @@
 //   - a control or block sticking out of the panel/card it sits in
 //   - siblings in a row or grid overlapping each other
 //   - button, label or tab text cut off
+//   - buttons, fields or boxes stacked flush against each other (no gap)
 //
 //   npm run test:layout
 //   npm run test:layout -- social-resizer image-compressor     only these tools
@@ -103,6 +104,29 @@ function audit(scope) {
       out.push(`text cut off in ${path2(el)} ("${el.textContent.trim().slice(0, 30)}")`);
     } else if (el.matches('button, .btn') && el.scrollWidth > el.clientWidth + 2) {
       out.push(`text spills out of ${path2(el)} ("${el.textContent.trim().slice(0, 30)}")`);
+    }
+  }
+  // 5. Boxes stacked with no breathing room: a button, field or bordered box
+  //    sitting flush (0-3px) against another one below it.
+  const solid = (el) => {
+    if (el.matches('button, .btn, input:not([type="checkbox"]):not([type="radio"]):not([type="range"]), select, textarea')) return true;
+    const s = getComputedStyle(el);
+    return parseFloat(s.borderTopWidth) > 0 && parseFloat(s.borderBottomWidth) > 0 && !/inline/.test(s.display);
+  };
+  const boxes = all.filter((el) => solid(el) && !outOfFlow(el) && !el.closest('summary, table, .ui-segmented, [role="tablist"], [role="radiogroup"]'));
+  const panelOf = (el) => { for (let p = el.parentElement; p && p !== document.body; p = p.parentElement) if (solid(p) || clipsOrScrolls(p) || p.matches('section, details, article, .panel, .tool-panel, .image-panel')) return p; return null; };
+  const touching = new Set();
+  for (const a of boxes) {
+    const ra = a.getBoundingClientRect();
+    for (const b of boxes) {
+      if (a === b || a.contains(b) || b.contains(a) || panelOf(a) !== panelOf(b)) continue;
+      const rb = b.getBoundingClientRect();
+      const gap = rb.top - ra.bottom;
+      const across = Math.min(ra.right, rb.right) - Math.max(ra.left, rb.left);
+      if (gap >= -1 && gap < 4 && across > 24) {
+        const key = `${name(a)} / ${name(b)}`;
+        if (!touching.has(key)) { touching.add(key); out.push(`${path2(a)} touches ${path2(b)} below it (${Math.round(gap)}px gap)`); }
+      }
     }
   }
   return [...new Set(out)];

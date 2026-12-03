@@ -537,7 +537,7 @@ main:has(.ui-tool) {
 }
 
 .rotate-pdf-v2 .rotate-pdf-status {
-  margin: 0;
+  margin: 0 0 12px;
   padding: 9px 11px;
   font-size: 12px;
 }
@@ -3878,6 +3878,10 @@ main:has(.ui-tool) {
   display: flex;
   flex-wrap: wrap;
   margin: 0;
+}
+
+.team-generator-tool .team-history-actions {
+  margin-top: 12px;
 }
 
 .team-generator-tool .team-action-row .btn,
@@ -7395,7 +7399,7 @@ main:has(.ui-tool) {
 }
 
 .format-converter-tool .fc-status {
-  margin: 0;
+  margin: 12px 0 0;
   line-height: 1.45;
 }
 
@@ -8040,6 +8044,10 @@ main:has(.ui-tool) {
 
 .color-picker-tool .cp-advanced-values {
   margin-top: 10px;
+}
+
+.color-picker-tool .cp-palette-export-panel {
+  margin-top: 12px;
 }
 
 .color-picker-tool .cp-advanced-values > summary,
