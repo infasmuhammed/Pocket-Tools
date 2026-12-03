@@ -1035,6 +1035,93 @@
   text-transform: uppercase;
 }
 
+/* ---------- Tool loading and load errors ---------- */
+
+/* Shown while a tool opens. Fades in after a short delay so fast loads never flash. */
+.ui-loader {
+  display: grid;
+  justify-items: center;
+  gap: 16px;
+  padding: 72px 16px;
+  color: var(--ui-muted);
+  font-size: 14px;
+  text-align: center;
+  opacity: 0;
+  animation: ui-loader-in 0.2s ease 0.15s forwards;
+}
+
+.ui-loader-dots {
+  display: flex;
+  gap: 8px;
+}
+
+.ui-loader-dots span {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--ui-text);
+  animation: ui-loader-bounce 0.9s ease-in-out infinite;
+}
+
+.ui-loader-dots span:nth-child(2) { animation-delay: 0.15s; }
+.ui-loader-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes ui-loader-in {
+  to { opacity: 1; }
+}
+
+@keyframes ui-loader-bounce {
+  0%, 80%, 100% { transform: translateY(0); opacity: 0.35; }
+  40% { transform: translateY(-10px); opacity: 1; }
+}
+
+/* Shown when a tool could not load. */
+.ui-load-error {
+  display: grid;
+  justify-items: center;
+  gap: 12px;
+  max-width: 420px;
+  margin: 0 auto;
+  padding: 56px 16px;
+  text-align: center;
+}
+
+.ui-load-error-mark {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border: 2px solid var(--ui-border-strong);
+  border-radius: 50%;
+  color: var(--ui-text);
+  font-size: 22px;
+  font-weight: 700;
+}
+
+.ui-load-error h2 {
+  margin: 4px 0 0;
+  color: var(--ui-text);
+  font-size: 20px;
+}
+
+.ui-load-error p {
+  margin: 0;
+  color: var(--ui-muted);
+  line-height: 1.6;
+}
+
+.ui-load-error-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-tool.ui-loader { animation: none; opacity: 1; }
+}
+
 /* ---------- Helpers ---------- */
 
 .ui-tool .hidden {

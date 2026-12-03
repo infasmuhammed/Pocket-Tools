@@ -1,18 +1,17 @@
-const VERSION = "pocket-dev-1755e2c1d4";
+const VERSION = "pocket-dev-2c06066ca8";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
 
 const PRECACHE_URLS = [
   "./",
-  "./index.html",
   "./manifest.json?v=20e8e0ade9",
   "./css/styles.css?v=12de498356",
   "./js/theme.js?v=fb1982f4b9",
-  "./js/app.js?v=079d46122e",
+  "./js/app.js?v=dbd097cdbd",
   "./js/core.js?v=fec78b0adb",
   "./css/tool-layouts.css?v=6477214ebd",
-  "../../shared/css/ui.css?v=d5078f3dc0",
+  "../../shared/css/ui.css?v=b409f3b888",
   "../../shared/js/command-palette.js?v=6a0eb134e1",
   "../../shared/css/site.css?v=747b6259dc",
   "../../shared/js/tool-sponsors.js?v=e0b8083608",
@@ -87,6 +86,8 @@ const PRECACHE_URLS = [
 ];
 
 function offlinePage() {
+  // Friendly stand-in for the browser's own error screen. Plain HTML, no
+  // script: "Try again" is a link to the same address.
   return new Response(`<!doctype html>
 <html lang="en">
 <head>
@@ -94,16 +95,27 @@ function offlinePage() {
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Pocket Dev is offline</title>
   <style>
-    body{margin:0;min-height:100vh;display:grid;place-items:center;background:#0e0e0d;color:#f5f3ef;font-family:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace}
-    main{width:min(100% - 40px,440px)}
-    h1{font-size:24px;line-height:1.25;margin:0 0 14px}
-    p{color:#b4b0a8;line-height:1.7;margin:0}
+    :root{--bg:#f7f7f5;--fg:#141413;--muted:#6b6a66;--line:#d9d7d1;color-scheme:light dark}
+    @media (prefers-color-scheme:dark){:root{--bg:#0e0e0d;--fg:#f5f3ef;--muted:#a6a29a;--line:#34332f}}
+    body{margin:0;min-height:100vh;display:grid;place-items:center;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+    main{width:min(100% - 32px,420px);text-align:center}
+    .dots{display:flex;justify-content:center;gap:8px;margin-bottom:28px}
+    .dots span{width:10px;height:10px;border-radius:50%;background:var(--fg);animation:b 1.2s ease-in-out infinite}
+    .dots span:nth-child(2){animation-delay:.15s}.dots span:nth-child(3){animation-delay:.3s}
+    @keyframes b{0%,80%,100%{transform:translateY(0);opacity:.3}40%{transform:translateY(-10px);opacity:1}}
+    h1{font-size:22px;line-height:1.3;margin:0 0 12px}
+    p{color:var(--muted);line-height:1.65;margin:0 0 24px}
+    a{display:inline-block;padding:12px 22px;border-radius:999px;background:var(--fg);color:var(--bg);font-weight:600;text-decoration:none}
+    a:focus-visible{outline:2px solid var(--fg);outline-offset:3px}
+    @media (prefers-reduced-motion:reduce){.dots span{animation:none;opacity:.6}}
   </style>
 </head>
 <body>
   <main>
-    <h1>Pocket Dev needs one online load.</h1>
-    <p>Reconnect once to finish caching the app. After that, the developer tools can open offline.</p>
+    <div class="dots" aria-hidden="true"><span></span><span></span><span></span></div>
+    <h1>You're offline</h1>
+    <p>Pocket Dev needs to be opened online once to save itself on this device. Reconnect and try again. After that, the tools work offline.</p>
+    <a href="">Try again</a>
   </main>
 </body>
 </html>`, {
@@ -115,15 +127,26 @@ function offlinePage() {
   });
 }
 
+// A redirected response can"t answer a page load: Chrome shows ERR_FAILED.
+// The server redirects index.html to the folder URL, so a precached copy can
+// carry the redirect flag. Store and serve a clean copy instead.
+async function cleanResponse(response) {
+  if (!response || !response.redirected) return response;
+  return new Response(await response.blob(), {
+    status: response.status,
+    statusText: response.statusText,
+    headers: response.headers,
+  });
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil((async () => {
     const cache = await caches.open(PRECACHE);
     const requiredUrls = new Set([
       "./",
-      "./index.html",
       "./css/styles.css?v=12de498356",
       "./js/theme.js?v=fb1982f4b9",
-      "./js/app.js?v=079d46122e",
+      "./js/app.js?v=dbd097cdbd",
       "./js/core.js?v=fec78b0adb",
       "./js/color-worker.js?v=99fb7232bc",
     ]);
@@ -131,7 +154,7 @@ self.addEventListener("install", (event) => {
       try {
         const response = await fetch(url, { cache: "reload" });
         if (!response.ok) throw new Error(`Precache failed: ${url} (${response.status})`);
-        await cache.put(url, response);
+        await cache.put(url, await cleanResponse(response));
         return { ok: true, url };
       } catch (error) {
         if (requiredUrls.has(url)) throw error;
@@ -193,7 +216,7 @@ self.addEventListener("fetch", (event) => {
       .then(async (fresh) => {
         if (fresh.ok) {
           const cache = await caches.open(PRECACHE);
-          await cache.put("./index.html", fresh.clone());
+          await cache.put("./", await cleanResponse(fresh.clone()));
         }
         return fresh;
       })
@@ -201,14 +224,14 @@ self.addEventListener("fetch", (event) => {
 
     event.waitUntil(networkTask);
     event.respondWith((async () => {
-      const cached = await matchAppCache("./index.html");
+      const cached = await matchAppCache("./");
 
       if (cached) {
-        return cached;
+        return cleanResponse(cached);
       }
 
       const fresh = await networkTask;
-      return fresh || offlinePage();
+      return (await cleanResponse(fresh)) || offlinePage();
     })());
     return;
   }

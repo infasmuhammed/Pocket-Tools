@@ -22,8 +22,9 @@ import { makeHarness, pageInit } from './tools/harness.mjs';
 
 const SETS = ['photos', 'pdf', 'text-money', 'everyday-more', 'dev-colors-mobile', 'dev-format-encode', 'dev-data-ai'];
 const wanted = process.argv.slice(2).filter((a) => !a.startsWith('-'));
-const runSets = wanted.length ? SETS.filter((s) => wanted.includes(s)) : SETS;
-const skipOffline = process.argv.includes('--no-offline') || wanted.length > 0;
+const offlineOnly = process.argv.includes('--offline-only');
+const runSets = offlineOnly ? [] : wanted.length ? SETS.filter((s) => wanted.includes(s)) : SETS;
+const skipOffline = !offlineOnly && (process.argv.includes('--no-offline') || wanted.length > 0);
 
 const { tools } = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/tools.json'), 'utf8'));
 const byKey = new Map(tools.map((t) => [`${t.app}:${t.id}`, t]));
@@ -164,7 +165,22 @@ if (!skipOffline) {
       await page.goto(`${base}/apps/${app}/`, { waitUntil: 'load' });
       await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.active?.state === 'activated', null, { timeout: 30000 });
       await page.waitForTimeout(1500); // let the precache finish
+      // A real page load served by the service worker (opening or reloading a
+      // tool link). Switching tools only changes the #hash, so this is the one
+      // path that catches a bad cached page (e.g. ERR_FAILED from a redirect).
+      const firstTool = tools.find((t) => t.app === app);
+      const reload = async (label) => {
+        current = label;
+        try {
+          await page.goto(base + firstTool.appUrl, { waitUntil: 'load' });
+          await page.reload({ waitUntil: 'load' });
+          const ok = await page.locator('#tool-container .tool-header').first().waitFor({ state: 'visible', timeout: 6000 }).then(() => true, () => false);
+          if (!ok) problems.push(`${label}: ${firstTool.id} did not open`);
+        } catch (err) { problems.push(`${label}: ${err.message.split('\n')[0]}`); }
+      };
+      await reload('reload a tool link online');
       await ctx.setOffline(true);
+      await reload('reload a tool link offline');
       for (const tool of tools.filter((t) => t.app === app)) {
         current = tool.id;
         await page.goto(base + tool.appUrl, { waitUntil: 'load' }).catch(() => {});

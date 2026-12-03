@@ -2,6 +2,53 @@ import { UI } from './core/ui.js';
 import { getTool, isValidToolId } from './registry.js?v=4baa93defa';
 
 const HOME_SCROLL_KEY = 'pt-home-scroll';
+
+// Shown while a tool's files load.
+function loadingView(name) {
+  const box = document.createElement('div');
+  box.className = 'ui-tool ui-loader';
+  box.setAttribute('role', 'status');
+  const dots = document.createElement('div');
+  dots.className = 'ui-loader-dots';
+  dots.setAttribute('aria-hidden', 'true');
+  dots.append(document.createElement('span'), document.createElement('span'), document.createElement('span'));
+  const label = document.createElement('p');
+  label.textContent = `Opening ${name}…`;
+  box.append(dots, label);
+  return box;
+}
+
+// Shown instead of a blank page when a tool's files could not load.
+function loadErrorView(name, retry, home) {
+  const box = document.createElement('div');
+  box.className = 'ui-tool ui-load-error';
+  box.setAttribute('role', 'alert');
+  const mark = document.createElement('div');
+  mark.className = 'ui-load-error-mark';
+  mark.setAttribute('aria-hidden', 'true');
+  mark.textContent = '!';
+  const title = document.createElement('h2');
+  title.textContent = `${name} didn't open`;
+  const text = document.createElement('p');
+  text.textContent = navigator.onLine
+    ? 'Something interrupted the download. Try again. If it keeps happening, reload the page.'
+    : "You're offline and this tool isn't saved on this device yet. Connect once and it will work offline after that.";
+  const actions = document.createElement('div');
+  actions.className = 'ui-load-error-actions';
+  const again = document.createElement('button');
+  again.type = 'button';
+  again.className = 'btn';
+  again.textContent = 'Try again';
+  again.addEventListener('click', retry);
+  const back = document.createElement('button');
+  back.type = 'button';
+  back.className = 'btn btn-secondary';
+  back.textContent = 'All tools';
+  back.addEventListener('click', home);
+  actions.append(again, back);
+  box.append(mark, title, text, actions);
+  return box;
+}
 const HOME_RETURN_TOOL_KEY = 'pt-home-return-tool';
 
 const SafeSessionStorage = (() => {
@@ -227,6 +274,7 @@ class Router {
     this.currentToolModule = null;
     this.templateCache = new Map();
     this.moduleCache = new Map();
+    this.renderToken = 0;
     window.addEventListener('hashchange', () => this.handleRoute());
   }
 
@@ -307,24 +355,17 @@ class Router {
       const tool = getTool(toolId);
       setAppTitle(appTitle, tool.name);
       toolContainer.dataset.category = tool.category;
-      toolContainer.replaceChildren();
-      const skeleton = document.createElement('div');
-      skeleton.className = 'skeleton';
-      skeleton.setAttribute('aria-hidden', 'true');
-      toolContainer.appendChild(skeleton);
+      toolContainer.replaceChildren(loadingView(tool.name));
       instantScrollTo(0);
+      const token = ++this.renderToken;
 
       try {
         await this.loadTool(toolId, toolContainer, tool);
         instantScrollTo(0);
       } catch (err) {
+        if (token !== this.renderToken) return;
         console.error('[router] loadTool failed:', err);
-        UI.showError('Could not load this tool. Try again.');
-        toolContainer.replaceChildren();
-        const msg = document.createElement('p');
-        msg.className = 'muted';
-        msg.textContent = 'Failed to load. Go back and try again.';
-        toolContainer.appendChild(msg);
+        toolContainer.replaceChildren(loadErrorView(tool.name, () => window.location.reload(), () => this.goHome()));
       }
       return;
     }
