@@ -1,4 +1,4 @@
-const VERSION = "pocket-dev-5b19e63a42";
+const VERSION = "pocket-dev-ba0664c478";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -12,10 +12,11 @@ const PRECACHE_URLS = [
   "./js/app.js?v=debe048431",
   "./js/core.js?v=fec78b0adb",
   "./css/tool-layouts.css?v=df20338f3b",
-  "../../shared/css/ui.css?v=463c0bbf1b",
+  "../../shared/css/ui.css?v=2f6334a570",
   "../../shared/js/command-palette.js?v=6a0eb134e1",
   "../../shared/css/site.css?v=6faf6eef4e",
   "../../shared/js/tool-sponsors.js?v=e0b8083608",
+  "../../shared/js/tool-report.js?v=c61acc09b4",
   "../../tools/tools.json",
   "./js/regex-worker.js?v=f1d1b93d21",
   "./js/color-worker.js?v=99fb7232bc",

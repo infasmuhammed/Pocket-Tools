@@ -1,7 +1,7 @@
 // Pocket Tools — service worker.
 // Strategy: full app precache for offline-first install, plus runtime refreshes.
 
-const VERSION = 'pocket-everyday-20ca20e6a4';
+const VERSION = 'pocket-everyday-cac3380914';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME  = `${VERSION}-runtime`;
 const RUNTIME_MAX_ENTRIES = 120;
@@ -12,7 +12,7 @@ const PRECACHE_URLS = [
   './manifest.json?v=28ce511d53',
   './css/styles.css?v=8311a6bac3',
   './css/tool-layouts.css?v=f039cd3f49',
-  '../../shared/css/ui.css?v=463c0bbf1b',
+  '../../shared/css/ui.css?v=2f6334a570',
   './js/theme.js?v=778bf8ced5',
   './js/app.js?v=1ccd6afdaf',
   './js/router.js?v=e4ff724640',
@@ -27,6 +27,7 @@ const PRECACHE_URLS = [
   '../../shared/js/command-palette.js?v=6a0eb134e1',
   '../../shared/css/site.css?v=6faf6eef4e',
   '../../shared/js/tool-sponsors.js?v=e0b8083608',
+  '../../shared/js/tool-report.js?v=c61acc09b4',
   '../../tools/tools.json',
 
   // Libraries
