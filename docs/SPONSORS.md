@@ -82,6 +82,20 @@ Add active ones to `toolSponsors`:
 - The apps cache this file: visitors see changes the next time they open the
   app online.
 
+### Placeholders (open spots)
+
+While a tool has fewer than 3 sponsors, its line shows a quiet dashed
+"Your logo here" chip (or "+ Your logo" after real sponsors) linking to
+`/sponsor/?app=…&tool=…#in-tool`. That page names the tool and highlights the
+single-tool and category packages (`sponsor/sponsor-page.js`). Visitors can
+hide the chip with its ×; that's remembered in their browser
+(`localStorage`, key `pt-sponsor-placeholder-hidden`). Real sponsor logos can't
+be hidden.
+
+Each app's home screen shows a "Sponsor Pocket Everyday/Dev" card under the
+tool grid while that app's app-wide slot is open (`appWideOpen` in the
+generated file). It disappears once an `app` package sponsor is added.
+
 ## When a subscription is cancelled
 
 Leave the logo up until the end of the paid month, then remove the entry and

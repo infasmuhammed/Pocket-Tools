@@ -145,7 +145,7 @@ ${JSON.stringify(itemList, null, 2)}
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/tools/tool-page.css?v=2">
-  <link rel="stylesheet" href="/shared/css/site.css?v=3">
+  <link rel="stylesheet" href="/shared/css/site.css?v=4">
   <script defer src="/shared/js/all-tools.js?v=1"></script>
 </head>
 <body>
