@@ -2,12 +2,13 @@ import {
   $,
   bytesToHex,
   escapeHtml,
+  fileTooLarge,
   formatBytes,
   output,
   resultGrid,
   setActiveAction,
   setText,
-} from "../core.js?v=fec78b0adb";
+} from "../core.js?v=347ad4c8fe";
 
 const init = (root) => {
   const run = async (bytes, label) => {
@@ -27,7 +28,10 @@ const init = (root) => {
   };
   $("#hash-run", root).addEventListener("click", () => {
     setActiveAction(root, "#hash-run", ["#hash-run", "#hash-file-run"]);
-    run(new TextEncoder().encode($("#hash-input", root).value), "text");
+    run(new TextEncoder().encode($("#hash-input", root).value), "text").catch(() => {
+      $("#hash-status", root).className = "status-line error";
+      $("#hash-status", root).textContent = "Couldn't hash this text.";
+    });
   });
   $("#hash-file-run", root).addEventListener("click", async () => {
     setActiveAction(root, "#hash-file-run", ["#hash-run", "#hash-file-run"]);
@@ -37,8 +41,24 @@ const init = (root) => {
       $("#hash-status", root).textContent = "Choose a file first.";
       return;
     }
+    const tooBig = fileTooLarge(file);
+    if (tooBig) {
+      $("#hash-status", root).className = "status-line error";
+      $("#hash-status", root).textContent = tooBig;
+      return;
+    }
+    const button = $("#hash-file-run", root);
+    button.disabled = true;
     $("#hash-status", root).className = "status-line";
-    run(new Uint8Array(await file.arrayBuffer()), file.name);
+    $("#hash-status", root).innerHTML = `<strong>Hashing</strong> ${escapeHtml(file.name)}…`;
+    try {
+      await run(new Uint8Array(await file.arrayBuffer()), file.name);
+    } catch {
+      $("#hash-status", root).className = "status-line error";
+      $("#hash-status", root).textContent = `Couldn't read ${file.name}. Try choosing it again.`;
+    } finally {
+      button.disabled = false;
+    }
   });
   $("#hash-run", root).click();
 };

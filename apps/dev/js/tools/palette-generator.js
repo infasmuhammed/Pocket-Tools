@@ -12,7 +12,7 @@ import {
   rgbToHex,
   rgbToHsl,
   rgbToOklch,
-} from "../core.js?v=fec78b0adb";
+} from "../core.js?v=347ad4c8fe";
 
 const init = (root) => {
   let lastCss = "";

@@ -527,7 +527,7 @@ export default {
           setStatus(`Added ${added} image${added === 1 ? '' : 's'}...`);
           await new Promise(resolve => setTimeout(resolve, 0));
         } catch (error) {
-          console.error(error);
+          console.warn(error);
           UI.showError(`${file.name}: ${error.message || 'Unsupported image.'}`);
         }
       }

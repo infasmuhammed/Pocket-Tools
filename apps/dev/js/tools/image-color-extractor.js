@@ -13,6 +13,7 @@ import {
   escapeAttr,
   escapeHtml,
   fileToImage,
+  fileTooLarge,
   flashAction,
   formatBytes,
   formatColorNumber,
@@ -26,7 +27,7 @@ import {
   sample,
   statGrid,
   toast,
-} from "../core.js?v=fec78b0adb";
+} from "../core.js?v=347ad4c8fe";
 
 const init = (root) => {
   const input = $("#ice-file", root);
@@ -395,7 +396,7 @@ const init = (root) => {
 	        document.body.appendChild(link);
 	        link.click();
 	        link.remove();
-	        window.setTimeout(() => URL.revokeObjectURL(url), 0);
+	        window.setTimeout(() => URL.revokeObjectURL(url), 1500);
 	      }, "image/png");
 	    } catch {
 	      toast("Export failed: Canvas tainted by external SVG assets.", "error");
@@ -695,6 +696,11 @@ const init = (root) => {
 
 	  const setFile = async (file) => {
 	    if (!file) return;
+	    const tooBig = fileTooLarge(file, 50);
+	    if (tooBig) {
+	      toast(tooBig, "error");
+	      return;
+	    }
 	    const loadId = ++fileLoadId;
 	    if (colorWorker) {
 	      colorWorker.terminate();

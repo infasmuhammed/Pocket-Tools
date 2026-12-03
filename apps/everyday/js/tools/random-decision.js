@@ -45,10 +45,11 @@ const SafeStorage = (() => {
       if (storage) {
         try {
           storage.setItem(key, value);
-          return;
+          return true;
         } catch {}
       }
       memory.set(key, value);
+      return false;
     },
   };
 })();
@@ -212,7 +213,7 @@ export default {
     }
 
     function saveHistory(history) {
-      SafeStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, HISTORY_MAX)));
+      if (!SafeStorage.setItem(HISTORY_KEY, JSON.stringify(history.slice(0, HISTORY_MAX)))) UI.storageFailed();
     }
 
     function updateCounts() {
@@ -538,9 +539,11 @@ export default {
     });
 
     els.clearHistory.addEventListener('click', () => {
+      const before = loadHistory();
+      if (!before.length) return UI.showToast('History is already empty.');
       saveHistory([]);
       renderHistory();
-      UI.showSuccess('History cleared.');
+      UI.showUndo('History cleared.', () => { saveHistory(before); renderHistory(); });
     });
 
     setMode('pick');

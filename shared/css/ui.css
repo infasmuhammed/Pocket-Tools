@@ -757,6 +757,19 @@
   color: var(--ui-danger);
 }
 
+.ui-tool .status-line.error strong {
+  color: var(--ui-danger);
+}
+
+/* A warning: the result is usable but worth a second look. */
+.ui-tool .status-line.warn {
+  color: var(--ui-text);
+}
+
+.ui-tool .status-line.warn strong::before {
+  content: "! ";
+}
+
 /* Result and stat cards. */
 .ui-tool .stat,
 .ui-tool .result-card {

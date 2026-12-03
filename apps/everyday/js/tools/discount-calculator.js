@@ -102,7 +102,12 @@ export default {
       compareFieldsEl.classList.toggle('hidden', !comparing);
       compareResultEl?.classList.toggle('hidden', !comparing);
 
-      if (comparing && current.originalPrice > 0) {
+      const negative = [priceEl, discountEl, couponEl, cashbackEl, taxEl, offerBDiscountEl, offerBCouponEl, offerBCashbackEl]
+        .some((el) => el && el.value !== '' && Number(el.value) < 0);
+
+      if (negative) {
+        statusEl.textContent = "Amounts can't be negative. Negative values are treated as 0.";
+      } else if (comparing && current.originalPrice > 0) {
         const other = readOtherDeal();
         const difference = round2(Math.abs(current.effectivePrice - other.effectivePrice));
 

@@ -32,10 +32,11 @@ function createSafeStorage(storageName) {
       if (storage) {
         try {
           storage.setItem(key, stringValue);
-          return;
+          return true;
         } catch {}
       }
       memory.set(key, stringValue);
+      return false;
     },
     removeItem(key) {
       const storage = getStorage();
@@ -366,9 +367,15 @@ export default {
 
     const saveState = (message = 'Saved in this browser.') => {
       state.updatedAt = new Date().toISOString();
-      SafeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      const saved = SafeStorage.setItem(STORAGE_KEY, JSON.stringify(state));
       clearExportOutput();
-      setStatus(message);
+      if (saved) {
+        setStatus(message);
+      } else {
+        // Don't claim it's saved: private mode or full storage keeps it in memory only.
+        setStatus("Not saved: this browser is blocking storage. Use Export to keep a copy.");
+        UI.storageFailed();
+      }
     };
 
     const queueSave = () => {

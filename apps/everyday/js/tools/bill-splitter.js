@@ -438,6 +438,17 @@ export default {
     };
 
     clearAllBtn.onclick = () => {
+      const before = {
+        amount: amountEl.value, tax: taxEl.value, service: serviceEl.value, tip: tipEl.value,
+        name: personNameEl.value, mode, people,
+      };
+      UI.showUndo('Bill cleared.', () => {
+        amountEl.value = before.amount; taxEl.value = before.tax; serviceEl.value = before.service;
+        tipEl.value = before.tip; personNameEl.value = before.name;
+        mode = before.mode; people = before.people;
+        modeButtons.forEach((item) => item.classList.toggle('is-active', item.dataset.mode === mode));
+        renderAll();
+      });
       amountEl.value = '';
       taxEl.value = '';
       serviceEl.value = '';

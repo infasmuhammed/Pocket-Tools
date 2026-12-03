@@ -438,8 +438,11 @@ export default {
     }
 
     function clearList() {
+      if (!items.length) return UI.showToast('The list is already empty.');
+      const before = items;
       items = [];
       render();
+      UI.showUndo('List cleared.', () => { items = before; render(); });
     }
 
     function loadTemplate() {

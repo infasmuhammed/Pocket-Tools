@@ -37,7 +37,9 @@ const safeStorage = {
   set(state) {
     try {
       localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-    } catch {}
+    } catch {
+      UI.storageFailed();
+    }
   },
 };
 
@@ -519,6 +521,9 @@ export default {
       render();
     });
     els.clearMembers.addEventListener('click', () => {
+      if (!state.members.length) return UI.showToast('No members to clear.');
+      const before = { members: state.members, lockA: state.lockA, lockB: state.lockB, selectedPerson: state.selectedPerson, selectedAt: state.selectedAt };
+      UI.showUndo('Members cleared.', () => { Object.assign(state, before); save(); render(); });
       state.members = [];
       state.lockA = '';
       state.lockB = '';
@@ -610,6 +615,9 @@ export default {
       return UI.copyText(state.history.map(teamsToText).join('\n\n---\n\n'), 'History copied.');
     });
     els.clearHistory.addEventListener('click', () => {
+      if (!state.history.length) return UI.showToast('History is already empty.');
+      const before = { history: state.history, currentId: state.currentId };
+      UI.showUndo('History cleared.', () => { Object.assign(state, before); save(); render(); });
       state.history = [];
       state.currentId = null;
       save();

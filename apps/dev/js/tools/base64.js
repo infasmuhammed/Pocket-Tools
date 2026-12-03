@@ -4,13 +4,14 @@ import {
   bytesToBase64,
   escapeHtml,
   fileToDataUrl,
+  fileTooLarge,
   flashAction,
   formatBytes,
   output,
   setActiveAction,
   setText,
   statGrid,
-} from "../core.js?v=fec78b0adb";
+} from "../core.js?v=347ad4c8fe";
 
 const init = (root) => {
   const setResult = (value, sourceBytes = 0, label = "Ready") => {
@@ -53,6 +54,13 @@ const init = (root) => {
       $("#b64-status", root).textContent = "Choose a file first.";
       return;
     }
+    // Base64 text is a third bigger than the file and is shown on the page.
+    const tooBig = fileTooLarge(file, 25);
+    if (tooBig) {
+      $("#b64-status", root).className = "status-line error";
+      $("#b64-status", root).textContent = tooBig;
+      return;
+    }
     try {
       $("#b64-status", root).className = "status-line";
       $("#b64-status", root).innerHTML = `<strong>Encoding</strong> Reading ${escapeHtml(file.name)} with the browser file reader.`;
@@ -65,7 +73,7 @@ const init = (root) => {
       setResult(`${prefix}${applyMode(base)}`, file.size, `Encoded ${file.name}`);
     } catch (error) {
       $("#b64-status", root).className = "status-line error";
-      $("#b64-status", root).textContent = error.message;
+      $("#b64-status", root).textContent = `Couldn't read ${file.name}. Try choosing it again.`;
     }
   });
   $("#b64-swap", root).addEventListener("click", () => {

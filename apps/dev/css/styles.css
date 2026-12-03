@@ -1030,6 +1030,21 @@ main:has(#view-tool:not(.hidden)) {
   color: #ffffff;
   background: var(--success);
 }
+ 
+.toast.warning { background: var(--fg); color: var(--bg); border-left: 4px solid var(--danger); }
+.toast.has-action { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.toast-action {
+  flex: none;
+  padding: 6px 12px;
+  border: 1px solid currentColor;
+  border-radius: var(--radius-sm);
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.toast-action:focus-visible { outline: 2px solid currentColor; outline-offset: 2px; }
 
 .manual-copy {
   position: fixed;
