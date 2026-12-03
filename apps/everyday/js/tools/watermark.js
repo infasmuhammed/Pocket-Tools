@@ -677,7 +677,8 @@ export default {
         els.originalCanvas.height = size.height;
         els.previewCanvas.width = size.width;
         els.previewCanvas.height = size.height;
-        const cssWidth = `${Math.round(size.width * state.zoom)}px`;
+        // 100% zoom fits the card; higher zoom scrolls inside it.
+        const cssWidth = `min(${Math.round(size.width * state.zoom)}px, ${Math.round(state.zoom * 100)}%)`;
         els.originalCanvas.style.width = cssWidth;
         els.previewCanvas.style.width = cssWidth;
 

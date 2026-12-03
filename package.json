@@ -11,7 +11,8 @@
     "test:browser": "node tests/browser/smoke.mjs",
     "test:a11y": "node tests/browser/a11y.mjs",
     "test": "node scripts/build-tools-index.mjs --check && node scripts/build-sponsors.mjs --check && node scripts/stamp-versions.mjs --check && node --test tests/*.test.mjs && node scripts/test-color-converter.cjs",
-    "test:tools": "node tests/browser/tools.mjs"
+    "test:tools": "node tests/browser/tools.mjs",
+    "test:layout": "node tests/browser/layout.mjs"
   },
   "repository": {
     "type": "git",

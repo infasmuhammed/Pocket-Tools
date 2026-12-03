@@ -75,6 +75,7 @@ npm test               # structure, version and unit tests
 npm run test:browser   # opens every page and tool in Chromium
 npm run test:a11y      # accessibility audit (axe), light and dark
 npm run test:tools     # every tool end to end with real files, plus offline
+npm run test:layout    # every page and tool at 13 widths (320-1920px): no overflow or overlap
 npm run stamp          # regenerate ?v= tokens, service worker versions and generated pages
 ```
 

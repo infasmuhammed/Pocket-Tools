@@ -35,6 +35,8 @@ jobs:
         run: npm run test:a11y
       - name: Every tool, end to end
         run: npm run test:tools
+      - name: Responsive layout, 320-1920px
+        run: npm run test:layout
 
   docker:
     name: Docker image
