@@ -39,7 +39,7 @@ jobs:
           status() { curl -s -o /dev/null -w '%{http_code}' "http://localhost:8080$1"; }
           header() { curl -sI "http://localhost:8080$1" | tr -d '\r' | grep -i "^$2:" || true; }
 
-          for path in /home/ /apps/everyday/ /apps/dev/ /tools/ /tools/tools.json /tools/pdf-merge/ /sponsor/ \
+          for path in /home/ /apps/everyday/ /apps/dev/ /tools/ /tools/tools.json /tools/pdf-merge/ /sponsor/ /sponsor/terms/ /privacy/ \
                       /shared/js/command-palette.js?v=1 /apps/everyday/lib/qpdf.wasm /apps/dev/js/core.js?v=1; do
             [ "$(status "$path")" = 200 ] || fail "$path is not 200"
           done

@@ -154,7 +154,7 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="css/styles.css?v=27">
-  <link rel="stylesheet" href="/shared/css/site.css?v=1">
+  <link rel="stylesheet" href="/shared/css/site.css?v=2">
   <link rel="prefetch" href="/apps/everyday/">
   <link rel="prefetch" href="/apps/dev/">
   <script defer src="script.js?v=10"></script>
@@ -174,11 +174,10 @@
     </nav>
   </header>
 
-  <div class="support-banner" role="region" aria-label="Support Pocket Tools">
-    <p>Love Pocket Tools? Help keep it free and open source.</p>
+  <div class="support-banner" role="region" aria-label="Sponsor Pocket Tools">
+    <p>Pocket Tools is free, with no ad networks and no tracking. Sponsors help keep it that way.</p>
     <div class="support-banner-actions">
-      <a class="support-banner-button" href="/sponsor/#donate">Donate</a>
-      <a class="support-banner-button secondary" href="/sponsor/">Sponsor</a>
+      <a class="support-banner-button" href="/sponsor/">Become a sponsor</a>
     </div>
   </div>
 
@@ -257,15 +256,21 @@
 
     <section class="section sponsor-strip" aria-labelledby="sponsors-title">
       <p class="label" id="sponsors-title">Sponsored</p>
-      <div class="sponsor-grid">
-        <a class="sponsor-slot sponsor-slot-cta" href="/sponsor/">Advertise here</a>
-        <a class="sponsor-slot" href="/sponsor/">Your logo here</a>
-        <a class="sponsor-slot" href="/sponsor/">Your logo here</a>
-        <a class="sponsor-slot" href="/sponsor/">Your logo here</a>
-        <a class="sponsor-slot" href="/sponsor/">Your logo here</a>
-        <a class="sponsor-slot" href="/sponsor/">Your logo here</a>
+      <!-- build:sponsor-rows -->
+      <div class="sponsor-grid sponsor-grid-top" aria-label="Top row">
+        <a class="sponsor-slot" href="/sponsor/#book-top">Your logo here</a>
+        <a class="sponsor-slot" href="/sponsor/#book-top">Your logo here</a>
+        <a class="sponsor-slot" href="/sponsor/#book-top">Your logo here</a>
+        <a class="sponsor-slot" href="/sponsor/#book-top">Your logo here</a>
       </div>
-      <p class="sponsor-note">Sponsor logos are plain images and links. No tracking pixels, no third-party scripts.</p>
+      <div class="sponsor-grid sponsor-grid-second" aria-label="Second row">
+        <a class="sponsor-slot" href="/sponsor/#book-second">Your logo here</a>
+        <a class="sponsor-slot" href="/sponsor/#book-second">Your logo here</a>
+        <a class="sponsor-slot" href="/sponsor/#book-second">Your logo here</a>
+        <a class="sponsor-slot" href="/sponsor/#book-second">Your logo here</a>
+      </div>
+      <!-- /build:sponsor-rows -->
+      <p class="sponsor-note">Sponsor logos are plain images and links. No tracking pixels, no third-party scripts. <a href="/sponsor/">Sponsor a slot</a></p>
     </section>
 
     <section id="tools" class="section tools-directory">
@@ -709,6 +714,7 @@
       <a href="/tools/">All tools</a>
       <a href="https://github.com/infasmuhammed/Pocket-Tools" target="_blank" rel="noopener">GitHub</a>
       <a href="/sponsor/">Sponsor</a>
+      <a href="/privacy/">Privacy</a>
     </div>
   </footer>
 </body>

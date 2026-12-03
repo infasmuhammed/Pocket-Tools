@@ -290,6 +290,32 @@ test('Pocket Dev tool-layouts.css holds layout only and is loaded and precached'
   assert.equal(/\/shared\/css\/ui\.css\?v=(\d+)/.exec(read('apps/everyday/index.html'))[1], ui, 'both apps must load the same ui.css version');
 });
 
+// ---------- Sponsorship ----------
+
+test('sponsorship: no donation links, honest wording, rows match the data file', () => {
+  const pages = htmlFiles.filter((f) => /^(home|tools|sponsor|privacy|apps\/everyday\/index|apps\/dev\/index)/.test(f));
+  for (const file of pages) {
+    const html = read(file);
+    assert.doesNotMatch(html, /donate|github\.com\/sponsors|ko-fi\.com|buymeacoffee/i, `${file}: donations are not offered`);
+    assert.doesNotMatch(html, /\bno ads\b|\bad-free\b|\bad free\b/i, `${file}: paid sponsor logos are advertising, so don't claim "no ads" (say "no ad networks")`);
+  }
+  const data = JSON.parse(read('sponsor/sponsors.json'));
+  const home = read('home/index.html');
+  for (const row of data.rows) {
+    const grid = new RegExp(`<div class="sponsor-grid sponsor-grid-${row.id}"[^>]*>([\\s\\S]*?)</div>`).exec(home);
+    assert.ok(grid, `home page is missing the ${row.id} sponsor row`);
+    assert.equal((grid[1].match(/class="sponsor-slot/g) || []).length, row.slots, `${row.id} row must show ${row.slots} slots`);
+  }
+  for (const m of home.matchAll(/<a class="sponsor-slot sponsor-slot-filled"[^>]*>/g)) {
+    assert.match(m[0], /rel="sponsored noopener"/, 'sponsor links must use rel="sponsored noopener"');
+    assert.match(m[0], /href="https:\/\//, 'sponsor links must be https');
+  }
+  for (const file of ['sponsor/index.html', 'sponsor/terms/index.html', 'privacy/index.html']) {
+    assert.ok(exists(file), `${file} must exist`);
+  }
+  assert.match(read('sponsor/index.html'), /href="\/sponsor\/terms\/"/, '/sponsor/ must link to the sponsorship terms');
+});
+
 // ---------- Security headers ----------
 
 test('no page allows inline scripts', () => {

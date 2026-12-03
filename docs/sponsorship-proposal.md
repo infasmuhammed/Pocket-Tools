@@ -1,6 +1,6 @@
 # Proposal: sponsor logos on tool pages
 
-Status: **for discussion, not built yet.**
+Status: **home page rows built** (see `docs/SPONSORS.md`). Slots on tool pages are still for discussion.
 
 The home page now has a "Sponsored" strip with placeholder slots that link to
 `/sponsor/`. This proposal is about the next step you raised: showing sponsor
