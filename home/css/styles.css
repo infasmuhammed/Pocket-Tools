@@ -98,9 +98,13 @@ h3 {
 
 .nav {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   justify-content: flex-end;
   gap: 16px;
+}
+
+.nav a {
+  white-space: nowrap;
 }
 
 .nav a {
@@ -586,15 +590,6 @@ h3 {
     display: none;
   }
 
-  .topbar {
-    align-items: flex-start;
-    flex-direction: column;
-  }
-
-  .nav {
-    justify-content: flex-start;
-  }
-
   .hero {
     margin-top: 54px;
   }
@@ -651,6 +646,18 @@ h3 {
 }
 
 @media (max-width: 460px) {
+  .topbar {
+    gap: 12px;
+  }
+
+  .brand {
+    font-size: 13px;
+  }
+
+  .nav {
+    gap: 12px;
+  }
+
   .hero-actions {
     align-items: stretch;
     flex-direction: column;
@@ -712,5 +719,16 @@ h3 {
     transition-duration: 0.01ms !important;
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
+  }
+}
+
+/* Very small phones: logo only, so the menu always fits on the same row. */
+@media (max-width: 370px) {
+  .brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
   }
 }

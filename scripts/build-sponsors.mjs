@@ -1,6 +1,8 @@
 // Builds the sponsor parts of the site from sponsor/sponsors.json:
-//   home page "Sponsored" rows, /sponsor/ pricing and booking buttons,
-//   and every contact link on the sponsor, terms and privacy pages.
+//   home page "Sponsored" rows, /sponsor/ pricing and booking buttons (home rows
+//   and in-tool packages), every contact link on the sponsor, terms and privacy
+//   pages, and apps/everyday/sponsors.json + apps/dev/sponsors.json (which
+//   sponsors show inside which tool; read by shared/js/tool-sponsors.js).
 //
 // Each generated part sits between <!-- build:NAME --> and <!-- /build:NAME -->
 // markers in the page; everything else in the page is hand-written.
@@ -39,6 +41,44 @@ for (const row of data.rows || []) {
   const taken = (data.sponsors || []).filter((s) => s.row === row.id).length;
   if (taken > row.slots) problems.push(`row "${row.id}" has ${taken} sponsors but only ${row.slots} slots`);
 }
+// ---- in-tool sponsors ----
+const allTools = JSON.parse(read('tools/tools.json')).tools; // { id, app, category, … }
+const inTool = data.inTool || { maxPerTool: 3, packages: [] };
+const pkg = Object.fromEntries((inTool.packages || []).map((p) => [p.id, p]));
+for (const p of inTool.packages || []) {
+  if (!(typeof p.price === 'number' && p.price > 0)) problems.push(`package "${p.id}": price must be a positive number`);
+  if (p.checkout && !/^https:\/\//.test(p.checkout)) problems.push(`package "${p.id}": checkout must be an https:// link`);
+}
+const APPS = ['everyday', 'dev'];
+for (const s of data.toolSponsors || []) {
+  const label = s.name || '(no name)';
+  if (!s.name) problems.push('a tool sponsor is missing its name');
+  if (!pkg[s.package]) problems.push(`${label}: package "${s.package}" does not exist`);
+  if (!APPS.includes(s.app)) problems.push(`${label}: app must be "everyday" or "dev"`);
+  if (s.package === 'category' && !allTools.some((t) => t.app === s.app && t.category === s.category)) problems.push(`${label}: no ${s.app} category "${s.category}"`);
+  if (s.package === 'tool' && !allTools.some((t) => t.app === s.app && t.id === s.tool)) problems.push(`${label}: no ${s.app} tool "${s.tool}"`);
+  if (!/^https:\/\//.test(s.url || '')) problems.push(`${label}: url must start with https://`);
+  if (!/^\/sponsor\/logos\/[\w.-]+\.(svg|png|webp)$/.test(s.logo || '')) problems.push(`${label}: logo must be /sponsor/logos/<file>.svg|png|webp`);
+  else if (!fs.existsSync(path.join(root, s.logo.slice(1)))) problems.push(`${label}: logo file ${s.logo} not found`);
+}
+const toolSponsorsFor = (tool) => (data.toolSponsors || []).filter((s) => s.app === tool.app && (
+  s.package === 'app' || (s.package === 'category' && s.category === tool.category) || (s.package === 'tool' && s.tool === tool.id)));
+const PKG_ORDER = { app: 0, category: 1, tool: 2 };
+for (const app of APPS) {
+  const n = (data.toolSponsors || []).filter((s) => s.app === app && s.package === 'app').length;
+  if (n > 1) problems.push(`${app}: ${n} app-wide sponsors, only 1 allowed`);
+}
+const categories = [...new Set(allTools.map((t) => `${t.app}:${t.category}`))];
+for (const key of categories) {
+  const [app, category] = key.split(':');
+  const n = (data.toolSponsors || []).filter((s) => s.app === app && s.package === 'category' && s.category === category).length;
+  if (n > (pkg.category?.perCategory || 2)) problems.push(`${key}: ${n} category sponsors, only ${pkg.category?.perCategory || 2} allowed`);
+}
+for (const tool of allTools) {
+  const n = toolSponsorsFor(tool).length;
+  if (n > inTool.maxPerTool) problems.push(`${tool.app}:${tool.id} would show ${n} sponsors, max ${inTool.maxPerTool}`);
+}
+
 if (problems.length) {
   console.error(`sponsor/sponsors.json has problems:\n- ${problems.join('\n- ')}`);
   process.exit(1);
@@ -63,29 +103,62 @@ function homeStrip(indent) {
   return rows.join('\n').replace(/^/gm, indent);
 }
 
+function bookButton(checkout, label, open) {
+  if (!open) return `<a class="button secondary" href="${esc(contactHref)}"${contactAttrs}>Join the waitlist</a>`;
+  if (checkout) return `<a class="button primary" href="${esc(checkout)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+  return `<a class="button primary" href="${esc(contactHref)}"${contactAttrs}>Ask to book</a>`;
+}
+
+function card({ id, kicker, name, summary, price, availability, button }) {
+  return `<article class="app-card sponsor-plan" id="${esc(id)}">
+  <span>${esc(kicker)}</span>
+  <h3>${esc(name)}</h3>
+  <p>${esc(summary)}</p>
+  <p class="sponsor-plan-price"><strong>${money(price)}</strong> / month</p>
+  <p class="sponsor-plan-open">${esc(availability)}</p>
+  ${button}
+</article>`;
+}
+
+const grid = (cards, cols, indent) => `<div class="app-grid sponsor-plans sponsor-plans-${cols}">\n${cards.map((c) => c.replace(/^/gm, '  ')).join('\n')}\n</div>`.replace(/^/gm, indent);
+
 function pricing(indent) {
   const cards = data.rows.map((row) => {
     const open = row.slots - sponsorsIn(row).length;
-    const availability = open > 0 ? `${open} of ${row.slots} slots open` : 'Fully booked';
-    const button = open <= 0
-      ? `<a class="button secondary" href="${esc(contactHref)}"${contactAttrs}>Join the waitlist</a>`
-      : row.checkout
-        ? `<a class="button primary" href="${esc(row.checkout)}" target="_blank" rel="noopener">Book the ${esc(row.name.toLowerCase())}</a>`
-        : `<a class="button primary" href="${esc(contactHref)}"${contactAttrs}>Ask to book</a>`;
-    return `<article class="sponsor-plan" id="book-${esc(row.id)}">
-  <h3>${esc(row.name)}</h3>
-  <p class="sponsor-plan-summary">${esc(row.summary)}</p>
-  <p class="sponsor-plan-price"><strong>${money(row.price)}</strong> / month</p>
-  <ul>
-    <li>Your logo, name and link</li>
-    <li>On the pockettools.in home page</li>
-    <li>Cancel anytime</li>
-  </ul>
-  <p class="sponsor-plan-open">${availability}</p>
-  ${button}
-</article>`;
+    return card({
+      id: `book-${row.id}`,
+      kicker: 'Home page',
+      name: row.name,
+      summary: row.summary,
+      price: row.price,
+      availability: open > 0 ? `${open} of ${row.slots} slots open` : 'Fully booked',
+      button: bookButton(row.checkout, `Book the ${row.name.toLowerCase()}`, open > 0),
+    });
   });
-  return `<div class="sponsor-plans">\n${cards.map((c) => c.replace(/^/gm, '  ')).join('\n')}\n</div>`.replace(/^/gm, indent);
+  return grid(cards, data.rows.length, indent);
+}
+
+function inToolPricing(indent) {
+  const ts = data.toolSponsors || [];
+  const cards = (inTool.packages || []).map((p) => {
+    let availability; let open;
+    if (p.id === 'app') {
+      const free = APPS.filter((a) => !ts.some((s) => s.app === a && s.package === 'app'));
+      open = free.length > 0;
+      availability = free.length === APPS.length ? 'Open in both apps' : free.length ? `Open in Pocket ${free[0] === 'dev' ? 'Dev' : 'Everyday'}` : 'Fully booked';
+    } else if (p.id === 'category') {
+      const total = categories.length * (p.perCategory || 2);
+      const used = ts.filter((s) => s.package === 'category').length;
+      open = used < total;
+      availability = `${total - used} of ${total} category slots open`;
+    } else {
+      const withRoom = allTools.filter((t) => toolSponsorsFor(t).length < inTool.maxPerTool).length;
+      open = withRoom > 0;
+      availability = `${withRoom} of ${allTools.length} tools have room`;
+    }
+    return card({ id: `book-${p.id}`, kicker: 'Inside the tools', name: p.name, summary: p.summary, price: p.price, availability, button: bookButton(p.checkout, `Book ${p.name.toLowerCase()}`, open) });
+  });
+  return grid(cards, cards.length, indent);
 }
 
 const contactLink = () => `<a href="${esc(contactHref)}"${contactAttrs}>${esc(contactText)}</a>`;
@@ -97,7 +170,7 @@ const operator = () => esc(data.operator || 'Pocket Tools');
 
 const PARTS = {
   'home/index.html': { 'sponsor-rows': homeStrip },
-  'sponsor/index.html': { pricing, contact: contactLink },
+  'sponsor/index.html': { pricing, 'in-tool-pricing': inToolPricing, contact: contactLink },
   'sponsor/terms/index.html': { contact: contactLink, operator },
   'privacy/index.html': { contact: generalContact, operator },
 };
@@ -126,7 +199,22 @@ for (const [file, parts] of Object.entries(PARTS)) {
   }
 }
 
-const summary = `${(data.sponsors || []).length} sponsor(s), rows: ${data.rows.map((r) => `${r.id} ${sponsorsIn(r).length}/${r.slots}`).join(', ')}`;
+// Per-app list of who shows in which tool (only tools with sponsors).
+for (const app of APPS) {
+  const tools = {};
+  for (const tool of allTools.filter((t) => t.app === app)) {
+    const list = toolSponsorsFor(tool).sort((a, b) => PKG_ORDER[a.package] - PKG_ORDER[b.package]);
+    if (list.length) tools[tool.id] = list.map((s) => ({ name: s.name, url: s.url, logo: s.logo }));
+  }
+  const file = `apps/${app}/sponsors.json`;
+  const content = `${JSON.stringify({ generatedBy: 'scripts/build-sponsors.mjs', tools }, null, 2)}\n`;
+  if (!fs.existsSync(path.join(root, file)) || read(file) !== content) {
+    stale.push(file);
+    if (!process.argv.includes('--check')) fs.writeFileSync(path.join(root, file), content);
+  }
+}
+
+const summary = `home: ${(data.sponsors || []).length} sponsor(s) (${data.rows.map((r) => `${r.id} ${sponsorsIn(r).length}/${r.slots}`).join(', ')}), in-tool: ${(data.toolSponsors || []).length}`;
 if (process.argv.includes('--check')) {
   if (stale.length) { console.error(`Sponsor sections out of date in: ${stale.join(', ')}. Run: node scripts/build-sponsors.mjs`); process.exit(1); }
   console.log(`Sponsor sections are up to date (${summary}).`);

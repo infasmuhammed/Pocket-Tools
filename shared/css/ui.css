@@ -793,6 +793,50 @@
   line-height: 1.6;
 }
 
+/* ---------- Sponsored line (under a tool's title) ----------
+   Added by shared/js/tool-sponsors.js; at most three sponsors. */
+.ui-tool .ui-sponsor-line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  margin: -4px 0 14px;
+  padding: 8px 12px;
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface);
+  font-size: 12px;
+}
+
+.ui-tool .ui-sponsor-label {
+  color: var(--ui-muted);
+  font-size: 10px;
+  font-weight: 740;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.ui-tool .ui-sponsor-line a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--ui-text);
+  font-weight: 650;
+  text-decoration: none;
+}
+
+.ui-tool .ui-sponsor-line a:hover span {
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.ui-tool .ui-sponsor-line img {
+  width: 20px;
+  height: 20px;
+  border-radius: 4px;
+  object-fit: contain;
+}
+
 /* ---------- Disclosure (Advanced options) ---------- */
 
 .ui-tool details {

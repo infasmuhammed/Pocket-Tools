@@ -234,45 +234,68 @@ html[data-theme="light"] .pt-palette {
   }
 }
 
-/* ---------- Support banner (home) ---------- */
+/* ---------- Sponsor banner (home) ---------- */
 
 .support-banner {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
   align-items: center;
   justify-content: center;
-  gap: 10px 16px;
-  padding: 9px 20px;
-  border-top: 1px solid var(--pt-line);
-  border-bottom: 1px solid var(--pt-line);
+  gap: 14px;
+  width: min(100% - 40px, var(--max, 980px));
+  margin: 18px auto 0;
+  padding: 8px 8px 8px 16px;
+  border: 1px solid var(--pt-line);
+  border-radius: 12px;
   background: var(--pt-panel);
   color: var(--pt-muted);
   font-size: 12px;
   font-weight: 700;
-  text-align: center;
+}
+
+.support-banner p {
+  margin: 0;
+  line-height: 1.5;
+}
+
+.support-banner-short {
+  display: none;
 }
 
 .support-banner-actions {
   display: flex;
+  flex: none;
   gap: 8px;
 }
 
 .support-banner-button {
-  padding: 5px 12px;
+  display: inline-flex;
+  align-items: center;
+  min-height: 32px;
+  padding: 0 12px;
   border-radius: 8px;
   background: var(--pt-accent);
   color: #1a1410;
   font-weight: 800;
-}
-
-.support-banner-button.secondary {
-  border: 1px solid var(--pt-line-strong);
-  background: transparent;
-  color: var(--pt-text);
+  white-space: nowrap;
 }
 
 .support-banner-button:hover {
   filter: brightness(1.08);
+}
+
+@media (max-width: 720px) {
+  .support-banner {
+    justify-content: space-between;
+  }
+
+  .support-banner-long {
+    display: none;
+  }
+
+  .support-banner-short {
+    display: inline;
+  }
 }
 
 /* ---------- GitHub star button ---------- */
@@ -305,7 +328,7 @@ html[data-theme="light"] .pt-palette {
   place-items: center;
   align-content: center;
   gap: 8px;
-  min-height: 64px;
+  min-height: 88px;
   padding: 12px;
   border: 1px dashed var(--pt-line-strong);
   border-radius: 12px;
@@ -313,10 +336,6 @@ html[data-theme="light"] .pt-palette {
   font-size: 12px;
   font-weight: 800;
   text-align: center;
-}
-
-.sponsor-grid-top .sponsor-slot {
-  min-height: 92px;
 }
 
 .sponsor-slot:hover,
@@ -336,11 +355,6 @@ html[data-theme="light"] .pt-palette {
   width: 40px;
   height: 40px;
   object-fit: contain;
-}
-
-.sponsor-grid-top .sponsor-slot-filled img {
-  width: 48px;
-  height: 48px;
 }
 
 .sponsor-slot-filled span {
@@ -366,23 +380,21 @@ html[data-theme="light"] .pt-palette {
   }
 }
 
-/* ---------- Sponsor page ---------- */
+/* ---------- Sponsor page ----------
+   Price cards reuse the home page's .app-grid / .app-card look. */
 
-.sponsor-plans {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 14px;
-  margin-top: 18px;
+.sponsor-plans-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.sponsor-plans-3 {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .sponsor-plan {
-  display: grid;
-  align-content: start;
+  display: flex;
+  flex-direction: column;
   gap: 10px;
-  padding: 20px;
-  border: 1px solid var(--pt-line-strong);
-  border-radius: 14px;
-  background: var(--pt-panel);
   scroll-margin-top: 24px;
 }
 
@@ -391,41 +403,43 @@ html[data-theme="light"] .pt-palette {
 }
 
 .sponsor-plan h3 {
-  margin: 0;
-  font-size: 18px;
-}
-
-.sponsor-plan-summary,
-.sponsor-plan li {
-  color: var(--pt-muted);
-  font-size: 13px;
-  line-height: 1.6;
+  margin: 4px 0 0;
 }
 
 .sponsor-plan-price {
+  margin-top: 6px;
   color: var(--pt-muted);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .sponsor-plan-price strong {
   color: var(--pt-text);
-  font-size: 30px;
+  font-size: 32px;
   font-weight: 800;
-}
-
-.sponsor-plan ul {
-  margin: 0;
-  padding-left: 18px;
+  letter-spacing: -0.04em;
 }
 
 .sponsor-plan-open {
   color: var(--pt-soft);
-  font-size: 12px;
+  font-size: 11px;
   font-weight: 800;
 }
 
 .sponsor-plan .button {
-  justify-self: start;
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.promise-grid.promise-grid-2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+@media (max-width: 820px) {
+  .promise-grid.promise-grid-2,
+  .sponsor-plans-2,
+  .sponsor-plans-3 {
+    grid-template-columns: 1fr;
+  }
 }
 
 .sponsor-rules {
@@ -466,8 +480,9 @@ html[data-theme="light"] .pt-palette {
 
 /* ---------- Legal pages (terms, privacy) ---------- */
 
-.legal {
+.section.legal {
   max-width: 760px;
+  text-align: left;
 }
 
 .legal h1 {

@@ -55,6 +55,33 @@ contact address (or a GitHub issue if `contact` is empty).
 The build refuses bad data: unknown row, a row over capacity, a non-https link,
 or a logo file that doesn't exist.
 
+## In-tool sponsors (premium)
+
+A slim "Sponsored" line under the tool's title in Pocket Everyday and Pocket Dev
+(`shared/js/tool-sponsors.js`). At most **3 sponsors in any one tool**.
+
+| Package | Shown in | Limit | Price (`inTool.packages`) |
+|---|---|---|---|
+| `app` | every tool of one app | 1 per app | $449/month |
+| `category` | every tool in one category | 2 per category | $199/month |
+| `tool` | one tool | while the tool has room | $79/month |
+
+Add active ones to `toolSponsors`:
+
+```json
+{ "name": "Acme PDF", "url": "https://acme.example/", "logo": "/sponsor/logos/acme.svg",
+  "package": "category", "app": "everyday", "category": "documents" }
+```
+
+- `category` is the category id from `tools/tools.json` (e.g. `documents`,
+  `photos`, `format`, `encode`); `tool` is a tool id (e.g. `merge-pdf`).
+- The build writes `apps/everyday/sponsors.json` and `apps/dev/sponsors.json`
+  and refuses anything over a limit (a 2nd app-wide sponsor, a 3rd in a
+  category, a 4th in any tool).
+- Order in the line: app-wide, then category, then single tool.
+- The apps cache this file: visitors see changes the next time they open the
+  app online.
+
 ## When a subscription is cancelled
 
 Leave the logo up until the end of the paid month, then remove the entry and
