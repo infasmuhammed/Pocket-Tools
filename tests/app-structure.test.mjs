@@ -316,6 +316,26 @@ test('sponsorship: no donation links, honest wording, rows match the data file',
   assert.match(read('sponsor/index.html'), /href="\/sponsor\/terms\/"/, '/sponsor/ must link to the sponsorship terms');
 });
 
+test('in-tool sponsor line: script loaded and precached in both apps, every tool has a header to attach to', () => {
+  const versions = new Set();
+  for (const app of ['everyday', 'dev']) {
+    const index = read(`apps/${app}/index.html`);
+    const v = /\/shared\/js\/tool-sponsors\.js\?v=(\d+)/.exec(index)?.[1];
+    assert.ok(v, `apps/${app}/index.html must load /shared/js/tool-sponsors.js`);
+    versions.add(v);
+    const sw = read(`apps/${app}/sw.js`);
+    assert.ok(sw.includes(`../../shared/js/tool-sponsors.js?v=${v}`), `apps/${app}/sw.js must precache tool-sponsors.js?v=${v}`);
+    assert.ok(exists(`apps/${app}/sponsors.json`), `apps/${app}/sponsors.json must exist (run node scripts/build-sponsors.mjs)`);
+    for (const file of fs.readdirSync(path.join(root, `apps/${app}/templates`))) {
+      if (file === 'challenge-generator.html') continue; // unregistered
+      assert.match(read(`apps/${app}/templates/${file}`), /class="tool-header\b/, `apps/${app}/templates/${file}: needs a .tool-header for the sponsor line`);
+    }
+  }
+  assert.equal(versions.size, 1, 'both apps must load the same tool-sponsors.js version');
+  const data = JSON.parse(read('sponsor/sponsors.json'));
+  assert.ok(data.inTool.maxPerTool <= 3, 'at most three sponsors in any one tool');
+});
+
 // ---------- Security headers ----------
 
 test('no page allows inline scripts', () => {

@@ -5,7 +5,9 @@
     "rows[].checkout: the monthly subscription checkout link from your payment provider (e.g. Dodo Payments). Leave empty to show 'Ask to book'.",
     "rows[].price: monthly price in the currency below, shown on /sponsor/.",
     "sponsors: one entry per active sponsor. Remove the entry when their subscription is cancelled.",
-    "sponsors[].logo: put the file in sponsor/logos/ (square SVG or PNG, at least 128x128) and reference it as /sponsor/logos/<file>."
+    "sponsors[].logo: put the file in sponsor/logos/ (square SVG or PNG, at least 128x128) and reference it as /sponsor/logos/<file>.",
+    "inTool.packages: sponsor lines inside the tools of Pocket Everyday and Pocket Dev. Max inTool.maxPerTool sponsors in any one tool.",
+    "toolSponsors: one entry per active in-tool sponsor, with package app|category|tool and app everyday|dev. category uses the category id from tools/tools.json (e.g. documents, format); tool uses the tool id (e.g. merge-pdf)."
   ],
   "operator": "Pocket Tools",
   "contact": "",
@@ -14,7 +16,7 @@
     {
       "id": "top",
       "name": "Top row",
-      "summary": "Four larger tiles, first in line above the tools",
+      "summary": "Four tiles, first in line above the tool directory",
       "slots": 4,
       "price": 79,
       "checkout": ""
@@ -22,18 +24,64 @@
     {
       "id": "second",
       "name": "Second row",
-      "summary": "Four standard tiles, right below the top row",
+      "summary": "Four tiles, right below the top row",
       "slots": 4,
       "price": 49,
       "checkout": ""
     }
   ],
   "sponsors": [],
+  "inTool": {
+    "maxPerTool": 3,
+    "packages": [
+      {
+        "id": "app",
+        "name": "App-wide",
+        "summary": "Your logo in every tool of Pocket Everyday or Pocket Dev. One sponsor per app.",
+        "price": 449,
+        "checkout": ""
+      },
+      {
+        "id": "category",
+        "name": "Category",
+        "summary": "Every tool in one category, like all PDF tools or all developer formatters. Two sponsors per category.",
+        "price": 199,
+        "perCategory": 2,
+        "checkout": ""
+      },
+      {
+        "id": "tool",
+        "name": "Single tool",
+        "summary": "One tool of your choice, like Merge PDF or the JSON Formatter, while it has room.",
+        "price": 79,
+        "checkout": ""
+      }
+    ]
+  },
+  "toolSponsors": [],
   "_example_sponsor": {
     "name": "Acme Invoices",
     "url": "https://example.com/?utm_source=pockettools",
     "logo": "/sponsor/logos/acme.svg",
     "row": "top",
     "since": "2026-12"
-  }
+  },
+  "_example_tool_sponsors": [
+    {
+      "name": "Acme PDF",
+      "url": "https://example.com/?utm_source=pockettools",
+      "logo": "/sponsor/logos/acme.svg",
+      "package": "category",
+      "app": "everyday",
+      "category": "documents"
+    },
+    {
+      "name": "Acme Dev",
+      "url": "https://example.com/",
+      "logo": "/sponsor/logos/acme.svg",
+      "package": "tool",
+      "app": "dev",
+      "tool": "json-formatter"
+    }
+  ]
 }

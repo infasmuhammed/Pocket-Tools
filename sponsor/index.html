@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-  <meta name="theme-color" content="#121211">
-  <meta name="description" content="Sponsor Pocket Tools: put your logo on the home page of free, private browser tools. A flat monthly price, cancel anytime, and no tracking of any kind.">
+  <meta name="theme-color" content="#141413">
+  <meta name="description" content="Sponsor Pocket Tools: put your logo on the home page or inside the tools people use every day. Flat monthly price, cancel anytime, no tracking.">
   <meta name="robots" content="index, follow">
   <meta name="application-name" content="Pocket Tools">
   <meta name="author" content="Pocket Tools">
@@ -13,7 +13,7 @@
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pocket Tools">
   <meta property="og:title" content="Sponsor Pocket Tools">
-  <meta property="og:description" content="Put your logo on the home page of free, private browser tools. Flat monthly price, no tracking.">
+  <meta property="og:description" content="Put your logo on the home page or inside the tools people use every day. Flat monthly price, no tracking.">
   <meta property="og:url" content="https://pockettools.in/sponsor/">
   <meta property="og:image" content="https://pockettools.in/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -22,7 +22,7 @@
 
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Sponsor Pocket Tools">
-  <meta name="twitter:description" content="Put your logo on the home page of free, private browser tools. Flat monthly price, no tracking.">
+  <meta name="twitter:description" content="Put your logo on the home page or inside the tools people use every day. Flat monthly price, no tracking.">
   <meta name="twitter:image" content="https://pockettools.in/og-image.png">
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
@@ -33,8 +33,8 @@
   <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
-  <link rel="stylesheet" href="/tools/tool-page.css?v=2">
-  <link rel="stylesheet" href="/shared/css/site.css?v=2">
+  <link rel="stylesheet" href="/home/css/styles.css?v=28">
+  <link rel="stylesheet" href="/shared/css/site.css?v=3">
 </head>
 <body>
   <header class="topbar">
@@ -44,50 +44,42 @@
     </a>
     <nav class="nav" aria-label="Primary navigation">
       <a href="/home/">Home</a>
-      <a href="/tools/">All tools</a>
+      <a href="/tools/">Tools</a>
+      <a href="#pricing">Pricing</a>
       <a href="https://github.com/infasmuhammed/Pocket-Tools" target="_blank" rel="noopener">GitHub</a>
     </nav>
   </header>
+
   <main>
-    <section class="hero sponsor-hero" aria-labelledby="page-title">
-      <div class="hero-copy">
-        <p class="label">Sponsorship</p>
-        <h1 id="page-title">Put your logo in front of people who care about privacy.</h1>
-        <p>Sponsor a slot on the Pocket Tools home page, right above the tools people open every day. A flat monthly price, cancel anytime, and no tracking of any kind.</p>
-        <div class="hero-actions">
-          <a class="button primary" href="#pricing">See pricing</a>
-          <a class="button secondary" href="#how">How it works</a>
-        </div>
+    <section class="hero" aria-labelledby="page-title">
+      <p class="eyebrow">Sponsorship</p>
+      <h1 id="page-title">Put your logo in front of people who <span>care about privacy.</span></h1>
+      <p class="hero-copy">Sponsor a slot on the Pocket Tools home page, or inside the tools people open every day. A flat monthly price, cancel anytime, and no tracking of any kind.</p>
+      <div class="hero-actions">
+        <a class="button primary" href="#pricing">See pricing</a>
+        <a class="button secondary" href="#in-tool">Inside the tools</a>
       </div>
     </section>
 
     <section class="section" id="pricing" aria-labelledby="pricing-title">
-      <p class="label">Pick a row</p>
-      <h2 id="pricing-title">Billed monthly. Cancel anytime.</h2>
-      <p class="section-copy">Your logo stays up until the end of the month you paid for.</p>
+      <p class="label">Home page</p>
+      <h2 id="pricing-title">A row on the home page</h2>
+      <p class="section-copy">Your logo, name and link in the “Sponsored” rows, right above the tool directory. Billed monthly; your logo stays up until the end of the month you paid for.</p>
       <!-- build:pricing -->
-      <div class="sponsor-plans">
-        <article class="sponsor-plan" id="book-top">
+      <div class="app-grid sponsor-plans sponsor-plans-2">
+        <article class="app-card sponsor-plan" id="book-top">
+          <span>Home page</span>
           <h3>Top row</h3>
-          <p class="sponsor-plan-summary">Four larger tiles, first in line above the tools</p>
+          <p>Four tiles, first in line above the tool directory</p>
           <p class="sponsor-plan-price"><strong>$79</strong> / month</p>
-          <ul>
-            <li>Your logo, name and link</li>
-            <li>On the pockettools.in home page</li>
-            <li>Cancel anytime</li>
-          </ul>
           <p class="sponsor-plan-open">4 of 4 slots open</p>
           <a class="button primary" href="https://github.com/infasmuhammed/Pocket-Tools/issues/new?title=Sponsorship%20enquiry" target="_blank" rel="noopener">Ask to book</a>
         </article>
-        <article class="sponsor-plan" id="book-second">
+        <article class="app-card sponsor-plan" id="book-second">
+          <span>Home page</span>
           <h3>Second row</h3>
-          <p class="sponsor-plan-summary">Four standard tiles, right below the top row</p>
+          <p>Four tiles, right below the top row</p>
           <p class="sponsor-plan-price"><strong>$49</strong> / month</p>
-          <ul>
-            <li>Your logo, name and link</li>
-            <li>On the pockettools.in home page</li>
-            <li>Cancel anytime</li>
-          </ul>
           <p class="sponsor-plan-open">4 of 4 slots open</p>
           <a class="button primary" href="https://github.com/infasmuhammed/Pocket-Tools/issues/new?title=Sponsorship%20enquiry" target="_blank" rel="noopener">Ask to book</a>
         </article>
@@ -95,62 +87,97 @@
       <!-- /build:pricing -->
     </section>
 
+    <section class="section" id="in-tool" aria-labelledby="in-tool-title">
+      <p class="label">Inside the tools</p>
+      <h2 id="in-tool-title">Seen every time someone uses a tool</h2>
+      <p class="section-copy">A slim “Sponsored” line under the tool's title, in Pocket Everyday and Pocket Dev. People open these tools every day, so space is limited: at most three sponsors in any one tool.</p>
+      <!-- build:in-tool-pricing -->
+      <div class="app-grid sponsor-plans sponsor-plans-3">
+        <article class="app-card sponsor-plan" id="book-app">
+          <span>Inside the tools</span>
+          <h3>App-wide</h3>
+          <p>Your logo in every tool of Pocket Everyday or Pocket Dev. One sponsor per app.</p>
+          <p class="sponsor-plan-price"><strong>$449</strong> / month</p>
+          <p class="sponsor-plan-open">Open in both apps</p>
+          <a class="button primary" href="https://github.com/infasmuhammed/Pocket-Tools/issues/new?title=Sponsorship%20enquiry" target="_blank" rel="noopener">Ask to book</a>
+        </article>
+        <article class="app-card sponsor-plan" id="book-category">
+          <span>Inside the tools</span>
+          <h3>Category</h3>
+          <p>Every tool in one category, like all PDF tools or all developer formatters. Two sponsors per category.</p>
+          <p class="sponsor-plan-price"><strong>$199</strong> / month</p>
+          <p class="sponsor-plan-open">28 of 28 category slots open</p>
+          <a class="button primary" href="https://github.com/infasmuhammed/Pocket-Tools/issues/new?title=Sponsorship%20enquiry" target="_blank" rel="noopener">Ask to book</a>
+        </article>
+        <article class="app-card sponsor-plan" id="book-tool">
+          <span>Inside the tools</span>
+          <h3>Single tool</h3>
+          <p>One tool of your choice, like Merge PDF or the JSON Formatter, while it has room.</p>
+          <p class="sponsor-plan-price"><strong>$79</strong> / month</p>
+          <p class="sponsor-plan-open">61 of 61 tools have room</p>
+          <a class="button primary" href="https://github.com/infasmuhammed/Pocket-Tools/issues/new?title=Sponsorship%20enquiry" target="_blank" rel="noopener">Ask to book</a>
+        </article>
+      </div>
+      <!-- /build:in-tool-pricing -->
+    </section>
+
     <section class="section" id="how" aria-labelledby="how-title">
       <p class="label">How it works</p>
-      <h2 id="how-title">Three steps, no back and forth.</h2>
-      <div class="sponsor-rules">
-        <article>
-          <strong>1. Book a row</strong>
+      <h2 id="how-title">Three steps, no back and forth</h2>
+      <div class="promise-grid">
+        <div>
+          <strong>1. Book</strong>
           <p>Checkout is handled by our payment provider, the merchant of record, so you get a proper invoice with sales tax taken care of.</p>
-        </article>
-        <article>
+        </div>
+        <div>
           <strong>2. Add your details</strong>
-          <p>Checkout asks for the name to show, your link, and your logo as a square SVG or PNG of at least 128 × 128 pixels.</p>
-        </article>
-        <article>
+          <p>Send the name to show, your link, and your logo as a square SVG or PNG of at least 128 × 128 pixels. For in-tool slots, tell us the app, category or tool.</p>
+        </div>
+        <div>
           <strong>3. Go live</strong>
           <p>We review every sponsor by hand and put your logo live within two working days. Need a new logo or link later? Just ask.</p>
-        </article>
-        <article>
-          <strong>Sponsored, clearly labelled</strong>
-          <p>Logos sit in a row marked “Sponsored”. Pocket Tools runs no ad networks and never sells placements inside a tool.</p>
-        </article>
+        </div>
+        <div>
+          <strong>Clearly labelled</strong>
+          <p>Logos always appear under a “Sponsored” label. Pocket Tools runs no ad networks.</p>
+        </div>
       </div>
     </section>
 
     <section class="section" aria-labelledby="tracking-title">
       <p class="label">Privacy</p>
-      <h2 id="tracking-title">We don't track visitors, so we don't track your logo either.</h2>
+      <h2 id="tracking-title">We don't track visitors, so we don't track your logo</h2>
       <p class="section-copy">No pixels, no scripts, no cookies, no impression or click counts. Your logo is served from pockettools.in and links straight to your site with <code>rel="sponsored"</code>. To measure visits, add UTM parameters to your link and read them in your own analytics.</p>
     </section>
 
     <section class="section" aria-labelledby="faq-title">
       <p class="label">Questions</p>
       <h2 id="faq-title">Before you book</h2>
-      <div class="sponsor-rules">
-        <article>
+      <div class="promise-grid promise-grid-2">
+        <div>
           <strong>What can I sponsor with?</strong>
-          <p>Software, services and products that are useful to people who work with files, documents, code and data. We don't accept gambling, adult content, crypto trading, malware or anything misleading. If we turn you down, we refund you in full.</p>
-        </article>
-        <article>
-          <strong>Where does my logo show?</strong>
-          <p>In the “Sponsored” rows on the pockettools.in home page, above the tool directory. Self-hosted copies of Pocket Tools never show sponsors.</p>
-        </article>
-        <article>
-          <strong>Can you tell me how many people saw it?</strong>
+          <p>Software, services and products useful to people who work with files, documents, code and data. No gambling, adult content, crypto trading, malware or anything misleading. If we turn you down, we refund in full.</p>
+        </div>
+        <div>
+          <strong>Where exactly does it show?</strong>
+          <p>Home rows: on pockettools.in above the tool directory. In-tool: under the title of the tools you booked, in the installed apps too. Self-hosted copies never show sponsors.</p>
+        </div>
+        <div>
+          <strong>Can you tell me how many saw it?</strong>
           <p>No. Pocket Tools has no analytics, so there are no impression or click numbers. UTM parameters on your link show the visits we send you.</p>
-        </article>
-        <article>
+        </div>
+        <div>
           <strong>How do I cancel?</strong>
           <p>Cancel from the link in your receipt, or ask us. Your logo stays up until the end of the month you paid for. See the <a href="/sponsor/terms/">sponsorship terms</a>.</p>
-        </article>
+        </div>
       </div>
       <p class="section-copy">Questions about slots or pricing? <!-- build:contact --><a href="https://github.com/infasmuhammed/Pocket-Tools/issues/new?title=Sponsorship%20enquiry" target="_blank" rel="noopener">open a sponsorship enquiry on GitHub</a><!-- /build:contact -->.</p>
     </section>
   </main>
+
   <footer class="footer">
-    <span>Pocket Tools</span>
-    <div class="footer-links">
+    <p>Free, private tools, supported by sponsors.</p>
+    <div>
       <a href="/home/">Home</a>
       <a href="/tools/">All tools</a>
       <a href="/sponsor/terms/">Sponsorship terms</a>
