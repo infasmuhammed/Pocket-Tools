@@ -706,6 +706,16 @@ button.result-card {
   justify-content: flex-start;
 }
 
+/* Room for "Choose file" plus the file name (it was cut to "N...sen"). */
+.formatter-options .field:has(> input[type="file"]) {
+  flex: 1 1 260px;
+  max-width: 360px;
+}
+
+.formatter-options input[type="file"] {
+  width: 100%;
+}
+
 .formatter-toolbar .formatter-metrics {
   flex: 1 1 260px;
   width: auto;
@@ -1607,8 +1617,9 @@ button.result-card {
 }
 
 @media (min-width: 600px) {
+  /* Two columns when the panel has room (each at least 200px), else one. */
   .control-grid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: repeat(auto-fit, minmax(max(200px, calc(50% - 8px)), 1fr));
   }
 
   .panel {

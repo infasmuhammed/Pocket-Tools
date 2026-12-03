@@ -141,7 +141,7 @@ export default {
         return {
           id: 'custom',
           platform: 'Custom',
-          name: 'Custom Size',
+          name: 'Size',
           width,
           height,
           filename: `custom-${width}x${height}`,
@@ -404,7 +404,7 @@ export default {
     });
 
     const makeExport = async (preset) => {
-      if (outputTooLarge(preset)) throw new Error(`${preset.name} is too large for browser export.`);
+      if (outputTooLarge(preset)) throw new Error(`${preset.platform} ${preset.name} is too large for browser export.`);
       exportCanvas.width = preset.width;
       exportCanvas.height = preset.height;
       drawResized(exportCtx, preset, preset.width, preset.height, false);

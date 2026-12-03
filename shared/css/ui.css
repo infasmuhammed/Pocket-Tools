@@ -17,6 +17,8 @@
   --ui-border-strong: #c9c9c9;
   --ui-text: #0a0a0a;
   --ui-muted: #676767;
+  --ui-arrow-left: linear-gradient(45deg, transparent 50%, currentColor 50%);
+  --ui-arrow-right: linear-gradient(135deg, currentColor 50%, transparent 50%);
   --ui-inverse-bg: #0a0a0a;
   --ui-inverse-text: #ffffff;
   --ui-focus: #0a0a0a;
@@ -301,6 +303,21 @@
   font-size: 14px;
   font-weight: 400;
   box-shadow: none;
+}
+
+/* Our own dropdown arrow, inset from the edge like the field's text. The
+   browser's arrow sits a few pixels from the border and varies by platform. */
+.ui-tool select:not([multiple]):not([size]) {
+  appearance: none;
+  -webkit-appearance: none;
+  padding-right: 40px;
+  background-image: var(--ui-arrow-left), var(--ui-arrow-right);
+  background-position:
+    calc(100% - 20px) calc(50% + 1px),
+    calc(100% - 15px) calc(50% + 1px);
+  background-size: 5px 5px;
+  background-repeat: no-repeat;
+  text-overflow: ellipsis;
 }
 
 .ui-tool textarea {

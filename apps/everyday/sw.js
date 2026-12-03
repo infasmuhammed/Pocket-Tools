@@ -1,7 +1,7 @@
 // Pocket Tools — service worker.
 // Strategy: full app precache for offline-first install, plus runtime refreshes.
 
-const VERSION = 'pocket-everyday-6ba96cfb7e';
+const VERSION = 'pocket-everyday-320f57b087';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME  = `${VERSION}-runtime`;
 const RUNTIME_MAX_ENTRIES = 120;
@@ -11,11 +11,11 @@ const PRECACHE_URLS = [
   './index.html',
   './manifest.json?v=28ce511d53',
   './css/styles.css?v=d9cb969ff0',
-  './css/tool-layouts.css?v=ea0568438c',
-  '../../shared/css/ui.css?v=6108e6236c',
+  './css/tool-layouts.css?v=3276e36ae7',
+  '../../shared/css/ui.css?v=47fdfa796d',
   './js/theme.js?v=778bf8ced5',
-  './js/app.js?v=a8edd4d85d',
-  './js/router.js?v=039d9bdbf3',
+  './js/app.js?v=e63ed18a76',
+  './js/router.js?v=83305d6d75',
   './js/registry.js?v=4baa93defa',
   './js/core/ui.js',
   './js/core/file.js',
@@ -90,11 +90,11 @@ const PRECACHE_URLS = [
   './js/tools/image-compressor.js?v=72062124d3',
   './js/tools/format-converter.js?v=edbf8e794a',
   './js/tools/bulk-renamer.js?v=5cc26b8e2b',
-  './js/tools/social-resizer.js?v=1f0af568df',
+  './js/tools/social-resizer.js?v=77b4ab8501',
   './js/tools/ratio-cropper.js?v=cdd630c843',
   './js/tools/photo-pdf.js?v=8113cc0fa0',
   './js/tools/color-picker.js?v=0b3d90bd09',
-  './js/tools/watermark.js?v=7618d11259',
+  './js/tools/watermark.js?v=fd7335fe52',
   './js/tools/black-and-white.js?v=619daf2499',
   './js/tools/merge-pdf.js?v=c60ad61dd1',
   './js/tools/split-pdf.js?v=643d966edb',

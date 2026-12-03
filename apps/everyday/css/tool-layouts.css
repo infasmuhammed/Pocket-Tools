@@ -2931,7 +2931,7 @@ main:has(.ui-tool) {
 
 .case-converter-tool .case-cleaner-action-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: var(--cc-gap);
 }
 
@@ -4408,6 +4408,7 @@ main:has(.ui-tool) {
 }
 
 .emi-calculator-tool .emi-advanced-panel {
+  grid-template-columns: minmax(0, 1fr);
   gap: 12px;
 }
 
@@ -4421,7 +4422,18 @@ main:has(.ui-tool) {
 }
 
 .emi-calculator-tool .emi-advanced-panel > summary small {
+  min-width: 0;
   text-align: right;
+}
+
+@media (max-width: 520px) {
+  .emi-calculator-tool .emi-advanced-panel > summary {
+    flex-wrap: wrap;
+  }
+
+  .emi-calculator-tool .emi-advanced-panel > summary small {
+    text-align: left;
+  }
 }
 
 .emi-calculator-tool .emi-advanced-section {
@@ -6222,7 +6234,7 @@ main:has(.ui-tool) {
 
 .password-generator-tool .password-generator-check-grid {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
   gap: var(--pg-gap);
 }
 
@@ -7111,7 +7123,7 @@ main:has(.ui-tool) {
 
 .social-resizer-tool .sr-core-grid {
   display: grid;
-  grid-template-columns: minmax(210px, 0.82fr) minmax(300px, 1.18fr);
+  grid-template-columns: minmax(0, 0.82fr) minmax(0, 1.18fr);
   gap: 12px;
   align-items: start;
 }
@@ -7804,11 +7816,13 @@ main:has(.ui-tool) {
   display: grid;
   gap: 12px;
   margin-top: 14px;
+  container-type: inline-size;
 }
 
 .photo-pdf-tool .pp-page-row {
   display: grid;
-  grid-template-columns: 24px 92px minmax(0, 1fr) auto;
+  /* The name keeps at least 180px; the action buttons wrap in what is left. */
+  grid-template-columns: 24px 92px minmax(180px, 1fr) minmax(0, max-content);
   gap: 12px;
   align-items: center;
   padding: 12px;
@@ -7878,6 +7892,29 @@ main:has(.ui-tool) {
 
 .photo-pdf-tool .pp-page-actions .btn {
   width: auto;
+}
+
+/* In a narrow queue the action buttons move under the page, so the filename
+   keeps its width (it was squeezed to one letter per line). */
+@container (max-width: 560px) {
+  .photo-pdf-tool .pp-page-row {
+    grid-template-columns: 24px 76px minmax(0, 1fr);
+  }
+
+  .photo-pdf-tool .pp-page-preview {
+    width: 76px;
+    min-height: 98px;
+  }
+
+  .photo-pdf-tool .pp-page-actions {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  }
+
+  .photo-pdf-tool .pp-page-actions .btn {
+    width: 100%;
+  }
 }
 
 @media (max-width: 760px) {
