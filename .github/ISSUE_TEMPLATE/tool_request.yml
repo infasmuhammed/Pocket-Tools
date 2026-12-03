@@ -1,0 +1,31 @@
+name: 💡 Tool idea or improvement
+description: Suggest a new tool, or a way to make an existing one better.
+labels: [enhancement]
+body:
+  - type: dropdown
+    id: kind
+    attributes:
+      label: What kind of idea?
+      options:
+        - A new tool
+        - An improvement to an existing tool
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: The idea
+      description: What should it do? Which tool, if it's an improvement?
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why it would help
+      description: What are you trying to get done? How do you do it today?
+  - type: checkboxes
+    id: offline
+    attributes:
+      label: Fits Pocket Tools
+      options:
+        - label: It can work fully in the browser, without uploading files to a server
