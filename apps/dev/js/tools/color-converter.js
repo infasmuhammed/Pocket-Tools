@@ -29,7 +29,7 @@ const init = (root) => {
   };
 
   const copyableResultGrid = (items) => `<div class="result-grid copy-result-grid">${items.map(([label, value]) => `
-    <button class="result-card copy-result-card" type="button" data-copy-value="${escapeAttr(value)}" aria-label="Copy ${escapeAttr(label)} ${escapeAttr(value)}">
+    <button class="result-card copy-result-card" type="button" data-copy-value="${escapeAttr(value)}">
       <span>${escapeHtml(label)}</span>
       <code>${escapeHtml(value)}</code>
       <small>Copy</small>

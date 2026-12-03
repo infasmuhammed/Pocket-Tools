@@ -10,7 +10,7 @@
   --pt-line-strong: var(--line-strong, rgba(255, 255, 255, 0.18));
   --pt-text: var(--text, #f5f3ef);
   --pt-muted: var(--muted, #b4b0a8);
-  --pt-soft: var(--soft, #817d75);
+  --pt-soft: var(--soft, #8b877f);
   --pt-accent: var(--accent, #d77855);
   --pt-accent-soft: var(--accent-soft, rgba(215, 120, 85, 0.16));
   --pt-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
@@ -512,6 +512,8 @@ html[data-theme="light"] .pt-palette {
 
 .legal a {
   color: var(--pt-accent);
+  text-decoration: underline;
+  text-underline-offset: 2px;
 }
 
 /* ---------- All tools page ---------- */

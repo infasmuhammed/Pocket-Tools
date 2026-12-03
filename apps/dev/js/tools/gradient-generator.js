@@ -200,7 +200,7 @@ const init = (root) => {
 	  };
 	  preview.setAttribute("tabindex", "0");
 	  preview.setAttribute("role", "button");
-	  preview.setAttribute("aria-label", "Copy gradient CSS to clipboard");
+	  preview.setAttribute("aria-label", "Gradient Preview: copy CSS to clipboard");
 	  preview.addEventListener("click", copyPreviewCss);
 	  preview.addEventListener("keydown", (event) => {
 	    if (event.key !== "Enter" && event.key !== " ") return;

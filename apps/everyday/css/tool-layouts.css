@@ -318,7 +318,6 @@ main:has(.ui-tool) {
 
 .split-pdf-tool .split-pdf-drop-zone > div {
   max-width: 420px;
-  opacity: 0.82;
 }
 
 .split-pdf-tool .split-pdf-drop-zone strong {
@@ -686,7 +685,6 @@ main:has(.ui-tool) {
 
 .protect-pdf-tool .protect-pdf-drop-zone > div {
   max-width: 420px;
-  opacity: 0.82;
 }
 
 .protect-pdf-tool .protect-pdf-drop-zone strong {
@@ -804,7 +802,6 @@ main:has(.ui-tool) {
 
 .page-numbers-tool .page-numbers-drop-zone > div {
   max-width: 420px;
-  opacity: 0.82;
 }
 
 .page-numbers-tool .page-numbers-drop-zone strong {
@@ -2862,7 +2859,6 @@ main:has(.ui-tool) {
 
 .black-and-white-tool .bw-drop-zone > div {
   max-width: 420px;
-  opacity: 0.82;
 }
 
 .black-and-white-tool .bw-drop-zone strong {
@@ -3276,7 +3272,6 @@ main:has(.ui-tool) {
 
 .receipt-enhancer-tool .re-drop-zone > div {
   max-width: 420px;
-  opacity: 0.82;
 }
 
 .receipt-enhancer-tool .re-drop-zone span {
@@ -3331,7 +3326,6 @@ main:has(.ui-tool) {
 
 .id-masker-tool .idm-drop-zone > div {
   max-width: 420px;
-  opacity: 0.82;
 }
 
 .id-masker-tool .idm-drop-zone span {

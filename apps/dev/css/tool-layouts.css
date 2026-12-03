@@ -817,10 +817,19 @@ button.result-card {
   display: block;
 }
 
-.formatter-pane .field label,
 .formatter-pane .copy-row,
 .formatter-pane .mini-label {
   display: none;
+}
+
+/* The pane header already shows the name; keep the label for screen readers. */
+.formatter-pane .field label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .formatter-pane .control-grid {
@@ -832,6 +841,12 @@ button.result-card {
 }
 
 .formatter-pane .control-grid .field label {
+  position: static;
+  width: auto;
+  height: auto;
+  overflow: visible;
+  clip-path: none;
+  white-space: normal;
   display: block;
 }
 
