@@ -1,4 +1,12 @@
 {
   "generatedBy": "scripts/build-sponsors.mjs",
+  "maxPerTool": 3,
+  "appWideOpen": true,
+  "prices": {
+    "app": 449,
+    "category": 199,
+    "tool": 79
+  },
+  "currency": "USD",
   "tools": {}
 }

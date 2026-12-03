@@ -207,7 +207,8 @@ for (const app of APPS) {
     if (list.length) tools[tool.id] = list.map((s) => ({ name: s.name, url: s.url, logo: s.logo }));
   }
   const file = `apps/${app}/sponsors.json`;
-  const content = `${JSON.stringify({ generatedBy: 'scripts/build-sponsors.mjs', tools }, null, 2)}\n`;
+  const appWideOpen = !(data.toolSponsors || []).some((s) => s.app === app && s.package === 'app');
+  const content = `${JSON.stringify({ generatedBy: 'scripts/build-sponsors.mjs', maxPerTool: inTool.maxPerTool, appWideOpen, prices: Object.fromEntries((inTool.packages || []).map((p) => [p.id, p.price])), currency: data.currency || 'USD', tools }, null, 2)}\n`;
   if (!fs.existsSync(path.join(root, file)) || read(file) !== content) {
     stale.push(file);
     if (!process.argv.includes('--check')) fs.writeFileSync(path.join(root, file), content);

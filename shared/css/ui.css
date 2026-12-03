@@ -431,7 +431,7 @@
 
 /* Plain <button>s used as option cards (presets, modes, sources, copy values).
    Neutral by default; the selected one gets an outline, like .ui-choice. */
-.ui-tool button:not(.btn):not(.btn-icon):not(.theme-toggle) {
+.ui-tool button:not(.btn):not(.btn-icon):not(.theme-toggle):not(.ui-sponsor-hide) {
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius);
   background: var(--ui-surface);
@@ -446,12 +446,12 @@
   transition: border-color 0.15s ease, background-color 0.15s ease;
 }
 
-.ui-tool button:not(.btn):not(.btn-icon):not(.theme-toggle):hover:not(:disabled) {
+.ui-tool button:not(.btn):not(.btn-icon):not(.theme-toggle):not(.ui-sponsor-hide):hover:not(:disabled) {
   border-color: var(--ui-border-strong);
   background: var(--ui-surface-2);
 }
 
-.ui-tool button:not(.btn):not(.btn-icon):not(.theme-toggle):is(.is-active, .active, .is-selected, [aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]) {
+.ui-tool button:not(.btn):not(.btn-icon):not(.theme-toggle):not(.ui-sponsor-hide):is(.is-active, .active, .is-selected, [aria-pressed="true"], [aria-checked="true"], [aria-selected="true"]) {
   border-color: var(--ui-text);
   background: var(--ui-surface-2);
   box-shadow: 0 0 0 1px var(--ui-text);
@@ -835,6 +835,84 @@
   height: 20px;
   border-radius: 4px;
   object-fit: contain;
+}
+
+/* Open spot: a quiet dashed chip that links to /sponsor/. Visitors can hide it. */
+.ui-tool .ui-sponsor-placeholder {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  border: 1px dashed var(--ui-border-strong, var(--ui-border));
+  border-radius: 999px;
+  padding: 0 2px 0 4px;
+}
+
+.ui-tool .ui-sponsor-line a.ui-sponsor-placeholder-link {
+  gap: 7px;
+  min-height: 26px;
+  color: var(--ui-muted);
+  font-weight: 600;
+}
+
+.ui-tool .ui-sponsor-line a.ui-sponsor-placeholder-link:hover,
+.ui-tool .ui-sponsor-line a.ui-sponsor-placeholder-link:focus-visible {
+  color: var(--ui-text);
+}
+
+.ui-tool .ui-sponsor-placeholder-logo {
+  display: inline-grid;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px dashed currentColor;
+  border-radius: 4px;
+  font-size: 13px;
+  line-height: 1;
+}
+
+.ui-tool .ui-sponsor-line a .ui-sponsor-placeholder-logo,
+.ui-tool .ui-sponsor-line a:hover .ui-sponsor-placeholder-logo { text-decoration: none; }
+
+.ui-tool .ui-sponsor-placeholder-price:empty { display: none; }
+
+.ui-tool .ui-sponsor-placeholder-price {
+  font-weight: 500;
+  opacity: 0.85;
+}
+
+.ui-tool .ui-sponsor-placeholder-price::before {
+  content: "·";
+  margin-right: 7px;
+}
+
+.ui-tool .ui-sponsor-hide {
+  display: inline-grid;
+  place-items: center;
+  width: 24px;
+  min-width: 0;
+  height: 24px;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  box-shadow: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ui-muted);
+  font: inherit;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.ui-tool .ui-sponsor-hide:hover,
+.ui-tool .ui-sponsor-hide:focus-visible {
+  background: var(--ui-border);
+  color: var(--ui-text);
+}
+
+@media (max-width: 480px) {
+  .ui-tool .ui-sponsor-placeholder-price { display: none; }
 }
 
 /* ---------- Disclosure (Advanced options) ---------- */

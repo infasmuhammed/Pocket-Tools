@@ -612,3 +612,87 @@ html[data-theme="light"] .pt-palette {
   gap: 10px;
   margin-top: 24px;
 }
+
+/* ---------- App home screen: "Sponsor Pocket Everyday/Dev" card ----------
+   Added by shared/js/tool-sponsors.js under the tool grid while the app-wide
+   slot is open. Uses each app's own colour variables. */
+.pt-sponsor-card {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  align-items: center;
+  gap: 4px 14px;
+  margin-top: 28px;
+  padding: 16px 18px;
+  border: 1px dashed var(--border-strong, var(--border));
+  border-radius: var(--radius, 12px);
+  background: var(--card);
+  color: var(--muted);
+  text-decoration: none;
+  transition: border-color 0.15s ease, color 0.15s ease;
+}
+
+.pt-sponsor-card:hover,
+.pt-sponsor-card:focus-visible {
+  border-color: var(--fg);
+  color: var(--fg);
+}
+
+.pt-sponsor-card-label {
+  grid-column: 1 / -1;
+  font-size: 10px;
+  font-weight: 740;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.pt-sponsor-card-logo {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border: 1px dashed currentColor;
+  border-radius: 10px;
+  font-size: 20px;
+  line-height: 1;
+}
+
+.pt-sponsor-card-text {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.pt-sponsor-card-text strong {
+  color: var(--fg);
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.pt-sponsor-card-arrow {
+  font-size: 18px;
+  transition: transform 0.15s ease;
+}
+
+.pt-sponsor-card:hover .pt-sponsor-card-arrow { transform: translateX(3px); }
+
+/* ---------- /sponsor/?tool=… note ---------- */
+.sponsor-tool-note {
+  margin: 0 0 18px;
+  text-align: left;
+  line-height: 1.6;
+  padding: 12px 14px;
+  border: 1px solid var(--pt-line);
+  border-radius: 12px;
+  background: var(--pt-panel);
+  color: var(--pt-soft);
+  font-size: 14px;
+}
+
+.sponsor-tool-note strong { color: var(--pt-text); }
+
+.sponsor-plan.is-suggested {
+  border-color: var(--pt-text);
+  box-shadow: 0 0 0 1px var(--pt-text);
+}

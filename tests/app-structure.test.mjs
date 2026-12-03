@@ -336,6 +336,28 @@ test('in-tool sponsor line: script loaded and precached in both apps, every tool
   assert.ok(data.inTool.maxPerTool <= 3, 'at most three sponsors in any one tool');
 });
 
+test('sponsor placeholders: per-app data has the limits, the chip links to /sponsor/, the page script is loaded', () => {
+  const data = JSON.parse(read('sponsor/sponsors.json'));
+  for (const app of ['everyday', 'dev']) {
+    const appData = JSON.parse(read(`apps/${app}/sponsors.json`));
+    assert.equal(appData.maxPerTool, data.inTool.maxPerTool, `apps/${app}/sponsors.json: maxPerTool must match`);
+    assert.equal(typeof appData.appWideOpen, 'boolean', `apps/${app}/sponsors.json: appWideOpen missing`);
+    const appPackage = data.inTool.packages.find((p) => p.id === 'app');
+    assert.equal(appData.prices.app, appPackage.price, `apps/${app}/sponsors.json: app-wide price must match`);
+  }
+  const script = read('shared/js/tool-sponsors.js');
+  assert.match(script, /\/sponsor\/\?app=\$\{APP\}&tool=/, 'placeholder must link to /sponsor/?app=…&tool=…');
+  assert.match(script, /#book-app/, 'home card must link to the app-wide package');
+  assert.match(script, /localStorage/, 'hiding the placeholder must be remembered');
+  const page = read('sponsor/index.html');
+  const v = /<script defer src="\/sponsor\/sponsor-page\.js\?v=\d+"><\/script>/.exec(page);
+  assert.ok(v, '/sponsor/ must load sponsor-page.js');
+  assert.ok(exists('sponsor/sponsor-page.js'), 'sponsor/sponsor-page.js must exist');
+  for (const id of ['book-app', 'book-category', 'book-tool', 'in-tool']) {
+    assert.match(page, new RegExp(`id="${id}"`), `/sponsor/ needs #${id} for the placeholder links`);
+  }
+});
+
 // ---------- Security headers ----------
 
 test('no page allows inline scripts', () => {
