@@ -911,6 +911,29 @@
   color: var(--ui-text);
 }
 
+/* ---------- Report a problem (bottom of every tool) ----------
+   Added by shared/js/tool-report.js. */
+.ui-tool .ui-report {
+  margin: 18px 0 0;
+  color: var(--ui-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.ui-tool .ui-report a {
+  color: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: var(--ui-border-strong);
+  text-underline-offset: 3px;
+}
+
+.ui-tool .ui-report a:hover,
+.ui-tool .ui-report a:focus-visible {
+  color: var(--ui-text);
+  text-decoration-color: currentColor;
+}
+
 @media (max-width: 480px) {
   .ui-tool .ui-sponsor-placeholder-price { display: none; }
 }

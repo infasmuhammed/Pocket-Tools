@@ -112,6 +112,10 @@ for (const tool of tools) {
     await page.goto(base + tool.appUrl, { waitUntil: 'load' });
     await page.locator('#tool-container .tool-header').first().waitFor({ state: 'visible', timeout: 8000 });
     await page.locator('#tool-container .ui-sponsor-line').first().waitFor({ state: 'attached', timeout: 4000 });
+    const report = page.locator('#tool-container .ui-report a').first();
+    await report.waitFor({ state: 'attached', timeout: 4000 });
+    const href = await report.getAttribute('href');
+    if (!href?.includes('/issues/new?') || !href.includes(encodeURIComponent(tool.appUrl.split('#/tool/')[1]))) throw new Error(`report link wrong: ${href}`);
     await page.waitForTimeout(250); // let init() finish and surface late errors
   });
 }
