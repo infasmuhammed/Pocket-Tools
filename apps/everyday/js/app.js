@@ -1,5 +1,5 @@
-import { appRouter } from './router.js?v=93';
-import { TOOLS, CATEGORIES, getTool } from './registry.js?v=18';
+import { appRouter } from './router.js?v=e4ff724640';
+import { TOOLS, CATEGORIES, getTool } from './registry.js?v=4baa93defa';
 
 const RECENT_KEY = 'pt-recent';
 const THEME_KEY = 'pt-theme';

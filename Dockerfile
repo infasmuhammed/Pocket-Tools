@@ -8,10 +8,13 @@
 # and docs stay out of the image.
 FROM nginxinc/nginx-unprivileged:1.27-alpine
 
-# .wasm must be served as application/wasm for the PDF tools.
+# .wasm must be served as application/wasm and .mjs (PDF.js) as JavaScript
+# for the PDF tools.
 USER root
 RUN grep -q 'application/wasm' /etc/nginx/mime.types \
     || sed -i 's#^types {#types {\n    application/wasm wasm;#' /etc/nginx/mime.types \
+ && (grep -qE '[[:space:]]mjs[;[:space:]]' /etc/nginx/mime.types \
+    || sed -i 's#^types {#types {\n    text/javascript mjs;#' /etc/nginx/mime.types) \
  && rm -f /etc/nginx/conf.d/default.conf \
  && mkdir -p /etc/nginx/snippets
 COPY docker/nginx.conf /etc/nginx/conf.d/pocket-tools.conf

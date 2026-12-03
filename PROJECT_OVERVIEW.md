@@ -375,7 +375,7 @@ Tool IDs are whitelisted before template or module loading to prevent arbitrary 
 Pocket Dev follows the same pattern as Pocket Everyday: a small shell plus one lazily loaded module per tool.
 
 - `apps/dev/js/app.js` is the app shell: the tool registry (`TOOLS`), routing, home grid, recent tools, theme, install prompt and service worker registration.
-- `apps/dev/js/core.js` holds the shared helpers (DOM, copy, color math, formatters, sanitizer, workers). Every file imports it as `./core.js?v=N` / `../core.js?v=N`; the URL must be identical everywhere or the browser loads a second, separate copy.
+- `apps/dev/js/core.js` holds the shared helpers (DOM, copy, color math, formatters, sanitizer, workers). Every file imports it as `./core.js?v=…` / `../core.js?v=…` with the same token; the URL must be identical everywhere or the browser loads a second, separate copy.
 - `apps/dev/js/tools/<tool-id>.js` default-exports the tool's `init(root)` function. A tool route loads the template and the module together, then calls `init`.
 - `apps/dev/templates/<tool-id>.html` contains each tool's static interface.
 - `apps/dev/js/regex-worker.js` isolates regex execution and allows timeout handling.
@@ -601,8 +601,7 @@ Some root-shell precache URLs use older query-string versions than the current a
 
 When changing app files:
 
-- Bump the relevant service-worker cache version
-- Update precache URL query versions
+- Run `npm run stamp`: it sets every `?v=` token and the service-worker versions from file contents (`scripts/stamp-versions.mjs`); `npm test` fails if you forget
 - Verify on a clean origin or after clearing service workers and caches
 - Test both online and offline behavior
 
@@ -618,7 +617,7 @@ When changing app files:
 
 - `apps/everyday/css/styles.css` is currently over 11,000 lines.
 - `apps/dev/css/styles.css` is currently over 3,600 lines.
-- Version numbers (`?v=`) are still maintained by hand; `tests/app-structure.test.mjs` catches mismatches.
+- Version numbers (`?v=`) and service-worker versions are generated from file contents by `npm run stamp`.
 
 This does not prevent the apps from working, but future work should avoid making these files harder to maintain without a clear reason.
 
@@ -680,9 +679,9 @@ Typically update:
 
 - Tool registry (`TOOLS`) in `apps/dev/js/app.js`
 - `apps/dev/templates/<tool-id>.html`
-- `apps/dev/js/tools/<tool-id>.js`, default-exporting `init(root)` and importing helpers from `../core.js?v=N`
-- `apps/dev/sw.js` (precache the template and `js/tools/<tool-id>.js?v=<DEV_TOOLS_VERSION>`)
-- Run `npm test`
+- `apps/dev/js/tools/<tool-id>.js`, default-exporting `init(root)` and importing helpers from `../core.js?v=…` (same URL as the other tools)
+- `apps/dev/sw.js` (precache the template and `js/tools/<tool-id>.js?v=0`)
+- Run `npm run stamp`, then `npm test`
 - `home/index.html`
 - `tools/<public-slug>/index.html`
 - `sitemap.xml`

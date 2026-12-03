@@ -1,5 +1,5 @@
 import { UI } from '../core/ui.js';
-import { formatMoney, mountCurrencyPicker } from '../core/currency.js?v=1';
+import { formatMoney, mountCurrencyPicker } from '../core/currency.js?v=22de48256b';
 
 const MODE_LABELS = {
   equal: 'Equal Split',

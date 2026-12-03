@@ -1,5 +1,5 @@
 // Pocket Dev shared helpers, imported by the app shell (app.js) and by every
-// tool module in tools/. Import it as "./core.js?v=1" (or "../core.js?v=1")
+// tool module in tools/. Import it by the exact URL app.js uses (same ?v token)
 // everywhere: a different URL would load a second, separate copy.
 
 export function createSafeStorage(storageName) {
@@ -1294,7 +1294,7 @@ export function runRegexWorker(pattern, flags, text, timeout = 2000) {
     }
 
     stopActiveRegexWorker("Regex run was replaced by a newer input.");
-    const worker = new Worker("js/regex-worker.js?v=1");
+    const worker = new Worker("js/regex-worker.js?v=f1d1b93d21");
     let timer = 0;
     activeRegexWorker = worker;
     activeRegexReject = reject;

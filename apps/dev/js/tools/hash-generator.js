@@ -7,7 +7,7 @@ import {
   resultGrid,
   setActiveAction,
   setText,
-} from "../core.js?v=2";
+} from "../core.js?v=fec78b0adb";
 
 const init = (root) => {
   const run = async (bytes, label) => {

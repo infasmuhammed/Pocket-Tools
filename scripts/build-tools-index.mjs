@@ -8,6 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { stamp } from './lib/versions.mjs';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
@@ -197,7 +198,8 @@ const data = await collect();
 const missingPages = data.tools.filter((t) => !t.pageUrl).map((t) => `${t.app}:${t.id}`);
 const outputs = {
   'tools/tools.json': `${JSON.stringify({ generatedBy: 'scripts/build-tools-index.mjs', count: data.tools.length, tools: data.tools }, null, 2)}\n`,
-  'tools/index.html': renderPage(data),
+  // ?v= tokens come from file contents (scripts/lib/versions.mjs).
+  'tools/index.html': stamp(path.join(root, 'tools/index.html'), renderPage(data)),
 };
 
 if (process.argv.includes('--check')) {

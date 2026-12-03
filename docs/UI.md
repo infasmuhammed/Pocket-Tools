@@ -56,8 +56,8 @@ The look lives in one file, `shared/css/ui.css`, used by both apps.
 3. Remove decoration (badges, step chips). Use `ui-choice`, `ui-card` and
    `ui-meter` where the tool has its own versions of those.
 4. Check the tool in the browser in light and dark mode, at desktop and phone
-   width, with a real file. Bump the `?v=` numbers of every file you changed.
-   `npm test` checks they match the service worker lists.
+   width, with a real file. Run `npm run stamp` to update
+   the `?v=` tokens; `npm test` fails if they're stale.
 
 For the last batch, pass `--final`: shared skin layers are moved instead of
 copied, and any leftover skin rules are deleted.

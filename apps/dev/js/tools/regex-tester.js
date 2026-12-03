@@ -9,7 +9,7 @@ import {
   setText,
   stopActiveRegexWorker,
   textarea,
-} from "../core.js?v=2";
+} from "../core.js?v=fec78b0adb";
 
 const init = (root) => {
   let runId = 0;

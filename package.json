@@ -7,7 +7,9 @@
     "lib": "lib"
   },
   "scripts": {
-    "test": "node scripts/build-tools-index.mjs --check && node scripts/build-sponsors.mjs --check && node --test tests/*.test.mjs && node scripts/test-color-converter.cjs"
+    "stamp": "node scripts/build-tools-index.mjs && node scripts/build-sponsors.mjs && node scripts/stamp-versions.mjs",
+    "test:browser": "node tests/browser/smoke.mjs",
+    "test": "node scripts/build-tools-index.mjs --check && node scripts/build-sponsors.mjs --check && node scripts/stamp-versions.mjs --check && node --test tests/*.test.mjs && node scripts/test-color-converter.cjs"
   },
   "repository": {
     "type": "git",
@@ -23,5 +25,8 @@
   "homepage": "https://github.com/infasmuhammed/Pocket-Tools#readme",
   "dependencies": {
     "@neslinesli93/qpdf-wasm": "^0.3.0"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
   }
 }

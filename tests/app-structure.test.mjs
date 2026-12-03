@@ -15,8 +15,8 @@ const exists = (p) => fs.existsSync(path.join(root, p));
 const devApp = read('apps/dev/js/app.js');
 const devSw = read('apps/dev/sw.js');
 const devToolIds = [...devApp.match(/const TOOLS = \[([\s\S]*?)\n\];/)[1].matchAll(/id: "([a-z0-9-]+)"/g)].map((m) => m[1]);
-const devToolsVersion = Number(/const DEV_TOOLS_VERSION = (\d+);/.exec(devApp)[1]);
-const coreImport = /from "(\.\/core\.js\?v=\d+)";/.exec(devApp)[1];
+const devToolsVersion = /const DEV_TOOLS_VERSION = "([\w.-]+)";/.exec(devApp)[1];
+const coreImport = /from "(\.\/core\.js\?v=[\w.-]+)";/.exec(devApp)[1];
 
 test('Pocket Dev registry lists 27 tools', () => {
   assert.equal(devToolIds.length, 27);
@@ -44,7 +44,7 @@ test('every Pocket Dev tool module imports core.js by the same URL as app.js', (
 
 test('Pocket Dev service worker precaches core.js and every tool at the versions the app requests', () => {
   assert.ok(devSw.includes(`"${coreImport.replace('./', './js/')}"`), `sw.js must precache ${coreImport}`);
-  const appVersion = /js\/app\.js\?v=(\d+)/.exec(read('apps/dev/index.html'))[1];
+  const appVersion = /js\/app\.js\?v=([\w.-]+)/.exec(read('apps/dev/index.html'))[1];
   assert.ok(devSw.includes(`"./js/app.js?v=${appVersion}"`), 'sw.js must precache the app.js version index.html loads');
   for (const id of devToolIds) {
     assert.ok(devSw.includes(`"./js/tools/${id}.js?v=${devToolsVersion}"`), `sw.js must precache js/tools/${id}.js?v=${devToolsVersion}`);
@@ -57,7 +57,7 @@ test('Pocket Dev service worker precaches core.js and every tool at the versions
 test('Pocket Everyday service worker precaches each tool module at the version the router imports', () => {
   const router = read('apps/everyday/js/router.js');
   const sw = read('apps/everyday/sw.js');
-  const versions = [...router.match(/const toolVersion = \{([\s\S]*?)\}\[toolId\]/)[1].matchAll(/'([a-z-]+)':\s*(\d+)/g)];
+  const versions = [...router.match(/const toolVersion = \{([\s\S]*?)\}\[toolId\]/)[1].matchAll(/'([a-z-]+)':\s*'([\w.-]+)'/g)];
   assert.ok(versions.length >= 30);
   for (const [, id, version] of versions) {
     assert.ok(sw.includes(`'./js/tools/${id}.js?v=${version}'`), `sw.js must precache ./js/tools/${id}.js?v=${version}`);
@@ -67,8 +67,8 @@ test('Pocket Everyday service worker precaches each tool module at the version t
 test('Pocket Everyday precache matches the app.js and router.js versions actually loaded', () => {
   const sw = read('apps/everyday/sw.js');
   const shell = read('sw.js');
-  const appVersion = /js\/app\.js\?v=(\d+)/.exec(read('apps/everyday/index.html'))[1];
-  const routerVersion = /'\.\/router\.js\?v=(\d+)'/.exec(read('apps/everyday/js/app.js'))[1];
+  const appVersion = /js\/app\.js\?v=([\w.-]+)/.exec(read('apps/everyday/index.html'))[1];
+  const routerVersion = /'\.\/router\.js\?v=([\w.-]+)'/.exec(read('apps/everyday/js/app.js'))[1];
   assert.ok(sw.includes(`'./js/app.js?v=${appVersion}'`), `apps/everyday/sw.js must precache app.js?v=${appVersion}`);
   assert.ok(sw.includes(`'./js/router.js?v=${routerVersion}'`), `apps/everyday/sw.js must precache router.js?v=${routerVersion}`);
   assert.ok(shell.includes(`'/apps/everyday/js/app.js?v=${appVersion}'`), `root sw.js must precache everyday app.js?v=${appVersion}`);
@@ -77,7 +77,7 @@ test('Pocket Everyday precache matches the app.js and router.js versions actuall
 
 test('root service worker precaches the Pocket Dev app.js and core.js versions actually loaded', () => {
   const shell = read('sw.js');
-  const appVersion = /js\/app\.js\?v=(\d+)/.exec(read('apps/dev/index.html'))[1];
+  const appVersion = /js\/app\.js\?v=([\w.-]+)/.exec(read('apps/dev/index.html'))[1];
   assert.ok(shell.includes(`'/apps/dev/js/app.js?v=${appVersion}'`), `root sw.js must precache dev app.js?v=${appVersion}`);
   assert.ok(shell.includes(`'/apps/dev/js/${coreImport.replace('./', '')}'`), `root sw.js must precache dev ${coreImport}`);
 });
@@ -114,7 +114,7 @@ test('search loads only on the home page and the two app home pages, at one vers
   const withSearch = ['home/index.html', 'apps/everyday/index.html', 'apps/dev/index.html'];
   const versions = new Set();
   for (const file of htmlFiles) {
-    const m = read(file).match(/\/shared\/js\/command-palette\.js\?v=(\d+)/);
+    const m = read(file).match(/\/shared\/js\/command-palette\.js\?v=([\w.-]+)/);
     if (withSearch.includes(file)) {
       assert.ok(m, `${file} must load the search script`);
       versions.add(m[1]);
@@ -133,7 +133,7 @@ test('search loads only on the home page and the two app home pages, at one vers
 test('pages that use the shared stylesheet all load the same version', () => {
   const versions = new Set();
   for (const file of ['home/index.html', 'apps/everyday/index.html', 'apps/dev/index.html', 'tools/index.html', 'sponsor/index.html']) {
-    const m = read(file).match(/\/shared\/css\/site\.css\?v=(\d+)/);
+    const m = read(file).match(/\/shared\/css\/site\.css\?v=([\w.-]+)/);
     assert.ok(m, `${file} must load /shared/css/site.css`);
     versions.add(m[1]);
   }
@@ -246,8 +246,8 @@ test('ui.css uses literal colours only to define its tokens', () => {
 
 test('Pocket Everyday loads and precaches ui.css and tool-layouts.css at the same versions', () => {
   const index = read('apps/everyday/index.html');
-  const ui = /\/shared\/css\/ui\.css\?v=(\d+)/.exec(index)?.[1];
-  const layouts = /css\/tool-layouts\.css\?v=(\d+)/.exec(index)?.[1];
+  const ui = /\/shared\/css\/ui\.css\?v=([\w.-]+)/.exec(index)?.[1];
+  const layouts = /css\/tool-layouts\.css\?v=([\w.-]+)/.exec(index)?.[1];
   assert.ok(ui && layouts, 'index.html must load ui.css and tool-layouts.css');
   assert.ok(index.indexOf('ui.css') > index.indexOf('css/styles.css') && index.indexOf('tool-layouts.css') > index.indexOf('ui.css'), 'load order must be styles.css, ui.css, tool-layouts.css');
   assert.ok(read('apps/everyday/sw.js').includes(`'../../shared/css/ui.css?v=${ui}'`), 'everyday sw.js must precache ui.css');
@@ -279,15 +279,15 @@ test('Pocket Dev tool-layouts.css holds layout only and is loaded and precached'
     assert.doesNotMatch(line, /^\s*(color|background(-color|-image)?|border(-top|-right|-bottom|-left)?(-color)?|box-shadow|font-family|letter-spacing|text-transform)\s*:/, `apps/dev/css/tool-layouts.css:${i + 1} sets a visual style: ${line.trim()}`);
   });
   const index = read('apps/dev/index.html');
-  const ui = /\/shared\/css\/ui\.css\?v=(\d+)/.exec(index)?.[1];
-  const layouts = /css\/tool-layouts\.css\?v=(\d+)/.exec(index)?.[1];
+  const ui = /\/shared\/css\/ui\.css\?v=([\w.-]+)/.exec(index)?.[1];
+  const layouts = /css\/tool-layouts\.css\?v=([\w.-]+)/.exec(index)?.[1];
   assert.ok(ui && layouts, 'Dev index.html must load ui.css and tool-layouts.css');
   assert.ok(index.indexOf('tool-layouts.css') > index.indexOf('ui.css') && index.indexOf('ui.css') > index.indexOf('css/styles.css'), 'load order: styles.css, ui.css, tool-layouts.css');
   const sw = read('apps/dev/sw.js');
   assert.ok(sw.includes(`"../../shared/css/ui.css?v=${ui}"`), 'dev sw.js must precache ui.css');
   assert.ok(sw.includes(`"./css/tool-layouts.css?v=${layouts}"`), 'dev sw.js must precache tool-layouts.css');
-  assert.ok(sw.includes(`"./css/styles.css?v=${/css\/styles\.css\?v=(\d+)/.exec(index)[1]}"`), 'dev sw.js must precache the styles.css version index.html loads');
-  assert.equal(/\/shared\/css\/ui\.css\?v=(\d+)/.exec(read('apps/everyday/index.html'))[1], ui, 'both apps must load the same ui.css version');
+  assert.ok(sw.includes(`"./css/styles.css?v=${/css\/styles\.css\?v=([\w.-]+)/.exec(index)[1]}"`), 'dev sw.js must precache the styles.css version index.html loads');
+  assert.equal(/\/shared\/css\/ui\.css\?v=([\w.-]+)/.exec(read('apps/everyday/index.html'))[1], ui, 'both apps must load the same ui.css version');
 });
 
 // ---------- Sponsorship ----------
@@ -320,7 +320,7 @@ test('in-tool sponsor line: script loaded and precached in both apps, every tool
   const versions = new Set();
   for (const app of ['everyday', 'dev']) {
     const index = read(`apps/${app}/index.html`);
-    const v = /\/shared\/js\/tool-sponsors\.js\?v=(\d+)/.exec(index)?.[1];
+    const v = /\/shared\/js\/tool-sponsors\.js\?v=([\w.-]+)/.exec(index)?.[1];
     assert.ok(v, `apps/${app}/index.html must load /shared/js/tool-sponsors.js`);
     versions.add(v);
     const sw = read(`apps/${app}/sw.js`);
@@ -350,7 +350,7 @@ test('sponsor placeholders: per-app data has the limits, the chip links to /spon
   assert.match(script, /#book-app/, 'home card must link to the app-wide package');
   assert.match(script, /localStorage/, 'hiding the placeholder must be remembered');
   const page = read('sponsor/index.html');
-  const v = /<script defer src="\/sponsor\/sponsor-page\.js\?v=\d+"><\/script>/.exec(page);
+  const v = /<script defer src="\/sponsor\/sponsor-page\.js\?v=[\w.-]+"><\/script>/.exec(page);
   assert.ok(v, '/sponsor/ must load sponsor-page.js');
   assert.ok(exists('sponsor/sponsor-page.js'), 'sponsor/sponsor-page.js must exist');
   for (const id of ['book-app', 'book-category', 'book-tool', 'in-tool']) {
@@ -382,4 +382,26 @@ test('no page allows inline scripts', () => {
     assert.doesNotMatch(html, /\son[a-z]+\s*=\s*["']/i, `${file} has an inline event handler`);
   }
   assert.doesNotMatch(read('_headers'), /script-src[^;\n]*'unsafe-inline'/, '_headers CSP allows inline scripts');
+});
+
+test('cache-busting tokens are generated, not hand-numbered', () => {
+  // scripts/stamp-versions.mjs writes 10-character content hashes; npm test runs it with --check.
+  const files = ['home/index.html', 'apps/everyday/index.html', 'apps/dev/index.html', 'sw.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'apps/everyday/js/router.js', 'apps/everyday/js/core/lazy.js'];
+  for (const file of files) {
+    for (const m of read(file).matchAll(/\?v=([\w.-]+)/g)) {
+      assert.match(m[1], /^[0-9a-f]{10}$/, `${file}: ?v=${m[1]} is not a generated token (run npm run stamp)`);
+    }
+  }
+  for (const sw of ['sw.js', 'apps/everyday/sw.js', 'apps/dev/sw.js']) {
+    assert.match(read(sw), /const VERSION = ["']pocket-[a-z]+-[0-9a-f]{10}["']/, `${sw}: VERSION must be generated`);
+  }
+});
+
+test('Pocket Everyday loads PDF.js as a module from lib/, and the old UMD build is gone', () => {
+  const lazy = read('apps/everyday/js/core/lazy.js');
+  assert.match(lazy, /new URL\('\.\.\/\.\.\/lib\/pdf\.min\.mjs\?v=[0-9a-f]{10}', import\.meta\.url\)/);
+  assert.match(lazy, /new URL\('\.\.\/\.\.\/lib\/pdf\.worker\.min\.mjs\?v=[0-9a-f]{10}', import\.meta\.url\)/);
+  assert.ok(!exists('apps/everyday/lib/pdf.min.js') && !exists('apps/everyday/lib/pdf.worker.min.js'), 'old PDF.js 2.x files must be removed');
+  const version = /pdfjsVersion\s*=\s*"([\d.]+)"|version:"([\d.]+)"|"([\d.]+)"/.exec(read('apps/everyday/lib/pdf.min.mjs'));
+  assert.ok(version, 'pdf.min.mjs must be present');
 });

@@ -10,10 +10,10 @@ import {
   SafeSessionStorage,
   showManualCopy,
   toast,
-} from "./core.js?v=2";
+} from "./core.js?v=fec78b0adb";
 
-// Bump when any file in tools/ changes (and update the list in sw.js).
-const DEV_TOOLS_VERSION = 2;
+// Set by scripts/stamp-versions.mjs from the tool files' contents (npm run stamp).
+const DEV_TOOLS_VERSION = "b17b9b5604";
 
 const THEME_KEY = "pt-dev-theme";
 const RECENT_KEY = "pt-dev-recent";
