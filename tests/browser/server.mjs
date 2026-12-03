@@ -1,5 +1,6 @@
 // Tiny static server for the browser tests. Sends the production headers from
-// the "/*" block of _headers (including the CSP), so CSP mistakes are caught.
+// the "/*" block of _headers (including the CSP), so CSP mistakes are caught,
+// and redirects /x/index.html to /x/ like production does.
 import http from 'node:http';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,6 +33,11 @@ export function startServer() {
     const url = new URL(req.url, 'http://localhost');
     let file = path.join(ROOT, decodeURIComponent(url.pathname));
     if (!file.startsWith(ROOT)) { res.writeHead(403).end(); return; }
+    // Like production (Cloudflare's auto-trailing-slash): /x/index.html → 307 /x/
+    if (url.pathname.endsWith('/index.html')) {
+      res.writeHead(307, { ...headers, Location: url.pathname.slice(0, -'index.html'.length) + url.search }).end();
+      return;
+    }
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
     if (!fs.existsSync(file)) { res.writeHead(404, headers).end('not found'); return; }
     res.writeHead(200, { ...headers, 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });

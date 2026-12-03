@@ -453,7 +453,12 @@ async function renderTool(tool) {
   const container = $("#tool-container");
   if (!container) return;
   container.dataset.category = tool.category;
-  container.innerHTML = '<div class="skeleton" aria-hidden="true"></div>';
+  container.innerHTML = `
+    <div class="ui-tool ui-loader" role="status">
+      <div class="ui-loader-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+      <p>Opening ${escapeHtml(tool.name)}…</p>
+    </div>
+  `;
   instantScrollTo(0);
   try {
     const [html, toolModule] = await Promise.all([loadToolTemplate(tool.id), loadToolModule(tool.id)]);
@@ -465,12 +470,23 @@ async function renderTool(tool) {
   } catch (error) {
     if (token !== renderToken) return;
     console.error("[dev] tool failed to load:", error);
+    const why = navigator.onLine
+      ? "Something interrupted the download. Try again. If it keeps happening, reload the page."
+      : "You're offline and this tool isn't saved on this device yet. Connect once and it will work offline after that.";
     container.innerHTML = `
-      <div class="tool-header">
-        <h2>${escapeHtml(tool.name)}</h2>
-        <p>This tool could not load. Go back and try again.</p>
+      <div class="ui-tool ui-load-error" role="alert">
+        <div class="ui-load-error-mark" aria-hidden="true">!</div>
+        <h2>${escapeHtml(tool.name)} didn't open</h2>
+        <p>${why}</p>
+        <div class="ui-load-error-actions">
+          <button type="button" class="btn" data-load-retry>Try again</button>
+          <button type="button" class="btn btn-secondary" data-load-home>All tools</button>
+        </div>
       </div>
     `;
+    // A failed import() stays failed for the page's lifetime, so retry reloads.
+    $("[data-load-retry]", container)?.addEventListener("click", () => window.location.reload());
+    $("[data-load-home]", container)?.addEventListener("click", () => replaceWithHomeRoute());
   }
 }
 

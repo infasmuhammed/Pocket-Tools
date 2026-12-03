@@ -49,7 +49,7 @@
   <link rel="apple-touch-icon" sizes="180x180" href="assets/pwa-icon-app-180.png">
   <script src="js/theme.js?v=778bf8ced5"></script>
   <link rel="stylesheet" href="css/styles.css?v=d9cb969ff0">
-  <link rel="stylesheet" href="/shared/css/ui.css?v=d5078f3dc0">
+  <link rel="stylesheet" href="/shared/css/ui.css?v=b409f3b888">
   <link rel="stylesheet" href="css/tool-layouts.css?v=afe4d7b479">
   <link rel="stylesheet" href="/shared/css/site.css?v=747b6259dc">
 </head>
@@ -113,7 +113,10 @@
     <!-- TOOL VIEW -->
     <section id="view-tool" class="view hidden">
       <div id="tool-container" class="tool-container">
-        <div class="skeleton" aria-hidden="true"></div>
+        <div class="ui-tool ui-loader" role="status">
+          <div class="ui-loader-dots" aria-hidden="true"><span></span><span></span><span></span></div>
+          <p>Opening tool…</p>
+        </div>
       </div>
     </section>
 
@@ -121,7 +124,7 @@
 
   <div id="toast-container" class="toast-container" aria-live="polite" aria-atomic="true"></div>
 
-  <script type="module" src="js/app.js?v=e63ed18a76"></script>
+  <script type="module" src="js/app.js?v=910cc57d77"></script>
   <script defer src="/shared/js/command-palette.js?v=6a0eb134e1"></script>
   <script defer src="/shared/js/tool-sponsors.js?v=e0b8083608"></script>
   <script defer src="/shared/js/tool-report.js?v=c61acc09b4"></script>
