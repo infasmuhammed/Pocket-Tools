@@ -338,7 +338,8 @@ class Router {
 
     // Tool route
     if (hash.startsWith('#/tool/')) {
-      const rawId = hash.replace('#/tool/', '');
+      // #/tool/<id>?name=value: optional settings for links from the tool pages.
+      const [rawId, query = ''] = hash.replace('#/tool/', '').split('?');
       const toolId = decodeURIComponent(rawId).trim();
 
       // Whitelist guard — only known tool IDs allowed (prevents path traversal)
@@ -362,6 +363,7 @@ class Router {
 
       try {
         await this.loadTool(toolId, toolContainer, tool, token);
+        if (token === this.renderToken && query) applyPresets(toolContainer, new URLSearchParams(query));
         instantScrollTo(0);
       } catch (err) {
         if (token !== this.renderToken) return;
@@ -448,6 +450,34 @@ class Router {
       this.currentToolId = toolId;
       this.currentToolModule = module.default;
     }
+  }
+}
+
+// Sets the controls a template marks with data-link-setting="<name>" from link
+// settings, in the order the link lists them (so a mode can be chosen before
+// the field it unlocks). Only marked controls can be set, and only to values
+// they accept: a select must have that option (or one ending in "/<value>",
+// so format=jpeg picks image/jpeg); a number must be within its min and max.
+export function applyPresets(container, params) {
+  for (const [name, raw] of params) {
+    const value = String(raw).trim().slice(0, 40);
+    const el = [...container.querySelectorAll('[data-link-setting]')].find((node) => node.dataset.linkSetting === name);
+    if (!el || !value) continue;
+    if (el instanceof HTMLSelectElement) {
+      const option = [...el.options].find((o) => o.value === value) || [...el.options].find((o) => o.value.endsWith(`/${value}`));
+      if (!option) continue;
+      el.value = option.value;
+    } else if (el instanceof HTMLInputElement && el.type === 'number') {
+      const n = Number(value);
+      const min = el.min === '' ? -Infinity : Number(el.min);
+      const max = el.max === '' ? Infinity : Number(el.max);
+      if (!Number.isFinite(n) || n < min || n > max) continue;
+      el.value = String(n);
+    } else {
+      continue;
+    }
+    el.dispatchEvent(new Event('input', { bubbles: true }));
+    el.dispatchEvent(new Event('change', { bubbles: true }));
   }
 }
 
