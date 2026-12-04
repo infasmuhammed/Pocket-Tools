@@ -232,6 +232,33 @@ export const EXTRAS = {
     ],
   },
 
+  'compress-pdf': {
+    facts: [
+      'Keep text optimises the PDF structure with the open-source qpdf engine; content is unchanged. Typical savings are 10-20%.',
+      'Balanced (150 DPI) and Strong (100 DPI) redraw each page as a JPEG, often cutting scans by more than half.',
+      'If the result would not be smaller, nothing is downloaded and the tool tells you, so you never get a bigger file.',
+      'Works on PDFs up to 200 MB; Balanced and Strong handle up to 500 pages.',
+      PDF_LOCAL,
+    ],
+    faqs: [
+      ['How do I compress a PDF for email?', 'Choose Balanced and press Compress PDF. Most scanned documents drop well under common 10-25 MB email limits; use Strong if it is still too big.'],
+      ['Will the text still be selectable?', 'With Keep text, yes. Balanced and Strong turn pages into images, so text can no longer be selected or searched.'],
+    ],
+  },
+  'pdf-to-jpg': {
+    facts: [
+      'Save pages as JPG (smaller) or PNG (sharpest text and line art).',
+      'Resolution: 72 DPI for screens, 150 DPI standard, or 300 DPI for print.',
+      'Pick all pages or a list such as 1-3, 5; up to 500 pages at a time.',
+      'One page downloads as a single image; several pages download together as a ZIP.',
+      PDF_LOCAL,
+    ],
+    faqs: [
+      ['What resolution should I choose?', '150 DPI suits sharing and most documents. Choose 300 DPI if you will print the image or zoom in on small text.'],
+      ['Does it work with password-protected PDFs?', 'Remove the password first with the Remove PDF Password tool, then convert the unlocked copy.'],
+    ],
+  },
+
   // ---------- Pocket Everyday: text ----------
   'word-counter': {
     facts: [

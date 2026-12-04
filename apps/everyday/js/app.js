@@ -1,6 +1,6 @@
-import { appRouter } from './router.js?v=d39e5f12de';
+import { appRouter } from './router.js?v=b945c4f3a3';
 import { UI, installErrorSafetyNet } from './core/ui.js';
-import { TOOLS, CATEGORIES, getTool } from './registry.js?v=4baa93defa';
+import { TOOLS, CATEGORIES, getTool } from './registry.js?v=4bfd9f9932';
 
 const RECENT_KEY = 'pt-recent';
 const THEME_KEY = 'pt-theme';

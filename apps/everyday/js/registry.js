@@ -75,6 +75,8 @@ export const TOOLS = [
   { id: 'page-numbers',      name: 'PDF Page Numberer',    category: 'documents', desc: 'Add page numbers',                   icon: ICONS.hash,   needsPdfLib: true },
   { id: 'rotate-pdf',        name: 'Rotate PDF',           category: 'documents', desc: 'Fix PDF orientation quickly',         icon: ICONS.rotate, needsPdfLib: true },
   { id: 'unprotect-pdf',     name: 'Remove PDF Password',  category: 'documents', desc: 'Remove known-password protection',   icon: ICONS.unlock, needsPdfLib: true },
+  { id: 'compress-pdf',      name: 'Compress PDF',         category: 'documents', desc: 'Make PDFs smaller for email',        icon: ICONS.resize, needsPdfLib: true, needsPdfJs: true },
+  { id: 'pdf-to-image',      name: 'PDF to JPG',           category: 'documents', desc: 'Save PDF pages as JPG or PNG',       icon: ICONS.image,  needsPdfJs: true },
   { id: 'id-masker',         name: 'Document ID Masker', category: 'documents', desc: 'Hide sensitive document details',       icon: ICONS.shield },
   { id: 'receipt-enhancer',  name: 'Receipt Enhancer',     category: 'photos',    desc: 'Clean blurry or faded receipts',    icon: ICONS.contrast, needsPdfLib: true },
 

@@ -11,6 +11,8 @@
 const COMPRESS_PARENT = { slug: 'image-compressor', name: 'Compress Image' };
 const PDF_PARENT = { slug: 'photo-pdf', name: 'Image to PDF' };
 const CONVERT_PARENT = { slug: 'format-converter', name: 'Image Converter' };
+const PDF_IMAGE_PARENT = { slug: 'pdf-to-jpg', name: 'PDF to JPG' };
+const COMPRESS_PDF_PARENT = { slug: 'compress-pdf', name: 'Compress PDF' };
 
 const compressPage = (kb, useCase, tip) => ({
   slug: `compress-image-to-${kb}kb`,
@@ -210,6 +212,59 @@ export const SEARCH_PAGES = [
       ['Will converting JPG to PNG improve quality?', 'No. It keeps the image exactly as it is now, without adding more compression, but it cannot restore detail the JPG already lost.'],
       ['Why is the PNG bigger?', 'PNG stores every pixel without lossy compression, so photos take more space than as JPG.'],
       ['Can I make the background transparent?', 'Not with this tool. Converting keeps the existing background.'],
+    ],
+  },
+  {
+    slug: 'pdf-to-png',
+    parent: PDF_IMAGE_PARENT,
+    group: 'pdf-image',
+    h1: 'PDF to PNG',
+    title: 'PDF to PNG | Convert PDF Pages to PNG Images Free',
+    description: 'Convert PDF pages to sharp PNG images in your browser. Choose pages and resolution, download one PNG or a ZIP. Free, private, no uploads.',
+    intro: 'Save PDF pages as PNG when you need crisp text, diagrams or line art, for slides, docs or editing. The button opens PDF to JPG with PNG output selected.',
+    actions: [{ label: 'Convert PDF to PNG', href: '/apps/everyday/#/tool/pdf-to-image?format=png' }],
+    steps: [
+      'Tap "Convert PDF to PNG" and choose your PDF.',
+      'Pick a resolution: 150 DPI for most uses, 300 DPI for print.',
+      'Leave Pages empty for every page, or type a list like 1-3, 5.',
+      'Press Convert to Images and save the PNG or ZIP.',
+    ],
+    facts: [
+      'PNG is lossless, so text edges and thin lines stay perfectly sharp.',
+      'PNG files are larger than JPG; switch to JPG in the tool for photos or smaller files.',
+      'Several pages download together as a ZIP with numbered file names.',
+      'Pages are drawn in your browser; the PDF is never uploaded.',
+    ],
+    faqs: [
+      ['PNG or JPG: which is better for PDF pages?', 'PNG for text, charts and diagrams; JPG for scanned photos or when the file needs to be small.'],
+      ['Are the PNGs transparent?', 'No. Pages are saved on a white background, the way they look in a PDF viewer.'],
+      ['Can I convert only one page?', 'Yes. Type that page number in the Pages box to get a single PNG.'],
+    ],
+  },
+  {
+    slug: 'compress-pdf-without-losing-quality',
+    parent: COMPRESS_PDF_PARENT,
+    group: 'compress-pdf',
+    h1: 'Compress PDF Without Losing Quality',
+    title: 'Compress PDF Without Losing Quality | Free, No Upload',
+    description: 'Reduce PDF size without losing quality: text, links and images stay exactly as they are. Runs in your browser with no uploads.',
+    intro: 'Make a PDF smaller while keeping every page exactly as it is: text stays selectable, links keep working and images are not recompressed. The button opens Compress PDF with "Keep text" selected.',
+    actions: [{ label: 'Compress without quality loss', href: '/apps/everyday/#/tool/compress-pdf?level=lossless' }],
+    steps: [
+      'Tap "Compress without quality loss" and choose your PDF.',
+      'Press Compress PDF.',
+      'Check how much smaller it got, and save the file.',
+    ],
+    facts: [
+      'The PDF is rewritten more efficiently: streams are recompressed and unused objects removed. Content is unchanged.',
+      'Savings depend on how the PDF was made; 10-20% is typical, and already-optimised files may not shrink at all.',
+      'If the file does not get smaller, nothing is downloaded and the tool tells you.',
+      'For scans and photo-heavy PDFs, Balanced compression in the same tool saves far more.',
+    ],
+    faqs: [
+      ['Is it really lossless?', 'Yes. Only the way the file is stored changes. Every page looks the same and text stays searchable.'],
+      ['Why did my PDF only shrink a little?', 'Lossless compression cannot shrink photos that are already compressed. To go further, choose Balanced or Strong, which turn pages into compressed images.'],
+      ['Does it remove passwords or signatures?', 'Password-protected PDFs need unlocking first. Digital signatures are not kept valid after any change to a signed PDF.'],
     ],
   },
 ];
