@@ -7,6 +7,51 @@ async function waitEnabled(h, sel, what, timeout = 15000) {
 
 export const tests = [
   {
+    app: 'everyday', id: 'pdf-to-image', file: { sel: '#pti-upload', pdf: true },
+    async run(h) {
+      await h.upload('#pti-upload', [pdf('Shot', 3)]);
+      await h.waitText('#pti-status', /3 pages/);
+      // One page → one JPG at 150 DPI (300 × 400 pt page → 625 × 833 px).
+      await h.fill('#pti-pages', '2');
+      await waitEnabled(h, '#pti-generate', 'Convert button');
+      const one = await h.download(() => h.click('#pti-generate'), { timeout: 30000 });
+      h.expect(one?.image && /page-2\.jpg$/.test(one.name), `expected page-2 JPG, got ${JSON.stringify(one)}`);
+      h.expect(Math.abs(one.image.w - 625) <= 2 && Math.abs(one.image.h - 833) <= 2, `wrong size ${one.image?.w}x${one.image?.h}`);
+      // All pages as PNG → a ZIP.
+      await h.fill('#pti-pages', '');
+      await h.page.selectOption('#pti-format', 'image/png');
+      await waitEnabled(h, '#pti-generate', 'Convert button');
+      const zip = await h.download(() => h.click('#pti-generate'), { timeout: 30000 });
+      h.expect(zip?.zip && /\.zip$/.test(zip.name), `expected a ZIP, got ${JSON.stringify(zip)}`);
+      // Out-of-range page list: explains, does not download.
+      const before = await h.downloads();
+      await h.fill('#pti-pages', '7');
+      await h.click('#pti-generate');
+      await h.waitText('#pti-status', /not between 1 and 3/);
+      h.expect((await h.downloads()) === before, 'an invalid page list still downloaded');
+    },
+  },
+  {
+    app: 'everyday', id: 'compress-pdf', file: { sel: '#cp-upload', pdf: true },
+    async run(h) {
+      await h.upload('#cp-upload', [{ ...pdf('Scan', 3), photo: true }]);
+      await h.waitText('#cp-status', /is ready/);
+      await h.page.selectOption('#cp-level', 'strong');
+      await waitEnabled(h, '#cp-generate', 'Compress button');
+      const out = await h.download(() => h.click('#cp-generate'), { timeout: 60000 });
+      if (!out) throw new Error(`no compressed PDF; tool said: ${await h.page.locator('#cp-status').textContent()} / ${await h.page.locator('#cp-result-summary').textContent()}`);
+      h.expect(out?.pdfPages === 3, `expected 3 pages, got ${JSON.stringify(out?.pdfPages)}`);
+      h.expect(JSON.stringify(out.pdfSizes) === JSON.stringify([[300, 400], [300, 400], [300, 400]]), `page sizes changed: ${JSON.stringify(out.pdfSizes)}`);
+      await h.waitText('#cp-result-summary', /% smaller/);
+      // Keep text on a tiny text-only PDF: either smaller, or an honest "not smaller" with no download.
+      await h.upload('#cp-upload', [pdf('Words', 1)]);
+      await h.page.selectOption('#cp-level', 'lossless');
+      await waitEnabled(h, '#cp-generate', 'Compress button');
+      await h.click('#cp-generate');
+      await h.waitText('#cp-result-summary', /% smaller|not smaller/, 30000);
+    },
+  },
+  {
     app: 'everyday', id: 'merge-pdf', file: { sel: '#mp-upload', pdf: true },
     async run(h) {
       await h.upload('#mp-upload', [pdf('Alpha', 2), pdf('Beta', 3), pdf('Gamma', 1)]);

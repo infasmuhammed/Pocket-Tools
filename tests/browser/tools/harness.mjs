@@ -75,6 +75,22 @@ export function pageInit() {
       for (let i = 1; i <= (spec.pages || 1); i += 1) {
         const page = doc.addPage(spec.size || [300, 400]);
         page.drawText(`${spec.label || 'Page'} ${i}`, { x: 40, y: 200, size: 20, font });
+        if (spec.photo) {
+          // A noisy full-page photo, stored as PNG: big, and very compressible as a JPEG page.
+          const [pw, ph] = spec.size || [300, 400];
+          const c = document.createElement('canvas'); c.width = pw * 3; c.height = ph * 3;
+          const g = c.getContext('2d');
+          const img = g.createImageData(c.width, c.height);
+          for (let p = 0; p < img.data.length; p += 4) {
+            const v = (p / 4) % c.width;
+            img.data[p] = (v * 7 + i * 40) % 256; img.data[p + 1] = (Math.random() * 60 + 90) | 0; img.data[p + 2] = (v * 3) % 256; img.data[p + 3] = 255;
+          }
+          g.putImageData(img, 0, 0);
+          const png = await new Promise((r) => c.toBlob(r, 'image/png'));
+          const embedded = await doc.embedPng(new Uint8Array(await png.arrayBuffer()));
+          page.drawImage(embedded, { x: 0, y: 0, width: pw, height: ph, opacity: 0.6 });
+          page.drawText(`${spec.label || 'Page'} ${i}`, { x: 40, y: 200, size: 20, font });
+        }
       }
       const bytes = await doc.save();
       return new File([bytes], spec.name || `${spec.label || 'doc'}.pdf`, { type: 'application/pdf' });

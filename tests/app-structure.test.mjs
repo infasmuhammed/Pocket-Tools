@@ -148,7 +148,7 @@ test('the ⌘K search loads the generated tool list', () => {
   const palette = read('shared/js/command-palette.js');
   assert.match(palette, /const TOOLS_URL = '\/tools\/tools\.json';/);
   const data = JSON.parse(read('tools/tools.json'));
-  assert.equal(data.count, 61);
+  assert.equal(data.count, 63);
   assert.ok(data.tools.every((t) => t.pageUrl && t.appUrl && t.name && t.desc), 'every tool has a page, app link, name and description');
 });
 
@@ -213,7 +213,7 @@ const LITERAL_COLOUR = /#[0-9a-fA-F]{3,8}\b|\brgba?\(|\bhsla?\(|\boklch\(|gradie
 
 test('tools on the shared UI have no old skin, badges or decoration left', () => {
   const registryIds = [...read('apps/everyday/js/registry.js').matchAll(/id: '([a-z-]+)',\s*name:/g)].map((m) => m[1]);
-  assert.equal(registryIds.length, 34);
+  assert.equal(registryIds.length, 36);
   const notMigrated = registryIds.filter((id) => !uiTools.includes(id));
   assert.deepEqual(notMigrated, [], `every Pocket Everyday tool must use ui.css; not yet: ${notMigrated.join(', ')}`);
   const styles = read('apps/everyday/css/styles.css');

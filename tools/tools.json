@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/build-tools-index.mjs",
-  "count": 61,
+  "count": 63,
   "tools": [
     {
       "id": "image-compressor",
@@ -166,6 +166,28 @@
       "categoryLabel": "Documents",
       "appUrl": "/apps/everyday/#/tool/unprotect-pdf",
       "pageUrl": "/tools/unprotect-pdf/"
+    },
+    {
+      "id": "compress-pdf",
+      "app": "everyday",
+      "appName": "Pocket Everyday",
+      "name": "Compress PDF",
+      "desc": "Make PDFs smaller for email",
+      "category": "documents",
+      "categoryLabel": "Documents",
+      "appUrl": "/apps/everyday/#/tool/compress-pdf",
+      "pageUrl": "/tools/compress-pdf/"
+    },
+    {
+      "id": "pdf-to-image",
+      "app": "everyday",
+      "appName": "Pocket Everyday",
+      "name": "PDF to JPG",
+      "desc": "Save PDF pages as JPG or PNG",
+      "category": "documents",
+      "categoryLabel": "Documents",
+      "appUrl": "/apps/everyday/#/tool/pdf-to-image",
+      "pageUrl": "/tools/pdf-to-jpg/"
     },
     {
       "id": "id-masker",

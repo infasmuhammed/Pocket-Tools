@@ -1,0 +1,81 @@
+<div class="ui-tool ui-workbench ui-docs pdf-v3 pdf-to-image-tool">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Documents</p>
+  <h2>PDF to JPG</h2>
+  <p>Save PDF pages as JPG or PNG images. Pages are drawn on your device; nothing is uploaded.</p>
+</div>
+
+<div class="image-workbench pdf-v3-flow">
+  <section class="image-panel pdf-v3-primary-panel">
+    <div class="pdf-v3-grid">
+      <div class="pdf-v3-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>1. Upload PDF</h3>
+        </div>
+        <label id="pti-drop-zone" class="drop-zone pdf-v3-upload-zone" for="pti-upload">
+          <input type="file" id="pti-upload" accept="application/pdf">
+          <div>
+            <strong>Select PDF</strong>
+            <span>Click or drag and drop one PDF file.</span>
+          </div>
+        </label>
+        <div id="pti-status" class="inline-status pdf-v3-status" role="status" aria-live="polite">No PDF selected yet.</div>
+      </div>
+
+      <div class="pdf-v3-column pdf-v3-settings">
+        <div class="panel-title image-tool-panel-title">
+          <h3>2. Choose Image Settings</h3>
+          <span id="pti-file-label" class="selected-file">No PDF selected</span>
+        </div>
+        <div class="settings-grid pdf-v3-settings-grid">
+          <div class="input-group">
+            <label for="pti-format">Image format</label>
+            <select id="pti-format" data-link-setting="format">
+              <option value="image/jpeg" selected>JPG (smaller files)</option>
+              <option value="image/png">PNG (sharpest text)</option>
+            </select>
+          </div>
+          <div class="input-group">
+            <label for="pti-dpi">Resolution</label>
+            <select id="pti-dpi" data-link-setting="dpi">
+              <option value="72">72 DPI (screen, small)</option>
+              <option value="150" selected>150 DPI (standard)</option>
+              <option value="300">300 DPI (print, large)</option>
+            </select>
+          </div>
+          <div class="input-group pdf-v3-wide">
+            <label for="pti-pages">Pages</label>
+            <input type="text" id="pti-pages" placeholder="All pages, or e.g. 1-3, 5" autocomplete="off" aria-describedby="pti-pages-help">
+            <small id="pti-pages-help" class="pdf-v3-help">Leave empty for every page.</small>
+          </div>
+        </div>
+        <button id="pti-generate" class="btn pdf-v3-primary-cta" type="button" disabled>Convert to Images</button>
+        <button id="pti-cancel" class="btn btn-secondary pdf-v3-cancel hidden" type="button">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="pti-result" class="image-panel pdf-v3-result hidden" aria-live="polite">
+    <div>
+      <p class="tool-kicker">Download ready</p>
+      <h3 id="pti-result-title">Images downloaded</h3>
+      <p id="pti-result-summary"></p>
+    </div>
+  </section>
+</div>
+
+<div class="tool-info">
+  <section class="tool-info-section">
+    <h3>What is PDF to JPG?</h3>
+    <p>PDF to JPG draws each page of a PDF and saves it as an image. One page downloads as a single image; several pages download together as a ZIP.</p>
+  </section>
+  <section class="tool-info-section">
+    <h3>How to use</h3>
+    <ol>
+      <li>Select or drop one PDF file.</li>
+      <li>Pick JPG or PNG, a resolution, and which pages you need.</li>
+      <li>Press Convert to Images and save the image or ZIP.</li>
+    </ol>
+  </section>
+</div>
+</div>

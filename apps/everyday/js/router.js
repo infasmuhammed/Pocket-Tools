@@ -1,5 +1,5 @@
 import { UI } from './core/ui.js';
-import { getTool, isValidToolId } from './registry.js?v=4baa93defa';
+import { getTool, isValidToolId } from './registry.js?v=4bfd9f9932';
 
 const HOME_SCROLL_KEY = 'pt-home-scroll';
 
@@ -418,6 +418,8 @@ class Router {
         'page-numbers': 'c06bf849cc',
         'rotate-pdf': '525f1f4799',
         'unprotect-pdf': '3bbbe1b308',
+        'compress-pdf': 'a85bb280d4',
+        'pdf-to-image': 'bfeb2ebf07',
         'bill-splitter': '234f40ac11',
   'days-between': 'd9fb3d206c',
   'discount-calculator': 'a10fb10f55',

@@ -1,0 +1,68 @@
+<div class="ui-tool ui-workbench ui-docs pdf-v3 compress-pdf-tool">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Documents</p>
+  <h2>Compress PDF</h2>
+  <p>Make a PDF smaller for email and upload limits. Everything runs on your device; nothing is uploaded.</p>
+</div>
+
+<div class="image-workbench pdf-v3-flow">
+  <section class="image-panel pdf-v3-primary-panel">
+    <div class="pdf-v3-grid">
+      <div class="pdf-v3-column">
+        <div class="panel-title image-tool-panel-title">
+          <h3>1. Upload PDF</h3>
+        </div>
+        <label id="cp-drop-zone" class="drop-zone pdf-v3-upload-zone" for="cp-upload">
+          <input type="file" id="cp-upload" accept="application/pdf">
+          <div>
+            <strong>Select PDF</strong>
+            <span>Click or drag and drop one PDF file.</span>
+          </div>
+        </label>
+        <div id="cp-status" class="inline-status pdf-v3-status" role="status" aria-live="polite">No PDF selected yet.</div>
+      </div>
+
+      <div class="pdf-v3-column pdf-v3-settings">
+        <div class="panel-title image-tool-panel-title">
+          <h3>2. Choose Compression</h3>
+          <span id="cp-file-label" class="selected-file">No PDF selected</span>
+        </div>
+        <div class="input-group">
+          <label for="cp-level">Compression level</label>
+          <select id="cp-level" data-link-setting="level">
+            <option value="lossless">Keep text: tidy up the file, no quality loss</option>
+            <option value="balanced" selected>Balanced: pages as 150 DPI images</option>
+            <option value="strong">Strong: pages as 100 DPI images, smallest</option>
+          </select>
+        </div>
+        <p id="cp-level-note" class="pdf-v3-help" aria-live="polite"></p>
+        <button id="cp-generate" class="btn pdf-v3-primary-cta" type="button" disabled>Compress PDF</button>
+        <button id="cp-cancel" class="btn btn-secondary pdf-v3-cancel hidden" type="button">Cancel</button>
+      </div>
+    </div>
+  </section>
+
+  <section id="cp-result" class="image-panel pdf-v3-result hidden" aria-live="polite">
+    <div>
+      <p class="tool-kicker">Result</p>
+      <h3 id="cp-result-title">Compressed PDF downloaded</h3>
+      <p id="cp-result-summary"></p>
+    </div>
+  </section>
+</div>
+
+<div class="tool-info">
+  <section class="tool-info-section">
+    <h3>What is Compress PDF?</h3>
+    <p>Compress PDF makes PDF files smaller. "Keep text" rewrites the file more efficiently without changing any content. Balanced and Strong redraw each page as a compressed image, which shrinks scans and photo-heavy PDFs the most but makes text no longer selectable.</p>
+  </section>
+  <section class="tool-info-section">
+    <h3>How to use</h3>
+    <ol>
+      <li>Select or drop one PDF file.</li>
+      <li>Choose a compression level.</li>
+      <li>Press Compress PDF. The smaller file downloads, and you see how much was saved.</li>
+    </ol>
+  </section>
+</div>
+</div>

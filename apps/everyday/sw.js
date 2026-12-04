@@ -1,7 +1,7 @@
 // Pocket Tools — service worker.
 // Strategy: full app precache for offline-first install, plus runtime refreshes.
 
-const VERSION = 'pocket-everyday-f98d340f14';
+const VERSION = 'pocket-everyday-2710e1e821';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME  = `${VERSION}-runtime`;
 const RUNTIME_MAX_ENTRIES = 120;
@@ -10,16 +10,17 @@ const PRECACHE_URLS = [
   './',
   './manifest.json?v=28ce511d53',
   './css/styles.css?v=7a170605ac',
-  './css/tool-layouts.css?v=9808692503',
+  './css/tool-layouts.css?v=11d1ab0d9b',
   '../../shared/css/ui.css?v=1788c955f2',
   './js/theme.js?v=778bf8ced5',
-  './js/app.js?v=04f237db0d',
-  './js/router.js?v=d39e5f12de',
-  './js/registry.js?v=4baa93defa',
+  './js/app.js?v=2151b09130',
+  './js/router.js?v=b945c4f3a3',
+  './js/registry.js?v=4bfd9f9932',
   './js/core/ui.js',
   './js/core/file.js',
   './js/core/validate.js',
   './js/core/lazy.js',
+  './js/core/pdf-pages.js',
   './js/core/currency.js?v=22de48256b',
 
   // Shared site search (served from outside this app's folder)
@@ -60,6 +61,8 @@ const PRECACHE_URLS = [
   './templates/watermark.html',
   './templates/black-and-white.html',
   './templates/merge-pdf.html',
+  './templates/compress-pdf.html',
+  './templates/pdf-to-image.html',
   './templates/split-pdf.html',
   './templates/protect-pdf.html',
   './templates/page-numbers.html',
@@ -96,6 +99,8 @@ const PRECACHE_URLS = [
   './js/tools/watermark.js?v=60691e8e1b',
   './js/tools/black-and-white.js?v=3ae0e64828',
   './js/tools/merge-pdf.js?v=6db5727dcc',
+  './js/tools/compress-pdf.js?v=a85bb280d4',
+  './js/tools/pdf-to-image.js?v=bfeb2ebf07',
   './js/tools/split-pdf.js?v=3faff46bbe',
   './js/tools/protect-pdf.js?v=7460a2f853',
   './js/tools/page-numbers.js?v=c06bf849cc',

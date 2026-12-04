@@ -117,7 +117,7 @@ These are static SEO-focused pages for individual tools. They explain what a too
 
 They do not implement the actual tool. The actual functionality lives inside the PWAs.
 
-The working tree currently contains **61 individual landing-page directories**.
+The working tree currently contains **63 tool landing pages**, plus the exact-search pages built from `scripts/search-pages.mjs`.
 
 ### 5. Planned Apps
 

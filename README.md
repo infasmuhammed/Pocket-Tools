@@ -1,15 +1,15 @@
 <div align="center">
 
-<a href="https://pockettools.in"><img src="docs/screenshots/banner.jpeg" alt="Pocket Tools: 61 free, private browser tools for everyday work and developers" width="100%"></a>
+<a href="https://pockettools.in"><img src="docs/screenshots/banner.jpeg" alt="Pocket Tools: 63 free, private browser tools for everyday work and developers" width="100%"></a>
 
 <h1>Pocket Tools</h1>
 
-<p><b>61 free tools that run entirely in your browser.</b><br>
+<p><b>63 free tools that run entirely in your browser.</b><br>
 PDFs, photos, money, text and developer utilities. Your files never leave your device.</p>
 
 <p>
 <a href="https://pockettools.in"><img src="https://img.shields.io/badge/Live-pockettools.in-d77855?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live site"></a>
-<a href="https://pockettools.in/tools/"><img src="https://img.shields.io/badge/Tools-61-7c5cff?style=for-the-badge" alt="61 tools"></a>
+<a href="https://pockettools.in/tools/"><img src="https://img.shields.io/badge/Tools-63-7c5cff?style=for-the-badge" alt="63 tools"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge" alt="MIT license"></a>
 </p>
 <p>
@@ -37,7 +37,7 @@ PDFs, photos, money, text and developer utilities. Your files never leave your d
 
 - [Why Pocket Tools](#-why-pocket-tools)
 - [Screenshots](#-screenshots)
-- [All 61 tools](#-all-61-tools)
+- [All 63 tools](#-all-63-tools)
 - [How to use](#-how-to-use)
 - [How it works](#-how-it-works)
 - [Run it yourself](#-run-it-yourself)
@@ -106,16 +106,16 @@ Every tool runs with real files in CI, plus accessibility (axe) and offline chec
 
 <p align="center"><img src="docs/screenshots/phones.jpeg" alt="Pocket Everyday home, Loan / EMI Calculator and Gradient Generator on phones" width="100%"></p>
 
-## 🧰 All 61 tools
+## 🧰 All 63 tools
 
 Every tool has its own page on [pockettools.in/tools](https://pockettools.in/tools/), and every name below links to it.
 
-### [Pocket Everyday](https://pockettools.in/apps/everyday/) · 34 tools
+### [Pocket Everyday](https://pockettools.in/apps/everyday/) · 36 tools
 For files, money and daily life.
 
 <table>
 <tr><td width="170" valign="top" nowrap><b>🖼️ Photos</b></td><td><a href="https://pockettools.in/tools/image-compressor/">Image Compressor + Converter</a> · <a href="https://pockettools.in/tools/format-converter/">Image Format Converter</a> · <a href="https://pockettools.in/tools/bulk-renamer/">Bulk Photo Renamer</a> · <a href="https://pockettools.in/tools/social-resizer/">Social Media Resizer</a> · <a href="https://pockettools.in/tools/ratio-cropper/">Aspect Ratio Cropper</a> · <a href="https://pockettools.in/tools/photo-pdf/">Photo → PDF</a> · <a href="https://pockettools.in/tools/color-picker/">Image Color Picker</a> · <a href="https://pockettools.in/tools/watermark/">Text Watermark</a> · <a href="https://pockettools.in/tools/black-and-white/">Black &amp; White</a> · <a href="https://pockettools.in/tools/receipt-enhancer/">Receipt Enhancer</a> · <a href="https://pockettools.in/tools/signature-png/">Signature to PNG</a></td></tr>
-<tr><td width="170" valign="top" nowrap><b>📄 Documents</b></td><td><a href="https://pockettools.in/tools/pdf-merge/">Merge PDF</a> · <a href="https://pockettools.in/tools/pdf-split/">Split PDF</a> · <a href="https://pockettools.in/tools/password-protect-pdf/">Password Protect PDF</a> · <a href="https://pockettools.in/tools/pdf-page-numberer/">PDF Page Numberer</a> · <a href="https://pockettools.in/tools/rotate-pdf/">Rotate PDF</a> · <a href="https://pockettools.in/tools/unprotect-pdf/">Remove PDF Password</a> · <a href="https://pockettools.in/tools/id-mask/">Document ID Masker</a></td></tr>
+<tr><td width="170" valign="top" nowrap><b>📄 Documents</b></td><td><a href="https://pockettools.in/tools/pdf-merge/">Merge PDF</a> · <a href="https://pockettools.in/tools/pdf-split/">Split PDF</a> · <a href="https://pockettools.in/tools/password-protect-pdf/">Password Protect PDF</a> · <a href="https://pockettools.in/tools/pdf-page-numberer/">PDF Page Numberer</a> · <a href="https://pockettools.in/tools/rotate-pdf/">Rotate PDF</a> · <a href="https://pockettools.in/tools/unprotect-pdf/">Remove PDF Password</a> · <a href="https://pockettools.in/tools/compress-pdf/">Compress PDF</a> · <a href="https://pockettools.in/tools/pdf-to-jpg/">PDF to JPG</a> · <a href="https://pockettools.in/tools/id-mask/">Document ID Masker</a></td></tr>
 <tr><td width="170" valign="top" nowrap><b>✍️ Text</b></td><td><a href="https://pockettools.in/tools/word-counter/">Word &amp; Character Counter</a> · <a href="https://pockettools.in/tools/case-converter/">Case Converter &amp; Text Cleaner</a></td></tr>
 <tr><td width="170" valign="top" nowrap><b>💰 Money &amp; Math</b></td><td><a href="https://pockettools.in/tools/bill-splitter/">Bill Splitter</a> · <a href="https://pockettools.in/tools/trip-expense-tracker/">Trip Expense Tracker</a> · <a href="https://pockettools.in/tools/discount-calculator/">Discount Calculator</a> · <a href="https://pockettools.in/tools/emi-calculator/">Loan / EMI Calculator</a> · <a href="https://pockettools.in/tools/percentage-change/">Percentage Change</a> · <a href="https://pockettools.in/tools/grocery-calculator/">Shopping List &amp; Budget</a></td></tr>
 <tr><td width="170" valign="top" nowrap><b>🧰 Utilities</b></td><td><a href="https://pockettools.in/tools/unit-converter/">Unit Converter</a> · <a href="https://pockettools.in/tools/qr-generator/">QR Code Generator</a></td></tr>
