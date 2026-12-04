@@ -16,7 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BROWSER, launch } from './launch.mjs';
+import { BROWSER, launch, openPage } from './launch.mjs';
 import { ROOT, startServer } from './server.mjs';
 import { makeHarness, pageInit } from './tools/harness.mjs';
 
@@ -49,7 +49,7 @@ function watch(page, problems) {
 }
 
 async function openTool(page, tool) {
-  await page.goto(base + tool.appUrl, { waitUntil: 'load' });
+  await openPage(page, base + tool.appUrl);
   await page.locator('#tool-container .tool-header').first().waitFor({ state: 'visible', timeout: 8000 });
   await page.waitForTimeout(300);
 }

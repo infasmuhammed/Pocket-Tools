@@ -8,7 +8,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
-import { BROWSER, launch } from './launch.mjs';
+import { BROWSER, launch, openPage } from './launch.mjs';
 import { startServer } from './server.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -32,7 +32,7 @@ for (const scheme of ['light', 'dark']) {
   const context = await browser.newContext({ serviceWorkers: 'block', bypassCSP: true, colorScheme: scheme });
   for (const target of targets) {
     const page = await context.newPage();
-    await page.goto(base + target.url, { waitUntil: 'load' });
+    await openPage(page, base + target.url);
     if (target.tool) await page.locator('#tool-container .tool-header').first().waitFor({ timeout: 8000 }).catch(() => {});
     await page.waitForTimeout(300);
     await page.addScriptTag({ content: AXE });

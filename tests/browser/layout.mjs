@@ -11,7 +11,7 @@
 //   npm run test:layout -- social-resizer image-compressor     only these tools
 import fs from 'node:fs';
 import path from 'node:path';
-import { BROWSER, launch } from './launch.mjs';
+import { BROWSER, launch, openPage } from './launch.mjs';
 import { ROOT, startServer } from './server.mjs';
 import { makeHarness, pageInit } from './tools/harness.mjs';
 
@@ -155,13 +155,9 @@ pages.splice(0, pages.length, ...expanded);
 
 for (const target of pages) {
   const page = await context.newPage();
-  // Slow CI runners (WebKit on Linux especially) can miss the load event now
-  // and then: wait for the page structure, and retry once before failing.
-  const opened = await page.goto(base + target.url, { waitUntil: 'domcontentloaded' })
-    .catch(() => page.goto(base + target.url, { waitUntil: 'domcontentloaded', timeout: 60000 }))
+  const opened = await openPage(page, base + target.url)
     .then(() => true, (err) => { findings.push(`${target.name}: could not open (${err.message.split('\n')[0]})`); return false; });
   if (!opened) { await page.close(); process.stdout.write('x'); continue; }
-  await page.waitForLoadState('load', { timeout: 15000 }).catch(() => {}); // fonts and images, when they come
   if (target.tool) await page.locator('#tool-container .tool-header').first().waitFor({ timeout: 8000 }).catch(() => {});
   await page.waitForTimeout(300);
   if (target.workflow) {

@@ -18,3 +18,18 @@ export async function launch() {
     return chromium.launch({ channel: 'chrome' });
   }
 }
+
+// Opens a page without depending on the load event alone: slow CI runners
+// (WebKit on Linux especially) now and then miss it within 30s. Waits for the
+// page structure, retries once, then gives fonts and images up to 15s more.
+export async function openPage(page, url) {
+  try {
+    await page.goto(url, { waitUntil: 'domcontentloaded' });
+  } catch {
+    await page.goto(url, { waitUntil: 'domcontentloaded', timeout: 60000 });
+  }
+  await page.waitForLoadState('load', { timeout: 15000 }).catch(() => {
+    // Not a failure on its own, but worth seeing if it keeps happening.
+    console.warn(`\n[${BROWSER}] slow page: load event not fired after 15s: ${url}`);
+  });
+}

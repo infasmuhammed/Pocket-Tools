@@ -12,7 +12,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { BROWSER, launch } from './launch.mjs';
+import { BROWSER, launch, openPage } from './launch.mjs';
 
 import { ROOT, startServer } from './server.mjs';
 
@@ -57,7 +57,7 @@ async function check(name, fn) {
 // 1. Site pages.
 for (const p of ['/home/', '/tools/', '/sponsor/', '/sponsor/terms/', '/privacy/', '/apps/everyday/', '/apps/dev/', '/tools/pdf-merge/']) {
   await check(p, async (page) => {
-    await page.goto(base + p, { waitUntil: 'load' });
+    await openPage(page, base + p);
     await page.waitForTimeout(300);
   });
 }
@@ -66,7 +66,7 @@ for (const p of ['/home/', '/tools/', '/sponsor/', '/sponsor/terms/', '/privacy/
 const { tools } = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/tools.json'), 'utf8'));
 for (const tool of tools) {
   await check(`${tool.app}: ${tool.id}`, async (page) => {
-    await page.goto(base + tool.appUrl, { waitUntil: 'load' });
+    await openPage(page, base + tool.appUrl);
     await page.locator('#tool-container .tool-header').first().waitFor({ state: 'visible', timeout: 8000 });
     await page.locator('#tool-container .ui-sponsor-line').first().waitFor({ state: 'attached', timeout: 4000 });
     const report = page.locator('#tool-container .ui-report a').first();
@@ -79,7 +79,7 @@ for (const tool of tools) {
 
 // 3. Merge PDF end to end: make two PDFs, render thumbnails with PDF.js, merge with pdf-lib.
 await check('everyday: merge-pdf end to end', async (page) => {
-  await page.goto(`${base}/apps/everyday/#/tool/merge-pdf`, { waitUntil: 'load' });
+  await openPage(page, `${base}/apps/everyday/#/tool/merge-pdf`);
   await page.locator('#tool-container input[type=file]').waitFor({ state: 'attached' });
   const result = await page.evaluate(async () => {
     const { loadPdfLib, loadPdfJs } = await import(new URL('/apps/everyday/js/core/lazy.js', location.href).href);
