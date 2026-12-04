@@ -92,6 +92,22 @@ export function pageInit() {
           page.drawText(`${spec.label || 'Page'} ${i}`, { x: 40, y: 200, size: 20, font });
         }
       }
+      if (spec.cjk) {
+        // Chinese text in a non-embedded CID font with the predefined UniGB-UCS2-H
+        // CMap: pdf.js can only read it with its character maps (lib/pdfjs/cmaps).
+        const { PDFString, PDFHexString, pushGraphicsState, popGraphicsState, beginText, endText, setFontAndSize, moveText, showText } = PDFLib;
+        const ctx = doc.context;
+        const cid = ctx.register(ctx.obj({
+          Type: 'Font', Subtype: 'CIDFontType0', BaseFont: 'STSong-Light',
+          CIDSystemInfo: { Registry: PDFString.of('Adobe'), Ordering: PDFString.of('GB1'), Supplement: 2 },
+          FontDescriptor: ctx.register(ctx.obj({ Type: 'FontDescriptor', FontName: 'STSong-Light', Flags: 6, FontBBox: [-25, -254, 1000, 880], ItalicAngle: 0, Ascent: 880, Descent: -120, CapHeight: 880, StemV: 93 })),
+        }));
+        const type0 = ctx.register(ctx.obj({ Type: 'Font', Subtype: 'Type0', BaseFont: 'STSong-Light', Encoding: 'UniGB-UCS2-H', DescendantFonts: [cid] }));
+        for (const page of doc.getPages()) {
+          const key = page.node.newFontDictionary('CJK', type0);
+          page.pushOperators(pushGraphicsState(), beginText(), setFontAndSize(key, 32), moveText(40, 120), showText(PDFHexString.of('4E2D65876D4B8BD5')), endText(), popGraphicsState());
+        }
+      }
       const bytes = await doc.save();
       return new File([bytes], spec.name || `${spec.label || 'doc'}.pdf`, { type: 'application/pdf' });
     }

@@ -1,7 +1,7 @@
 // Pocket Tools — service worker.
 // Strategy: full app precache for offline-first install, plus runtime refreshes.
 
-const VERSION = 'pocket-everyday-357a5d73d9';
+const VERSION = 'pocket-everyday-6d887efb20';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME  = `${VERSION}-runtime`;
 const RUNTIME_MAX_ENTRIES = 120;
@@ -13,8 +13,8 @@ const PRECACHE_URLS = [
   './css/tool-layouts.css?v=8022830e21',
   '../../shared/css/ui.css?v=1788c955f2',
   './js/theme.js?v=778bf8ced5',
-  './js/app.js?v=2151b09130',
-  './js/router.js?v=b945c4f3a3',
+  './js/app.js?v=ae85a2850d',
+  './js/router.js?v=3ab559f86b',
   './js/registry.js?v=4bfd9f9932',
   './js/core/ui.js',
   './js/core/file.js',
@@ -94,20 +94,20 @@ const PRECACHE_URLS = [
   './js/tools/bulk-renamer.js?v=039ae90793',
   './js/tools/social-resizer.js?v=c7aa2f7df6',
   './js/tools/ratio-cropper.js?v=d84628f5b4',
-  './js/tools/photo-pdf.js?v=2e72145d8c',
+  './js/tools/photo-pdf.js?v=7bf96bba98',
   './js/tools/color-picker.js?v=8bbbf2c162',
   './js/tools/watermark.js?v=60691e8e1b',
   './js/tools/black-and-white.js?v=3ae0e64828',
-  './js/tools/merge-pdf.js?v=6db5727dcc',
-  './js/tools/compress-pdf.js?v=a85bb280d4',
-  './js/tools/pdf-to-image.js?v=bfeb2ebf07',
-  './js/tools/split-pdf.js?v=3faff46bbe',
-  './js/tools/protect-pdf.js?v=7460a2f853',
-  './js/tools/page-numbers.js?v=c06bf849cc',
-  './js/tools/rotate-pdf.js?v=525f1f4799',
+  './js/tools/merge-pdf.js?v=d82f94f27f',
+  './js/tools/compress-pdf.js?v=8388e82c37',
+  './js/tools/pdf-to-image.js?v=c74c775928',
+  './js/tools/split-pdf.js?v=e6e6c7c988',
+  './js/tools/protect-pdf.js?v=f01c300127',
+  './js/tools/page-numbers.js?v=fb9c302ea6',
+  './js/tools/rotate-pdf.js?v=fe1c1522eb',
   './js/tools/unprotect-pdf.js?v=3bbbe1b308',
   './js/tools/id-masker.js?v=da8fd3a5f1',
-  './js/tools/receipt-enhancer.js?v=767f68de2e',
+  './js/tools/receipt-enhancer.js?v=94810ae945',
   './js/tools/word-counter.js?v=0bd9287ddf',
   './js/tools/case-converter.js?v=407f630c69',
   './js/tools/bill-splitter.js?v=234f40ac11',
