@@ -1,4 +1,4 @@
-import { appRouter } from './router.js?v=b945c4f3a3';
+import { appRouter } from './router.js?v=3ab559f86b';
 import { UI, installErrorSafetyNet } from './core/ui.js';
 import { TOOLS, CATEGORIES, getTool } from './registry.js?v=4bfd9f9932';
 

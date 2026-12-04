@@ -34,12 +34,23 @@ export function loadPdfLib() {
 const PDFJS_URL = new URL('../../lib/pdf.min.mjs?v=b81367e3dc', import.meta.url).href;
 const PDFJS_WORKER_URL = new URL('../../lib/pdf.worker.min.mjs?v=2de140386d', import.meta.url).href;
 
+// Character maps (needed to draw many Chinese, Japanese and Korean fonts) and
+// the standard 14 fonts (for PDFs that use Helvetica, Times etc. without
+// embedding them). pdf.js fetches a file from these folders only when a PDF
+// needs it. Copied unchanged from pdfjs-dist at the same version as pdf.min.mjs.
+const PDFJS_ASSETS = {
+  cMapUrl: new URL('../../lib/pdfjs/cmaps/', import.meta.url).href,
+  cMapPacked: true,
+  standardFontDataUrl: new URL('../../lib/pdfjs/standard_fonts/', import.meta.url).href,
+};
+
 export function loadPdfJs() {
   if (!pdfJsPromise) {
     pdfJsPromise = import(PDFJS_URL).then((lib) => {
       if (!lib?.getDocument) throw new Error('pdf.js failed to load.');
       lib.GlobalWorkerOptions.workerSrc = PDFJS_WORKER_URL;
-      return lib;
+      // Tools call getDocument({ data }); add the font folders to every call.
+      return { ...lib, getDocument: (src) => lib.getDocument({ ...PDFJS_ASSETS, ...src }) };
     }).catch(err => { pdfJsPromise = null; throw err; });
   }
   return pdfJsPromise;

@@ -29,6 +29,20 @@ export const tests = [
       await h.click('#pti-generate');
       await h.waitText('#pti-status', /not between 1 and 3/);
       h.expect((await h.downloads()) === before, 'an invalid page list still downloaded');
+      // Chinese text in a CID font: pdf.js must fetch its character map, or the text is drawn blank.
+      const warnings = [];
+      const onConsole = (m) => { if (/cMapUrl|standardFontDataUrl/.test(m.text())) warnings.push(m.text()); };
+      h.page.on('console', onConsole);
+      await h.upload('#pti-upload', [{ ...pdf('Chinese', 1), cjk: true }]);
+      await h.waitText('#pti-status', /1 page\b/);
+      await h.fill('#pti-pages', '');
+      await waitEnabled(h, '#pti-generate', 'Convert button');
+      const cjk = await h.download(() => h.click('#pti-generate'), { timeout: 30000 });
+      h.page.off('console', onConsole);
+      h.expect(cjk?.image, `expected an image for the Chinese PDF, got ${JSON.stringify(cjk)}`);
+      const cmap = await h.page.evaluate(() => fetch('/apps/everyday/lib/pdfjs/cmaps/UniGB-UCS2-H.bcmap').then((r) => r.ok && r.headers.get('content-length') !== '0'));
+      h.expect(cmap, 'the UniGB-UCS2-H character map is not served');
+      h.expect(warnings.length === 0, `pdf.js could not read the font: ${warnings[0]}`);
     },
   },
   {
