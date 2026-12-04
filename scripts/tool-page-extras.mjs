@@ -19,7 +19,7 @@ export const EXTRAS = {
       HEIC,
     ],
     faqs: [
-      ['How do I compress an image to a specific size, like 100 KB?', 'Choose the "Target file size" method and type the size in KB. The tool lowers quality step by step until the image fits, and tells you if it cannot get that small.'],
+      ['How do I compress an image to a specific size, like 100 KB?', 'Choose the "Target file size" method and type the size in KB. The tool lowers quality first and, if that is not enough, reduces the pixel size until the image fits. It tells you if it cannot get that small.'],
       ['Can I compress HEIC photos from an iPhone?', 'Yes, in Safari, which can decode HEIC. Choose JPEG or WebP as the output to get smaller files that open everywhere.'],
     ],
   },

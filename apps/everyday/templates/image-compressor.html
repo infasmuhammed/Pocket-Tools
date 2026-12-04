@@ -29,7 +29,7 @@
           <div class="settings-grid ic-settings-grid">
             <div class="input-group">
               <label for="ic-format">Output format</label>
-              <select id="ic-format">
+              <select id="ic-format" data-link-setting="format">
                 <option value="original">Original</option>
                 <option value="image/jpeg">JPEG</option>
                 <option value="image/png">PNG</option>
@@ -39,7 +39,7 @@
             </div>
             <div class="input-group">
               <label for="ic-compression-mode">Method</label>
-              <select id="ic-compression-mode">
+              <select id="ic-compression-mode" data-link-setting="method">
                 <option value="quick">Compression level</option>
                 <option value="target">Target file size</option>
               </select>
@@ -55,11 +55,11 @@
             </div>
             <div class="input-group hidden" id="ic-target-group">
               <label for="ic-target-kb">Target size (KB)</label>
-              <input type="number" id="ic-target-kb" min="1" step="10" value="250" inputmode="numeric">
+              <input type="number" id="ic-target-kb" data-link-setting="target" min="1" step="10" value="250" inputmode="numeric">
             </div>
             <div class="input-group">
               <label for="ic-resize-mode">Resize</label>
-              <select id="ic-resize-mode">
+              <select id="ic-resize-mode" data-link-setting="resize">
                 <option value="original">Original size</option>
                 <option value="preset-1920">Fit width 1920</option>
                 <option value="preset-1280">Fit width 1280</option>
@@ -71,7 +71,7 @@
             </div>
             <div class="input-group" id="ic-resize-value-group">
               <label for="ic-resize-value" id="ic-resize-value-label">Resize value</label>
-              <input type="number" id="ic-resize-value" min="1" step="1" value="1280" inputmode="numeric">
+              <input type="number" id="ic-resize-value" data-link-setting="width" min="1" step="1" value="1280" inputmode="numeric">
             </div>
           </div>
 
