@@ -12,18 +12,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
+import { BROWSER, launch } from './launch.mjs';
 
 import { ROOT, startServer } from './server.mjs';
-
-async function launch() {
-  try {
-    return await chromium.launch();
-  } catch (err) {
-    if (process.env.CI) throw err;
-    return chromium.launch({ channel: 'chrome' }); // local fallback: installed Google Chrome
-  }
-}
 
 // Collects everything that should never happen on a page.
 function watch(page, base) {
@@ -91,7 +82,7 @@ await check('everyday: merge-pdf end to end', async (page) => {
   await page.goto(`${base}/apps/everyday/#/tool/merge-pdf`, { waitUntil: 'load' });
   await page.locator('#tool-container input[type=file]').waitFor({ state: 'attached' });
   const result = await page.evaluate(async () => {
-    const { loadPdfLib, loadPdfJs } = await import('/apps/everyday/js/core/lazy.js');
+    const { loadPdfLib, loadPdfJs } = await import(new URL('/apps/everyday/js/core/lazy.js', location.href).href);
     const PDFLib = await loadPdfLib();
     const make = async (label, pages) => {
       const doc = await PDFLib.PDFDocument.create();

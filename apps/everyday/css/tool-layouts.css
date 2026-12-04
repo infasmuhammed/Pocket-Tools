@@ -281,19 +281,21 @@ main:has(.ui-tool) {
 }
 
 .merge-pdf-tool .merge-pdf-page-actions {
-  display: grid;
+  display: flex;
+  flex-wrap: wrap;
   gap: var(--mp-gap);
   align-items: center;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
+/* Buttons size to their labels and wrap, so wider fonts (Firefox, Windows) never spill. */
 .merge-pdf-tool .merge-pdf-page-actions .btn {
+  flex: 1 1 auto;
   white-space: nowrap;
-  width: 100%;
+  width: auto;
 }
 
 .merge-pdf-tool .merge-pdf-page-actions .btn:last-child {
-  grid-column: 1 / -1;
+  flex-basis: 100%;
 }
 
 .split-pdf-tool {
@@ -945,9 +947,6 @@ main:has(.ui-tool) {
   }
 
   .merge-pdf-tool .merge-pdf-row-actions,
-  .merge-pdf-tool .merge-pdf-page-actions {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
 
   .protect-pdf-tool .protect-pdf-action-row {
     grid-template-columns: 1fr;
@@ -1429,14 +1428,13 @@ main:has(.ui-tool) {
   flex-wrap: wrap;
   justify-content: flex-end;
   grid-column: 1 / -1;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  display: flex;
   gap: 8px;
 }
 
 .image-compressor-tool .ic-image-row .image-row-actions .btn {
-  width: 100%;
-  min-width: 0;
+  flex: 1 1 auto;
+  width: auto;
   margin: 0;
 }
 
@@ -6089,12 +6087,11 @@ main:has(.ui-tool) {
   .team-generator-tool .team-member-row .btn,
   .team-generator-tool .team-top-grid .btn,
   .team-generator-tool .team-history-row-actions .btn {
-    width: 100%;
+    flex: 1 1 auto;
+    width: auto;
   }
 
   .team-generator-tool .team-history-row-actions {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
     justify-content: stretch;
   }
 
@@ -8571,6 +8568,10 @@ main:has(.ui-tool) {
 }
 
 .black-and-white-tool .bw-preset-card {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: flex-start;
   min-height: 148px;
   padding: 16px;
   text-align: left;

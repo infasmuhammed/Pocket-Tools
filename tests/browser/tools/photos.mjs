@@ -18,13 +18,15 @@ export const tests = [
     async run(h) {
       await h.upload('#fc-upload', [big]);
       await h.select('#fc-format', { index: 0 });
-      const opts = await h.page.$$eval('#fc-format option', (o) => o.map((x) => x.value));
-      const webp = opts.find((v) => /webp/.test(v)) || opts[0];
-      await h.select('#fc-format', webp);
+      // Safari can't encode WebP/AVIF; the tool marks those "(unavailable)".
+      const opts = await h.page.$$eval('#fc-format option', (o) => o.filter((x) => !x.disabled).map((x) => x.value));
+      const target = opts.find((v) => /webp/.test(v)) || 'image/jpeg';
+      const ext = target.split('/')[1];
+      await h.select('#fc-format', target);
       await h.click('#fc-convert');
       await h.waitFor(() => !document.querySelector('#fc-download-all')?.disabled, null, { timeout: 20000, what: 'conversion' });
       const out = await h.download(() => h.click('#fc-download-all'), { timeout: 20000 });
-      h.expect(out && (out.zip || (out.image && /webp/.test(out.type))), `expected WebP, got ${JSON.stringify(out)}`);
+      h.expect(out && (out.zip || (out.image && out.type.includes(ext))), `expected ${ext}, got ${JSON.stringify(out)}`);
       if (out?.image) h.expect(out.image.w === 1600 && out.image.h === 1200, `size changed: ${out.image.w}x${out.image.h}`);
     },
   },

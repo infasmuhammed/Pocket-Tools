@@ -68,7 +68,7 @@ export function pageInit() {
       return new File([blob], spec.name || `photo-${w}x${h}.${ext}`, { type, lastModified: 1700000000000 });
     }
     if (kind === 'pdf') {
-      const { loadPdfLib } = await import('/apps/everyday/js/core/lazy.js');
+      const { loadPdfLib } = await import(new URL('/apps/everyday/js/core/lazy.js', location.href).href);
       const PDFLib = await loadPdfLib();
       const doc = await PDFLib.PDFDocument.create();
       const font = await doc.embedFont(PDFLib.StandardFonts.Helvetica);
@@ -118,14 +118,14 @@ export function pageInit() {
       const raw = new TextDecoder('latin1').decode(new Uint8Array(await blob.arrayBuffer()));
       out.pdfEncrypted = /\/Encrypt\b/.test(raw);
       try {
-        const { loadPdfLib } = await import('/apps/everyday/js/core/lazy.js');
+        const { loadPdfLib } = await import(new URL('/apps/everyday/js/core/lazy.js', location.href).href);
         const PDFLib = await loadPdfLib();
         const doc = await PDFLib.PDFDocument.load(await blob.arrayBuffer(), { ignoreEncryption: true });
         out.pdfPages = doc.getPageCount();
         out.pdfSizes = doc.getPages().map((p) => { const s = p.getSize(); return [Math.round(s.width), Math.round(s.height)]; });
         out.pdfRotations = doc.getPages().map((p) => p.getRotation().angle);
         if (!out.pdfEncrypted) {
-          const { loadPdfJs } = await import('/apps/everyday/js/core/lazy.js');
+          const { loadPdfJs } = await import(new URL('/apps/everyday/js/core/lazy.js', location.href).href);
           const lib = await loadPdfJs();
           const pdf = await lib.getDocument({ data: new Uint8Array(await blob.arrayBuffer()) }).promise;
           out.pdfText = [];

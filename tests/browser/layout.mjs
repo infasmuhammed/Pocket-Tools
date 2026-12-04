@@ -11,7 +11,7 @@
 //   npm run test:layout -- social-resizer image-compressor     only these tools
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium } from 'playwright';
+import { BROWSER, launch } from './launch.mjs';
 import { ROOT, startServer } from './server.mjs';
 import { makeHarness, pageInit } from './tools/harness.mjs';
 
@@ -130,13 +130,6 @@ function audit(scope) {
     }
   }
   return [...new Set(out)];
-}
-
-async function launch() {
-  try { return await chromium.launch(); } catch (err) {
-    if (process.env.CI) throw err;
-    return chromium.launch({ channel: 'chrome' });
-  }
 }
 
 const server = await startServer();

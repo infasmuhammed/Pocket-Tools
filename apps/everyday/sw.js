@@ -1,7 +1,7 @@
 // Pocket Tools — service worker.
 // Strategy: full app precache for offline-first install, plus runtime refreshes.
 
-const VERSION = 'pocket-everyday-72ee4c73f9';
+const VERSION = 'pocket-everyday-5e3a5162ff';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME  = `${VERSION}-runtime`;
 const RUNTIME_MAX_ENTRIES = 120;
@@ -10,11 +10,11 @@ const PRECACHE_URLS = [
   './',
   './manifest.json?v=28ce511d53',
   './css/styles.css?v=7a170605ac',
-  './css/tool-layouts.css?v=afe4d7b479',
+  './css/tool-layouts.css?v=9808692503',
   '../../shared/css/ui.css?v=1788c955f2',
   './js/theme.js?v=778bf8ced5',
-  './js/app.js?v=bee3fd2204',
-  './js/router.js?v=d59c20e6f6',
+  './js/app.js?v=d77943ec18',
+  './js/router.js?v=72fe20cf6e',
   './js/registry.js?v=4baa93defa',
   './js/core/ui.js',
   './js/core/file.js',
@@ -93,14 +93,14 @@ const PRECACHE_URLS = [
   './js/tools/ratio-cropper.js?v=d84628f5b4',
   './js/tools/photo-pdf.js?v=2e72145d8c',
   './js/tools/color-picker.js?v=8bbbf2c162',
-  './js/tools/watermark.js?v=e960028d4b',
+  './js/tools/watermark.js?v=60691e8e1b',
   './js/tools/black-and-white.js?v=3ae0e64828',
   './js/tools/merge-pdf.js?v=6db5727dcc',
   './js/tools/split-pdf.js?v=3faff46bbe',
   './js/tools/protect-pdf.js?v=7460a2f853',
   './js/tools/page-numbers.js?v=c06bf849cc',
   './js/tools/rotate-pdf.js?v=525f1f4799',
-  './js/tools/unprotect-pdf.js?v=a389861563',
+  './js/tools/unprotect-pdf.js?v=3bbbe1b308',
   './js/tools/id-masker.js?v=da8fd3a5f1',
   './js/tools/receipt-enhancer.js?v=767f68de2e',
   './js/tools/word-counter.js?v=0bd9287ddf',

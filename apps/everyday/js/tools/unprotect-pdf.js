@@ -191,7 +191,7 @@ export default {
         setValidation('Password accepted. The unlocked PDF was downloaded.', true, true);
         UI.showSuccess('Unlocked PDF downloaded.');
       } catch (error) {
-        console.error(error);
+        console.warn(error);
         setStatus('Could not unlock this PDF. Check the password and try again.', 'error');
         setValidation('Incorrect password, unsupported PDF, or corrupted file.', false, true);
         UI.showError('Incorrect password, unsupported PDF, or corrupted file.');
