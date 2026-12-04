@@ -39,6 +39,8 @@ export const tests = [
   },
   {
     app: 'dev', id: 'xml-formatter',
+    // Firefox logs its own "XML Parsing Error" when the tool checks broken XML.
+    allowConsole: [/XML Parsing Error/],
     async run(h) {
       await h.fill('#xf-input', '<root><item id="1">One</item><item id="2"><name>Two</name></item></root>');
       await h.click('#xf-format');

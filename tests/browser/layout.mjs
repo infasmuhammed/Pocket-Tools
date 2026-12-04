@@ -11,7 +11,7 @@
 //   npm run test:layout -- social-resizer image-compressor     only these tools
 import fs from 'node:fs';
 import path from 'node:path';
-import { chromium } from 'playwright';
+import { BROWSER, launch, openPage } from './launch.mjs';
 import { ROOT, startServer } from './server.mjs';
 import { makeHarness, pageInit } from './tools/harness.mjs';
 
@@ -132,13 +132,6 @@ function audit(scope) {
   return [...new Set(out)];
 }
 
-async function launch() {
-  try { return await chromium.launch(); } catch (err) {
-    if (process.env.CI) throw err;
-    return chromium.launch({ channel: 'chrome' });
-  }
-}
-
 const server = await startServer();
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await launch();
@@ -162,7 +155,9 @@ pages.splice(0, pages.length, ...expanded);
 
 for (const target of pages) {
   const page = await context.newPage();
-  await page.goto(base + target.url, { waitUntil: 'load' });
+  const opened = await openPage(page, base + target.url)
+    .then(() => true, (err) => { findings.push(`${target.name}: could not open (${err.message.split('\n')[0]})`); return false; });
+  if (!opened) { await page.close(); process.stdout.write('x'); continue; }
   if (target.tool) await page.locator('#tool-container .tool-header').first().waitFor({ timeout: 8000 }).catch(() => {});
   await page.waitForTimeout(300);
   if (target.workflow) {

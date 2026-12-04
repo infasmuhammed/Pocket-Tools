@@ -922,7 +922,8 @@ export default {
           renderList();
           setStatus(`Rendering ${item.file.name} (${index + 1}/${items.length})...`);
           const blob = await renderOutputBlob(item);
-          entries.push({ name: outputName(item.file.name, els.format.value), blob });
+          // Name by what the browser really made (Safari turns WebP requests into PNG).
+          entries.push({ name: outputName(item.file.name, blob.type || els.format.value), blob });
           item.status = 'Exported';
           await waitFrame();
         }
@@ -1097,6 +1098,23 @@ export default {
       on(control, 'input', () => controlsToLayer(control));
       on(control, 'change', () => controlsToLayer(control));
     });
+
+    // Some browsers can't encode every format (Safari: no WebP). Mark those
+    // options instead of silently saving a different format.
+    (async () => {
+      const probe = document.createElement('canvas');
+      probe.width = probe.height = 2;
+      for (const option of els.format.options) {
+        const blob = await canvasToBlob(probe, option.value).catch(() => null);
+        const supported = Boolean(blob && blob.type === option.value);
+        option.disabled = !supported;
+        if (!supported) option.textContent += ' (unsupported)';
+      }
+      if (els.format.selectedOptions[0]?.disabled) {
+        els.format.value = 'image/jpeg';
+        updateControlLabels();
+      }
+    })();
 
     [els.format, els.quality].forEach((control) => {
       on(control, 'input', () => {

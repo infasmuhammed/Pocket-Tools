@@ -307,6 +307,7 @@ class Router {
 
     // Home
     if (!hash || hash === '#' || hash === '#/') {
+      this.renderToken += 1;
       this.destroyCurrentTool();
       viewTool.classList.add('hidden');
       viewHome.classList.remove('hidden');
@@ -360,7 +361,7 @@ class Router {
       const token = ++this.renderToken;
 
       try {
-        await this.loadTool(toolId, toolContainer, tool);
+        await this.loadTool(toolId, toolContainer, tool, token);
         instantScrollTo(0);
       } catch (err) {
         if (token !== this.renderToken) return;
@@ -374,7 +375,10 @@ class Router {
     this.goHome();
   }
 
-  async loadTool(toolId, container, tool = getTool(toolId)) {
+  // token: the navigation this load belongs to. If the user has moved on
+  // (another tool, or home) by the time a file arrives, the load stops, so a
+  // slow tool never starts up on top of the page that replaced it.
+  async loadTool(toolId, container, tool = getTool(toolId), token = this.renderToken) {
     this.destroyCurrentTool();
 
     // 1. Fetch template (cached after first load)
@@ -387,6 +391,7 @@ class Router {
     }
 
     // 2. Inject template. Templates are static, served from same origin, gated by CSP.
+    if (token !== this.renderToken) return;
     container.innerHTML = html;
     ensureToolInfo(toolId, container, tool);
     collapseToolInfo(container);
@@ -402,7 +407,7 @@ class Router {
         'ratio-cropper': 'd84628f5b4',
         'photo-pdf': '2e72145d8c',
         'color-picker': '8bbbf2c162',
-        'watermark': 'e960028d4b',
+        'watermark': '60691e8e1b',
         'black-and-white': '3ae0e64828',
         'case-converter': '407f630c69',
         'merge-pdf': '6db5727dcc',
@@ -410,7 +415,7 @@ class Router {
         'protect-pdf': '7460a2f853',
         'page-numbers': 'c06bf849cc',
         'rotate-pdf': '525f1f4799',
-        'unprotect-pdf': 'a389861563',
+        'unprotect-pdf': '3bbbe1b308',
         'bill-splitter': '234f40ac11',
   'days-between': 'd9fb3d206c',
   'discount-calculator': 'a10fb10f55',
@@ -436,6 +441,7 @@ class Router {
       module = await import(moduleUrl);
       this.moduleCache.set(toolId, module);
     }
+    if (token !== this.renderToken) return;
 
     if (module.default && typeof module.default.init === 'function') {
       module.default.init();

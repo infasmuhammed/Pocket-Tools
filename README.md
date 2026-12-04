@@ -199,6 +199,9 @@ npm run test:a11y      # accessibility audit (axe), light and dark
 npm run test:tools     # every tool end to end with real files, plus offline
 npm run test:layout    # every page and tool at 13 widths (320-1920px): no overflow or overlap
 npm run stamp          # regenerate ?v= tokens, service worker versions and generated pages
+
+BROWSER=webkit npm run test:tools    # any browser suite in Safari's engine
+BROWSER=firefox npm run test:tools   # ...or in Firefox
 ```
 
 > [!IMPORTANT]
@@ -219,7 +222,7 @@ npm run stamp          # regenerate ?v= tokens, service worker versions and gene
 
 Deeper docs: [architecture](docs/ARCHITECTURE.md) · [UI system](docs/UI.md) · [sponsor slots](docs/SPONSORS.md) · [self-hosting](docs/SELF-HOSTING.md).
 
-`npm run test:browser` needs Playwright's Chromium (`npx playwright install chromium`) or a local Google Chrome. `main` deploys to pockettools.in automatically (Cloudflare Workers static assets), and CI runs every test suite on each pull request.
+`npm run test:browser` needs Playwright's Chromium (`npx playwright install chromium`) or a local Google Chrome; for `BROWSER=webkit` or `BROWSER=firefox`, run `npx playwright install webkit firefox`. `main` deploys to pockettools.in automatically (Cloudflare Workers static assets), and CI runs every browser suite in Chromium, WebKit and Firefox on each pull request.
 
 </details>
 

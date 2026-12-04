@@ -16,7 +16,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
+import { BROWSER, launch, openPage } from './launch.mjs';
 import { ROOT, startServer } from './server.mjs';
 import { makeHarness, pageInit } from './tools/harness.mjs';
 
@@ -28,13 +28,6 @@ const skipOffline = !offlineOnly && (process.argv.includes('--no-offline') || wa
 
 const { tools } = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/tools.json'), 'utf8'));
 const byKey = new Map(tools.map((t) => [`${t.app}:${t.id}`, t]));
-
-async function launch() {
-  try { return await chromium.launch(); } catch (err) {
-    if (process.env.CI) throw err;
-    return chromium.launch({ channel: 'chrome' });
-  }
-}
 
 const server = await startServer();
 const base = `http://127.0.0.1:${server.address().port}`;
@@ -56,7 +49,7 @@ function watch(page, problems) {
 }
 
 async function openTool(page, tool) {
-  await page.goto(base + tool.appUrl, { waitUntil: 'load' });
+  await openPage(page, base + tool.appUrl);
   await page.locator('#tool-container .tool-header').first().waitFor({ state: 'visible', timeout: 8000 });
   await page.waitForTimeout(300);
 }

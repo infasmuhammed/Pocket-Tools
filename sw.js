@@ -1,4 +1,4 @@
-const VERSION = 'pocket-shell-5951b2fb5e';
+const VERSION = 'pocket-shell-dc76343e26';
 const CACHE = `${VERSION}-cache`;
 
 const PRECACHE_URLS = [
@@ -13,11 +13,11 @@ const PRECACHE_URLS = [
   '/apps/everyday/',
   '/apps/everyday/manifest.json?v=28ce511d53',
   '/apps/everyday/css/styles.css?v=7a170605ac',
-  '/apps/everyday/css/tool-layouts.css?v=afe4d7b479',
+  '/apps/everyday/css/tool-layouts.css?v=9808692503',
   '/shared/css/ui.css?v=1788c955f2',
   '/apps/everyday/js/theme.js?v=778bf8ced5',
-  '/apps/everyday/js/app.js?v=bee3fd2204',
-  '/apps/everyday/js/router.js?v=d59c20e6f6',
+  '/apps/everyday/js/app.js?v=5ce6b9d871',
+  '/apps/everyday/js/router.js?v=83083fe7d3',
   '/apps/everyday/js/registry.js?v=4baa93defa',
   '/apps/everyday/js/core/ui.js',
   '/apps/everyday/js/core/file.js',

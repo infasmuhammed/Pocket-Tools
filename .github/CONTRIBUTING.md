@@ -38,7 +38,7 @@ npm run test:layout    # if you touched layout or CSS
 npm run test:a11y      # if you touched markup
 ```
 
-CI runs all of these on every pull request.
+CI runs all of these on every pull request, with the browser suites in Chromium, WebKit (Safari's engine) and Firefox. To try one locally: `BROWSER=webkit npm run test:tools`.
 
 ## Where things live
 

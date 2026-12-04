@@ -12,18 +12,9 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium } from 'playwright';
+import { BROWSER, launch, openPage } from './launch.mjs';
 
 import { ROOT, startServer } from './server.mjs';
-
-async function launch() {
-  try {
-    return await chromium.launch();
-  } catch (err) {
-    if (process.env.CI) throw err;
-    return chromium.launch({ channel: 'chrome' }); // local fallback: installed Google Chrome
-  }
-}
 
 // Collects everything that should never happen on a page.
 function watch(page, base) {
@@ -66,7 +57,7 @@ async function check(name, fn) {
 // 1. Site pages.
 for (const p of ['/home/', '/tools/', '/sponsor/', '/sponsor/terms/', '/privacy/', '/apps/everyday/', '/apps/dev/', '/tools/pdf-merge/']) {
   await check(p, async (page) => {
-    await page.goto(base + p, { waitUntil: 'load' });
+    await openPage(page, base + p);
     await page.waitForTimeout(300);
   });
 }
@@ -75,7 +66,7 @@ for (const p of ['/home/', '/tools/', '/sponsor/', '/sponsor/terms/', '/privacy/
 const { tools } = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/tools.json'), 'utf8'));
 for (const tool of tools) {
   await check(`${tool.app}: ${tool.id}`, async (page) => {
-    await page.goto(base + tool.appUrl, { waitUntil: 'load' });
+    await openPage(page, base + tool.appUrl);
     await page.locator('#tool-container .tool-header').first().waitFor({ state: 'visible', timeout: 8000 });
     await page.locator('#tool-container .ui-sponsor-line').first().waitFor({ state: 'attached', timeout: 4000 });
     const report = page.locator('#tool-container .ui-report a').first();
@@ -88,10 +79,10 @@ for (const tool of tools) {
 
 // 3. Merge PDF end to end: make two PDFs, render thumbnails with PDF.js, merge with pdf-lib.
 await check('everyday: merge-pdf end to end', async (page) => {
-  await page.goto(`${base}/apps/everyday/#/tool/merge-pdf`, { waitUntil: 'load' });
+  await openPage(page, `${base}/apps/everyday/#/tool/merge-pdf`);
   await page.locator('#tool-container input[type=file]').waitFor({ state: 'attached' });
   const result = await page.evaluate(async () => {
-    const { loadPdfLib, loadPdfJs } = await import('/apps/everyday/js/core/lazy.js');
+    const { loadPdfLib, loadPdfJs } = await import(new URL('/apps/everyday/js/core/lazy.js', location.href).href);
     const PDFLib = await loadPdfLib();
     const make = async (label, pages) => {
       const doc = await PDFLib.PDFDocument.create();
@@ -137,6 +128,25 @@ await check('everyday: merge-pdf end to end', async (page) => {
   if (result.drawn < 5) throw new Error(`only ${result.drawn} of 5 page thumbnails rendered`);
   if (result.pages !== 5 || result.third !== 'Beta 1') throw new Error(`merged PDF wrong: ${JSON.stringify(result)}`);
 });
+
+// 4. Switching tools before the first one has loaded: the slow tool must not
+//    start up on the page of the tool that replaced it (both apps).
+for (const [app, slow, next] of [['everyday', 'photo-pdf', 'color-picker'], ['dev', 'image-color-extractor', 'uuid-generator']]) {
+  await check(`${app}: switch tools while one is still loading`, async (page) => {
+    let release;
+    const held = new Promise((r) => { release = r; });
+    await page.route(new RegExp(`/tools/${slow}\\.js`), async (route) => { await held; await route.continue(); });
+    await page.goto(`${base}/apps/${app}/#/tool/${slow}`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(300);
+    await page.evaluate((id) => { location.hash = `#/tool/${id}`; }, next);
+    await page.locator('#tool-container .tool-header').first().waitFor({ state: 'visible', timeout: 8000 });
+    release();
+    await page.waitForTimeout(800);
+    const title = await page.locator('#tool-container .tool-header h2').first().textContent();
+    const want = tools.find((t) => t.app === app && t.id === next).name;
+    if (!title?.includes(want)) throw new Error(`expected ${want} on screen, got ${title}`);
+  });
+}
 
 await browser.close();
 server.close();
