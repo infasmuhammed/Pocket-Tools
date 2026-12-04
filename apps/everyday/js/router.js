@@ -307,6 +307,7 @@ class Router {
 
     // Home
     if (!hash || hash === '#' || hash === '#/') {
+      this.renderToken += 1;
       this.destroyCurrentTool();
       viewTool.classList.add('hidden');
       viewHome.classList.remove('hidden');
@@ -360,7 +361,7 @@ class Router {
       const token = ++this.renderToken;
 
       try {
-        await this.loadTool(toolId, toolContainer, tool);
+        await this.loadTool(toolId, toolContainer, tool, token);
         instantScrollTo(0);
       } catch (err) {
         if (token !== this.renderToken) return;
@@ -374,7 +375,10 @@ class Router {
     this.goHome();
   }
 
-  async loadTool(toolId, container, tool = getTool(toolId)) {
+  // token: the navigation this load belongs to. If the user has moved on
+  // (another tool, or home) by the time a file arrives, the load stops, so a
+  // slow tool never starts up on top of the page that replaced it.
+  async loadTool(toolId, container, tool = getTool(toolId), token = this.renderToken) {
     this.destroyCurrentTool();
 
     // 1. Fetch template (cached after first load)
@@ -387,6 +391,7 @@ class Router {
     }
 
     // 2. Inject template. Templates are static, served from same origin, gated by CSP.
+    if (token !== this.renderToken) return;
     container.innerHTML = html;
     ensureToolInfo(toolId, container, tool);
     collapseToolInfo(container);
@@ -436,6 +441,7 @@ class Router {
       module = await import(moduleUrl);
       this.moduleCache.set(toolId, module);
     }
+    if (token !== this.renderToken) return;
 
     if (module.default && typeof module.default.init === 'function') {
       module.default.init();

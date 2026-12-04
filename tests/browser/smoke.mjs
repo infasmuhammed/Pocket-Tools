@@ -129,6 +129,25 @@ await check('everyday: merge-pdf end to end', async (page) => {
   if (result.pages !== 5 || result.third !== 'Beta 1') throw new Error(`merged PDF wrong: ${JSON.stringify(result)}`);
 });
 
+// 4. Switching tools before the first one has loaded: the slow tool must not
+//    start up on the page of the tool that replaced it (both apps).
+for (const [app, slow, next] of [['everyday', 'photo-pdf', 'color-picker'], ['dev', 'image-color-extractor', 'uuid-generator']]) {
+  await check(`${app}: switch tools while one is still loading`, async (page) => {
+    let release;
+    const held = new Promise((r) => { release = r; });
+    await page.route(new RegExp(`/tools/${slow}\\.js`), async (route) => { await held; await route.continue(); });
+    await page.goto(`${base}/apps/${app}/#/tool/${slow}`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(300);
+    await page.evaluate((id) => { location.hash = `#/tool/${id}`; }, next);
+    await page.locator('#tool-container .tool-header').first().waitFor({ state: 'visible', timeout: 8000 });
+    release();
+    await page.waitForTimeout(800);
+    const title = await page.locator('#tool-container .tool-header h2').first().textContent();
+    const want = tools.find((t) => t.app === app && t.id === next).name;
+    if (!title?.includes(want)) throw new Error(`expected ${want} on screen, got ${title}`);
+  });
+}
+
 await browser.close();
 server.close();
 process.stdout.write('\n');
