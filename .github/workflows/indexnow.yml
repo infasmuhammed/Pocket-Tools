@@ -1,0 +1,32 @@
+name: IndexNow
+
+# After a push to main, Cloudflare Workers Builds deploys the site. This waits
+# until the changed pages are live, then tells IndexNow search engines (Bing,
+# Yandex and others) to recrawl them. See scripts/indexnow.mjs.
+
+on:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: indexnow
+  cancel-in-progress: false
+
+jobs:
+  ping:
+    name: Notify search engines
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node scripts/indexnow.mjs --since "$BEFORE" --wait
+        env:
+          BEFORE: ${{ github.event.before }}

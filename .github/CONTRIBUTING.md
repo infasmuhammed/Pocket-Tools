@@ -56,7 +56,7 @@ See [docs/ARCHITECTURE.md](../docs/ARCHITECTURE.md) and [docs/UI.md](../docs/UI.
 1. Add the template, script and styles in the right app, following an existing tool in the same category.
 2. Register it in the app's `js/registry.js`, then run `npm run stamp` (this regenerates `tools/tools.json` and the landing pages).
    For search, give it a landing page at `tools/<slug>/index.html` (copy a similar tool's page), and add its "Good to know" facts and FAQs to `scripts/tool-page-extras.mjs`. Only state what the tool really does, with its real limits; `npm run stamp` writes them into the page.
-   Pages for exact searches (like "compress image to 50kb") are listed in `scripts/search-pages.mjs` and built by `npm run stamp`. Each must open the tool with a real setting changed, through link settings such as `#/tool/image-compressor?target=50`: mark the control in the template with `data-link-setting="target"`, and add the page to `sitemap.xml`.
+   Pages for exact searches (like "compress image to 50kb") are listed in `scripts/search-pages.mjs` and built by `npm run stamp`. Each must open the tool with a real setting changed, through link settings such as `#/tool/image-compressor?target=50`: mark the control in the template with `data-link-setting="target"`, and add the page to `sitemap.xml`. After each push to `main`, `.github/workflows/indexnow.yml` waits for the deploy and tells IndexNow search engines (Bing and others) which sitemap pages changed; run `node scripts/indexnow.mjs --since <commit> --dry-run` to see the list.
 3. Add an end-to-end test in `tests/browser/tools/` that uses the tool with a real input and checks the result.
 
 By contributing, you agree that your contribution is licensed under the [MIT License](../LICENSE).
