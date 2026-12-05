@@ -7,10 +7,10 @@
     "lib": "lib"
   },
   "scripts": {
-    "stamp": "node scripts/build-tools-index.mjs && node scripts/build-search-pages.mjs && node scripts/build-sponsors.mjs && node scripts/stamp-versions.mjs",
+    "stamp": "node scripts/build-tools-index.mjs && node scripts/build-search-pages.mjs && node scripts/build-sponsors.mjs && node scripts/stamp-versions.mjs && node scripts/build-sitemap-dates.mjs",
     "test:browser": "node tests/browser/smoke.mjs",
     "test:a11y": "node tests/browser/a11y.mjs",
-    "test": "node scripts/build-tools-index.mjs --check && node scripts/build-search-pages.mjs --check && node scripts/build-sponsors.mjs --check && node scripts/stamp-versions.mjs --check && node --test tests/*.test.mjs && node scripts/test-color-converter.cjs",
+    "test": "node scripts/build-tools-index.mjs --check && node scripts/build-search-pages.mjs --check && node scripts/build-sponsors.mjs --check && node scripts/stamp-versions.mjs --check && node scripts/build-sitemap-dates.mjs --check && node --test tests/*.test.mjs && node scripts/test-color-converter.cjs",
     "test:tools": "node tests/browser/tools.mjs",
     "test:layout": "node tests/browser/layout.mjs"
   },
