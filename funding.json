@@ -1,0 +1,73 @@
+{
+  "$schema": "https://fundingjson.org/schema/v1.1.0.json",
+  "version": "v1.1.0",
+  "entity": {
+    "type": "individual",
+    "role": "owner",
+    "name": "Infas Muhammed",
+    "email": "infasmuhammed12@gmail.com",
+    "description": "Independent developer from India who builds and maintains Pocket Tools on his own: the tools, the tests, the website and the self-hosting image.",
+    "webpageUrl": {
+      "url": "https://pockettools.in/"
+    }
+  },
+  "projects": [
+    {
+      "guid": "pocket-tools",
+      "name": "Pocket Tools",
+      "description": "63 free, open-source browser tools in two installable PWAs. Pocket Everyday covers PDFs (merge, split, compress, passwords, PDF to JPG), photos (compress to an exact KB size, convert, crop, signature to PNG, photo and signature resizing for online application forms, ID masking) and everyday calculators. Pocket Dev covers JSON, regex, JWT, hashes, timestamps, UUIDs and colour tools. Everything runs on the user's device: a strict Content Security Policy blocks requests to other sites, so files are never uploaded, and the apps work offline. Plain JavaScript with no framework or bundler, tested on Chromium, Firefox and WebKit with accessibility and layout checks, and available as a Docker image for self-hosting.",
+      "webpageUrl": {
+        "url": "https://pockettools.in/"
+      },
+      "repositoryUrl": {
+        "url": "https://github.com/infasmuhammed/Pocket-Tools",
+        "wellKnown": "https://github.com/infasmuhammed/Pocket-Tools/blob/main/.well-known/funding-manifest-urls"
+      },
+      "licenses": ["spdx:MIT"],
+      "tags": ["privacy", "pdf", "image-processing", "developer-tools", "pwa", "offline", "web", "end-user-software"]
+    }
+  ],
+  "funding": {
+    "channels": [
+      {
+        "guid": "contact",
+        "type": "other",
+        "address": "infasmuhammed12@gmail.com",
+        "description": "Write to this address to arrange a bank transfer or another payment method."
+      }
+    ],
+    "plans": [
+      {
+        "guid": "maintenance",
+        "status": "active",
+        "name": "Maintenance",
+        "description": "Ongoing maintenance for one year: fixing bugs, keeping the PDF and image libraries up to date, testing on new browser and phone releases, and answering issues.",
+        "amount": 300000,
+        "currency": "INR",
+        "frequency": "yearly",
+        "channels": ["contact"]
+      },
+      {
+        "guid": "indian-languages",
+        "status": "active",
+        "name": "Indian language versions",
+        "description": "Translate the most used tools (photo and signature resizing for online forms, PDF tools, ID masking) into Hindi, Malayalam, Tamil and other Indian languages, so people filling exam and job applications on their phones can use them in their own language.",
+        "amount": 150000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": ["contact"]
+      },
+      {
+        "guid": "test-devices",
+        "status": "active",
+        "name": "Low-end phone testing",
+        "description": "Buy two or three low-cost Android phones to test and speed up the PDF and image tools on the devices most users actually have.",
+        "amount": 40000,
+        "currency": "INR",
+        "frequency": "one-time",
+        "channels": ["contact"]
+      }
+    ],
+    "history": []
+  }
+}
