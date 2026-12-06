@@ -131,6 +131,7 @@ export const EXTRAS = {
     faqs: [
       ['Is blur safe for hiding an ID number?', 'For numbers and text, a solid black or white box is the safest choice. Blur and pixelation look softer but may leave large text partly readable.'],
       ['Is my ID uploaded anywhere?', 'No. The image is edited inside your browser and never sent to a server.'],
+      ['How do I mask a PAN, Aadhaar or other national ID number?', 'Open a photo or scan of the card, draw a black box over the digits you want to hide (for example all but the last four), and download the masked copy. The same works for any ID card, passport or licence.'],
     ],
   },
   'receipt-enhancer': {
@@ -143,6 +144,7 @@ export const EXTRAS = {
     faqs: [
       ['Can I enhance several receipts at once?', 'Yes. Add up to 20 photos, adjust each one and download them, or save them all as one PDF.'],
       ['How do I remove shadows from a photo of a document?', 'Raise the shadow reduction slider. It evens out the lighting so the paper looks white and the text stays dark.'],
+      ['Can it fix a blurry receipt?', 'It cannot add detail the camera did not capture, but raising contrast and noise reduction often makes slightly blurry or faded text readable again. If a photo is badly blurred, retake it in good light and enhance that one.'],
     ],
   },
   'signature-png': {

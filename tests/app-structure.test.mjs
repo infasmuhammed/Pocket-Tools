@@ -170,11 +170,19 @@ test('no India-specific or old donation content remains', () => {
       walk(dir);
       return out;
     }),
-  ].filter((f) => !f.endsWith('core/currency.js')); // INR stays as one option in the currency list
+  ].filter((f) => !f.endsWith('core/currency.js')) // INR stays as one option in the currency list
+    // The ID masker names Aadhaar and PAN in its metadata and FAQ only, because people
+    // search for those words. Its visible name and headings stay international.
+    .filter((f) => f !== path.join('tools', 'id-mask', 'index.html'));
   for (const file of files) {
     const hit = read(file).split('\n').find((line) => banned.test(line));
     assert.equal(hit, undefined, `${file}: ${hit && hit.trim().slice(0, 120)}`);
   }
+  // On the ID masker page, the title and headings must stay free of them.
+  const idMask = read('tools/id-mask/index.html');
+  const visibleNames = [...idMask.matchAll(/<(title|h1|h2)[^>]*>([^<]*)</g)].map((m) => m[2]).join(' | ');
+  assert.doesNotMatch(visibleNames, /aadhaar|aadhar|\bPAN\b/i, `ID masker title or headings: ${visibleNames}`);
+  assert.doesNotMatch(idMask, /og:title" content="[^"]*(aadhaar|\bPAN\b)/i, 'ID masker og:title');
 });
 
 // ---------- Docker self-hosting ----------
