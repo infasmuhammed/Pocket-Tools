@@ -224,6 +224,8 @@ Deeper docs: [architecture](docs/ARCHITECTURE.md) · [UI system](docs/UI.md) · 
 
 `npm run test:browser` needs Playwright's Chromium (`npx playwright install chromium`) or a local Google Chrome; for `BROWSER=webkit` or `BROWSER=firefox`, run `npx playwright install webkit firefox`. `main` deploys to pockettools.in automatically (Cloudflare Workers static assets), and CI runs every browser suite in Chromium, WebKit and Firefox on each pull request.
 
+This project is tested with BrowserStack. Its real phones and older browsers cover what the Playwright engines can't, such as low-cost Android phones and older iOS Safari.
+
 </details>
 
 ## 🤝 Contributing
