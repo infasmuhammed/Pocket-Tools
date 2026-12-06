@@ -1,9 +1,9 @@
-const VERSION = 'pocket-shell-71a06375fd';
+const VERSION = 'pocket-shell-b97b01c00f';
 const CACHE = `${VERSION}-cache`;
 
 const PRECACHE_URLS = [
   '/home/',
-  '/home/css/styles.css?v=294156efea',
+  '/home/css/styles.css?v=b0ca520fa0',
   '/tools/receipt-enhancer/',
   '/tools/tool-page.css?v=79fdd66275',
   '/shared/js/command-palette.js?v=6a0eb134e1',
