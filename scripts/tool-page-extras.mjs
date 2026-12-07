@@ -57,7 +57,9 @@ export const EXTRAS = {
     ],
     faqs: [
       ['What size should an Instagram post be?', 'Pick an Instagram preset and the tool sets the right pixel size for you. Custom width and height work for any other platform.'],
-      ['Will my photo be stretched?', 'No. The image keeps its proportions; the space around it is filled with the background you choose.'],
+      ['Will my photo be stretched?', 'No. Fit keeps the whole image and fills the spare space with the background colour you choose. Fill crops the edges instead. Neither mode stretches the photo.'],
+      ['What size is a YouTube thumbnail or a WhatsApp Status?', 'A YouTube thumbnail is 1280 x 720 pixels, and a WhatsApp Status, Instagram Story or TikTok video cover is 1080 x 1920. Pick the preset and the tool sets the size for you.'],
+      ['Can I resize one photo for several platforms at once?', 'Yes. Turn on Export multiple platform sizes, tick the presets you need and download them all in one ZIP file.'],
     ],
   },
   'ratio-cropper': {
@@ -131,6 +133,7 @@ export const EXTRAS = {
     faqs: [
       ['Is blur safe for hiding an ID number?', 'For numbers and text, a solid black or white box is the safest choice. Blur and pixelation look softer but may leave large text partly readable.'],
       ['Is my ID uploaded anywhere?', 'No. The image is edited inside your browser and never sent to a server.'],
+      ['How do I mask a document before sharing it?', 'Open a photo or scan of the document, drag a box over each detail you want hidden, check the before and after preview and download the masked copy. The masking is drawn into the new image itself, not added as a layer.'],
       ['How do I mask a PAN, Aadhaar or other national ID number?', 'Open a photo or scan of the card, draw a black box over the digits you want to hide (for example all but the last four), and download the masked copy. The same works for any ID card, passport or licence.'],
     ],
   },
@@ -195,6 +198,7 @@ export const EXTRAS = {
     faqs: [
       ['How strong is the encryption?', 'The tool uses 256-bit AES, supported by all modern PDF readers. The protection is only as strong as the password, so use a long one.'],
       ['Will the protected PDF open on any device?', 'Yes, in any modern PDF reader, including Adobe Acrobat, Preview on Mac, browsers and phone PDF apps. Very old readers may not support AES-256.'],
+      ['How do I encrypt a PDF for free?', 'Open the tool, choose the PDF, type or generate a password and select Protect PDF. You download an AES-256 encrypted copy; the original file on your device is not changed.'],
     ],
   },
   'pdf-page-numberer': {
@@ -231,6 +235,7 @@ export const EXTRAS = {
     faqs: [
       ['Will the unlocked PDF look the same?', 'Yes. Only the encryption is removed; pages, text and images are unchanged.'],
       ['Why remove a password from a PDF?', 'It makes your own files easier to merge, print, archive or open on other devices without typing the password each time.'],
+      ['How do I remove a password from a PDF?', 'Choose the protected PDF, type its current password and select Unlock PDF. The new copy opens without asking for a password, and the original file stays as it was.'],
     ],
   },
 
@@ -298,6 +303,8 @@ export const EXTRAS = {
     faqs: [
       ['How do I split a bill when people ordered different things?', 'Use Exact Amount Split and type what each person pays. The tool checks that the amounts add up to the bill total.'],
       ['Can I share the result in WhatsApp?', 'Yes. Copy Summary or Share Summary gives you a ready-to-send message.'],
+      ['How do I split a bill with tax and tip?', 'Enter the bill amount, then the tax, service charge and tip. The splitter adds them to the total before dividing, so every share already includes its part.'],
+      ['How do I split a bill between friends who ate different amounts?', 'Use Share-Based Split (for example 2 shares for someone who had double) or Percentage Split for an agreed ratio. For itemised orders, use Exact Amount Split.'],
     ],
   },
   'trip-expense-tracker': {
@@ -358,6 +365,7 @@ export const EXTRAS = {
     faqs: [
       ['Does it warn me when I go over budget?', 'Yes. Set a shopping budget and the total shows how much is left or how far over you are.'],
       ['Is my list saved?', 'Yes, in this browser, so it is still there next time you open the tool.'],
+      ['How do I calculate the total cost of my grocery list?', 'Add each item with its quantity, unit and price. The calculator multiplies them, converts grams and millilitres using the price per kg or litre, and shows a running total and what is left of your budget.'],
     ],
   },
 
@@ -449,13 +457,14 @@ export const EXTRAS = {
   'random-decision': {
     facts: [
       'Spin a wheel, pick at random, play best of three, shuffle a list or eliminate options one by one.',
-      'Up to 20 options, with presets like food, movie night and weekend plans.',
+      'Add as many options as you like, one per line, or start from presets like food, movie night and weekend plans.',
       'Pick more than one winner at a time.',
       'Your options are remembered in this browser.',
     ],
     faqs: [
       ['Can it pick more than one option?', 'Yes. Set the pick count and it chooses that many different options.'],
       ['Is every option equally likely?', 'Yes. Each option has the same chance on every spin.'],
+      ['How does a random choice generator work?', 'It gives every option the same chance and picks one at random using your browser\'s random number generator. Spin again for a new result, or use Elimination to remove options one at a time until one is left.'],
     ],
   },
 
@@ -650,6 +659,7 @@ export const EXTRAS = {
     faqs: [
       ['Can I use the data for testing an API?', 'Yes. Generate records in the shape you need and paste them into your mock server, tests or fixtures.'],
       ['Is any of the data real?', 'No. Names, emails and values are generated randomly and do not belong to real people.'],
+      ['What is dummy JSON?', 'Dummy JSON is made-up data in JSON format, such as fake users or products, used to build and test apps before real data exists. This generator creates up to 200 records in the shape you pick.'],
     ],
   },
   'semver-compare': {
