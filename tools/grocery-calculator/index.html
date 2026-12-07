@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
   <meta name="theme-color" content="#121211">
-  <meta name="description" content="Add up a grocery or shopping list with quantities, units and prices, and set a budget. Free grocery calculator with kg, gram, litre and ml support.">
+  <meta name="description" content="Grocery and shopping list calculator: add items with quantity, unit and price, see the running total and stay within budget. Works with kg, g, litre and ml.">
   <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
   <meta name="application-name" content="Pocket Tools">
   <meta name="author" content="Pocket Tools">
@@ -12,8 +12,8 @@
 
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="Pocket Tools">
-  <meta property="og:title" content="Grocery Calculator | Shopping List Total and Budget">
-  <meta property="og:description" content="Add up a grocery or shopping list with quantities, units and prices, and set a budget. Free grocery calculator with kg, gram, litre and ml support.">
+  <meta property="og:title" content="Grocery Calculator | Shopping List Total Calculator and Budget">
+  <meta property="og:description" content="Grocery and shopping list calculator: add items with quantity, unit and price, see the running total and stay within budget. Works with kg, g, litre and ml.">
   <meta property="og:url" content="https://pockettools.in/tools/grocery-calculator/">
   <meta property="og:image" content="https://pockettools.in/og-image.png">
   <meta property="og:image:width" content="1200">
@@ -21,13 +21,13 @@
   <meta property="og:image:alt" content="Pocket Tools: free, private browser tools">
 
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Grocery Calculator | Shopping List Total and Budget">
-  <meta name="twitter:description" content="Add up a grocery or shopping list with quantities, units and prices, and set a budget. Free grocery calculator with kg, gram, litre and ml support.">
+  <meta name="twitter:title" content="Grocery Calculator | Shopping List Total Calculator and Budget">
+  <meta name="twitter:description" content="Grocery and shopping list calculator: add items with quantity, unit and price, see the running total and stay within budget. Works with kg, g, litre and ml.">
   <meta name="twitter:image" content="https://pockettools.in/og-image.png">
 
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
 
-  <title>Grocery Calculator | Shopping List Total and Budget | Pocket Tools</title>
+  <title>Grocery Calculator | Shopping List Total Calculator and Budget | Pocket Tools</title>
 
   <script type="application/ld+json">
 {
@@ -43,7 +43,7 @@
         "price": "0",
         "priceCurrency": "USD"
     },
-    "description": "Add up a grocery or shopping list with quantities, units and prices, and set a budget. Free grocery calculator with kg, gram, litre and ml support.",
+    "description": "Grocery and shopping list calculator: add items with quantity, unit and price, see the running total and stay within budget. Works with kg, g, litre and ml.",
     "featureList": [
         "Grocery list calculator",
         "Grocery price total",
@@ -98,6 +98,14 @@
         "acceptedAnswer": {
           "@type": "Answer",
           "text": "Yes, in this browser, so it is still there next time you open the tool."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I calculate the total cost of my grocery list?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Add each item with its quantity, unit and price. The calculator multiplies them, converts grams and millilitres using the price per kg or litre, and shows a running total and what is left of your budget."
         }
       }
     ]
@@ -192,18 +200,18 @@
       <div class="grid">
         <article class="card">
           <span>Units</span>
-          <h3>Use kg, g, litre, ml, packet, piece, bunch or box.</h3>
-          <p>Use this part of the tool to prepare your input clearly before creating the final result.</p>
+          <h3>Use piece, kg, g, litre, ml, pack, box or your own unit.</h3>
+          <p>Add each item with its quantity and price, and the grocery total updates as you go. Set a budget to see what is left.</p>
         </article>
         <article class="card">
           <span>Smart price hints</span>
           <h3>For g use price per kg; for ml use price per litre.</h3>
-          <p>Review the result on screen and adjust the settings before saving your output.</p>
+          <p>Example: 250 g of chillies at 80 per kg adds 20 to the total, and 500 ml of milk at 60 per litre adds 30.</p>
         </article>
         <article class="card">
           <span>Copy</span>
           <h3>Copy the grocery list and total for sharing or saving.</h3>
-          <p>Everything runs inside your browser, so your files and text stay on your own device.</p>
+          <p>Tick items off as you shop, then copy the list or download it as TXT or CSV. Your last 10 lists stay in this browser.</p>
         </article>
       </div>
     </section>
@@ -256,6 +264,10 @@
           <h3>Is my list saved?</h3>
           <p>Yes, in this browser, so it is still there next time you open the tool.</p>
         </article>
+        <article>
+          <h3>How do I calculate the total cost of my grocery list?</h3>
+          <p>Add each item with its quantity, unit and price. The calculator multiplies them, converts grams and millilitres using the price per kg or litre, and shows a running total and what is left of your budget.</p>
+        </article>
         <!-- /tool-extras:faq -->
       </div>
     </section>
@@ -283,9 +295,9 @@
           <strong>Trip Expense Tracker</strong>
           <span>Track shared trip expenses, balances, and settlements</span>
         </a>
-        <a class="related-link" href="/tools/id-mask/">
-          <strong>Document ID Masker</strong>
-          <span>Hide sensitive document details</span>
+        <a class="related-link" href="/tools/unit-converter/">
+          <strong>Unit Converter</strong>
+          <span>Convert length, weight, time, data and more</span>
         </a>
       </div>
     </section>
