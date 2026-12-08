@@ -49,7 +49,6 @@ const SafeSessionStorage = createSafeStorage('sessionStorage');
 
 let currentCategory = 'all';
 let currentQuery = '';
-let deferredInstallPrompt = null;
 
 /* ---------- Theme ---------- */
 function applyTheme(theme) {
@@ -107,36 +106,6 @@ function initTheme() {
       }
     });
   }
-}
-
-function initInstallPrompt() {
-  const btn = document.getElementById('pwa-install-btn');
-  if (!btn || window.matchMedia('(display-mode: standalone)').matches) return;
-
-  window.addEventListener('beforeinstallprompt', (event) => {
-    event.preventDefault();
-    deferredInstallPrompt = event;
-    btn.classList.remove('hidden');
-  });
-
-  btn.addEventListener('click', async () => {
-    if (!deferredInstallPrompt) return;
-    const promptEvent = deferredInstallPrompt;
-    deferredInstallPrompt = null;
-    btn.disabled = true;
-    try {
-      await promptEvent.prompt();
-      await promptEvent.userChoice.catch(() => null);
-    } finally {
-      btn.disabled = false;
-      btn.classList.add('hidden');
-    }
-  });
-
-  window.addEventListener('appinstalled', () => {
-    deferredInstallPrompt = null;
-    btn.classList.add('hidden');
-  });
 }
 
 function initServiceWorker() {
@@ -399,7 +368,6 @@ document.addEventListener('DOMContentLoaded', () => {
     window.history.scrollRestoration = 'manual';
   }
   initTheme();
-  initInstallPrompt();
   renderHome();
   appRouter.handleRoute();
 

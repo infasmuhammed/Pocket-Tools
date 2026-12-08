@@ -698,3 +698,104 @@ html[data-theme="light"] .pt-palette {
   border-color: var(--pt-text);
   box-shadow: 0 0 0 1px var(--pt-text);
 }
+
+/* ---------- App install banner and guide (apps only, see shared/js/pwa-install.js) ---------- */
+
+.pwa-banner {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 18px;
+  padding: 12px 12px 12px 14px;
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--card);
+  box-shadow: var(--shadow-xs);
+}
+.pwa-banner img {
+  flex: none;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+}
+.pwa-banner p {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.35;
+}
+.pwa-banner p strong,
+.pwa-banner p span { display: block; }
+.pwa-banner p span { color: var(--muted); font-size: 13px; }
+.pwa-banner-install,
+.pwa-sheet-install {
+  flex: none;
+  min-height: 38px;
+  padding: 8px 16px;
+  color: var(--bg);
+  border: 0;
+  border-radius: 999px;
+  background: var(--fg);
+  font: inherit;
+  font-size: 14px;
+  font-weight: 650;
+  cursor: pointer;
+}
+.pwa-banner-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  padding: 0;
+  color: var(--muted);
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+}
+.pwa-banner-close:hover { color: var(--fg); background: var(--card-hover); }
+
+.pwa-sheet {
+  width: min(440px, calc(100% - 24px));
+  max-height: calc(100% - 24px);
+  margin: auto auto max(12px, env(safe-area-inset-bottom));
+  padding: 0;
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  background: var(--card);
+  box-shadow: var(--shadow-lg);
+}
+@media (min-width: 640px) {
+  .pwa-sheet { margin: auto; }
+}
+.pwa-sheet::backdrop { background: rgba(0, 0, 0, 0.45); }
+.pwa-sheet-inner { padding: 22px 20px 18px; }
+.pwa-sheet h2 { margin: 0 0 6px; font-size: 19px; line-height: 1.25; }
+.pwa-sheet p { margin: 0 0 14px; font-size: 14px; line-height: 1.5; }
+.pwa-sheet-lead { color: var(--muted); }
+.pwa-sheet-install { width: 100%; margin: 0 0 16px; }
+.pwa-steps {
+  margin: 0 0 16px;
+  padding-left: 22px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+.pwa-steps li + li { margin-top: 8px; }
+.pwa-sheet-close {
+  width: 100%;
+  min-height: 42px;
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 600;
+  cursor: pointer;
+}
+.pwa-sheet-close:hover { background: var(--card-hover); }
+.pwa-sheet .hidden { display: none !important; }

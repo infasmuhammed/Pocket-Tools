@@ -1,4 +1,4 @@
-const VERSION = "pocket-dev-eae28f7c9e";
+const VERSION = "pocket-dev-f7b75fa76f";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -8,14 +8,15 @@ const PRECACHE_URLS = [
   "./manifest.json?v=20e8e0ade9",
   "./css/styles.css?v=ece635e98a",
   "./js/theme.js?v=fb1982f4b9",
-  "./js/app.js?v=6d060b3f6a",
+  "./js/app.js?v=6961478860",
   "./js/core.js?v=347ad4c8fe",
   "./css/tool-layouts.css?v=6477214ebd",
   "../../shared/css/ui.css?v=1788c955f2",
   "../../shared/js/command-palette.js?v=6a0eb134e1",
-  "../../shared/css/site.css?v=747b6259dc",
+  "../../shared/css/site.css?v=472fe6bd33",
   "../../shared/js/tool-sponsors.js?v=e0b8083608",
   "../../shared/js/tool-report.js?v=c61acc09b4",
+  "../../shared/js/pwa-install.js?v=18b6f66a7e",
   "../../tools/tools.json",
   "./js/regex-worker.js?v=f1d1b93d21",
   "./js/color-worker.js?v=99fb7232bc",
@@ -146,7 +147,7 @@ self.addEventListener("install", (event) => {
       "./",
       "./css/styles.css?v=ece635e98a",
       "./js/theme.js?v=fb1982f4b9",
-      "./js/app.js?v=6d060b3f6a",
+      "./js/app.js?v=6961478860",
       "./js/core.js?v=347ad4c8fe",
       "./js/color-worker.js?v=99fb7232bc",
     ]);
