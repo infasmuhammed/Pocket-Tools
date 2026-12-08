@@ -16,17 +16,25 @@ fails if you forget to run it. Then commit and merge: Cloudflare deploys `main`.
 
 ## One-time setup (payment provider)
 
-1. Create an account with a merchant of record such as Dodo Payments (what
-   BentoPDF uses) or Paddle, and complete verification. A merchant of record
-   charges the sponsor, issues the invoice and handles sales tax/VAT/GST.
-   - Your site needs the pages these providers ask for: `/sponsor/terms/`
-     (terms and refund policy) and `/privacy/` already exist.
-2. Create one **monthly subscription** product per row: "Top row" and
-   "Second row", at the prices in `sponsors.json`.
-3. Add three custom checkout fields: **Name to show**, **Link**, **Logo URL**
-   (square SVG or PNG, at least 128 × 128).
-4. Put each product's checkout link in `rows[].checkout`, set `contact` to the
-   email sponsors should write to, run the build, and deploy.
+Payments go through Dodo Payments (merchant of record: it charges the sponsor,
+issues the invoice and handles sales tax/VAT/GST).
+
+1. In Dodo (live mode), one **monthly subscription** product per plan, at the
+   prices in `sponsors.json`. Done: see the `checkout` links.
+2. Each plan's `checkout` is its plain Dodo link
+   (`https://checkout.dodopayments.com/buy/pdt_...`).
+3. The Book buttons on `/sponsor/` go to `/api/sponsor-checkout?plan=<id>`
+   (`worker/index.js`). It creates a Dodo checkout session that also asks for
+   the **company name**, **website link** and **logo URL**, plus the app,
+   category or tool for in-tool plans, then returns the buyer to
+   `/sponsor/?booked=1`.
+4. That needs a Dodo API key as a Worker secret named `DODO_API_KEY`:
+   create the key in Dodo under **Developer → API keys** (live mode), then add it in
+   Cloudflare under **Workers & Pages → pockettools → Settings → Variables and
+   Secrets → Add → Secret**. Without it (or if Dodo errors) the button falls
+   back to the plain link, which works but doesn't ask for the sponsor fields.
+5. The sponsor's answers are on the payment/subscription in Dodo
+   (`custom_field_responses`), with their email.
 
 Until a row has a checkout link, its button says "Ask to book" and goes to the
 contact address (or a GitHub issue if `contact` is empty).

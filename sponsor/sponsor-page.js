@@ -5,6 +5,21 @@
   'use strict';
 
   const params = new URLSearchParams(location.search);
+
+  // Back from Dodo checkout (return_url in worker/index.js).
+  if (params.has('booked')) {
+    const hero = document.querySelector('.hero');
+    if (hero) {
+      const note = document.createElement('p');
+      note.className = 'sponsor-tool-note';
+      note.setAttribute('role', 'status');
+      note.textContent = 'Thanks for booking. We review every sponsor by hand and put your logo live within two working days. Your receipt from Dodo Payments is on its way by email.';
+      hero.append(note);
+    }
+    params.delete('booked');
+    history.replaceState(history.state, '', location.pathname + (params.toString() ? `?${params}` : '') + location.hash);
+  }
+
   const app = params.get('app');
   const toolId = params.get('tool');
   const APP_NAMES = { everyday: 'Pocket Everyday', dev: 'Pocket Dev' };
