@@ -19,7 +19,7 @@
       "summary": "Four tiles, first in line above the tool directory",
       "slots": 4,
       "price": 79,
-      "checkout": ""
+      "checkout": "https://checkout.dodopayments.com/buy/pdt_0NteTTYVpOVYogP7HYVwg?quantity=1"
     },
     {
       "id": "second",
@@ -27,7 +27,7 @@
       "summary": "Four tiles, right below the top row",
       "slots": 4,
       "price": 49,
-      "checkout": ""
+      "checkout": "https://checkout.dodopayments.com/buy/pdt_0NteTi0aNUWW7IPM1D6Rd?quantity=1"
     }
   ],
   "sponsors": [],
@@ -39,7 +39,7 @@
         "name": "App-wide",
         "summary": "Your logo in every tool of Pocket Everyday or Pocket Dev. One sponsor per app.",
         "price": 449,
-        "checkout": ""
+        "checkout": "https://checkout.dodopayments.com/buy/pdt_0NteTsL3SFo2xoRM0uWK2?quantity=1"
       },
       {
         "id": "category",
@@ -47,14 +47,14 @@
         "summary": "Every tool in one category, like all PDF tools or all developer formatters. Two sponsors per category.",
         "price": 199,
         "perCategory": 2,
-        "checkout": ""
+        "checkout": "https://checkout.dodopayments.com/buy/pdt_0NteTwwcenUvDmqOQ2QCT?quantity=1"
       },
       {
         "id": "tool",
         "name": "Single tool",
         "summary": "One tool of your choice, like Merge PDF or the JSON Formatter, while it has room.",
         "price": 79,
-        "checkout": ""
+        "checkout": "https://checkout.dodopayments.com/buy/pdt_0NteU0VwIGp0l2gB53b0w?quantity=1"
       }
     ]
   },
