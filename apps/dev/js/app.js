@@ -89,7 +89,6 @@ const TOOLS = [
 
 let currentCategory = "all";
 let currentQuery = "";
-let deferredInstallPrompt = null;
 const templateCache = new Map();
 
 function instantScrollTo(top = 0) {
@@ -186,37 +185,6 @@ function initTheme() {
     } catch {
       setNext();
     }
-  });
-}
-
-function initInstallPrompt() {
-  const button = $("#pwa-install-btn");
-  if (!button || window.matchMedia("(display-mode: standalone)").matches) return;
-
-  window.addEventListener("beforeinstallprompt", (event) => {
-    event.preventDefault();
-    deferredInstallPrompt = event;
-    button.classList.remove("hidden");
-  });
-
-  button.addEventListener("click", async () => {
-    if (!deferredInstallPrompt) return;
-    const promptEvent = deferredInstallPrompt;
-    deferredInstallPrompt = null;
-    button.disabled = true;
-    try {
-      await promptEvent.prompt();
-      const choice = await promptEvent.userChoice.catch(() => null);
-      if (choice?.outcome === "accepted") toast("Pocket Dev installed.");
-    } finally {
-      button.disabled = false;
-      button.classList.add("hidden");
-    }
-  });
-
-  window.addEventListener("appinstalled", () => {
-    deferredInstallPrompt = null;
-    button.classList.add("hidden");
   });
 }
 
@@ -586,7 +554,6 @@ document.addEventListener("DOMContentLoaded", () => {
   window.addEventListener("dragover", preventWindowFileDrop, false);
   window.addEventListener("drop", preventWindowFileDrop, false);
   initTheme();
-  initInstallPrompt();
   // Number fields: a value outside the field's min/max is pulled back to the
   // limit, and the user is told, instead of being changed silently.
   $("#tool-container")?.addEventListener("change", (event) => {

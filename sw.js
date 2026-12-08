@@ -1,13 +1,13 @@
-const VERSION = 'pocket-shell-b97b01c00f';
+const VERSION = 'pocket-shell-a13361b2c2';
 const CACHE = `${VERSION}-cache`;
 
 const PRECACHE_URLS = [
   '/home/',
-  '/home/css/styles.css?v=b0ca520fa0',
+  '/home/css/styles.css?v=2e391c0352',
   '/tools/receipt-enhancer/',
-  '/tools/tool-page.css?v=79fdd66275',
+  '/tools/tool-page.css?v=80957be49b',
   '/shared/js/command-palette.js?v=6a0eb134e1',
-  '/shared/css/site.css?v=747b6259dc',
+  '/shared/css/site.css?v=472fe6bd33',
   '/tools/tools.json',
   '/home/script.js?v=a652140012',
   '/apps/everyday/',
@@ -16,7 +16,7 @@ const PRECACHE_URLS = [
   '/apps/everyday/css/tool-layouts.css?v=8022830e21',
   '/shared/css/ui.css?v=1788c955f2',
   '/apps/everyday/js/theme.js?v=778bf8ced5',
-  '/apps/everyday/js/app.js?v=ae85a2850d',
+  '/apps/everyday/js/app.js?v=e1771a2a33',
   '/apps/everyday/js/router.js?v=3ab559f86b',
   '/apps/everyday/js/registry.js?v=4bfd9f9932',
   '/apps/everyday/js/core/ui.js',
@@ -36,7 +36,7 @@ const PRECACHE_URLS = [
   '/apps/dev/css/styles.css?v=ece635e98a',
   '/apps/dev/css/tool-layouts.css?v=6477214ebd',
   '/apps/dev/js/theme.js?v=fb1982f4b9',
-  '/apps/dev/js/app.js?v=6d060b3f6a',
+  '/apps/dev/js/app.js?v=6961478860',
   '/apps/dev/js/core.js?v=347ad4c8fe',
   '/apps/dev/js/regex-worker.js?v=f1d1b93d21',
   '/apps/dev/js/color-worker.js?v=99fb7232bc',
