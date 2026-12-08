@@ -470,6 +470,8 @@ html[data-theme="light"] .pt-palette {
 .sponsor-rules a,
 .section-copy a {
   color: var(--pt-accent);
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 @media (max-width: 580px) {
