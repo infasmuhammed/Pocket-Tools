@@ -10,7 +10,7 @@
     "toolSponsors: one entry per active in-tool sponsor, with package app|category|tool and app everyday|dev. category uses the category id from tools/tools.json (e.g. documents, format); tool uses the tool id (e.g. merge-pdf)."
   ],
   "operator": "Pocket Tools",
-  "contact": "",
+  "contact": "infasmuhammed12@gmail.com",
   "currency": "USD",
   "rows": [
     {
