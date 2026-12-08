@@ -204,7 +204,7 @@ test('Docker nginx config has every redirect from _redirects', () => {
 test('Dockerfile copies every public folder', () => {
   const dockerfile = read('Dockerfile');
   const publicDirs = fs.readdirSync(root, { withFileTypes: true })
-    .filter((e) => e.isDirectory() && !e.name.startsWith('.') && !['node_modules', 'docs', 'scripts', 'tests', 'docker', 'Claude outputs'].includes(e.name))
+    .filter((e) => e.isDirectory() && !e.name.startsWith('.') && !['node_modules', 'docs', 'scripts', 'tests', 'docker', 'worker', 'Claude outputs'].includes(e.name))
     .map((e) => e.name);
   for (const dir of publicDirs) {
     assert.match(dockerfile, new RegExp(`^COPY ${dir} \\./${dir}$`, 'm'), `Dockerfile does not copy ${dir}/`);

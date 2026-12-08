@@ -2,5 +2,6 @@ User-agent: *
 Allow: /
 Disallow: /lib/
 Disallow: /node_modules/
+Disallow: /api/
 
 Sitemap: https://pockettools.in/sitemap.xml

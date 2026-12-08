@@ -103,9 +103,11 @@ function homeStrip(indent) {
   return rows.join('\n').replace(/^/gm, indent);
 }
 
-function bookButton(checkout, label, open) {
+// Booking goes through the Worker (worker/index.js), which opens a Dodo checkout
+// that also asks for the company name, website and logo URL.
+function bookButton(planId, checkout, label, open) {
   if (!open) return `<a class="button secondary" href="${esc(contactHref)}"${contactAttrs}>Join the waitlist</a>`;
-  if (checkout) return `<a class="button primary" href="${esc(checkout)}" target="_blank" rel="noopener">${esc(label)}</a>`;
+  if (checkout) return `<a class="button primary" href="/api/sponsor-checkout?plan=${esc(planId)}" target="_blank" rel="nofollow noopener">${esc(label)}</a>`;
   return `<a class="button primary" href="${esc(contactHref)}"${contactAttrs}>Ask to book</a>`;
 }
 
@@ -132,7 +134,7 @@ function pricing(indent) {
       summary: row.summary,
       price: row.price,
       availability: open > 0 ? `${open} of ${row.slots} slots open` : 'Fully booked',
-      button: bookButton(row.checkout, `Book the ${row.name.toLowerCase()}`, open > 0),
+      button: bookButton(row.id, row.checkout, `Book the ${row.name.toLowerCase()}`, open > 0),
     });
   });
   return grid(cards, data.rows.length, indent);
@@ -156,7 +158,7 @@ function inToolPricing(indent) {
       open = withRoom > 0;
       availability = `${withRoom} of ${allTools.length} tools have room`;
     }
-    return card({ id: `book-${p.id}`, kicker: 'Inside the tools', name: p.name, summary: p.summary, price: p.price, availability, button: bookButton(p.checkout, `Book ${p.name.toLowerCase()}`, open) });
+    return card({ id: `book-${p.id}`, kicker: 'Inside the tools', name: p.name, summary: p.summary, price: p.price, availability, button: bookButton(p.id, p.checkout, `Book ${p.name.toLowerCase()}`, open) });
   });
   return grid(cards, cards.length, indent);
 }
