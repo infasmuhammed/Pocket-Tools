@@ -79,6 +79,12 @@ function dependencies(abs, text) {
       const target = resolveRef(abs, m[1]);
       if (fs.existsSync(target) && fs.statSync(target).isFile()) deps.add(target);
     }
+    // Tool templates are precached without ".html" (Cloudflare redirects
+    // x.html to x), but their contents still belong in the version.
+    for (const m of text.matchAll(/["'](\.{0,2}\/(?:[^"'?*]*\/)?templates\/[\w-]+)["']/g)) {
+      const target = `${resolveRef(abs, m[1])}.html`;
+      if (fs.existsSync(target)) deps.add(target);
+    }
   }
   if (name === ROUTER_FILE) for (const f of listJs(EVERYDAY_TOOLS_DIR)) deps.add(f);
   if (name === DEV_APP_FILE) for (const f of listJs(DEV_TOOLS_DIR)) deps.add(f);

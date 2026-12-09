@@ -386,7 +386,7 @@ class Router {
     // 1. Fetch template (cached after first load)
     let html = this.templateCache.get(toolId);
     if (!html) {
-      const res = await fetch(`templates/${toolId}.html`);
+      const res = await fetch(`templates/${toolId}`);
       if (!res.ok) throw new Error(`Template not found: ${toolId}`);
       html = await res.text();
       this.templateCache.set(toolId, html);
