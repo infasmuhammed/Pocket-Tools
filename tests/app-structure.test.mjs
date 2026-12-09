@@ -48,7 +48,7 @@ test('Pocket Dev service worker precaches core.js and every tool at the versions
   assert.ok(devSw.includes(`"./js/app.js?v=${appVersion}"`), 'sw.js must precache the app.js version index.html loads');
   for (const id of devToolIds) {
     assert.ok(devSw.includes(`"./js/tools/${id}.js?v=${devToolsVersion}"`), `sw.js must precache js/tools/${id}.js?v=${devToolsVersion}`);
-    assert.ok(devSw.includes(`"./templates/${id}.html"`), `sw.js must precache templates/${id}.html`);
+    assert.ok(devSw.includes(`"./templates/${id}"`), `sw.js must precache templates/${id} (no .html: Cloudflare redirects .html URLs)`);
   }
 });
 
@@ -412,4 +412,21 @@ test('Pocket Everyday loads PDF.js as a module from lib/, and the old UMD build 
   assert.ok(!exists('apps/everyday/lib/pdf.min.js') && !exists('apps/everyday/lib/pdf.worker.min.js'), 'old PDF.js 2.x files must be removed');
   const version = /pdfjsVersion\s*=\s*"([\d.]+)"|version:"([\d.]+)"|"([\d.]+)"/.exec(read('apps/everyday/lib/pdf.min.mjs'));
   assert.ok(version, 'pdf.min.mjs must be present');
+});
+
+// Cloudflare answers templates/<id>.html with a 307 to templates/<id>, so a
+// ".html" URL costs every first tool load an extra round trip.
+test('tool templates are fetched and precached without .html', () => {
+  for (const file of ['apps/everyday/js/router.js', 'apps/dev/js/app.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'sw.js']) {
+    assert.doesNotMatch(read(file), /templates\/[^"'`\s]*\.html/, `${file}: use templates/<id>, not templates/<id>.html`);
+  }
+  const everydaySw = read('apps/everyday/sw.js');
+  const registry = read('apps/everyday/js/registry.js');
+  const ids = fs.readdirSync(path.join(root, 'apps/everyday/templates'))
+    .map((n) => n.replace(/\.html$/, ''))
+    .filter((id) => registry.includes(`'${id}'`));
+  assert.ok(ids.length > 30, 'expected the Pocket Everyday tools in registry.js');
+  for (const id of ids) {
+    assert.ok(everydaySw.includes(`'./templates/${id}'`), `apps/everyday/sw.js must precache templates/${id}`);
+  }
 });

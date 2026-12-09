@@ -405,7 +405,7 @@ function setAppTitle(title) {
 
 async function loadToolTemplate(id) {
   if (templateCache.has(id)) return templateCache.get(id);
-  const response = await fetch(`templates/${encodeURIComponent(id)}.html`, { cache: "force-cache" });
+  const response = await fetch(`templates/${encodeURIComponent(id)}`, { cache: "force-cache" });
   if (!response.ok) throw new Error(`Template not found: ${id}`);
   const html = await response.text();
   templateCache.set(id, html);

@@ -38,6 +38,12 @@ export function startServer() {
       res.writeHead(307, { ...headers, Location: url.pathname.slice(0, -'index.html'.length) + url.search }).end();
       return;
     }
+    // Like production: /x.html → 307 /x, and /x serves x.html.
+    if (url.pathname.endsWith('.html') && url.pathname !== '/404.html' && fs.existsSync(file)) {
+      res.writeHead(307, { ...headers, Location: url.pathname.slice(0, -'.html'.length) + url.search }).end();
+      return;
+    }
+    if (!fs.existsSync(file) && fs.existsSync(`${file}.html`)) file = `${file}.html`;
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
     if (!fs.existsSync(file)) { res.writeHead(404, headers).end('not found'); return; }
     res.writeHead(200, { ...headers, 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
