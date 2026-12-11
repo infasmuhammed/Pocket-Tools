@@ -112,4 +112,56 @@ export const tests = [
       h.expect(/Rice/.test(csv?.text || '') && /Milk/.test(csv?.text || ''), `CSV missing items: ${JSON.stringify(csv)}`);
     },
   },
+  {
+    app: 'everyday', id: 'invoice-maker', empty: '#inv-download',
+    async run(h) {
+      // Empty business name: no file, a clear message instead.
+      await h.click('#inv-download');
+      h.expect(/business name/i.test(await h.text('#inv-status')), `missing name should be explained: ${await h.text('#inv-status')}`);
+      await h.select('#inv-currency', 'USD');
+      await h.fill('#inv-shop-name', 'Sunrise Store');
+      await h.fill('#inv-customer-name', 'Alex Morgan');
+      const row = (i) => `#inv-items .invoice-item-row:nth-child(${i}) input`;
+      await h.fill(`${row(1)}[data-key="name"]`, 'Phone case');
+      await h.fill(`${row(1)}[data-key="qty"]`, 2);
+      await h.fill(`${row(1)}[data-key="rate"]`, 250);
+      await h.click('#inv-add-item');
+      await h.fill(`${row(2)}[data-key="name"]`, 'Charger');
+      await h.fill(`${row(2)}[data-key="rate"]`, '1199.50');
+      await h.fill('#inv-discount', 5);
+      await h.fill('#inv-tax-rate', 18);
+      // 1,699.50 − 5% (84.98) = 1,614.52; + 18% (290.61) = 1,905.13
+      await h.waitText('#inv-total', /1,905\.13/);
+      h.expect(/84\.98/.test(await h.text('#inv-discount-total')), `discount: ${await h.text('#inv-discount-total')}`);
+      h.expect(/290\.61/.test(await h.text('#inv-tax-total')), `tax: ${await h.text('#inv-tax-total')}`);
+      h.expect(await h.count('#inv-preview canvas') === 1, 'preview should show one page');
+      h.expect(await h.value('#inv-number') === 'INV-0001', `first number: ${await h.value('#inv-number')}`);
+
+      const out = await h.download(() => h.click('#inv-download'));
+      h.expect(out?.pdf && out.pdfPages === 1, `expected a 1-page PDF, got ${JSON.stringify(out && { pdf: out.pdf, pages: out.pdfPages, error: out.pdfError })}`);
+      h.expect(out?.name === 'INV-0001.pdf', `file name: ${out?.name}`);
+      h.expect(JSON.stringify(out?.pdfSizes) === '[[595,842]]', `A4 page expected: ${JSON.stringify(out?.pdfSizes)}`);
+
+      // The next bill gets the next number, keeps the business, clears the items.
+      await h.click('#inv-new');
+      h.expect(await h.value('#inv-number') === 'INV-0002', `next number: ${await h.value('#inv-number')}`);
+      h.expect(await h.value('#inv-shop-name') === 'Sunrise Store', 'business name should be kept');
+      h.expect(await h.value(`${row(1)}[data-key="name"]`) === '', 'items should be cleared');
+
+      // Quotations count on their own; receipts hide the due date.
+      await h.clickText('Quotation');
+      h.expect(await h.value('#inv-number') === 'QT-0001', `quotation number: ${await h.value('#inv-number')}`);
+      await h.clickText('Receipt');
+      h.expect(!(await h.visible('#inv-due')), 'receipt should not ask for a due date');
+
+      // Yen has no decimals. (The tax rate is a saved setting, so clear it first.)
+      await h.fill('#inv-tax-rate', '');
+      await h.select('#inv-currency', 'JPY');
+      await h.fill(`${row(1)}[data-key="name"]`, 'Tea');
+      await h.fill(`${row(1)}[data-key="rate"]`, '99.6');
+      await h.fill(`${row(1)}[data-key="qty"]`, 3);
+      await h.waitText('#inv-total', /300(?![.,]\d)/);
+      await h.select('#inv-currency', 'USD');
+    },
+  },
 ];

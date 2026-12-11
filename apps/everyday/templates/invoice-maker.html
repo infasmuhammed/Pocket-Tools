@@ -1,0 +1,186 @@
+<div class="ui-tool ui-workbench invoice-maker-tool">
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Documents</p>
+  <h2>Invoice &amp; Quotation Maker</h2>
+  <p>Make a clean invoice, quotation or receipt with your logo, then download it as a PDF or share it with your customer.</p>
+</div>
+
+<div class="tool-dashboard invoice-dashboard">
+  <div class="invoice-form">
+    <section class="tool-panel">
+      <div class="panel-title invoice-panel-title">
+        <h3>Document</h3>
+        <span class="selected-file">Invoice, quotation or receipt</span>
+      </div>
+      <div class="invoice-type-grid" role="radiogroup" aria-label="Document type">
+        <button class="btn btn-secondary is-active" type="button" role="radio" aria-checked="true" data-inv-type="invoice">Invoice</button>
+        <button class="btn btn-secondary" type="button" role="radio" aria-checked="false" data-inv-type="quotation">Quotation</button>
+        <button class="btn btn-secondary" type="button" role="radio" aria-checked="false" data-inv-type="receipt">Receipt</button>
+      </div>
+      <div class="settings-grid invoice-grid-2">
+        <div class="input-group">
+          <label for="inv-number">Number</label>
+          <input type="text" id="inv-number" maxlength="30" autocomplete="off">
+        </div>
+        <div class="input-group">
+          <label for="inv-currency">Currency</label>
+          <select id="inv-currency"></select>
+        </div>
+        <div class="input-group">
+          <label for="inv-date">Date</label>
+          <input type="date" id="inv-date">
+        </div>
+        <div class="input-group" id="inv-due-group">
+          <label for="inv-due" id="inv-due-label">Due date (optional)</label>
+          <input type="date" id="inv-due">
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-panel">
+      <div class="panel-title invoice-panel-title">
+        <h3>Your business</h3>
+        <span class="selected-file">Saved on this device</span>
+      </div>
+      <div class="invoice-logo-row">
+        <div class="invoice-logo-box ui-card" id="inv-logo-box">
+          <img id="inv-logo-preview" class="hidden" alt="Your logo">
+          <span id="inv-logo-empty">No logo</span>
+        </div>
+        <div class="invoice-logo-actions">
+          <label class="btn btn-secondary" for="inv-logo-input">Add logo</label>
+          <input type="file" id="inv-logo-input" class="hidden" accept="image/png,image/jpeg,image/webp,image/gif,image/bmp,image/avif">
+          <button id="inv-logo-remove" class="btn btn-secondary hidden" type="button">Remove logo</button>
+        </div>
+      </div>
+      <div class="settings-grid invoice-grid-2">
+        <div class="input-group invoice-span-2">
+          <label for="inv-shop-name">Business name</label>
+          <input type="text" id="inv-shop-name" maxlength="80" autocomplete="organization" placeholder="Sunrise Mobile Store">
+        </div>
+        <div class="input-group invoice-span-2">
+          <label for="inv-shop-address">Address (optional)</label>
+          <textarea id="inv-shop-address" rows="2" maxlength="200" autocomplete="street-address" placeholder="12 Market Road, Springfield"></textarea>
+        </div>
+        <div class="input-group">
+          <label for="inv-shop-phone">Phone (optional)</label>
+          <input type="tel" id="inv-shop-phone" maxlength="40" autocomplete="tel">
+        </div>
+        <div class="input-group">
+          <label for="inv-shop-email">Email or website (optional)</label>
+          <input type="text" id="inv-shop-email" maxlength="80" autocomplete="email">
+        </div>
+        <div class="input-group invoice-span-2">
+          <label for="inv-shop-tax">Tax or registration number (optional)</label>
+          <input type="text" id="inv-shop-tax" maxlength="60" placeholder="VAT GB123456789">
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-panel">
+      <div class="panel-title invoice-panel-title">
+        <h3 id="inv-customer-title">Bill to</h3>
+        <span class="selected-file">Optional</span>
+      </div>
+      <div class="settings-grid invoice-grid-2">
+        <div class="input-group invoice-span-2">
+          <label for="inv-customer-name">Customer name</label>
+          <input type="text" id="inv-customer-name" maxlength="80" autocomplete="off" placeholder="Alex Morgan">
+        </div>
+        <div class="input-group invoice-span-2">
+          <label for="inv-customer-details">Phone or address (optional)</label>
+          <textarea id="inv-customer-details" rows="2" maxlength="200" autocomplete="off"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section class="tool-panel">
+      <div class="panel-title invoice-panel-title">
+        <h3>Items</h3>
+        <span id="inv-item-count" class="selected-file">1 item</span>
+      </div>
+      <div class="invoice-item-head" aria-hidden="true">
+        <span>Item</span><span>Qty</span><span>Rate</span><span>Amount</span><span></span>
+      </div>
+      <div id="inv-items" class="invoice-items"></div>
+      <div class="button-row">
+        <button id="inv-add-item" class="btn btn-secondary" type="button">Add item</button>
+      </div>
+    </section>
+
+    <section class="tool-panel">
+      <div class="panel-title invoice-panel-title">
+        <h3>Discount and tax</h3>
+        <span class="selected-file">Optional</span>
+      </div>
+      <div class="settings-grid invoice-grid-2">
+        <div class="input-group">
+          <label for="inv-discount">Discount</label>
+          <input type="number" id="inv-discount" min="0" step="any" inputmode="decimal" placeholder="0">
+        </div>
+        <div class="input-group">
+          <label for="inv-discount-type">Discount type</label>
+          <select id="inv-discount-type">
+            <option value="percent">Percent (%)</option>
+            <option value="amount">Amount</option>
+          </select>
+        </div>
+        <div class="input-group">
+          <label for="inv-tax-name">Tax name</label>
+          <input type="text" id="inv-tax-name" maxlength="20" placeholder="Tax">
+        </div>
+        <div class="input-group">
+          <label for="inv-tax-rate">Tax rate (%)</label>
+          <input type="number" id="inv-tax-rate" min="0" max="100" step="any" inputmode="decimal" placeholder="0">
+        </div>
+      </div>
+      <div class="invoice-totals" aria-live="polite">
+        <div><span>Subtotal</span><strong id="inv-subtotal">0</strong></div>
+        <div id="inv-discount-row" class="hidden"><span>Discount</span><strong id="inv-discount-total">0</strong></div>
+        <div id="inv-tax-row" class="hidden"><span id="inv-tax-label">Tax</span><strong id="inv-tax-total">0</strong></div>
+        <div class="invoice-grand-total"><span>Total</span><strong id="inv-total">0</strong></div>
+      </div>
+    </section>
+
+    <section class="tool-panel">
+      <div class="panel-title invoice-panel-title">
+        <h3>Notes</h3>
+        <span class="selected-file">Saved on this device</span>
+      </div>
+      <div class="settings-grid invoice-grid-2">
+        <div class="input-group invoice-span-2">
+          <label for="inv-thanks">Thank-you note</label>
+          <input type="text" id="inv-thanks" maxlength="100" placeholder="Thank you for your business.">
+        </div>
+        <div class="input-group invoice-span-2">
+          <label for="inv-payment">Payment details (optional)</label>
+          <textarea id="inv-payment" rows="2" maxlength="200" placeholder="Bank transfer, card or payment link"></textarea>
+        </div>
+        <div class="input-group invoice-span-2">
+          <label for="inv-terms">Terms (optional)</label>
+          <textarea id="inv-terms" rows="2" maxlength="300" placeholder="Goods can be exchanged within 7 days with this bill."></textarea>
+        </div>
+      </div>
+      <label class="invoice-check">
+        <input type="checkbox" id="inv-footer" checked>
+        <span>Show “Made with pockettools.in” at the bottom</span>
+      </label>
+    </section>
+  </div>
+
+  <section class="tool-panel invoice-preview-panel">
+    <div class="panel-title invoice-panel-title">
+      <h3>Preview</h3>
+      <span id="inv-page-count" class="selected-file">1 page</span>
+    </div>
+    <div id="inv-preview" class="invoice-preview" role="img" aria-label="Invoice preview"></div>
+    <div class="button-row invoice-actions">
+      <button id="inv-download" class="btn" type="button">Download PDF</button>
+      <button id="inv-share" class="btn btn-secondary" type="button">Share PDF</button>
+      <button id="inv-download-image" class="btn btn-secondary" type="button">Download image</button>
+      <button id="inv-new" class="btn btn-secondary" type="button">New bill</button>
+    </div>
+    <div id="inv-status" class="inline-status">Everything stays on your device. Nothing is uploaded.</div>
+  </section>
+</div>
+</div>

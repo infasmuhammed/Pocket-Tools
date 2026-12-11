@@ -1,5 +1,5 @@
 import { UI } from './core/ui.js';
-import { getTool, isValidToolId } from './registry.js?v=4bfd9f9932';
+import { getTool, isValidToolId } from './registry.js?v=f884bb8482';
 
 const HOME_SCROLL_KEY = 'pt-home-scroll';
 
@@ -104,6 +104,11 @@ const TOOL_INFO_STEPS = {
     'Add each item with its quantity and price.',
     'Update or remove rows as you build the shopping list.',
     'Use the running totals to check the full shopping cost and stay within budget before checkout.',
+  ],
+  'invoice-maker': [
+    'Add your business name and logo once; they stay saved on this device.',
+    'Choose Invoice, Quotation or Receipt, pick your currency, and add the customer and items.',
+    'Check the live preview, then download the PDF or share it with your customer.',
   ],
   'id-masker': [
     'Upload, drop, or paste a document image that contains personal identifiers.',
@@ -420,19 +425,20 @@ class Router {
         'unprotect-pdf': '3bbbe1b308',
         'compress-pdf': '8388e82c37',
         'pdf-to-image': 'c74c775928',
-        'bill-splitter': '234f40ac11',
+        'bill-splitter': '83debf1444',
   'days-between': 'd9fb3d206c',
-  'discount-calculator': 'a10fb10f55',
-  'emi-calculator': '4337d715cc',
+  'discount-calculator': '685a6992de',
+  'emi-calculator': 'f2316adaf5',
   'grocery-calculator': 'bf653fb0d6',
   'password-generator': 'bf2f157a86',
   'qr-generator': '16a9246d06',
   'random-decision': 'cced0dd425',
   'signature-png': '4c1bd3537e',
   'id-masker': 'da8fd3a5f1',
+  'invoice-maker': 'a9177cd3d9',
   'pomodoro': '0293415c27',
         'percentage-change': '0581f824fd',
-        'pocket-split': '0ce043de6f',
+        'pocket-split': '7530d1910f',
         'receipt-enhancer': '94810ae945',
         'team-generator': '72f649fdc4',
         'timezone': 'decb2cd2da',

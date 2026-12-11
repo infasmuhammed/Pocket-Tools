@@ -112,11 +112,21 @@ function currencyLabel(code, locale) {
   return symbol && symbol !== code ? `${code} · ${name} (${symbol})` : `${code} · ${name}`;
 }
 
+// Every currency the browser knows (ISO 4217), for tools that must offer all of them.
+export function allCurrencyCodes() {
+  try {
+    const codes = Intl.supportedValuesOf?.('currency');
+    if (Array.isArray(codes) && codes.length) return codes.filter(isCurrencyCode);
+  } catch { /* older browsers */ }
+  return [...PICKER_CURRENCIES];
+}
+
 // Fills a <select> with currencies, keeps it in sync with the shared setting,
 // and updates any [data-currency-symbol] elements inside `root`.
 // `onChange` runs after every change so the tool can re-render its numbers.
+// `allCurrencies`: list the popular ones first, then every other currency.
 // Returns a cleanup function.
-export function mountCurrencyPicker(select, { root = document, onChange } = {}) {
+export function mountCurrencyPicker(select, { root = document, onChange, allCurrencies = false } = {}) {
   const locale = browserLocale();
   const current = activeCurrency();
   const codes = PICKER_CURRENCIES.includes(current) ? PICKER_CURRENCIES : [current, ...PICKER_CURRENCIES];
@@ -127,7 +137,18 @@ export function mountCurrencyPicker(select, { root = document, onChange } = {}) 
   };
 
   if (select) {
-    select.replaceChildren(...codes.map((code) => new Option(currencyLabel(code, locale), code)));
+    const options = (list) => list.map((code) => new Option(currencyLabel(code, locale), code));
+    if (allCurrencies) {
+      const popular = document.createElement('optgroup');
+      popular.label = 'Popular';
+      popular.append(...options(codes));
+      const rest = document.createElement('optgroup');
+      rest.label = 'All currencies';
+      rest.append(...options(allCurrencyCodes().filter((code) => !codes.includes(code))));
+      select.replaceChildren(popular, rest);
+    } else {
+      select.replaceChildren(...options(codes));
+    }
     select.value = current;
     select.addEventListener('change', () => setCurrency(select.value));
   }

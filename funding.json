@@ -15,7 +15,7 @@
     {
       "guid": "pocket-tools",
       "name": "Pocket Tools",
-      "description": "63 free, open-source browser tools in two installable PWAs. Pocket Everyday covers PDFs (merge, split, compress, passwords, PDF to JPG), photos (compress to an exact KB size, convert, crop, signature to PNG, photo and signature resizing for online application forms, ID masking) and everyday calculators. Pocket Dev covers JSON, regex, JWT, hashes, timestamps, UUIDs and colour tools. Everything runs on the user's device: a strict Content Security Policy blocks requests to other sites, so files are never uploaded, and the apps work offline. Plain JavaScript with no framework or bundler, tested on Chromium, Firefox and WebKit with accessibility and layout checks, and available as a Docker image for self-hosting.",
+      "description": "64 free, open-source browser tools in two installable PWAs. Pocket Everyday covers PDFs (merge, split, compress, passwords, PDF to JPG), photos (compress to an exact KB size, convert, crop, signature to PNG, photo and signature resizing for online application forms, ID masking), invoices and quotations, and everyday calculators. Pocket Dev covers JSON, regex, JWT, hashes, timestamps, UUIDs and colour tools. Everything runs on the user's device: a strict Content Security Policy blocks requests to other sites, so files are never uploaded, and the apps work offline. Plain JavaScript with no framework or bundler, tested on Chromium, Firefox and WebKit with accessibility and layout checks, and available as a Docker image for self-hosting.",
       "webpageUrl": {
         "url": "https://pockettools.in/"
       },

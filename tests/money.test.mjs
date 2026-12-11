@@ -223,3 +223,55 @@ test('expenses paid by someone who left the trip are ignored', () => {
   const expenses = [{ amount: 50, paidById: 'Z', participantIds: ['A', 'B'], splitMode: 'equal' }];
   assert.deepEqual(calculateBalances(members, expenses).map((r) => r.cents), [0, 0, 0]);
 });
+
+// ---------- Invoice & Quotation Maker ----------
+
+import {
+  calculateTotals,
+  currencyDigits,
+  toMinor,
+  documentNumber,
+} from '../apps/everyday/js/tools/invoice-maker.js';
+
+test('invoice totals: discount, then tax, all in cents', () => {
+  const items = [
+    { name: 'Case', qty: '2', rate: '250' },
+    { name: 'Guard', qty: '1', rate: '350' },
+    { name: 'Charger', qty: '1', rate: '1199.5' },
+  ];
+  const t = calculateTotals({ items, discount: '5', discountType: 'percent', taxRate: '18' }, 2);
+  assert.deepEqual(t.lines, [50000, 35000, 119950]);
+  assert.equal(t.subtotal, 204950);
+  assert.equal(t.discount, 10248); // 102.475 rounds up
+  assert.equal(t.tax, 35046); // 18% of 1,947.02
+  assert.equal(t.total, 204950 - 10248 + 35046);
+});
+
+test('invoice lines never drift: 3 × 0.10 is exactly 0.30', () => {
+  const t = calculateTotals({ items: [{ qty: '3', rate: '0.1' }] }, 2);
+  assert.equal(t.total, 30);
+  assert.equal(toMinor('1.005', 2), 101);
+});
+
+test('invoice amount discount cannot go below zero, and bad input counts as zero', () => {
+  const t = calculateTotals({ items: [{ qty: '1', rate: '10' }], discount: '50', discountType: 'amount' }, 2);
+  assert.equal(t.discount, 1000);
+  assert.equal(t.total, 0);
+  const bad = calculateTotals({ items: [{ qty: '-2', rate: 'abc' }, { qty: '', rate: '5' }], discount: '-5', taxRate: 'x' }, 2);
+  assert.equal(bad.total, 0);
+});
+
+test('invoice uses each currency’s own decimals', () => {
+  assert.equal(currencyDigits('USD'), 2);
+  assert.equal(currencyDigits('JPY'), 0);
+  assert.equal(currencyDigits('KWD'), 3);
+  // ¥99.6 is ¥100; KWD keeps fils.
+  assert.equal(calculateTotals({ items: [{ qty: '3', rate: '99.6' }] }, 0).total, 300);
+  assert.equal(calculateTotals({ items: [{ qty: '1', rate: '1.2345' }] }, 3).total, 1235);
+});
+
+test('invoice numbers count per document type', () => {
+  assert.equal(documentNumber('invoice', 1), 'INV-0001');
+  assert.equal(documentNumber('quotation', 42), 'QT-0042');
+  assert.equal(documentNumber('receipt', 12345), 'RCT-12345');
+});

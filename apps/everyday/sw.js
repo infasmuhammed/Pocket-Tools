@@ -1,7 +1,7 @@
 // Pocket Tools — service worker.
 // Strategy: full app precache for offline-first install, plus runtime refreshes.
 
-const VERSION = 'pocket-everyday-5b6a1faf15';
+const VERSION = 'pocket-everyday-33f16be80a';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME  = `${VERSION}-runtime`;
 const RUNTIME_MAX_ENTRIES = 120;
@@ -10,18 +10,18 @@ const PRECACHE_URLS = [
   './',
   './manifest.json?v=28ce511d53',
   './css/styles.css?v=7a170605ac',
-  './css/tool-layouts.css?v=8022830e21',
+  './css/tool-layouts.css?v=b3a7cd1843',
   '../../shared/css/ui.css?v=1788c955f2',
   './js/theme.js?v=778bf8ced5',
-  './js/app.js?v=82c20f080a',
-  './js/router.js?v=4840c1f2a9',
-  './js/registry.js?v=4bfd9f9932',
+  './js/app.js?v=f398f911ab',
+  './js/router.js?v=79df003c6e',
+  './js/registry.js?v=f884bb8482',
   './js/core/ui.js',
   './js/core/file.js',
   './js/core/validate.js',
   './js/core/lazy.js',
   './js/core/pdf-pages.js',
-  './js/core/currency.js?v=22de48256b',
+  './js/core/currency.js?v=3c6b7e5874',
 
   // Shared site search (served from outside this app's folder)
   '../../shared/js/command-palette.js?v=6a0eb134e1',
@@ -88,6 +88,7 @@ const PRECACHE_URLS = [
   './templates/qr-generator',
   './templates/random-decision',
   './templates/signature-png',
+  './templates/invoice-maker',
 
   // Tool scripts
   './js/tools/image-compressor.js?v=a21aff13dd',
@@ -111,10 +112,10 @@ const PRECACHE_URLS = [
   './js/tools/receipt-enhancer.js?v=94810ae945',
   './js/tools/word-counter.js?v=0bd9287ddf',
   './js/tools/case-converter.js?v=407f630c69',
-  './js/tools/bill-splitter.js?v=234f40ac11',
-  './js/tools/pocket-split.js?v=0ce043de6f',
-  './js/tools/discount-calculator.js?v=a10fb10f55',
-  './js/tools/emi-calculator.js?v=4337d715cc',
+  './js/tools/bill-splitter.js?v=83debf1444',
+  './js/tools/pocket-split.js?v=7530d1910f',
+  './js/tools/discount-calculator.js?v=685a6992de',
+  './js/tools/emi-calculator.js?v=f2316adaf5',
   './js/tools/percentage-change.js?v=0581f824fd',
   './js/tools/unit-converter.js?v=e80a8c1e9d',
   './js/tools/grocery-calculator.js?v=bf653fb0d6',
@@ -126,6 +127,7 @@ const PRECACHE_URLS = [
   './js/tools/qr-generator.js?v=16a9246d06',
   './js/tools/random-decision.js?v=cced0dd425',
   './js/tools/signature-png.js?v=4c1bd3537e',
+  './js/tools/invoice-maker.js?v=a9177cd3d9',
 ];
 
 // A redirected response can't answer a page load: Chrome shows ERR_FAILED.
