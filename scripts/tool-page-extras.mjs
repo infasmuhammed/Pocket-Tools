@@ -305,6 +305,7 @@ export const EXTRAS = {
       ['Can I share the result in WhatsApp?', 'Yes. Copy Summary or Share Summary gives you a ready-to-send message.'],
       ['How do I split a bill with tax and tip?', 'Enter the bill amount, then the tax, service charge and tip. The splitter adds them to the total before dividing, so every share already includes its part.'],
       ['How do I split a bill between friends who ate different amounts?', 'Use Share-Based Split (for example 2 shares for someone who had double) or Percentage Split for an agreed ratio. For itemised orders, use Exact Amount Split.'],
+      ['Do the shares add up to the exact bill?', 'Yes. Equal, share and percentage splits work in cents and hand out any leftover cent, so the shares add up to the total exactly. Exact Amount Split shows the remaining balance until the amounts match the bill.'],
     ],
   },
   'trip-expense-tracker': {
@@ -427,7 +428,7 @@ export const EXTRAS = {
     ],
     faqs: [
       ['How do I make random teams from a list of names?', 'Paste the names, choose the number of teams or the team size, and press Generate Teams.'],
-      ['Can I keep two people in the same team?', 'Yes. Use Lock Mode to keep chosen players together or to keep them apart.'],
+      ['Can I keep two people in the same team?', 'Yes. Open Advanced lock rules to keep chosen players together or to keep them apart.'],
     ],
   },
   'password-generator': {
@@ -465,6 +466,8 @@ export const EXTRAS = {
       ['Can it pick more than one option?', 'Yes. Set the pick count and it chooses that many different options.'],
       ['Is every option equally likely?', 'Yes. Each option has the same chance on every spin.'],
       ['How does a random choice generator work?', 'It gives every option the same chance and picks one at random using your browser\'s random number generator. Spin again for a new result, or use Elimination to remove options one at a time until one is left.'],
+      ['Can it choose between two options, or answer yes or no?', 'Yes. Type the two options on separate lines and press Pick Random. For a yes or no answer, type Yes and No.'],
+      ['Can I use it to pick who goes first or who pays?', 'Yes. Type the names, or load the Who Pays? preset, then pick. Shuffle List puts everyone in a random order for turns.'],
     ],
   },
 
