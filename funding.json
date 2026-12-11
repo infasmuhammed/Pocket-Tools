@@ -30,6 +30,12 @@
   "funding": {
     "channels": [
       {
+        "guid": "github-sponsors",
+        "type": "payment-provider",
+        "address": "https://github.com/sponsors/infasmuhammed",
+        "description": "Monthly or one-time sponsorship through GitHub Sponsors."
+      },
+      {
         "guid": "contact",
         "type": "other",
         "address": "infasmuhammed12@gmail.com",
@@ -45,7 +51,7 @@
         "amount": 300000,
         "currency": "INR",
         "frequency": "yearly",
-        "channels": ["contact"]
+        "channels": ["github-sponsors", "contact"]
       },
       {
         "guid": "indian-languages",
@@ -55,7 +61,7 @@
         "amount": 150000,
         "currency": "INR",
         "frequency": "one-time",
-        "channels": ["contact"]
+        "channels": ["github-sponsors", "contact"]
       },
       {
         "guid": "test-devices",
@@ -65,7 +71,7 @@
         "amount": 40000,
         "currency": "INR",
         "frequency": "one-time",
-        "channels": ["contact"]
+        "channels": ["github-sponsors", "contact"]
       }
     ],
     "history": []
