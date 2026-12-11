@@ -37,19 +37,33 @@ export function toMinor(value, digits) {
   return Math.round(Number(`${num(value)}e${digits}`)) || 0;
 }
 
+// A special price for this customer, or null when the line uses the normal rate.
+// "0" is a real price (a free item); an empty box means no special price.
+export function specialPrice(item) {
+  const raw = String(item?.special ?? '').trim();
+  if (!raw) return null;
+  const n = Number.parseFloat(raw);
+  return Number.isFinite(n) && n >= 0 ? n : null;
+}
+
 // All amounts in minor units, so the total always matches the lines.
+// regular: what each line costs at the normal rate. lines: what is charged.
+// savings: how much the special prices take off the regular total.
 export function calculateTotals({ items = [], discount = 0, discountType = 'percent', taxRate = 0 }, digits = 2) {
-  const lines = items.map((item) => {
-    const rate = toMinor(item.rate, digits);
-    return Math.round(num(item.qty) * rate);
+  const regular = items.map((item) => Math.round(num(item.qty) * toMinor(item.rate, digits)));
+  const lines = items.map((item, i) => {
+    const special = specialPrice(item);
+    return special === null ? regular[i] : Math.round(num(item.qty) * toMinor(special, digits));
   });
+  const regularSubtotal = regular.reduce((sum, value) => sum + value, 0);
   const subtotal = lines.reduce((sum, value) => sum + value, 0);
+  const savings = Math.max(0, regularSubtotal - subtotal);
   const discountMinor = discountType === 'amount'
     ? Math.min(toMinor(discount, digits), subtotal)
     : Math.round(subtotal * Math.min(num(discount), 100) / 100);
   const taxable = subtotal - discountMinor;
   const tax = Math.round(taxable * Math.min(num(taxRate), 100) / 100);
-  return { lines, subtotal, discount: discountMinor, tax, total: taxable + tax };
+  return { regular, lines, regularSubtotal, savings, subtotal, discount: discountMinor, tax, total: taxable + tax, saved: savings + discountMinor };
 }
 
 export function formatNumber(n) {
@@ -64,6 +78,9 @@ export function documentNumber(type, counter) {
 
 // ---------- drawing ----------
 
+// Where the "Made with pockettools.in" footer goes, so the PDF can make it a link.
+export const FOOTER_URL = 'https://pockettools.in/tools/invoice-generator/';
+
 const PAGE_W = 1240; // A4 at 150 dpi
 const PAGE_H = 1754;
 const M = 90;
@@ -75,9 +92,25 @@ const C = {
   line: '#e3e1dc',
   head: '#f4f2ee',
   accent: '#b4532e',
+  save: '#2f7a4d',
 };
 
 const font = (size, weight = 400) => `${weight} ${size}px ${FONT}`;
+const FOOTER_TEXT = 'Made with pockettools.in';
+const FOOTER_Y = PAGE_H - M + 10;
+
+// The footer's clickable area in PDF points (origin bottom left) for an A4 page.
+// Generous on purpose: easy to tap on a phone.
+export function footerLinkRect(pageW = 595.28, pageH = 841.89) {
+  const k = pageW / PAGE_W;
+  const halfW = 170;
+  return [
+    (PAGE_W / 2 - halfW) * k,
+    pageH - (FOOTER_Y + 34) * k,
+    (PAGE_W / 2 + halfW) * k,
+    pageH - (FOOTER_Y - 10) * k,
+  ];
+}
 
 // Splits text into lines that fit maxWidth, breaking long words if needed.
 function wrap(ctx, text, maxWidth) {
@@ -230,12 +263,24 @@ export function drawBill(data, { scale = 1, preview = false, logo = null } = {})
   y = Math.max(y, dy) + 30;
 
   // ----- items table -----
-  const cols = {
+  const rows = (data.items || []).map((item, i) => ({ item, i, amount: totals.lines[i], special: specialPrice(item) }))
+    .filter(({ item }) => preview || item.name || num(item.rate) || specialPrice(item) !== null);
+  // A "Your price" column appears only when some line has a special price.
+  const hasSpecial = rows.some((r) => r.special !== null);
+  const right = M + contentW - 18;
+  const cols = hasSpecial ? {
+    n: { x: M + 18, w: 50 },
+    item: { x: M + 70, w: contentW - 70 - 100 - 170 - 180 - 200 - 10 },
+    qty: { right: right - 200 - 180 - 170 },
+    rate: { right: right - 200 - 180 },
+    price: { right: right - 200 },
+    amt: { right },
+  } : {
     n: { x: M + 18, w: 50 },
     item: { x: M + 70, w: contentW - 70 - 120 - 190 - 210 - 10 },
     qty: { right: M + contentW - 400 - 20 },
     rate: { right: M + contentW - 210 - 20 },
-    amt: { right: M + contentW - 18 },
+    amt: { right },
   };
   const tableHead = () => {
     ctx.fillStyle = C.head;
@@ -245,6 +290,7 @@ export function drawBill(data, { scale = 1, preview = false, logo = null } = {})
     text(ctx, 'Item', cols.item.x, ty, { size: 20, weight: 600, color: C.muted });
     text(ctx, 'Qty', cols.qty.right, ty, { size: 20, weight: 600, color: C.muted, align: 'right' });
     text(ctx, `Rate (${symbol})`, cols.rate.right, ty, { size: 20, weight: 600, color: C.muted, align: 'right' });
+    if (hasSpecial) text(ctx, `Your price (${symbol})`, cols.price.right, ty, { size: 20, weight: 600, color: C.muted, align: 'right' });
     text(ctx, `Amount (${symbol})`, cols.amt.right, ty, { size: 20, weight: 600, color: C.muted, align: 'right' });
     y += 50;
   };
@@ -258,13 +304,11 @@ export function drawBill(data, { scale = 1, preview = false, logo = null } = {})
   };
 
   tableHead();
-  const rows = (data.items || []).map((item, i) => ({ item, i, amount: totals.lines[i] }))
-    .filter(({ item }) => preview || item.name || num(item.rate));
   if (!rows.length && preview) {
     text(ctx, 'Your items appear here', cols.item.x, y + 18, { size: 22, color: C.faint });
     y += 64;
   }
-  rows.forEach(({ item, amount: lineAmount }, index) => {
+  rows.forEach(({ item, amount: lineAmount, special }, index) => {
     ctx.font = font(22);
     const lines = wrap(ctx, item.name || (preview ? 'Item' : ''), cols.item.w);
     const h = Math.max(1, lines.length) * 30 + 26;
@@ -276,7 +320,22 @@ export function drawBill(data, { scale = 1, preview = false, logo = null } = {})
     text(ctx, String(index + 1), cols.n.x, ty, { size: 22, color: C.muted });
     lines.forEach((line, li) => text(ctx, line, cols.item.x, ty + li * 30, { size: 22, color: item.name ? C.ink : C.faint }));
     text(ctx, formatNumber(num(item.qty)), cols.qty.right, ty, { size: 22, align: 'right' });
-    text(ctx, amount.format(fromMinor(toMinor(item.rate, digits))), cols.rate.right, ty, { size: 22, align: 'right' });
+    const rateText = amount.format(fromMinor(toMinor(item.rate, digits)));
+    const reduced = special !== null && toMinor(special, digits) !== toMinor(item.rate, digits);
+    if (reduced && num(item.rate)) {
+      // Normal rate crossed out, so the customer sees the price they were given.
+      text(ctx, rateText, cols.rate.right, ty, { size: 22, color: C.muted, align: 'right' });
+      ctx.font = font(22);
+      const w = ctx.measureText(rateText).width;
+      ctx.fillStyle = C.muted;
+      ctx.fillRect(cols.rate.right - w, ty + 12, w, 2);
+    } else if (num(item.rate) || special === null) {
+      text(ctx, rateText, cols.rate.right, ty, { size: 22, align: 'right' });
+    }
+    if (hasSpecial) {
+      const priceText = amount.format(fromMinor(toMinor(special === null ? item.rate : special, digits)));
+      text(ctx, priceText, cols.price.right, ty, { size: 22, weight: reduced ? 600 : 400, align: 'right' });
+    }
     text(ctx, amount.format(fromMinor(lineAmount)), cols.amt.right, ty, { size: 22, align: 'right' });
     y += h;
     ctx.fillStyle = C.line;
@@ -285,14 +344,19 @@ export function drawBill(data, { scale = 1, preview = false, logo = null } = {})
   y += 30;
 
   // ----- totals (right) and notes (left) -----
-  const totalRows = [['Subtotal', money.format(fromMinor(totals.subtotal))]];
+  const totalRows = [];
+  if (totals.savings) {
+    totalRows.push(['Total at regular rates', money.format(fromMinor(totals.regularSubtotal))]);
+    totalRows.push(['Special price savings', `-${money.format(fromMinor(totals.savings))}`]);
+  }
+  totalRows.push(['Subtotal', money.format(fromMinor(totals.subtotal))]);
   if (totals.discount) {
     const pct = data.discountType === 'amount' ? '' : ` (${formatNumber(num(data.discount))}%)`;
     totalRows.push([`Discount${pct}`, `-${money.format(fromMinor(totals.discount))}`]);
   }
   if (num(data.taxRate)) totalRows.push([`${data.taxName || 'Tax'} (${formatNumber(num(data.taxRate))}%)`, money.format(fromMinor(totals.tax))]);
   const totalsW = 470;
-  const totalsH = totalRows.length * 38 + 20 + 60 + (data.type === 'receipt' ? 34 : 0);
+  const totalsH = totalRows.length * 38 + 20 + 60 + (totals.saved ? 34 : 0) + (data.type === 'receipt' ? 34 : 0);
 
   const notesW = contentW - totalsW - 60;
   const notes = data.notes || {};
@@ -327,6 +391,10 @@ export function drawBill(data, { scale = 1, preview = false, logo = null } = {})
   text(ctx, 'Total', tx - totalsW, ty + 4, { size: 30, weight: 700 });
   text(ctx, money.format(fromMinor(totals.total)), tx, ty, { size: 36, weight: 700, color: C.accent, align: 'right' });
   ty += 56;
+  if (totals.saved) {
+    text(ctx, `You saved ${money.format(fromMinor(totals.saved))} on this ${data.type === 'quotation' ? 'quotation' : 'bill'}`, tx, ty, { size: 21, weight: 600, color: C.save, align: 'right' });
+    ty += 34;
+  }
   if (data.type === 'receipt') text(ctx, 'Paid in full', tx, ty, { size: 21, weight: 600, color: C.muted, align: 'right' });
 
   let ny = y;
@@ -340,8 +408,8 @@ export function drawBill(data, { scale = 1, preview = false, logo = null } = {})
 
   // ----- footer on every page -----
   pages.forEach(({ ctx: pctx }, i) => {
-    const fy = PAGE_H - M + 10;
-    if (data.footer) text(pctx, 'Made with pockettools.in', PAGE_W / 2, fy, { size: 18, color: C.faint, align: 'center' });
+    const fy = FOOTER_Y;
+    if (data.footer) text(pctx, FOOTER_TEXT, PAGE_W / 2, fy, { size: 18, color: C.faint, align: 'center' });
     if (pages.length > 1) text(pctx, `Page ${i + 1} of ${pages.length}`, PAGE_W - M, fy, { size: 18, color: C.faint, align: 'right' });
   });
 
@@ -357,7 +425,7 @@ function today(offsetDays = 0) {
   return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
 }
 
-const emptyItem = () => ({ name: '', qty: '1', rate: '' });
+const emptyItem = () => ({ name: '', qty: '1', rate: '', special: '' });
 
 function defaultState() {
   return {
@@ -389,7 +457,7 @@ function loadState() {
     const draft = saved.draft || {};
     const type = DOC_TYPES[draft.type] ? draft.type : 'invoice';
     const items = Array.isArray(draft.items) ? draft.items.slice(0, 200).map((it) => ({
-      name: str(it?.name, 300), qty: str(it?.qty, 20), rate: str(it?.rate, 20),
+      name: str(it?.name, 300), qty: str(it?.qty, 20), rate: str(it?.rate, 20), special: str(it?.special, 20),
     })) : [];
     const counters = {};
     for (const key of Object.keys(DOC_TYPES)) counters[key] = Math.max(1, Number(saved.counters?.[key]) | 0);
@@ -488,6 +556,8 @@ export default {
       customerTitle: $('inv-customer-title'), customerName: $('inv-customer-name'), customerDetails: $('inv-customer-details'),
       items: $('inv-items'), itemCount: $('inv-item-count'), addItem: $('inv-add-item'),
       discount: $('inv-discount'), discountType: $('inv-discount-type'), taxName: $('inv-tax-name'), taxRate: $('inv-tax-rate'),
+      regularRow: $('inv-regular-row'), regular: $('inv-regular'), savingsRow: $('inv-savings-row'), savings: $('inv-savings'),
+      savedRow: $('inv-saved-row'), saved: $('inv-saved'),
       subtotal: $('inv-subtotal'), discountRow: $('inv-discount-row'), discountTotal: $('inv-discount-total'),
       taxRow: $('inv-tax-row'), taxLabel: $('inv-tax-label'), taxTotal: $('inv-tax-total'), total: $('inv-total'),
       thanks: $('inv-thanks'), payment: $('inv-payment'), terms: $('inv-terms'), footer: $('inv-footer'),
@@ -524,6 +594,12 @@ export default {
       const fmt = new Intl.NumberFormat(browserLocale(), { style: 'currency', currency: code, minimumFractionDigits: digits, maximumFractionDigits: digits });
       const t = calculateTotals({ ...state.draft, taxRate: state.taxRate }, digits);
       const show = (minor) => fmt.format(minor / 10 ** digits);
+      els.regularRow.classList.toggle('hidden', !t.savings);
+      els.savingsRow.classList.toggle('hidden', !t.savings);
+      els.regular.textContent = show(t.regularSubtotal);
+      els.savings.textContent = `-${show(t.savings)}`;
+      els.savedRow.classList.toggle('hidden', !t.saved);
+      els.saved.textContent = `Customer saves ${show(t.saved)}`;
       els.subtotal.textContent = show(t.subtotal);
       els.discountRow.classList.toggle('hidden', !t.discount);
       els.discountTotal.textContent = `-${show(t.discount)}`;
@@ -573,6 +649,7 @@ export default {
       const name = field('name', 'text', 'Item', { maxlength: '300', placeholder: 'Item or service', class: 'invoice-item-name' });
       const qty = field('qty', 'number', 'Quantity', { min: '0', step: 'any', inputmode: 'decimal', placeholder: 'Qty' });
       const rate = field('rate', 'number', 'Rate', { min: '0', step: 'any', inputmode: 'decimal', placeholder: 'Rate' });
+      const special = field('special', 'number', 'Special price', { min: '0', step: 'any', inputmode: 'decimal', placeholder: 'Optional' });
       const amount = document.createElement('output');
       amount.className = 'invoice-item-amount';
       amount.dataset.lineAmount = '';
@@ -586,10 +663,11 @@ export default {
         if (!state.draft.items.length) state.draft.items.push(emptyItem());
         renderItems();
         refresh();
-        if (removed && (removed.name || removed.rate)) {
+        if (removed && (removed.name || removed.rate || removed.special)) {
           UI.showUndo('Item removed.', () => {
             state.draft.items.splice(index, 0, removed);
-            if (state.draft.items.length > 1 && !state.draft.items.at(-1).name && !state.draft.items.at(-1).rate) state.draft.items.pop();
+            const last = state.draft.items.at(-1);
+            if (state.draft.items.length > 1 && !last.name && !last.rate && !last.special) state.draft.items.pop();
             renderItems();
             refresh();
           });
@@ -605,7 +683,7 @@ export default {
         wrapEl.append(tag, el);
         return wrapEl;
       };
-      row.append(name, labelled('Qty', qty), labelled('Rate', rate), labelled('Amount', amount), remove);
+      row.append(name, labelled('Qty', qty), labelled('Rate', rate), labelled('Special', special), labelled('Amount', amount), remove);
       return row;
     };
 
@@ -740,7 +818,7 @@ export default {
         setStatus('Add your business name first.', 'error');
         return false;
       }
-      const hasItem = state.draft.items.some((it) => it.name.trim() && num(it.rate));
+      const hasItem = state.draft.items.some((it) => it.name.trim() && (num(it.rate) || specialPrice(it) !== null));
       if (!hasItem) {
         els.items.querySelector('input')?.focus();
         setStatus('Add at least one item with a rate.', 'error');
@@ -772,6 +850,17 @@ export default {
         const image = await doc.embedJpg(await jpg.arrayBuffer());
         const page = doc.addPage([595.28, 841.89]);
         page.drawImage(image, { x: 0, y: 0, width: 595.28, height: 841.89 });
+        if (state.footer) {
+          // The bill is an image, so the footer link is a PDF link annotation over it.
+          const link = doc.context.register(doc.context.obj({
+            Type: 'Annot',
+            Subtype: 'Link',
+            Rect: footerLinkRect(),
+            Border: [0, 0, 0],
+            A: { Type: 'Action', S: 'URI', URI: PDFLib.PDFString.of(FOOTER_URL) },
+          }));
+          page.node.set(PDFLib.PDFName.of('Annots'), doc.context.obj([link]));
+        }
       }
       const bytes = await doc.save();
       return new File([bytes], `${fileBase()}.pdf`, { type: 'application/pdf' });

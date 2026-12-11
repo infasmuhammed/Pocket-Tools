@@ -135,6 +135,16 @@ export const tests = [
       h.expect(/84\.98/.test(await h.text('#inv-discount-total')), `discount: ${await h.text('#inv-discount-total')}`);
       h.expect(/290\.61/.test(await h.text('#inv-tax-total')), `tax: ${await h.text('#inv-tax-total')}`);
       h.expect(await h.count('#inv-preview canvas') === 1, 'preview should show one page');
+
+      // A special price for this customer: charged at 200 instead of 250.
+      await h.fill(`${row(1)}[data-key="special"]`, 200);
+      // 1,599.50 − 5% (79.98) = 1,519.52; + 18% (273.51) = 1,793.03
+      await h.waitText('#inv-total', /1,793\.03/);
+      h.expect(/1,699\.50/.test(await h.text('#inv-regular')), `regular total: ${await h.text('#inv-regular')}`);
+      h.expect(/100\.00/.test(await h.text('#inv-savings')), `special price savings: ${await h.text('#inv-savings')}`);
+      h.expect(/179\.98/.test(await h.text('#inv-saved')), `customer saves (100 + 79.98): ${await h.text('#inv-saved')}`);
+      await h.fill(`${row(1)}[data-key="special"]`, '');
+      await h.waitText('#inv-total', /1,905\.13/);
       h.expect(await h.value('#inv-number') === 'INV-0001', `first number: ${await h.value('#inv-number')}`);
 
       const out = await h.download(() => h.click('#inv-download'));

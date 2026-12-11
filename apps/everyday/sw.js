@@ -1,7 +1,7 @@
 // Pocket Tools — service worker.
 // Strategy: full app precache for offline-first install, plus runtime refreshes.
 
-const VERSION = 'pocket-everyday-33f16be80a';
+const VERSION = 'pocket-everyday-0d768e9c6d';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME  = `${VERSION}-runtime`;
 const RUNTIME_MAX_ENTRIES = 120;
@@ -10,11 +10,11 @@ const PRECACHE_URLS = [
   './',
   './manifest.json?v=28ce511d53',
   './css/styles.css?v=7a170605ac',
-  './css/tool-layouts.css?v=b3a7cd1843',
+  './css/tool-layouts.css?v=e63d4e77b6',
   '../../shared/css/ui.css?v=1788c955f2',
   './js/theme.js?v=778bf8ced5',
-  './js/app.js?v=f398f911ab',
-  './js/router.js?v=79df003c6e',
+  './js/app.js?v=e189b1126f',
+  './js/router.js?v=c881812d39',
   './js/registry.js?v=f884bb8482',
   './js/core/ui.js',
   './js/core/file.js',
@@ -127,7 +127,7 @@ const PRECACHE_URLS = [
   './js/tools/qr-generator.js?v=16a9246d06',
   './js/tools/random-decision.js?v=cced0dd425',
   './js/tools/signature-png.js?v=4c1bd3537e',
-  './js/tools/invoice-maker.js?v=a9177cd3d9',
+  './js/tools/invoice-maker.js?v=f2ec386c7a',
 ];
 
 // A redirected response can't answer a page load: Chrome shows ERR_FAILED.

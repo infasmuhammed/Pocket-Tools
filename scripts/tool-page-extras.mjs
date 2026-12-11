@@ -312,6 +312,7 @@ export const EXTRAS = {
     facts: [
       'Make an invoice, a quotation or a receipt from one form; each has its own numbering (INV-0001, QT-0001, RCT-0001).',
       'Choose any currency your browser knows, from US dollars to yen; amounts use that currency\'s own decimal places.',
+      'Give a customer a special price on any item: the bill shows the normal rate crossed out, their price, and how much they saved.',
       'Your logo, business details and notes are saved in this browser, so the next bill takes seconds.',
       'Download an A4 PDF or an image, or share the PDF straight to apps like WhatsApp or email on your phone.',
       'Long bills continue onto extra pages with the table header repeated and page numbers added.',
@@ -321,6 +322,7 @@ export const EXTRAS = {
       ['Can I add my shop logo?', 'Yes. Add a PNG or JPG logo once. It is resized and saved in this browser with your business details, so it appears on every bill you make on this device.'],
       ['Which currencies can I use?', 'Any currency your browser supports, listed by code and name, with popular ones first. Amounts are rounded the way that currency is: two decimals for dollars, none for yen, three for dinars.'],
       ['Can I add tax and a discount?', 'Yes. Add a discount as a percent or a fixed amount, then one tax rate with your own name for it, such as VAT or Sales tax. Tax is worked out after the discount.'],
+      ['Can I give one customer a lower price and show the saving?', 'Yes. Type their price in the Special price box next to the normal rate. The bill adds a "Your price" column, crosses out the normal rate, lists the special price savings in the totals and says how much the customer saved on the bill.'],
       ['Is this an official tax invoice?', 'It makes a clean, professional bill with your tax or registration number if you add one. It does not file anything with a tax authority or create government e-invoices, so check your local rules if you need those.'],
       ['How do I send the invoice to my customer?', 'On a phone, tap Share PDF and pick WhatsApp, email or any app that accepts files. On a computer, download the PDF and attach it.'],
     ],

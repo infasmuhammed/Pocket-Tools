@@ -100,9 +100,10 @@
         <span id="inv-item-count" class="selected-file">1 item</span>
       </div>
       <div class="invoice-item-head" aria-hidden="true">
-        <span>Item</span><span>Qty</span><span>Rate</span><span>Amount</span><span></span>
+        <span>Item</span><span>Qty</span><span>Rate</span><span>Special price</span><span>Amount</span><span></span>
       </div>
       <div id="inv-items" class="invoice-items"></div>
+      <p class="field-hint">Giving this customer a lower price? Type it in Special price. The bill shows the normal rate crossed out and how much they save.</p>
       <div class="button-row">
         <button id="inv-add-item" class="btn btn-secondary" type="button">Add item</button>
       </div>
@@ -135,10 +136,13 @@
         </div>
       </div>
       <div class="invoice-totals" aria-live="polite">
+        <div id="inv-regular-row" class="hidden"><span>Total at regular rates</span><strong id="inv-regular">0</strong></div>
+        <div id="inv-savings-row" class="hidden"><span>Special price savings</span><strong id="inv-savings">0</strong></div>
         <div><span>Subtotal</span><strong id="inv-subtotal">0</strong></div>
         <div id="inv-discount-row" class="hidden"><span>Discount</span><strong id="inv-discount-total">0</strong></div>
         <div id="inv-tax-row" class="hidden"><span id="inv-tax-label">Tax</span><strong id="inv-tax-total">0</strong></div>
         <div class="invoice-grand-total"><span>Total</span><strong id="inv-total">0</strong></div>
+        <p id="inv-saved-row" class="field-hint invoice-saved hidden"><span id="inv-saved"></span></p>
       </div>
     </section>
 

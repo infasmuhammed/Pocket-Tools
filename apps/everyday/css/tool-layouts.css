@@ -9463,7 +9463,7 @@ main:has(.ui-tool) {
 .invoice-maker-tool .invoice-item-head,
 .invoice-maker-tool .invoice-item-row {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) 72px 104px 112px 40px;
+  grid-template-columns: minmax(0, 1fr) 64px 96px 104px 108px 40px;
   gap: 8px;
   align-items: center;
 }
@@ -9515,8 +9515,13 @@ main:has(.ui-tool) {
   font-variant-numeric: tabular-nums;
 }
 
-.invoice-maker-tool .invoice-totals > div.hidden {
+.invoice-maker-tool .invoice-totals > .hidden {
   display: none;
+}
+
+.invoice-maker-tool .invoice-saved {
+  margin: 0;
+  text-align: right;
 }
 
 .invoice-maker-tool .invoice-grand-total {
@@ -9577,16 +9582,17 @@ main:has(.ui-tool) {
   }
 
   .invoice-maker-tool .invoice-item-row {
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 40px;
+    grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr) minmax(0, 1fr) 40px;
     padding-bottom: 10px;
+    align-items: end;
   }
 
   .invoice-maker-tool .invoice-item-row .invoice-item-name {
     grid-column: 1 / -1;
   }
 
-  .invoice-maker-tool .invoice-item-row > .invoice-cell:nth-of-type(3) {
-    grid-column: 1 / 3;
+  .invoice-maker-tool .invoice-item-row > .invoice-cell:nth-of-type(4) {
+    grid-column: 1 / -1;
     order: 5;
   }
 

@@ -231,6 +231,9 @@ import {
   currencyDigits,
   toMinor,
   documentNumber,
+  specialPrice,
+  footerLinkRect,
+  FOOTER_URL,
 } from '../apps/everyday/js/tools/invoice-maker.js';
 
 test('invoice totals: discount, then tax, all in cents', () => {
@@ -274,4 +277,44 @@ test('invoice numbers count per document type', () => {
   assert.equal(documentNumber('invoice', 1), 'INV-0001');
   assert.equal(documentNumber('quotation', 42), 'QT-0042');
   assert.equal(documentNumber('receipt', 12345), 'RCT-12345');
+});
+
+test('invoice special prices: charged at the customer price, savings shown', () => {
+  const items = [
+    { qty: '2', rate: '250', special: '200' },
+    { qty: '1', rate: '350', special: '' },
+    { qty: '1', rate: '1199', special: '1050' },
+  ];
+  const t = calculateTotals({ items, taxRate: '18' }, 2);
+  assert.deepEqual(t.regular, [50000, 35000, 119900]);
+  assert.deepEqual(t.lines, [40000, 35000, 105000]);
+  assert.equal(t.regularSubtotal, 204900);
+  assert.equal(t.savings, 24900);
+  assert.equal(t.subtotal, 180000);
+  assert.equal(t.tax, 32400);
+  assert.equal(t.total, 212400);
+  assert.equal(t.saved, 24900);
+});
+
+test('invoice special price: empty means none, 0 means free, discount adds to savings', () => {
+  assert.equal(specialPrice({ special: '' }), null);
+  assert.equal(specialPrice({ special: '0' }), 0);
+  assert.equal(specialPrice({ special: 'abc' }), null);
+  const free = calculateTotals({ items: [{ qty: '1', rate: '10', special: '0' }] }, 2);
+  assert.equal(free.total, 0);
+  assert.equal(free.savings, 1000);
+  const both = calculateTotals({ items: [{ qty: '1', rate: '100', special: '80' }], discount: '10', discountType: 'percent' }, 2);
+  assert.equal(both.discount, 800); // 10% of the special-price subtotal
+  assert.equal(both.saved, 2000 + 800);
+  // A special price above the rate is charged, but is not shown as a saving.
+  const higher = calculateTotals({ items: [{ qty: '1', rate: '100', special: '120' }] }, 2);
+  assert.equal(higher.total, 12000);
+  assert.equal(higher.savings, 0);
+});
+
+test('invoice footer link sits at the bottom centre of an A4 page and points to the tool page', () => {
+  const [x1, y1, x2, y2] = footerLinkRect();
+  assert.ok(x1 > 150 && x2 < 445 && x1 < x2, `x: ${x1}..${x2}`);
+  assert.ok(y1 > 10 && y2 < 60 && y1 < y2, `y: ${y1}..${y2}`);
+  assert.equal(FOOTER_URL, 'https://pockettools.in/tools/invoice-generator/');
 });

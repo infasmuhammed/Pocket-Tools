@@ -435,7 +435,7 @@ class Router {
   'random-decision': 'cced0dd425',
   'signature-png': '4c1bd3537e',
   'id-masker': 'da8fd3a5f1',
-  'invoice-maker': 'a9177cd3d9',
+  'invoice-maker': 'f2ec386c7a',
   'pomodoro': '0293415c27',
         'percentage-change': '0581f824fd',
         'pocket-split': '7530d1910f',
