@@ -54,6 +54,7 @@ const ICONS = {
   spark:    'M12 2l2.2 6.2L20 10l-5.8 1.8L12 18l-2.2-6.2L4 10l5.8-1.8z M19 15l1 2 2 1-2 1-1 2-1-2-2-1 2-1z',
   users:    'M16 21v-2a4 4 0 0 0-4-4H7a4 4 0 0 0-4 4v2 M9.5 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8z M22 21v-2a4 4 0 0 0-3-3.87 M16 3.13a4 4 0 0 1 0 7.75',
   contrast: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M12 2v20',
+  invoice:  'M6 2h12v20l-3-2-3 2-3-2-3 2z M9 7h6 M9 11h6 M9 15h4',
 };
 
 export const TOOLS = [
@@ -78,6 +79,7 @@ export const TOOLS = [
   { id: 'compress-pdf',      name: 'Compress PDF',         category: 'documents', desc: 'Make PDFs smaller for email',        icon: ICONS.resize, needsPdfLib: true, needsPdfJs: true },
   { id: 'pdf-to-image',      name: 'PDF to JPG',           category: 'documents', desc: 'Save PDF pages as JPG or PNG',       icon: ICONS.image,  needsPdfJs: true },
   { id: 'id-masker',         name: 'Document ID Masker', category: 'documents', desc: 'Hide sensitive document details',       icon: ICONS.shield },
+  { id: 'invoice-maker',     name: 'Invoice & Quotation Maker', category: 'documents', desc: 'Make invoices, quotes and receipts as PDF', icon: ICONS.invoice },
   { id: 'receipt-enhancer',  name: 'Receipt Enhancer',     category: 'photos',    desc: 'Clean blurry or faded receipts',    icon: ICONS.contrast, needsPdfLib: true },
 
   // TEXT (2)
