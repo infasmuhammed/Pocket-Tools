@@ -9402,6 +9402,18 @@ main:has(.ui-tool) {
   gap: 8px;
 }
 
+/* Small phones: three buttons share ~280px, so trim the side padding to fit "Quotation". */
+.invoice-maker-tool .invoice-type-grid .btn {
+  min-width: 0;
+  padding-inline: 6px;
+}
+
+@media (max-width: 380px) {
+  .invoice-maker-tool .invoice-type-grid {
+    gap: 6px;
+  }
+}
+
 .invoice-maker-tool .invoice-grid-2 {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
