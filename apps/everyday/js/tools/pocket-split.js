@@ -1,5 +1,5 @@
 import { UI } from '../core/ui.js';
-import { browserLocale, formatMoney, mountCurrencyPicker } from '../core/currency.js?v=22de48256b';
+import { browserLocale, formatMoney, mountCurrencyPicker } from '../core/currency.js?v=3c6b7e5874';
 
 const STORAGE_KEY = 'pocket-split-state-v1';
 const CATEGORIES = ['Travel', 'Food', 'Fuel', 'Accommodation', 'Shopping', 'Tickets', 'Miscellaneous'];

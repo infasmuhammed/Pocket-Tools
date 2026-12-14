@@ -1,5 +1,5 @@
 import { UI } from '../core/ui.js';
-import { formatMoney, mountCurrencyPicker } from '../core/currency.js?v=22de48256b';
+import { formatMoney, mountCurrencyPicker } from '../core/currency.js?v=3c6b7e5874';
 
 const money = (value) => formatMoney(value);
 const round2 = (value) => Math.round((Number(value) || 0) * 100) / 100;

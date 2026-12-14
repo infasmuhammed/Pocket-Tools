@@ -1,4 +1,4 @@
-import { formatMoney, mountCurrencyPicker } from '../core/currency.js?v=22de48256b';
+import { formatMoney, mountCurrencyPicker } from '../core/currency.js?v=3c6b7e5874';
 
 export const money = (value) => formatMoney(value);
 

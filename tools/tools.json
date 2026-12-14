@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/build-tools-index.mjs",
-  "count": 63,
+  "count": 64,
   "tools": [
     {
       "id": "image-compressor",
@@ -199,6 +199,17 @@
       "categoryLabel": "Documents",
       "appUrl": "/apps/everyday/#/tool/id-masker",
       "pageUrl": "/tools/id-mask/"
+    },
+    {
+      "id": "invoice-maker",
+      "app": "everyday",
+      "appName": "Pocket Everyday",
+      "name": "Invoice & Quotation Maker",
+      "desc": "Make invoices, quotes and receipts as PDF",
+      "category": "documents",
+      "categoryLabel": "Documents",
+      "appUrl": "/apps/everyday/#/tool/invoice-maker",
+      "pageUrl": "/tools/invoice-generator/"
     },
     {
       "id": "receipt-enhancer",
