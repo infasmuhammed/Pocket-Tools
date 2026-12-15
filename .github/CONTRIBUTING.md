@@ -5,7 +5,7 @@ Thanks for helping! Pocket Tools is a set of free browser tools that run entirel
 ## Ground rules
 
 - **On-device only.** Files and text are processed in the browser. No uploads, no backend calls with user data.
-- **No third-party scripts or trackers.** Everything is served from pockettools.in, and the Content Security Policy enforces it.
+- **No third-party scripts or trackers.** Everything is served from pockettools.in, apart from the cookie-free Cloudflare Web Analytics beacon, and the Content Security Policy enforces it.
 - **Works offline.** New files must be cached by the app's service worker (`npm run stamp` handles versions).
 - **Phone first.** Check your change at phone width; `npm run test:layout` checks 13 widths for you.
 

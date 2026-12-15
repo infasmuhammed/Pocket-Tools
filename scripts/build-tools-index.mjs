@@ -137,7 +137,7 @@ ${items.map((t) => `            <a class="related-link" href="${esc(t.pageUrl ||
   <meta name="twitter:description" content="${esc(description)}">
   <meta name="twitter:image" content="${SITE}/og-image.png">
 
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self';">
 
   <title>All Tools | ${total} Free Private Browser Tools | Pocket Tools</title>
 
@@ -151,6 +151,7 @@ ${JSON.stringify(itemList, null, 2)}
   <link rel="stylesheet" href="/tools/tool-page.css?v=2">
   <link rel="stylesheet" href="/shared/css/site.css?v=4">
   <script defer src="/shared/js/all-tools.js?v=1"></script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "33237225270849579576825424e6e954"}'></script>
 </head>
 <body>
   <header class="topbar">

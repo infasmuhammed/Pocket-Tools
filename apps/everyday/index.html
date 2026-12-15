@@ -26,7 +26,7 @@
   <meta name="twitter:image" content="https://pockettools.in/og-image.png">
 
   <!-- Strict CSP: only this origin, no external anything. blob: + data: needed for canvas/file output. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self'; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; worker-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self';">
 
   <title>Pocket Everyday | Private Offline Tools for PDFs, Images &amp; Text</title>
 
@@ -53,6 +53,7 @@
   <link rel="stylesheet" href="/shared/css/ui.css?v=1788c955f2">
   <link rel="stylesheet" href="css/tool-layouts.css?v=fe55b85030">
   <link rel="stylesheet" href="/shared/css/site.css?v=b5bb6c9fd3">
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "33237225270849579576825424e6e954"}'></script>
 </head>
 <body>
 
@@ -128,6 +129,6 @@
   <script type="module" src="js/app.js?v=e189b1126f"></script>
   <script defer src="/shared/js/command-palette.js?v=6a0eb134e1"></script>
   <script defer src="/shared/js/tool-sponsors.js?v=e0b8083608"></script>
-  <script defer src="/shared/js/tool-report.js?v=c61acc09b4"></script>
+  <script defer src="/shared/js/tool-report.js?v=502b63fdc1"></script>
 </body>
 </html>

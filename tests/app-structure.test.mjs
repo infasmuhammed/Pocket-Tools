@@ -5,6 +5,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { execSync } from 'node:child_process';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
@@ -429,4 +430,21 @@ test('tool templates are fetched and precached without .html', () => {
   for (const id of ids) {
     assert.ok(everydaySw.includes(`'./templates/${id}'`), `apps/everyday/sw.js must precache templates/${id}`);
   }
+});
+
+test('every page loads Cloudflare Web Analytics and its CSP allows it', () => {
+  const pages = execSync("git ls-files '*.html'", { cwd: root, encoding: 'utf8' }).trim().split('\n')
+    .filter((f) => !/^apps\/(everyday|dev)\/templates\//.test(f) && read(f).includes('</head>'));
+  for (const file of pages) {
+    const html = read(file);
+    assert.match(html, /<script defer src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js" data-cf-beacon='\{"token": "[0-9a-f]{32}"\}'><\/script>/, `${file} is missing the analytics beacon`);
+    const csp = /http-equiv="Content-Security-Policy" content="([^"]*)"/.exec(html)?.[1];
+    if (csp) {
+      assert.match(csp, /script-src [^;]*https:\/\/static\.cloudflareinsights\.com/, `${file} CSP blocks the beacon script`);
+      assert.match(csp, /connect-src [^;]*https:\/\/cloudflareinsights\.com/, `${file} CSP blocks the beacon report`);
+    }
+  }
+  const header = /Content-Security-Policy: (.+)/.exec(read('_headers'))[1];
+  assert.match(header, /script-src [^;]*https:\/\/static\.cloudflareinsights\.com/);
+  assert.match(header, /connect-src [^;]*https:\/\/cloudflareinsights\.com/);
 });

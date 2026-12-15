@@ -16,7 +16,7 @@ PDFs, photos, money, text and developer utilities. Your files never leave your d
 <a href="https://github.com/infasmuhammed/Pocket-Tools/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/infasmuhammed/Pocket-Tools/ci.yml?branch=main&label=tests&style=flat-square" alt="Tests"></a>
 <img src="https://img.shields.io/badge/uploads-none-f0a078?style=flat-square" alt="No uploads">
 <img src="https://img.shields.io/badge/works-offline-14b8a6?style=flat-square" alt="Works offline">
-<img src="https://img.shields.io/badge/tracking-none-a78bfa?style=flat-square" alt="No tracking">
+<img src="https://img.shields.io/badge/cookies-none-a78bfa?style=flat-square" alt="No cookies">
 <img src="https://img.shields.io/badge/PWA-installable-3b82f6?style=flat-square" alt="Installable PWA">
 <img src="https://img.shields.io/badge/build_step-none-64748b?style=flat-square" alt="No build step">
 <a href="https://github.com/infasmuhammed/Pocket-Tools/pulls"><img src="https://img.shields.io/badge/PRs-welcome-ec4899?style=flat-square" alt="PRs welcome"></a>
@@ -65,7 +65,7 @@ Install either app and it keeps working on a plane, in a basement, or with Wi‑
 <td width="33%" valign="top">
 
 ### 🚫 No accounts, no ads
-No sign-up, no ad networks, no analytics, no cookies. A strict Content Security Policy blocks third-party scripts.
+No sign-up, no ad networks, no cookies. Visits are counted with cookie-free Cloudflare Web Analytics; a strict Content Security Policy blocks every other third-party script.
 
 </td>
 </tr>
