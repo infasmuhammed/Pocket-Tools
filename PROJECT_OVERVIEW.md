@@ -11,7 +11,7 @@ The core promise is:
 - Free to use
 - No account or login
 - No uploads for supported tools
-- No tracking or external API calls
+- No tracking cookies or external API calls (page visits are counted with cookie-free Cloudflare Web Analytics)
 - Files, text, and calculations are processed locally in the browser
 - Installable as separate Progressive Web Apps
 - Works offline after the app has been loaded and cached
@@ -299,7 +299,7 @@ There is no:
 - Database
 - Authentication
 - Server-side processing
-- Analytics or tracking integration in the current code
+- Tracking cookies, ad networks or user-level tracking (only cookie-free Cloudflare Web Analytics page counts)
 
 ### Repository Structure
 

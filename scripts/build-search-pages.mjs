@@ -111,7 +111,7 @@ ${GENERATED_MARK}
   <meta name="twitter:description" content="${esc(page.description)}">
   <meta name="twitter:image" content="${SITE}/og-image.png">
 
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self';">
 
   <title>${esc(title)}</title>
 
@@ -126,6 +126,7 @@ ${jsonLd(crumbs)}
   <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
   <link rel="stylesheet" href="/tools/tool-page.css?v=1">
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "33237225270849579576825424e6e954"}'></script>
 </head>
 <body>
   <header class="topbar">

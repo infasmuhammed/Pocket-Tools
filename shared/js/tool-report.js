@@ -1,7 +1,7 @@
 // "Something not working? Report a problem" at the bottom of every tool in
 // Pocket Everyday and Pocket Dev. Opens a GitHub issue with the app, tool and
 // browser filled in; the visitor sees and edits it before anything is sent.
-// Pocket Tools has no analytics or error reporting, so this is how we hear
+// Pocket Tools has no error reporting (only cookie-free page-visit counts), so this is how we hear
 // about bugs.
 (() => {
   'use strict';
