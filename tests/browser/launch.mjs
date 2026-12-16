@@ -18,20 +18,6 @@ export async function launch() {
     if (process.env.CI || BROWSER !== 'chromium') throw err;
     browser = await chromium.launch({ channel: 'chrome' });
   }
-  return withoutAnalytics(browser);
-}
-
-// Pages load the Cloudflare Web Analytics beacon. Tests serve from a local
-// address Cloudflare rejects (a console error) and must not count visits, so
-// every context gets an empty script instead.
-function withoutAnalytics(browser) {
-  const newContext = browser.newContext.bind(browser);
-  browser.newContext = async (...args) => {
-    const context = await newContext(...args);
-    await context.route(/^https:\/\/static\.cloudflareinsights\.com\//, (route) =>
-      route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
-    return context;
-  };
   return browser;
 }
 

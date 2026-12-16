@@ -14,7 +14,7 @@ import {
 } from "./core.js?v=347ad4c8fe";
 
 // Set by scripts/stamp-versions.mjs from the tool files' contents (npm run stamp).
-const DEV_TOOLS_VERSION = "0fb6024c3b";
+const DEV_TOOLS_VERSION = "eb68e95728";
 
 const THEME_KEY = "pt-dev-theme";
 const RECENT_KEY = "pt-dev-recent";
