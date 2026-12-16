@@ -242,6 +242,7 @@ Please don't attach private files to issues: a made-up example is enough.
 
 Pocket Tools is free and stays free. If it saves you time:
 
+- 💖 **Sponsor on GitHub**: monthly or one-time, from $3. See [github.com/sponsors/infasmuhammed](https://github.com/sponsors/infasmuhammed).
 - ⭐ **Star this repo**: it helps other people find it.
 - 📣 **Share** [pockettools.in](https://pockettools.in) with a friend or your team.
 - 🏷️ **Sponsor a tool**: clearly labelled, tracking-free logo slots. See [pockettools.in/sponsor](https://pockettools.in/sponsor/).
