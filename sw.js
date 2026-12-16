@@ -1,4 +1,4 @@
-const VERSION = 'pocket-shell-96340e3948';
+const VERSION = 'pocket-shell-aeffc3dee4';
 const CACHE = `${VERSION}-cache`;
 
 const PRECACHE_URLS = [
@@ -36,7 +36,7 @@ const PRECACHE_URLS = [
   '/apps/dev/css/styles.css?v=ece635e98a',
   '/apps/dev/css/tool-layouts.css?v=6477214ebd',
   '/apps/dev/js/theme.js?v=fb1982f4b9',
-  '/apps/dev/js/app.js?v=0822c54926',
+  '/apps/dev/js/app.js?v=319fe1f695',
   '/apps/dev/js/core.js?v=347ad4c8fe',
   '/apps/dev/js/regex-worker.js?v=f1d1b93d21',
   '/apps/dev/js/color-worker.js?v=99fb7232bc',
