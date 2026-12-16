@@ -27,6 +27,13 @@ function siteHeaders() {
   return headers;
 }
 
+// Pages load the Cloudflare Web Analytics beacon. Cloudflare rejects visits
+// from this local address (a console error) and tests must not count visits,
+// so pages are served without the tag. Done here rather than with Playwright
+// request routing, which misses or breaks service-worker requests.
+const BEACON = /<script defer src="https:\/\/static\.cloudflareinsights\.com\/[^"]*"[^>]*><\/script>\n?/g;
+const withoutAnalytics = (html) => html.replace(BEACON, '');
+
 export function startServer() {
   const headers = siteHeaders();
   const server = http.createServer((req, res) => {
@@ -47,6 +54,7 @@ export function startServer() {
     if (fs.existsSync(file) && fs.statSync(file).isDirectory()) file = path.join(file, 'index.html');
     if (!fs.existsSync(file)) { res.writeHead(404, headers).end('not found'); return; }
     res.writeHead(200, { ...headers, 'Content-Type': MIME[path.extname(file)] || 'application/octet-stream', 'Cache-Control': 'no-store' });
+    if (file.endsWith('.html')) { res.end(withoutAnalytics(fs.readFileSync(file, 'utf8'))); return; }
     fs.createReadStream(file).pipe(res);
   });
   return new Promise((resolve) => server.listen(0, '127.0.0.1', () => resolve(server)));
