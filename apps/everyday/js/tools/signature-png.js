@@ -410,6 +410,7 @@ export default {
     const currentSourceCanvas = () => (mode === 'upload' ? uploadedCanvas : els.drawCanvas);
 
     const hasDrawContent = () => {
+      if (!els.drawCanvas.width || !els.drawCanvas.height) return false; // the tool was closed
       const data = drawCtx.getImageData(0, 0, els.drawCanvas.width, els.drawCanvas.height).data;
       for (let i = 3; i < data.length; i += 4) {
         if (data[i] > 8) return true;

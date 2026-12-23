@@ -299,13 +299,37 @@ export function formatBytes(bytes) {
   return `${value >= 10 || unit === 0 ? value.toFixed(0) : value.toFixed(1)} ${units[unit]}`;
 }
 
+// Delayed calls still waiting. Leaving a tool or the page runs them at once, while
+// the tool's elements still exist: the last edit is saved and nothing runs later
+// against a tool that is gone.
+const pendingCalls = new Set();
+
 export function debounce(fn, delay = 120) {
   let timer = 0;
-  return (...args) => {
+  let latest = [];
+  const runNow = () => {
     window.clearTimeout(timer);
-    timer = window.setTimeout(() => fn(...args), delay);
+    pendingCalls.delete(runNow);
+    fn(...latest);
+  };
+  return (...args) => {
+    latest = args;
+    window.clearTimeout(timer);
+    pendingCalls.add(runNow);
+    timer = window.setTimeout(runNow, delay);
   };
 }
+
+export function flushPendingCalls() {
+  [...pendingCalls].forEach((runNow) => {
+    try {
+      runNow();
+    } catch (error) {
+      console.warn("[tools] delayed update failed:", error);
+    }
+  });
+}
+globalThis.addEventListener?.("pagehide", flushPendingCalls); // the unit tests import this file outside a browser
 
 export function currentTheme() {
   return document.documentElement.getAttribute("data-theme")
@@ -313,6 +337,7 @@ export function currentTheme() {
 }
 
 export function cleanupCurrentTool() {
+  flushPendingCalls();
   const cleanup = currentToolCleanup;
   currentToolCleanup = null;
   if (cleanup) {

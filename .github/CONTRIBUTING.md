@@ -44,7 +44,7 @@ CI runs all of these on every pull request, with the browser suites in Chromium,
 
 | Path | What's there |
 |---|---|
-| `apps/everyday/`, `apps/dev/` | The two apps: `templates/` (HTML), `js/tools/` (logic), `css/` |
+| `apps/everyday/`, `apps/dev/`, `apps/qa/` | The three apps: `templates/` (HTML), `js/tools/` (logic), `css/` |
 | `tools/` | One landing page per tool, and `tools.json` (generated) |
 | `shared/` | UI styles and scripts used by both apps |
 | `tests/browser/tools/` | End-to-end tests for every tool, grouped by category |

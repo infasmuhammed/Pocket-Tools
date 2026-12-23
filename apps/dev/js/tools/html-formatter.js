@@ -11,7 +11,7 @@ import {
   setStatus,
   setText,
   statGrid,
-} from "../core.js?v=347ad4c8fe";
+} from "../core.js?v=0aa1153c75";
 
 // Finds the first tag left open or closed without being opened.
 function htmlProblem(html) {

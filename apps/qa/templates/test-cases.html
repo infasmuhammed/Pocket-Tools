@@ -1,0 +1,39 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Plan &amp; Report</p>
+  <h2>Test Case Writer</h2>
+  <p>Write test cases, mark each one as you run it, and export them to a spreadsheet, a document or Gherkin.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions"><button id="tc-add" class="btn" type="button">Add test case</button><button id="tc-reset" class="btn btn-secondary" type="button">Reset results</button><button id="tc-clear" class="btn btn-secondary" type="button">Delete all</button></div>
+    <div class="formatter-options"><div class="field"><label for="tc-prefix">ID prefix</label><input id="tc-prefix" class="input" value="TC-" maxlength="20"></div></div>
+  </div>
+  <div id="tc-stats" class="formatter-metrics"></div>
+  <div id="tc-list" class="qa-stack"></div>
+  <div class="formatter-toolbar">
+    <div class="formatter-actions"><button id="tc-copy" class="btn" type="button">Copy</button><button id="tc-download" class="btn btn-secondary" type="button">Download</button></div>
+    <div class="formatter-options"><div class="field"><label for="tc-format">Export as</label><select id="tc-format" class="select"><option value="csv">CSV (Excel, Sheets)</option><option value="markdown">Markdown table</option><option value="gherkin">Gherkin (.feature)</option></select></div></div>
+  </div>
+  <div class="formatter-grid single">
+    <section class="formatter-pane" aria-label="Exported test cases">
+      <div class="formatter-pane-header"><h3>Export</h3></div>
+      <pre id="tc-output" class="output" tabindex="0" aria-label="Exported test cases"></pre>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What goes in a test case?</h3>
+      <p>One thing to check, the steps to check it and the result you expect. Your cases are saved only in this browser, so export them to keep a copy or share them.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Change the two examples or add your own case.</li>
+        <li>Set each result to Pass, Fail or Blocked as you test.</li>
+        <li>Export as CSV, Markdown or Gherkin.</li>
+      </ol>
+    </section>
+  </div>
+</div>

@@ -10,7 +10,7 @@ import {
   setText,
   statGrid,
   uuidv4,
-} from "../core.js?v=347ad4c8fe";
+} from "../core.js?v=0aa1153c75";
 
 const init = (root) => {
   const run = () => {

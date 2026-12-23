@@ -1,0 +1,37 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Test Data</p>
+  <h2>Pairwise Test Generator</h2>
+  <p>List what can change and its options. You get a short set of tests where every pair of options appears together at least once.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions"><button id="pw-copy" class="btn" type="button">Copy as CSV</button><button id="pw-copy-md" class="btn btn-secondary" type="button">Copy as Markdown</button><button id="pw-download" class="btn btn-secondary" type="button">Download CSV</button></div>
+    <div class="formatter-options"></div>
+    <div id="pw-status" class="status-line formatter-status" role="status"></div>
+  </div>
+  <section class="panel" aria-label="Options">
+    <div class="field"><label for="pw-input">One per line, as Name: option, option</label><textarea id="pw-input" class="textarea" rows="6" spellcheck="false">Browser: Chrome, Safari, Firefox, Edge
+Device: Phone, Tablet, Desktop
+Account: Guest, Member, Admin
+Language: English, Arabic, German
+Payment: Card, PayPal, Bank transfer</textarea></div>
+  </section>
+  <div id="pw-stats" class="formatter-metrics"></div>
+  <div id="pw-table" class="qa-scroll" tabindex="0" role="region" aria-label="Pairwise tests"></div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Why test pairs?</h3>
+      <p>Many bugs need only one or two settings to meet, such as Safari with Arabic. Covering every pair catches those with far fewer tests than every full combination. It does not promise to catch bugs that need three or more settings at once.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Write each setting on its own line, with its options after a colon.</li>
+        <li>Read the tests in the table. Skip any that cannot happen in your app.</li>
+        <li>Copy them as CSV or Markdown.</li>
+      </ol>
+    </section>
+  </div>
+</div>

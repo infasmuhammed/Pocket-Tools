@@ -433,7 +433,7 @@ class Router {
   'password-generator': 'bf2f157a86',
   'qr-generator': '16a9246d06',
   'random-decision': 'cced0dd425',
-  'signature-png': '4c1bd3537e',
+  'signature-png': '4f6eb7d5f8',
   'id-masker': 'da8fd3a5f1',
   'invoice-maker': 'f2ec386c7a',
   'pomodoro': '0293415c27',

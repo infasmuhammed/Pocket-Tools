@@ -2,7 +2,7 @@
 //
 // A file's token is a short hash of its own content (with `?v=` tokens blanked)
 // plus the tokens of everything it pulls in: `?v=` references, relative imports
-// without a token, and the tool modules loaded dynamically by the two app
+// without a token, and the tool modules loaded dynamically by the app
 // shells. Change any file and every page, module and service worker that leads
 // to it gets a new token, so visitors never mix old and new files.
 //
@@ -25,14 +25,17 @@ export const SW_VERSION_RE = /(const VERSION = ["'])(pocket-[a-z]+-)([\w.-]+)(["
 // Pocket Everyday router: map of tool id → module token.
 export const ROUTER_MAP_RE = /(const toolVersion = \{)([\s\S]*?)(\}\[toolId\])/;
 const ROUTER_ENTRY_RE = /('([a-z0-9-]+)':\s*)(\d+|'[\w.-]+')/g;
-// Pocket Dev: one token for all tool modules.
-export const DEV_TOOLS_RE = /(const DEV_TOOLS_VERSION = )(\d+|"[\w.-]+")(;)/;
+// Pocket Dev and Pocket QA: one token for all of the app's tool modules.
+export const TOOLS_VERSION_RE = /(const (?:DEV|QA)_TOOLS_VERSION = )(\d+|"[\w.-]+")(;)/;
 
-export const SERVICE_WORKERS = ['sw.js', 'apps/everyday/sw.js', 'apps/dev/sw.js'];
+export const SERVICE_WORKERS = ['sw.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'apps/qa/sw.js'];
 export const ROUTER_FILE = 'apps/everyday/js/router.js';
-export const DEV_APP_FILE = 'apps/dev/js/app.js';
 const EVERYDAY_TOOLS_DIR = 'apps/everyday/js/tools';
-const DEV_TOOLS_DIR = 'apps/dev/js/tools';
+// App shell file → folder of the tool modules it loads.
+const SHELL_TOOLS = new Map([
+  ['apps/dev/js/app.js', 'apps/dev/js/tools'],
+  ['apps/qa/js/app.js', 'apps/qa/js/tools'],
+]);
 
 const TEXT_EXT = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.txt']);
 const rel = (abs) => path.relative(ROOT, abs).split(path.sep).join('/');
@@ -53,7 +56,7 @@ export function resolveRef(fromAbs, ref) {
 }
 
 const memo = new Map();
-const isDevTool = (abs) => rel(path.dirname(abs)) === DEV_TOOLS_DIR;
+const shellToolsDir = (abs) => [...SHELL_TOOLS.values()].find((dir) => dir === rel(path.dirname(abs)));
 const listJs = (dir) => fs.readdirSync(path.join(ROOT, dir)).filter((f) => f.endsWith('.js')).sort().map((f) => path.join(ROOT, dir, f));
 
 // Content with every token blanked, so a file's hash never depends on the
@@ -62,7 +65,7 @@ export function normalize(text) {
   return text
     .replace(REF_RE, (m, q, p) => `${q}${p}?v=`)
     .replace(SW_VERSION_RE, '$1$2$4')
-    .replace(DEV_TOOLS_RE, '$1$3')
+    .replace(TOOLS_VERSION_RE, '$1$3')
     .replace(ROUTER_MAP_RE, (m, a, body, c) => a + body.replace(ROUTER_ENTRY_RE, '$1') + c);
 }
 
@@ -87,7 +90,7 @@ function dependencies(abs, text) {
     }
   }
   if (name === ROUTER_FILE) for (const f of listJs(EVERYDAY_TOOLS_DIR)) deps.add(f);
-  if (name === DEV_APP_FILE) for (const f of listJs(DEV_TOOLS_DIR)) deps.add(f);
+  if (SHELL_TOOLS.has(name)) for (const f of listJs(SHELL_TOOLS.get(name))) deps.add(f);
   deps.delete(abs);
   return [...deps].sort();
 }
@@ -112,15 +115,16 @@ function deepHash(abs, stack = new Set()) {
   return h;
 }
 
-let devToolsToken = null;
-export function devToolsVersion() {
-  if (!devToolsToken) devToolsToken = sha(listJs(DEV_TOOLS_DIR).map((f) => `${rel(f)}=${deepHash(f)}`).join('\n'));
-  return devToolsToken;
+const toolsTokens = new Map();
+export function toolsVersion(dir) {
+  if (!toolsTokens.has(dir)) toolsTokens.set(dir, sha(listJs(dir).map((f) => `${rel(f)}=${deepHash(f)}`).join('\n')));
+  return toolsTokens.get(dir);
 }
 
 // The token a reference to `abs` should carry.
 export function tokenFor(abs, stack) {
-  if (isDevTool(abs)) return devToolsVersion();
+  const dir = shellToolsDir(abs);
+  if (dir) return toolsVersion(dir);
   return deepHash(abs, stack);
 }
 
@@ -135,7 +139,7 @@ export function stamp(abs, text) {
       return `${k}'${tokenFor(path.join(ROOT, EVERYDAY_TOOLS_DIR, `${id}.js`))}'`;
     }) + c);
   }
-  if (name === DEV_APP_FILE) out = out.replace(DEV_TOOLS_RE, `$1"${devToolsVersion()}"$3`);
+  if (SHELL_TOOLS.has(name)) out = out.replace(TOOLS_VERSION_RE, `$1"${toolsVersion(SHELL_TOOLS.get(name))}"$3`);
   if (SERVICE_WORKERS.includes(name)) out = out.replace(SW_VERSION_RE, `$1$2${deepHash(abs)}$4`);
   return out;
 }

@@ -1,0 +1,29 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">API &amp; Formats</p>
+  <h2>HTTP Status Codes</h2>
+  <p>Look up a status code, what it means and what is worth testing when you see it.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions"></div>
+    <div class="formatter-options"><div class="field"><label for="hs-search">Search</label><input id="hs-search" class="input" value="" type="search" autocomplete="off" placeholder="404 or timeout"></div><div class="field"><label for="hs-group">Group</label><select id="hs-group" class="select"><option value="all">All</option><option value="1">1xx Information</option><option value="2">2xx Success</option><option value="3">3xx Redirect</option><option value="4">4xx Client error</option><option value="5">5xx Server error</option></select></div></div>
+  </div>
+  <p id="hs-count" class="inline-status" role="status"></p>
+  <ul id="hs-list" class="qa-list"></ul>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>How are the codes grouped?</h3>
+      <p>1xx is information, 2xx worked, 3xx points somewhere else, 4xx is a problem with the request and 5xx is a problem on the server.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Type a number or a word.</li>
+        <li>Read what the code means.</li>
+        <li>Use the test idea to check your app handles it well.</li>
+      </ol>
+    </section>
+  </div>
+</div>

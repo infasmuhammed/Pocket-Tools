@@ -1,0 +1,57 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Encoding</p>
+  <h2>URL Encoder Decoder</h2>
+  <p>Encode URL components, decode copied strings and inspect URL parts without sending the link anywhere.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions" aria-label="URL actions">
+      <button id="url-encode" class="btn" type="button">Encode component</button>
+      <button id="url-decode" class="btn btn-secondary" type="button">Decode component</button>
+      <button id="url-encode-uri" class="btn btn-secondary" type="button">Encode full URL</button>
+      <button id="url-parse" class="btn btn-secondary" type="button">Parse URL</button>
+    </div>
+    <div id="url-status" class="status-line formatter-status"></div>
+  </div>
+
+  <div class="formatter-grid">
+    <section class="formatter-pane" aria-label="URL input">
+      <div class="formatter-pane-header">
+        <h3>Input</h3>
+      </div>
+      <div class="field">
+        <label for="url-input">Input</label>
+        <textarea id="url-input" class="textarea" rows="14" spellcheck="false">https://example.com/search?q=pocket tools&amp;mode=dev#preview</textarea>
+      </div>
+    </section>
+
+    <section class="formatter-pane" aria-label="URL output">
+      <div class="formatter-pane-header">
+        <h3>Output</h3>
+        <div class="formatter-pane-tools">
+          <button class="btn btn-secondary" type="button" data-copy-target="#url-output">Copy</button>
+        </div>
+      </div>
+      <pre id="url-output" class="output"></pre>
+    </section>
+  </div>
+
+  <div id="url-details" class="formatter-metrics"></div>
+  <div id="url-params" class="mini-table"></div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is a URL Encoder Decoder?</h3>
+      <p>URL encoding makes spaces, symbols and query values safe inside links. The parser view breaks a full URL into origin, path, search parameters and hash so developers can check copied links quickly.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Paste a URL, query value or encoded string into the input editor.</li>
+        <li>Choose encode, decode or parse depending on what you need.</li>
+        <li>Review the output and copy the clean value.</li>
+      </ol>
+    </section>
+  </div>
+</div>

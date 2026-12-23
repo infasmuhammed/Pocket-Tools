@@ -7,7 +7,7 @@ const canUsePointerLight = window.matchMedia("(hover: hover) and (pointer: fine)
 const glassSurfaces = document.querySelectorAll(
   ".mockup, .mockup-card, .app-card, .promise-grid div, .button"
 );
-const appLinks = document.querySelectorAll('a[href="/apps/everyday/"], a[href="/apps/dev/"]');
+const appLinks = document.querySelectorAll('a[href="/apps/everyday/"], a[href="/apps/dev/"], a[href="/apps/qa/"]');
 const openStatus = document.getElementById("app-open-status");
 
 const clamp = (value, min = 0, max = 1) => Math.max(min, Math.min(max, value));

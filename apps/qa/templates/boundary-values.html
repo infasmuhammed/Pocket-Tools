@@ -1,0 +1,30 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Test Data</p>
+  <h2>Boundary Value Generator</h2>
+  <p>Most limit bugs sit right at the edge. Enter a limit and get the values at, just inside and just outside it.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions"><button id="bv-copy" class="btn" type="button">Copy as CSV</button></div>
+    <div class="formatter-options"><div class="field"><label for="bv-type">Type</label><select id="bv-type" class="select"><option value="number">Number</option><option value="length">Text length</option><option value="date">Date</option></select></div><div class="field" data-for="number length"><label for="bv-min">Minimum</label><input id="bv-min" class="input" inputmode="decimal" value="1"></div><div class="field" data-for="number length"><label for="bv-max">Maximum</label><input id="bv-max" class="input" inputmode="decimal" value="100"></div><div class="field" data-for="number"><label for="bv-step">Smallest step</label><input id="bv-step" class="input" inputmode="decimal" value="1"></div><div class="field" data-for="length" hidden><label for="bv-pattern">Repeat this</label><input id="bv-pattern" class="input" value="a"></div><div class="field" data-for="date" hidden><label for="bv-from">Earliest date</label><input id="bv-from" class="input" type="date" value="2027-01-01"></div><div class="field" data-for="date" hidden><label for="bv-to">Latest date</label><input id="bv-to" class="input" type="date" value="2027-12-31"></div></div>
+    <div id="bv-status" class="status-line formatter-status" role="status"></div>
+  </div>
+  <div id="bv-stats" class="formatter-metrics"></div>
+  <ul id="bv-rows" class="qa-list"></ul>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is boundary value analysis?</h3>
+      <p>It is a way to pick test values. If a field takes 1 to 100, then 0, 1, 2, 99, 100 and 101 find more bugs than a random number in the middle.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose number, text length or date.</li>
+        <li>Enter the limits. For prices, set the smallest step to 0.01.</li>
+        <li>Try each value and check it is accepted or refused as shown.</li>
+      </ol>
+    </section>
+  </div>
+</div>

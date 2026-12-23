@@ -11,46 +11,71 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const exists = (p) => fs.existsSync(path.join(root, p));
 
-// ---------- Pocket Dev ----------
+// ---------- Pocket Dev and Pocket QA (same shell) ----------
 
-const devApp = read('apps/dev/js/app.js');
-const devSw = read('apps/dev/sw.js');
-const devToolIds = [...devApp.match(/const TOOLS = \[([\s\S]*?)\n\];/)[1].matchAll(/id: "([a-z0-9-]+)"/g)].map((m) => m[1]);
-const devToolsVersion = /const DEV_TOOLS_VERSION = "([\w.-]+)";/.exec(devApp)[1];
-const coreImport = /from "(\.\/core\.js\?v=[\w.-]+)";/.exec(devApp)[1];
+const shellApp = (app, name, count, constant) => {
+  const source = read(`apps/${app}/js/app.js`);
+  return {
+    app, name, count,
+    sw: read(`apps/${app}/sw.js`),
+    ids: [...source.match(/const TOOLS = \[([\s\S]*?)\n\];/)[1].matchAll(/id: "([a-z0-9-]+)"/g)].map((m) => m[1]),
+    toolsVersion: new RegExp(`const ${constant} = "([\\w.-]+)";`).exec(source)[1],
+    coreImport: /from "(\.\/core\.js\?v=[\w.-]+)";/.exec(source)[1],
+  };
+};
+const shellApps = [shellApp('dev', 'Pocket Dev', 27, 'DEV_TOOLS_VERSION'), shellApp('qa', 'Pocket QA', 23, 'QA_TOOLS_VERSION')];
 
-test('Pocket Dev registry lists 27 tools', () => {
-  assert.equal(devToolIds.length, 27);
-});
+for (const { app, name, count, sw, ids, toolsVersion, coreImport } of shellApps) {
+  test(`${name} registry lists ${count} tools`, () => {
+    assert.equal(ids.length, count);
+  });
 
-test('every Pocket Dev tool has a module and a template', () => {
-  for (const id of devToolIds) {
-    assert.ok(exists(`apps/dev/js/tools/${id}.js`), `missing js/tools/${id}.js`);
-    assert.ok(exists(`apps/dev/templates/${id}.html`), `missing templates/${id}.html`);
+  test(`every ${name} tool has a module and a template`, () => {
+    for (const id of ids) {
+      assert.ok(exists(`apps/${app}/js/tools/${id}.js`), `missing js/tools/${id}.js`);
+      assert.ok(exists(`apps/${app}/templates/${id}.html`), `missing templates/${id}.html`);
+    }
+    const modules = fs.readdirSync(path.join(root, `apps/${app}/js/tools`)).map((f) => f.replace(/\.js$/, ''));
+    assert.deepEqual(modules.sort(), [...ids].sort(), 'no stray tool modules');
+  });
+
+  test(`every ${name} tool module imports core.js by the same URL as app.js`, () => {
+    // A different URL (e.g. another ?v=) would load a second, separate copy of core.js.
+    const expected = coreImport.replace('./', '../');
+    for (const id of ids) {
+      const source = read(`apps/${app}/js/tools/${id}.js`);
+      const imports = [...source.matchAll(/from "([^"]+)"/g)].map((m) => m[1]);
+      assert.ok(imports.every((url) => url === expected), `${id}.js imports ${imports.join(', ')}; expected ${expected}`);
+      assert.match(source, /export default init;\s*$/, `${id}.js must default-export its init function`);
+    }
+  });
+
+  test(`${name} service worker precaches core.js and every tool at the versions the app requests`, () => {
+    assert.ok(sw.includes(`"${coreImport.replace('./', './js/')}"`), `sw.js must precache ${coreImport}`);
+    const appVersion = /js\/app\.js\?v=([\w.-]+)/.exec(read(`apps/${app}/index.html`))[1];
+    assert.ok(sw.includes(`"./js/app.js?v=${appVersion}"`), 'sw.js must precache the app.js version index.html loads');
+    for (const id of ids) {
+      assert.ok(sw.includes(`"./js/tools/${id}.js?v=${toolsVersion}"`), `sw.js must precache js/tools/${id}.js?v=${toolsVersion}`);
+      assert.ok(sw.includes(`"./templates/${id}"`), `sw.js must precache templates/${id} (no .html: Cloudflare redirects .html URLs)`);
+    }
+  });
+
+  test(`root service worker precaches the ${name} app.js and core.js versions actually loaded`, () => {
+    const shell = read('sw.js');
+    const appVersion = /js\/app\.js\?v=([\w.-]+)/.exec(read(`apps/${app}/index.html`))[1];
+    assert.ok(shell.includes(`'/apps/${app}/js/app.js?v=${appVersion}'`), `root sw.js must precache ${app} app.js?v=${appVersion}`);
+    assert.ok(shell.includes(`'/apps/${app}/js/${coreImport.replace('./', '')}'`), `root sw.js must precache ${app} ${coreImport}`);
+  });
+}
+
+test('Pocket QA keeps its own settings and loads its own layout file', () => {
+  for (const file of ['apps/qa/js/app.js', 'apps/qa/js/theme.js', 'apps/qa/sw.js']) {
+    assert.doesNotMatch(read(file), /pt-dev-|pocket-dev-/, `${file} must not share storage or caches with Pocket Dev`);
   }
-  const modules = fs.readdirSync(path.join(root, 'apps/dev/js/tools')).map((f) => f.replace(/\.js$/, ''));
-  assert.deepEqual(modules.sort(), [...devToolIds].sort(), 'no stray tool modules');
-});
-
-test('every Pocket Dev tool module imports core.js by the same URL as app.js', () => {
-  // A different URL (e.g. another ?v=) would load a second, separate copy of core.js.
-  const expected = coreImport.replace('./', '../');
-  for (const id of devToolIds) {
-    const source = read(`apps/dev/js/tools/${id}.js`);
-    const imports = [...source.matchAll(/from "([^"]+)"/g)].map((m) => m[1]);
-    assert.ok(imports.every((url) => url === expected), `${id}.js imports ${imports.join(', ')}; expected ${expected}`);
-    assert.match(source, /export default init;\s*$/, `${id}.js must default-export its init function`);
-  }
-});
-
-test('Pocket Dev service worker precaches core.js and every tool at the versions the app requests', () => {
-  assert.ok(devSw.includes(`"${coreImport.replace('./', './js/')}"`), `sw.js must precache ${coreImport}`);
-  const appVersion = /js\/app\.js\?v=([\w.-]+)/.exec(read('apps/dev/index.html'))[1];
-  assert.ok(devSw.includes(`"./js/app.js?v=${appVersion}"`), 'sw.js must precache the app.js version index.html loads');
-  for (const id of devToolIds) {
-    assert.ok(devSw.includes(`"./js/tools/${id}.js?v=${devToolsVersion}"`), `sw.js must precache js/tools/${id}.js?v=${devToolsVersion}`);
-    assert.ok(devSw.includes(`"./templates/${id}"`), `sw.js must precache templates/${id} (no .html: Cloudflare redirects .html URLs)`);
-  }
+  const index = read('apps/qa/index.html');
+  const v = /css\/qa-layouts\.css\?v=([\w.-]+)/.exec(index)?.[1];
+  assert.ok(v && index.indexOf('qa-layouts.css') > index.indexOf('tool-layouts.css'), 'qa-layouts.css must load after tool-layouts.css');
+  assert.ok(read('apps/qa/sw.js').includes(`"./css/qa-layouts.css?v=${v}"`), 'qa sw.js must precache qa-layouts.css');
 });
 
 // ---------- Pocket Everyday ----------
@@ -74,13 +99,6 @@ test('Pocket Everyday precache matches the app.js and router.js versions actuall
   assert.ok(sw.includes(`'./js/router.js?v=${routerVersion}'`), `apps/everyday/sw.js must precache router.js?v=${routerVersion}`);
   assert.ok(shell.includes(`'/apps/everyday/js/app.js?v=${appVersion}'`), `root sw.js must precache everyday app.js?v=${appVersion}`);
   assert.ok(shell.includes(`'/apps/everyday/js/router.js?v=${routerVersion}'`), `root sw.js must precache everyday router.js?v=${routerVersion}`);
-});
-
-test('root service worker precaches the Pocket Dev app.js and core.js versions actually loaded', () => {
-  const shell = read('sw.js');
-  const appVersion = /js\/app\.js\?v=([\w.-]+)/.exec(read('apps/dev/index.html'))[1];
-  assert.ok(shell.includes(`'/apps/dev/js/app.js?v=${appVersion}'`), `root sw.js must precache dev app.js?v=${appVersion}`);
-  assert.ok(shell.includes(`'/apps/dev/js/${coreImport.replace('./', '')}'`), `root sw.js must precache dev ${coreImport}`);
 });
 
 test('money tools import the shared currency module by one URL, and it is precached', () => {
@@ -111,8 +129,8 @@ const htmlFiles = (() => {
   return out;
 })();
 
-test('search loads only on the home page and the two app home pages, at one version', () => {
-  const withSearch = ['home/index.html', 'apps/everyday/index.html', 'apps/dev/index.html'];
+test('search loads only on the home page and the app home pages, at one version', () => {
+  const withSearch = ['home/index.html', 'apps/everyday/index.html', 'apps/dev/index.html', 'apps/qa/index.html'];
   const versions = new Set();
   for (const file of htmlFiles) {
     const m = read(file).match(/\/shared\/js\/command-palette\.js\?v=([\w.-]+)/);
@@ -128,12 +146,13 @@ test('search loads only on the home page and the two app home pages, at one vers
   assert.ok(read('sw.js').includes(`'/shared/js/command-palette.js?v=${v}'`), `root sw.js must precache command-palette.js?v=${v}`);
   assert.ok(read('apps/everyday/sw.js').includes(`'../../shared/js/command-palette.js?v=${v}'`), 'everyday sw.js must precache the search script');
   assert.ok(read('apps/dev/sw.js').includes(`"../../shared/js/command-palette.js?v=${v}"`), 'dev sw.js must precache the search script');
+  assert.ok(read('apps/qa/sw.js').includes(`"../../shared/js/command-palette.js?v=${v}"`), 'qa sw.js must precache the search script');
   assert.match(read('home/index.html'), /data-tool-search/, 'home page needs the search box');
 });
 
 test('pages that use the shared stylesheet all load the same version', () => {
   const versions = new Set();
-  for (const file of ['home/index.html', 'apps/everyday/index.html', 'apps/dev/index.html', 'tools/index.html', 'sponsor/index.html']) {
+  for (const file of ['home/index.html', 'apps/everyday/index.html', 'apps/dev/index.html', 'apps/qa/index.html', 'tools/index.html', 'sponsor/index.html']) {
     const m = read(file).match(/\/shared\/css\/site\.css\?v=([\w.-]+)/);
     assert.ok(m, `${file} must load /shared/css/site.css`);
     versions.add(m[1]);
@@ -143,14 +162,18 @@ test('pages that use the shared stylesheet all load the same version', () => {
   assert.ok(read('sw.js').includes(`'/shared/css/site.css?v=${v}'`), 'root sw.js must precache site.css');
   assert.ok(read('apps/everyday/sw.js').includes(`'../../shared/css/site.css?v=${v}'`), 'everyday sw.js must precache site.css');
   assert.ok(read('apps/dev/sw.js').includes(`"../../shared/css/site.css?v=${v}"`), 'dev sw.js must precache site.css');
+  assert.ok(read('apps/qa/sw.js').includes(`"../../shared/css/site.css?v=${v}"`), 'qa sw.js must precache site.css');
 });
 
 test('the ⌘K search loads the generated tool list', () => {
   const palette = read('shared/js/command-palette.js');
   assert.match(palette, /const TOOLS_URL = '\/tools\/tools\.json';/);
   const data = JSON.parse(read('tools/tools.json'));
-  assert.equal(data.count, 64);
-  assert.ok(data.tools.every((t) => t.pageUrl && t.appUrl && t.name && t.desc), 'every tool has a page, app link, name and description');
+  assert.equal(data.count, 74);
+  // 13 Pocket Dev tools are also in Pocket QA; they are counted once and keep one public page.
+  assert.equal(data.tools.filter((t) => t.copyOf).length, 13);
+  assert.equal(data.tools.length, 87);
+  assert.ok(data.tools.every((t) => (t.pageUrl || t.copyOf) && t.appUrl && t.name && t.desc), 'every tool has a page, app link, name and description');
 });
 
 test('no India-specific or old donation content remains', () => {
@@ -161,7 +184,7 @@ test('no India-specific or old donation content remains', () => {
   const banned = { test: (line) => bannedWords.test(line) || bannedAcronyms.test(line) };
   const files = [
     ...htmlFiles.filter((f) => !f.startsWith('node_modules')),
-    ...['apps/everyday/js', 'apps/dev/js', 'shared/js', 'home'].flatMap((dir) => {
+    ...['apps/everyday/js', 'apps/dev/js', 'apps/qa/js', 'shared/js', 'home'].flatMap((dir) => {
       const out = [];
       const walk = (d) => fs.readdirSync(path.join(root, d), { withFileTypes: true }).forEach((e) => {
         const rel = path.join(d, e.name);
@@ -265,44 +288,47 @@ test('Pocket Everyday loads and precaches ui.css and tool-layouts.css at the sam
   assert.ok(read('sw.js').includes(`'/apps/everyday/css/tool-layouts.css?v=${layouts}'`), 'root sw.js must precache tool-layouts.css');
 });
 
-test('Pocket Dev tools use ui.css: container, buttons, no badges, no tool skin left', () => {
-  const index = read('apps/dev/index.html');
-  assert.match(index, /id="tool-container" class="[^"]*\bui-tool\b/, 'Dev #tool-container must have the ui-tool class');
-  const styles = read('apps/dev/css/styles.css');
-  assert.doesNotMatch(styles, /[.#]tool-container\b/, 'tool-area rules belong in apps/dev/css/tool-layouts.css (layout only)');
-  assert.doesNotMatch(styles, /215,\s*120,\s*85|#d77855/i, 'no orange left in Pocket Dev styles');
-  for (const file of fs.readdirSync(path.join(root, 'apps/dev/templates'))) {
-    const html = read(`apps/dev/templates/${file}`);
-    assert.doesNotMatch(html, /class="tool-badges"/, `${file}: decorative badges are not used inside tools`);
-    for (const m of html.matchAll(/<button\b[^>]*class="([^"]*)"/g)) {
-      const classes = m[1].split(/\s+/);
-      if (classes.includes('btn-secondary')) assert.ok(classes.includes('btn'), `${file}: secondary buttons need class="btn btn-secondary"`);
+for (const { app, name } of shellApps) {
+  test(`${name} tools use ui.css: container, buttons, no badges, no tool skin left`, () => {
+    const index = read(`apps/${app}/index.html`);
+    assert.match(index, /id="tool-container" class="[^"]*\bui-tool\b/, `${name} #tool-container must have the ui-tool class`);
+    const styles = read(`apps/${app}/css/styles.css`);
+    assert.doesNotMatch(styles, /[.#]tool-container\b/, 'tool-area rules belong in css/tool-layouts.css (layout only)');
+    assert.doesNotMatch(styles, /215,\s*120,\s*85|#d77855/i, 'no orange left in the styles');
+    for (const file of fs.readdirSync(path.join(root, `apps/${app}/templates`))) {
+      const html = read(`apps/${app}/templates/${file}`);
+      assert.doesNotMatch(html, /class="tool-badges"/, `${file}: decorative badges are not used inside tools`);
+      for (const m of html.matchAll(/<button\b[^>]*class="([^"]*)"/g)) {
+        const classes = m[1].split(/\s+/);
+        if (classes.includes('btn-secondary')) assert.ok(classes.includes('btn'), `${file}: secondary buttons need class="btn btn-secondary"`);
+      }
     }
-  }
-});
-
-test('Pocket Dev tool-layouts.css holds layout only and is loaded and precached', () => {
-  const css = read('apps/dev/css/tool-layouts.css').replace(/\/\*[\s\S]*?\*\//g, '');
-  css.split('\n').forEach((line, i) => {
-    assert.doesNotMatch(line, LITERAL_COLOUR, `apps/dev/css/tool-layouts.css:${i + 1} has a colour: ${line.trim()}`);
-    assert.doesNotMatch(line, /^\s*(color|background(-color|-image)?|border(-top|-right|-bottom|-left)?(-color)?|box-shadow|font-family|letter-spacing|text-transform)\s*:/, `apps/dev/css/tool-layouts.css:${i + 1} sets a visual style: ${line.trim()}`);
   });
-  const index = read('apps/dev/index.html');
-  const ui = /\/shared\/css\/ui\.css\?v=([\w.-]+)/.exec(index)?.[1];
-  const layouts = /css\/tool-layouts\.css\?v=([\w.-]+)/.exec(index)?.[1];
-  assert.ok(ui && layouts, 'Dev index.html must load ui.css and tool-layouts.css');
-  assert.ok(index.indexOf('tool-layouts.css') > index.indexOf('ui.css') && index.indexOf('ui.css') > index.indexOf('css/styles.css'), 'load order: styles.css, ui.css, tool-layouts.css');
-  const sw = read('apps/dev/sw.js');
-  assert.ok(sw.includes(`"../../shared/css/ui.css?v=${ui}"`), 'dev sw.js must precache ui.css');
-  assert.ok(sw.includes(`"./css/tool-layouts.css?v=${layouts}"`), 'dev sw.js must precache tool-layouts.css');
-  assert.ok(sw.includes(`"./css/styles.css?v=${/css\/styles\.css\?v=([\w.-]+)/.exec(index)[1]}"`), 'dev sw.js must precache the styles.css version index.html loads');
-  assert.equal(/\/shared\/css\/ui\.css\?v=([\w.-]+)/.exec(read('apps/everyday/index.html'))[1], ui, 'both apps must load the same ui.css version');
-});
+
+  test(`${name} layout files hold layout only and are loaded and precached`, () => {
+    const layoutFiles = fs.readdirSync(path.join(root, `apps/${app}/css`)).filter((f) => f.endsWith('-layouts.css'));
+    const css = layoutFiles.map((f) => read(`apps/${app}/css/${f}`)).join('\n').replace(/\/\*[\s\S]*?\*\//g, '');
+    css.split('\n').forEach((line, i) => {
+      assert.doesNotMatch(line, LITERAL_COLOUR, `apps/${app} layout line ${i + 1} has a colour: ${line.trim()}`);
+      assert.doesNotMatch(line, /^\s*(color|background(-color|-image)?|border(-top|-right|-bottom|-left)?(-color)?|box-shadow|font-family|letter-spacing|text-transform)\s*:/, `apps/${app} layout line ${i + 1} sets a visual style: ${line.trim()}`);
+    });
+    const index = read(`apps/${app}/index.html`);
+    const ui = /\/shared\/css\/ui\.css\?v=([\w.-]+)/.exec(index)?.[1];
+    const layouts = /css\/tool-layouts\.css\?v=([\w.-]+)/.exec(index)?.[1];
+    assert.ok(ui && layouts, 'index.html must load ui.css and tool-layouts.css');
+    assert.ok(index.indexOf('tool-layouts.css') > index.indexOf('ui.css') && index.indexOf('ui.css') > index.indexOf('css/styles.css'), 'load order: styles.css, ui.css, tool-layouts.css');
+    const sw = read(`apps/${app}/sw.js`);
+    assert.ok(sw.includes(`"../../shared/css/ui.css?v=${ui}"`), 'sw.js must precache ui.css');
+    assert.ok(sw.includes(`"./css/tool-layouts.css?v=${layouts}"`), 'sw.js must precache tool-layouts.css');
+    assert.ok(sw.includes(`"./css/styles.css?v=${/css\/styles\.css\?v=([\w.-]+)/.exec(index)[1]}"`), 'sw.js must precache the styles.css version index.html loads');
+    assert.equal(/\/shared\/css\/ui\.css\?v=([\w.-]+)/.exec(read('apps/everyday/index.html'))[1], ui, 'both apps must load the same ui.css version');
+  });
+}
 
 // ---------- Sponsorship ----------
 
 test('sponsorship: no donation links, honest wording, rows match the data file', () => {
-  const pages = htmlFiles.filter((f) => /^(home|tools|sponsor|privacy|apps\/everyday\/index|apps\/dev\/index)/.test(f));
+  const pages = htmlFiles.filter((f) => /^(home|tools|sponsor|privacy|apps\/everyday\/index|apps\/dev\/index|apps\/qa\/index)/.test(f));
   for (const file of pages) {
     const html = read(file);
     assert.doesNotMatch(html, /donate|github\.com\/sponsors|ko-fi\.com|buymeacoffee/i, `${file}: donations are not offered`);
@@ -395,13 +421,13 @@ test('no page allows inline scripts', () => {
 
 test('cache-busting tokens are generated, not hand-numbered', () => {
   // scripts/stamp-versions.mjs writes 10-character content hashes; npm test runs it with --check.
-  const files = ['home/index.html', 'apps/everyday/index.html', 'apps/dev/index.html', 'sw.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'apps/everyday/js/router.js', 'apps/everyday/js/core/lazy.js'];
+  const files = ['home/index.html', 'apps/everyday/index.html', 'apps/dev/index.html', 'apps/qa/index.html', 'sw.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'apps/qa/sw.js', 'apps/everyday/js/router.js', 'apps/everyday/js/core/lazy.js'];
   for (const file of files) {
     for (const m of read(file).matchAll(/\?v=([\w.-]+)/g)) {
       assert.match(m[1], /^[0-9a-f]{10}$/, `${file}: ?v=${m[1]} is not a generated token (run npm run stamp)`);
     }
   }
-  for (const sw of ['sw.js', 'apps/everyday/sw.js', 'apps/dev/sw.js']) {
+  for (const sw of ['sw.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'apps/qa/sw.js']) {
     assert.match(read(sw), /const VERSION = ["']pocket-[a-z]+-[0-9a-f]{10}["']/, `${sw}: VERSION must be generated`);
   }
 });
@@ -418,7 +444,7 @@ test('Pocket Everyday loads PDF.js as a module from lib/, and the old UMD build 
 // Cloudflare answers templates/<id>.html with a 307 to templates/<id>, so a
 // ".html" URL costs every first tool load an extra round trip.
 test('tool templates are fetched and precached without .html', () => {
-  for (const file of ['apps/everyday/js/router.js', 'apps/dev/js/app.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'sw.js']) {
+  for (const file of ['apps/everyday/js/router.js', 'apps/dev/js/app.js', 'apps/qa/js/app.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'apps/qa/sw.js', 'sw.js']) {
     assert.doesNotMatch(read(file), /templates\/[^"'`\s]*\.html/, `${file}: use templates/<id>, not templates/<id>.html`);
   }
   const everydaySw = read('apps/everyday/sw.js');
@@ -434,7 +460,7 @@ test('tool templates are fetched and precached without .html', () => {
 
 test('every page loads Cloudflare Web Analytics and its CSP allows it', () => {
   const pages = execSync("git ls-files '*.html'", { cwd: root, encoding: 'utf8' }).trim().split('\n')
-    .filter((f) => !/^apps\/(everyday|dev)\/templates\//.test(f) && read(f).includes('</head>'));
+    .filter((f) => !/^apps\/(everyday|dev|qa)\/templates\//.test(f) && read(f).includes('</head>'));
   for (const file of pages) {
     const html = read(file);
     assert.match(html, /<script defer src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js" data-cf-beacon='\{"token": "[0-9a-f]{32}"\}'><\/script>/, `${file} is missing the analytics beacon`);

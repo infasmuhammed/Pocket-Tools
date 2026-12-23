@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#121211">
+  <meta name="description" content="Compare expected and actual text or JSON in your browser. See what changed, what is missing and what is extra. Nothing is uploaded.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="application-name" content="Pocket Tools">
+  <meta name="author" content="Pocket Tools">
+  <link rel="canonical" href="https://pockettools.in/tools/text-json-compare/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pocket Tools">
+  <meta property="og:title" content="Text &amp; JSON Compare | Free Private Diff Checker">
+  <meta property="og:description" content="Compare expected and actual text or JSON in your browser. See what changed, what is missing and what is extra. Nothing is uploaded.">
+  <meta property="og:url" content="https://pockettools.in/tools/text-json-compare/">
+  <meta property="og:image" content="https://pockettools.in/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pocket Tools: free, private browser tools">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Text &amp; JSON Compare | Free Private Diff Checker">
+  <meta name="twitter:description" content="Compare expected and actual text or JSON in your browser. See what changed, what is missing and what is extra. Nothing is uploaded.">
+  <meta name="twitter:image" content="https://pockettools.in/og-image.png">
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+  <title>Text &amp; JSON Compare | Free Private Diff Checker | Pocket Tools</title>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Text & JSON Compare",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any modern browser",
+    "url": "https://pockettools.in/tools/text-json-compare/",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Compare expected and actual text or JSON in your browser. See what changed, what is missing and what is extra. Nothing is uploaded.",
+    "featureList": [
+      "Line by line",
+      "Value by value",
+      "Stays with you",
+      "Runs locally"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is my text uploaded?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The comparison happens in your browser."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does JSON key order matter?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. Two objects with the same keys and values match in any order. The order of items in a list does matter."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I compare two API responses?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. Choose JSON and paste both. You get a list of changed, missing and unexpected values."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can it compare Word or PDF files?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It compares pasted text and JSON."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/tools/tool-page.css?v=80957be49b">
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Pocket Tools",
+            "item": "https://pockettools.in/home/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pocket QA",
+            "item": "https://pockettools.in/apps/qa/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Text & JSON Compare",
+            "item": "https://pockettools.in/tools/text-json-compare/"
+        }
+    ]
+}
+  </script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "33237225270849579576825424e6e954"}'></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/home/" aria-label="Pocket Tools home">
+      <img src="/apps/qa/assets/pocket-tools-logo-192.png" alt="" aria-hidden="true">
+      <span>Pocket Tools</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/home/">Home</a>
+      <a href="/apps/qa/">Pocket QA</a>
+      <a href="https://github.com/infasmuhammed/Pocket-Tools" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Free. Private. No uploads.</p>
+        <h1>Text &amp; JSON Compare</h1>
+        <p class="hero-copy">Paste what you expected and what you got. See the lines or JSON values that differ, and copy them into a bug report.</p>
+        <div class="actions">
+          <a class="button primary" href="/apps/qa/#/tool/text-compare">Open Text &amp; JSON Compare</a>
+          <a class="button secondary" href="/apps/qa/">Open Pocket QA</a>
+        </div>
+        <p class="install-hint"><a href="/apps/qa/?install">Install Pocket QA</a> to open it from your home screen, even offline.</p>
+      </div>
+
+      <aside class="tool-card" aria-label="Text &amp; JSON Compare summary">
+        <div class="tool-card-inner">
+          <img src="/apps/qa/assets/pocket-tools-logo-192.png" alt="" aria-hidden="true">
+          <h2>Free Private Diff Checker</h2>
+          <p>Part of Pocket QA, a free set of testing tools that runs in your browser.</p>
+          <div class="metrics">
+            <div class="metric"><span>Cost</span><strong>Free</strong></div>
+            <div class="metric"><span>Upload</span><strong>None</strong></div>
+            <div class="metric"><span>App</span><strong>PWA</strong></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <p class="label">What it does</p>
+      <h2>What you can do with Text &amp; JSON Compare</h2>
+
+      <div class="grid">
+        <article class="card">
+          <span>Text</span>
+          <h3>Line by line</h3>
+          <p>See lines that are only in one side.</p>
+        </article>
+        <article class="card">
+          <span>JSON</span>
+          <h3>Value by value</h3>
+          <p>Key order is ignored, and each difference shows its path.</p>
+        </article>
+        <article class="card">
+          <span>Private</span>
+          <h3>Stays with you</h3>
+          <p>API responses and logs are compared in your browser.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="label">How to use</p>
+      <h2>How to use Text &amp; JSON Compare</h2>
+      <ol class="steps">
+        <li>Paste the expected text.</li>
+        <li>Paste the actual text.</li>
+        <li>Choose Text or JSON.</li>
+        <li>Copy the differences.</li>
+      </ol>
+    </section>
+
+    <!-- tool-extras:facts (generated by scripts/build-tools-index.mjs) -->
+    <section class="section" aria-labelledby="good-to-know-title">
+      <p class="label">Good to know</p>
+      <h2 id="good-to-know-title">Text &amp; JSON Compare features and limits</h2>
+      <ul class="steps facts">
+        <li>Ignore extra spaces or upper and lower case in text.</li>
+        <li>JSON differences show the exact path, such as $.user.plan.</li>
+        <li>Swap the two sides with one button.</li>
+        <li>Copy the differences as plain text.</li>
+      </ul>
+    </section>
+    <!-- /tool-extras:facts -->
+    <section class="section">
+      <p class="label">FAQ</p>
+      <h2>Text &amp; JSON Compare questions</h2>
+      <div class="faq">
+        <article>
+          <h3>Is my text uploaded?</h3>
+          <p>No. The comparison happens in your browser.</p>
+        </article>
+        <article>
+          <h3>Does JSON key order matter?</h3>
+          <p>No. Two objects with the same keys and values match in any order. The order of items in a list does matter.</p>
+        </article>
+        <!-- tool-extras:faq (generated by scripts/build-tools-index.mjs) -->
+        <article>
+          <h3>Can I compare two API responses?</h3>
+          <p>Yes. Choose JSON and paste both. You get a list of changed, missing and unexpected values.</p>
+        </article>
+        <article>
+          <h3>Can it compare Word or PDF files?</h3>
+          <p>No. It compares pasted text and JSON.</p>
+        </article>
+        <!-- /tool-extras:faq -->
+      </div>
+    </section>
+    <section class="section related" aria-labelledby="related-title">
+      <p class="label">Related tools</p>
+      <h2 id="related-title">More free testing tools</h2>
+      <div class="related-grid">
+        <a class="related-link" href="/tools/http-status-codes/">
+          <strong>HTTP Status Codes</strong>
+          <span>What each code means and what to test</span>
+        </a>
+        <a class="related-link" href="/tools/bug-report-builder/">
+          <strong>Bug Report Builder</strong>
+          <span>Write clear bug reports with device details filled in</span>
+        </a>
+        <a class="related-link" href="/tools/test-case-writer/">
+          <strong>Test Case Writer</strong>
+          <span>Write, run and export test cases</span>
+        </a>
+        <a class="related-link" href="/tools/qa-checklist/">
+          <strong>QA Checklist</strong>
+          <span>Ready checklists for login, forms, uploads and releases</span>
+        </a>
+        <a class="related-link" href="/tools/test-data-generator/">
+          <strong>Test Data Generator</strong>
+          <span>Fake people, addresses and orders as CSV, JSON or SQL</span>
+        </a>
+        <a class="related-link" href="/tools/edge-case-inputs/">
+          <strong>Edge Case Inputs</strong>
+          <span>Tricky text, numbers, dates and names to paste into forms</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Pocket Tools</span>
+    <div class="footer-links">
+      <a href="/home/">Home</a>
+      <a href="/apps/qa/">Pocket QA</a>
+      <a href="/tools/">All tools</a>
+      <a href="/sponsor/">Sponsor</a>
+      <a href="/privacy/">Privacy</a>
+    </div>
+  </footer>
+</body>
+</html>

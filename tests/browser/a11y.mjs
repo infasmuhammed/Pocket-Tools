@@ -21,8 +21,8 @@ const browser = await launch();
 
 const { tools } = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/tools.json'), 'utf8'));
 const targets = [
-  ...['/home/', '/tools/', '/sponsor/', '/sponsor/terms/', '/privacy/', '/apps/everyday/', '/apps/dev/', '/tools/compress-image-to-50kb/', '/tools/photo-pdf/'].map((p) => ({ name: p, url: p })),
-  ...tools.filter((t) => t.pageUrl).slice(0, 64).map((t) => ({ name: t.pageUrl, url: t.pageUrl })),
+  ...['/home/', '/tools/', '/sponsor/', '/sponsor/terms/', '/privacy/', '/apps/everyday/', '/apps/dev/', '/apps/qa/', '/tools/compress-image-to-50kb/', '/tools/photo-pdf/'].map((p) => ({ name: p, url: p })),
+  ...tools.filter((t) => t.pageUrl).map((t) => ({ name: t.pageUrl, url: t.pageUrl })),
   ...tools.map((t) => ({ name: `${t.app}: ${t.id}`, url: t.appUrl, tool: true })),
 ];
 

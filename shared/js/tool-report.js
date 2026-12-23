@@ -1,5 +1,5 @@
 // "Something not working? Report a problem" at the bottom of every tool in
-// Pocket Everyday and Pocket Dev. Opens a GitHub issue with the app, tool and
+// Pocket Everyday, Pocket Dev and Pocket QA. Opens a GitHub issue with the app, tool and
 // browser filled in; the visitor sees and edits it before anything is sent.
 // Pocket Tools has no error reporting (only cookie-free page-visit counts), so this is how we hear
 // about bugs.
@@ -8,7 +8,8 @@
 
   const REPO = 'https://github.com/infasmuhammed/Pocket-Tools';
   const CLASS = 'ui-report';
-  const APP_NAME = location.pathname.includes('/apps/dev/') ? 'Pocket Dev' : 'Pocket Everyday';
+  const APP_NAME = location.pathname.includes('/apps/dev/') ? 'Pocket Dev'
+    : location.pathname.includes('/apps/qa/') ? 'Pocket QA' : 'Pocket Everyday';
   let scheduled = false;
 
   const toolId = () => (location.hash.match(/^#\/tool\/([\w-]+)/) || [])[1] || null;

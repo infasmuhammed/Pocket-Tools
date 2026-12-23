@@ -1,0 +1,141 @@
+/* Pocket QA: layout for the tools that exist only here. Layout only (no colours,
+   fonts, shadows or backgrounds); the look comes from shared/css/ui.css.
+   tool-layouts.css next to this file is copied from Pocket Dev: don't edit it. */
+
+.tool-container [hidden] {
+  display: none;
+}
+
+.qa-split,
+.qa-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.qa-columns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.qa-split > .panel,
+.qa-stack,
+.qa-case {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.qa-case,
+.qa-check,
+.qa-value {
+  padding: 14px;
+}
+
+.qa-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.qa-row > .field {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.qa-row > .qa-note {
+  flex: 1 1 180px;
+  width: auto;
+  min-width: 0;
+}
+
+.qa-case-head {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.qa-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.qa-check {
+  display: grid;
+  gap: 10px;
+}
+
+.qa-check p {
+  margin: 0;
+}
+
+.qa-value {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.qa-value > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.qa-value p {
+  margin: 0;
+}
+
+.qa-value code {
+  justify-self: start;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+
+.qa-value > .btn {
+  flex: none;
+}
+
+.qa-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 8px;
+}
+
+.qa-scroll {
+  max-width: 100%;
+  max-height: 560px;
+  overflow: auto;
+}
+
+.qa-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.qa-table th,
+.qa-table td {
+  padding: 9px 12px;
+  text-align: start;
+  white-space: nowrap;
+}
+
+@media (max-width: 860px) {
+  .qa-split,
+  .qa-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* A toolbar with one field would shrink it on phones. */
+@media (max-width: 760px) {
+  .formatter-options:has(> .field:only-child) {
+    width: 100%;
+  }
+}

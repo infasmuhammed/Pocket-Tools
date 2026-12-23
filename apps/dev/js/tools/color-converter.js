@@ -9,16 +9,18 @@ import {
   escapeHtml,
   formatColorNumber,
   parseColor,
+  registerToolCleanup,
   rgbToDisplayP3,
   rgbToHex,
   rgbToHsl,
   rgbToOklch,
-} from "../core.js?v=347ad4c8fe";
+} from "../core.js?v=0aa1153c75";
 
 const init = (root) => {
   let alphaState = 1;
   let pickerFrame = 0;
   let announceTimer = 0;
+  registerToolCleanup(() => window.cancelAnimationFrame(pickerFrame));
 
   const announce = (message) => {
     window.clearTimeout(announceTimer);

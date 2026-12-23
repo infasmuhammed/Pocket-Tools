@@ -1,0 +1,52 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Formatters</p>
+  <h2>XML Formatter</h2>
+  <p>Format or minify XML locally. Compare compact XML with the readable output instantly.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions" aria-label="XML actions">
+      <button id="xf-format" class="btn" type="button">Format XML</button>
+      <button id="xf-minify" class="btn btn-secondary" type="button">Minify XML</button>
+    </div>
+    <div id="xf-status" class="status-line formatter-status"></div>
+  </div>
+
+  <div class="formatter-grid">
+    <section class="formatter-pane" aria-label="XML input">
+      <div class="formatter-pane-header">
+        <h3>Input</h3>
+      </div>
+      <div class="field">
+        <label for="xf-input">XML</label>
+        <textarea id="xf-input" class="textarea" rows="14" spellcheck="false">&lt;note&gt;&lt;to&gt;dev&lt;/to&gt;&lt;body&gt;offline&lt;/body&gt;&lt;/note&gt;</textarea>
+      </div>
+    </section>
+
+    <section class="formatter-pane" aria-label="XML output">
+      <div class="formatter-pane-header">
+        <h3>Output</h3>
+        <div class="formatter-pane-tools">
+          <button class="btn btn-secondary" type="button" data-copy-target="#xf-output">Copy</button>
+        </div>
+      </div>
+      <pre id="xf-output" class="output"></pre>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is an XML Formatter?</h3>
+      <p>XML Formatter makes compact XML easier to read by adding consistent indentation and line breaks. It is useful for app resources, feeds, config files and response payloads.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Paste XML into the input editor.</li>
+        <li>Choose Format XML or Minify XML.</li>
+        <li>Check the status message and copy the output.</li>
+      </ol>
+    </section>
+  </div>
+</div>

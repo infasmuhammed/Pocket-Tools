@@ -816,4 +816,126 @@ export const EXTRAS = {
       ['Can I export colours for Tailwind?', 'Yes. Choose Tailwind v4 as the export format.'],
     ],
   },
+
+  // ---------- Pocket QA ----------
+  'bug-report-builder': {
+    facts: [
+      'Copies as Markdown, Jira markup or plain text, or downloads as a file.',
+      'Adds browser, operating system, screen size, window size, language and time zone. You can turn this off.',
+      'Your draft is saved only in this browser, so a refresh does not lose it.',
+      'Shows which key parts are still missing.',
+    ],
+    faqs: [
+      ['What should a bug report include?', 'A short title, the exact steps, what you expected, what happened, how often it happens, and the device and version you used.'],
+      ['Can it attach screenshots?', 'No. It writes the text. Add screenshots in your bug tracker after pasting the report.'],
+    ],
+  },
+  'test-case-writer': {
+    facts: [
+      'Up to 300 test cases, numbered with your own ID prefix.',
+      'Exports to CSV, Markdown or Gherkin.',
+      'Duplicate a case to make a small change quickly.',
+      'Cases are saved only in this browser. Clearing site data removes them, so export a copy.',
+    ],
+    faqs: [
+      ['What is the difference between a test case and a test scenario?', 'A scenario is what you want to check, such as signing in. A test case is one exact way to check it, with steps and an expected result.'],
+      ['Does it make Gherkin?', 'Yes. The starting point becomes Given, the steps become When and the expected result becomes Then.'],
+    ],
+  },
+  'qa-checklist': {
+    facts: [
+      'Seven checklists: sign in, forms, file upload, checkout, devices and browsers, accessibility basics, and release.',
+      'Add or remove checks to fit your project.',
+      'Failed checks are marked clearly in the copied result.',
+      'Progress is saved only in this browser.',
+    ],
+    faqs: [
+      ['What should I test before a release?', 'Start with the release checklist: the right version is live, sign in works, the main task works from start to end, and there is a known way to roll back.'],
+      ['Does it test my site for me?', 'No. It lists what to check. You do the testing and record the result.'],
+    ],
+  },
+  'test-data-generator': {
+    facts: [
+      'Up to 5,000 rows and 20 fields.',
+      'CSV, JSON, JSON Lines or SQL INSERT statements with your own table name.',
+      'Names include accents, apostrophes and hyphens, which often break forms.',
+      'Leave a share of the values blank to test missing data.',
+    ],
+    faqs: [
+      ['How do I get the same test data twice?', 'Keep the seed, fields, row count and blank setting the same. The rows will match exactly.'],
+      ['Can I use it for a database?', 'Yes. Choose SQL inserts and type your table name. Check the column names match your table first.'],
+    ],
+  },
+  'edge-case-inputs': {
+    facts: [
+      'Eight groups: languages, names, spaces, numbers, dates, emails and links, code-like text, and file names.',
+      'Each value says what a good result looks like.',
+      'Shows characters and bytes, which can differ for emoji.',
+      'Makes text up to 1,000,000 characters long.',
+    ],
+    faqs: [
+      ['Why does one emoji count as several characters?', 'Many emoji are built from several parts. A field limit usually counts the parts, not what you see, so an emoji can use up more of the limit than expected.'],
+      ['What names should I test?', 'Try an apostrophe, a hyphen, accents, a one-letter name and a very long name. All of them belong to real people.'],
+    ],
+  },
+  'boundary-value-generator': {
+    facts: [
+      'Works for whole numbers, decimals, text length and dates.',
+      'Decimals are exact, with no rounding errors.',
+      'Text length up to 100,000 characters.',
+      'Copy the whole table as CSV.',
+    ],
+    faqs: [
+      ['Why test boundary values?', 'Limits are often coded one off, such as "less than" where "less than or equal to" was meant. Values at the edge show this straight away.'],
+      ['How do I test prices?', 'Choose Number and set the smallest step to 0.01.'],
+    ],
+  },
+  'pairwise-test-generator': {
+    facts: [
+      'Up to 12 settings with 20 options each.',
+      'The same list always gives the same tests.',
+      'Shows how many full combinations there would be.',
+      'Rules such as "Safari only on Apple devices" are not supported, so remove impossible tests yourself.',
+    ],
+    faqs: [
+      ['Is pairwise testing enough?', 'It catches bugs caused by one or two settings. Bugs that need three or more settings at once can be missed, so add your own tests for risky mixes.'],
+      ['Is it the smallest possible set?', 'It is short, but not always the shortest possible.'],
+    ],
+  },
+  'test-file-generator': {
+    facts: [
+      'PDF, JPG, PNG, text, CSV, JSON, ZIP and binary files.',
+      'From a few bytes up to 500 MB. Images, PDFs and ZIPs have a small minimum size.',
+      'Choose 1,024 or 1,000 based KB and MB.',
+      'The extra size is filler the file format ignores, so the file still opens.',
+    ],
+    faqs: [
+      ['Is 1 MB 1,000,000 or 1,048,576 bytes?', 'Both are used. Many apps mean 1,048,576. If you are not sure, test both sizes.'],
+      ['Why will a tiny PDF not work?', 'A PDF needs a few hundred bytes just to be valid. The tool tells you the smallest size it can make.'],
+    ],
+  },
+  'text-json-compare': {
+    facts: [
+      'Ignore extra spaces or upper and lower case in text.',
+      'JSON differences show the exact path, such as $.user.plan.',
+      'Swap the two sides with one button.',
+      'Copy the differences as plain text.',
+    ],
+    faqs: [
+      ['Can I compare two API responses?', 'Yes. Choose JSON and paste both. You get a list of changed, missing and unexpected values.'],
+      ['Can it compare Word or PDF files?', 'No. It compares pasted text and JSON.'],
+    ],
+  },
+  'http-status-codes': {
+    facts: [
+      'Covers the common codes from 100 to 511.',
+      'Search by number, name or meaning.',
+      'Filter by group, such as 4xx or 5xx.',
+      'Includes a test idea for each code.',
+    ],
+    faqs: [
+      ['What is the difference between 301 and 302?', '301 says the address has changed for good. 302 says it is different for now.'],
+      ['Should an API send 400 or 422?', 'Both are used. 400 suits a request that cannot be read, and 422 suits one that can be read but has values that are not allowed.'],
+    ],
+  },
 };
