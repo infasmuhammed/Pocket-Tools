@@ -453,7 +453,7 @@ The privacy promise is supported by the architecture, not only marketing copy:
 - Tools process supported files locally in the browser.
 - The apps do not contain a backend upload endpoint.
 - Content Security Policy limits scripts, styles, images, workers, connections, forms, objects, and framing.
-- `connect-src 'self'` prevents normal tool code from calling external APIs.
+- `connect-src` allows only the site itself and the Cloudflare Web Analytics visit counter, so tool code can't call other external APIs.
 - Cloudflare headers deny framing, reduce referrer leakage, and disable unnecessary device permissions.
 - PDF files receive extension, MIME, size, and magic-byte validation.
 - Tool routes use known IDs rather than arbitrary paths.

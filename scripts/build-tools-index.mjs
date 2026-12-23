@@ -180,7 +180,7 @@ ${JSON.stringify(itemList, null, 2)}
       <div class="hero-copy">
         <p class="label">All tools</p>
         <h1 id="page-title">Every Pocket Tool on one page.</h1>
-        <p>${total} free tools that run in your browser. Nothing is uploaded, nothing is tracked, and installed apps keep working offline.</p>
+        <p>${total} free tools that run in your browser. Your files are never uploaded, there are no cookies, and installed apps keep working offline.</p>
         <div class="all-tools-filter">
           <label for="all-tools-filter">Filter tools</label>
           <input id="all-tools-filter" type="search" placeholder="Type to filter, e.g. pdf, json, color" autocomplete="off">
