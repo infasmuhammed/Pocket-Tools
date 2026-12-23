@@ -1,15 +1,15 @@
 <div align="center">
 
-<a href="https://pockettools.in"><img src="docs/screenshots/banner.jpeg" alt="Pocket Tools: 64 free, private browser tools for everyday work and developers" width="100%"></a>
+<a href="https://pockettools.in"><img src="docs/screenshots/banner.jpeg" alt="Pocket Tools: 74 free, private browser tools for everyday work and developers" width="100%"></a>
 
 <h1>Pocket Tools</h1>
 
-<p><b>64 free tools that run entirely in your browser.</b><br>
+<p><b>74 free tools that run entirely in your browser.</b><br>
 PDFs, photos, money, text and developer utilities. Your files never leave your device.</p>
 
 <p>
 <a href="https://pockettools.in"><img src="https://img.shields.io/badge/Live-pockettools.in-d77855?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live site"></a>
-<a href="https://pockettools.in/tools/"><img src="https://img.shields.io/badge/Tools-64-7c5cff?style=for-the-badge" alt="64 tools"></a>
+<a href="https://pockettools.in/tools/"><img src="https://img.shields.io/badge/Tools-74-7c5cff?style=for-the-badge" alt="74 tools"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge" alt="MIT license"></a>
 </p>
 <p>
@@ -25,6 +25,7 @@ PDFs, photos, money, text and developer utilities. Your files never leave your d
 <p>
 <a href="https://pockettools.in/apps/everyday/"><b>🧰 Open Pocket Everyday</b></a> &nbsp;·&nbsp;
 <a href="https://pockettools.in/apps/dev/"><b>👩‍💻 Open Pocket Dev</b></a> &nbsp;·&nbsp;
+<a href="https://pockettools.in/apps/qa/"><b>🧪 Open Pocket QA</b></a> &nbsp;·&nbsp;
 <a href="https://pockettools.in/tools/"><b>🔎 Browse all tools</b></a> &nbsp;·&nbsp;
 <a href="docs/SELF-HOSTING.md"><b>🐳 Self-host</b></a>
 </p>
@@ -37,7 +38,7 @@ PDFs, photos, money, text and developer utilities. Your files never leave your d
 
 - [Why Pocket Tools](#-why-pocket-tools)
 - [Screenshots](#-screenshots)
-- [All 64 tools](#-all-64-tools)
+- [All 74 tools](#-all-74-tools)
 - [How to use](#-how-to-use)
 - [How it works](#-how-it-works)
 - [Run it yourself](#-run-it-yourself)
@@ -106,7 +107,7 @@ Every tool runs with real files in CI, plus accessibility (axe) and offline chec
 
 <p align="center"><img src="docs/screenshots/phones.jpeg" alt="Pocket Everyday home, Loan / EMI Calculator and Gradient Generator on phones" width="100%"></p>
 
-## 🧰 All 64 tools
+## 🧰 All 74 tools
 
 Every tool has its own page on [pockettools.in/tools](https://pockettools.in/tools/), and every name below links to it.
 
@@ -136,6 +137,15 @@ For code, data, colours and mobile work.
 <tr><td width="170" valign="top" nowrap><b>🤖 AI &amp; ML</b></td><td><a href="https://pockettools.in/tools/jsonl-validator/">JSONL Validator</a> · <a href="https://pockettools.in/tools/token-estimator/">Token Estimator</a></td></tr>
 </table>
 
+### [Pocket QA](https://pockettools.in/apps/qa/) · 23 tools
+For testing websites and apps. It has 10 tools of its own, plus copies of 13 Pocket Dev tools.
+
+<table>
+<tr><td width="170" valign="top" nowrap><b>📋 Plan &amp; Report</b></td><td><a href="https://pockettools.in/tools/bug-report-builder/">Bug Report Builder</a> · <a href="https://pockettools.in/tools/test-case-writer/">Test Case Writer</a> · <a href="https://pockettools.in/tools/qa-checklist/">QA Checklist</a></td></tr>
+<tr><td width="170" valign="top" nowrap><b>🧪 Test Data</b></td><td><a href="https://pockettools.in/tools/test-data-generator/">Test Data Generator</a> · <a href="https://pockettools.in/tools/edge-case-inputs/">Edge Case Inputs</a> · <a href="https://pockettools.in/tools/boundary-value-generator/">Boundary Value Generator</a> · <a href="https://pockettools.in/tools/pairwise-test-generator/">Pairwise Test Generator</a> · <a href="https://pockettools.in/tools/test-file-generator/">Test File Generator</a></td></tr>
+<tr><td width="170" valign="top" nowrap><b>🔍 Compare &amp; API</b></td><td><a href="https://pockettools.in/tools/text-json-compare/">Text &amp; JSON Compare</a> · <a href="https://pockettools.in/tools/http-status-codes/">HTTP Status Codes</a></td></tr>
+</table>
+
 ## 🚀 How to use
 
 1. **Open a tool** at [pockettools.in](https://pockettools.in), or search with <kbd>⌘</kbd> <kbd>K</kbd> / <kbd>Ctrl</kbd> <kbd>K</kbd>.
@@ -152,7 +162,7 @@ For code, data, colours and mobile work.
 | **iPhone / iPad (Safari)** | Open an app → Share → **Add to Home Screen** |
 | **Desktop (Chrome, Edge)** | Click the install icon in the address bar |
 
-Pocket Everyday and Pocket Dev install separately, so you can keep just the one you need.
+Pocket Everyday, Pocket Dev and Pocket QA install separately, so you can keep just the one you need.
 
 </details>
 
@@ -214,7 +224,7 @@ BROWSER=firefox npm run test:tools   # ...or in Firefox
 | Path | What's there |
 |---|---|
 | `home/` | The pockettools.in landing page |
-| `apps/everyday/`, `apps/dev/` | The two PWAs |
+| `apps/everyday/`, `apps/dev/`, `apps/qa/` | The three PWAs |
 | `tools/` | One landing page per tool, plus `tools.json` |
 | `shared/` | Shared UI, search, sponsor and report scripts |
 | `sponsor/`, `privacy/` | Sponsor and privacy pages |
@@ -248,7 +258,7 @@ Pocket Tools is free and stays free. If it saves you time:
 
 ## 📄 License
 
-[MIT](LICENSE). Bundled libraries keep their own licenses: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The names "Pocket Tools", "Pocket Everyday", "Pocket Dev" and their logos aren't covered by the MIT license.
+[MIT](LICENSE). Bundled libraries keep their own licenses: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The names "Pocket Tools", "Pocket Everyday", "Pocket Dev", "Pocket QA" and their logos aren't covered by the MIT license.
 
 <div align="center">
 <br>

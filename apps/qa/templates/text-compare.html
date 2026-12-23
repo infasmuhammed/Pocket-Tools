@@ -1,0 +1,43 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Compare &amp; Check</p>
+  <h2>Text &amp; JSON Compare</h2>
+  <p>Paste what you expected and what you got. Text is compared line by line, and JSON by value, so key order does not matter.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions"><button id="tx-copy" class="btn" type="button">Copy differences</button><button id="tx-swap" class="btn btn-secondary" type="button">Swap</button></div>
+    <div class="formatter-options"><div class="field"><label for="tx-mode">Compare as</label><select id="tx-mode" class="select"><option value="text">Text</option><option value="json">JSON</option></select></div><label for="tx-space" data-text-only><input id="tx-space" type="checkbox"> Ignore extra spaces</label><label for="tx-case" data-text-only><input id="tx-case" type="checkbox"> Ignore upper and lower case</label></div>
+    <div id="tx-status" class="status-line formatter-status" role="status"></div>
+  </div>
+  <div class="formatter-grid">
+    <section class="formatter-pane" aria-label="Expected"><div class="formatter-pane-header"><h3>Expected</h3></div><div class="field"><label for="tx-expected">Expected</label><textarea id="tx-expected" class="textarea" rows="12" spellcheck="false">status: active
+plan: pro
+seats: 5</textarea></div></section>
+    <section class="formatter-pane" aria-label="Actual"><div class="formatter-pane-header"><h3>Actual</h3></div><div class="field"><label for="tx-actual">Actual</label><textarea id="tx-actual" class="textarea" rows="12" spellcheck="false">status: active
+plan: free
+seats: 5</textarea></div></section>
+  </div>
+  <div id="tx-stats" class="formatter-metrics"></div>
+  <div class="formatter-grid single">
+    <section class="formatter-pane" aria-label="Differences">
+      <div class="formatter-pane-header"><h3>Differences</h3></div>
+      <pre id="tx-output" class="output" tabindex="0" aria-label="Differences"></pre>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What do the signs mean?</h3>
+      <p>A minus is only in expected, a plus is only in actual, and in JSON a tilde is a value that changed.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Paste the expected text and the actual text.</li>
+        <li>Choose Text or JSON.</li>
+        <li>Copy the differences into your bug report.</li>
+      </ol>
+    </section>
+  </div>
+</div>

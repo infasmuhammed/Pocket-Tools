@@ -1,0 +1,35 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Test Data</p>
+  <h2>Test Data Generator</h2>
+  <p>Make realistic fake rows for forms, imports and databases. Emails and phone numbers use reserved ranges, so nobody real is contacted.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions"><button id="td-run" class="btn" type="button">New data</button><button id="td-copy" class="btn btn-secondary" type="button">Copy</button><button id="td-download" class="btn btn-secondary" type="button">Download</button></div>
+    <div class="formatter-options"><div class="field"><label for="td-count">Rows</label><input id="td-count" class="input" value="20" type="number" min="1" max="5000"></div><div class="field"><label for="td-format">Format</label><select id="td-format" class="select"><option value="csv">CSV</option><option value="json">JSON</option><option value="jsonl">JSON Lines</option><option value="sql">SQL inserts</option></select></div><div id="td-table-field" class="field" hidden><label for="td-table">Table name</label><input id="td-table" class="input" value="users"></div><div class="field"><label for="td-blank">Blank values, %</label><input id="td-blank" class="input" value="0" type="number" min="0" max="100"></div><div class="field"><label for="td-seed">Seed</label><input id="td-seed" class="input" value="" autocomplete="off"></div></div>
+  </div>
+  <fieldset class="panel"><legend>Fields</legend><div id="td-fields" class="qa-choices"></div></fieldset>
+  <div id="td-stats" class="formatter-metrics"></div>
+  <div class="formatter-grid single">
+    <section class="formatter-pane" aria-label="Generated test data">
+      <div class="formatter-pane-header"><h3>Preview</h3></div>
+      <pre id="td-output" class="output" tabindex="0" aria-label="Generated test data"></pre>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is the seed for?</h3>
+      <p>The same seed and settings always give the same rows. Put the seed in a bug report and anyone can make the exact data you used.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose the fields and how many rows you need.</li>
+        <li>Pick a format. Set some values to blank to test missing data.</li>
+        <li>Copy or download the rows.</li>
+      </ol>
+    </section>
+  </div>
+</div>

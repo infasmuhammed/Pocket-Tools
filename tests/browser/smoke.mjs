@@ -55,20 +55,21 @@ async function check(name, fn) {
 }
 
 // 1. Site pages.
-for (const p of ['/home/', '/tools/', '/sponsor/', '/sponsor/terms/', '/privacy/', '/apps/everyday/', '/apps/dev/', '/tools/pdf-merge/']) {
+for (const p of ['/home/', '/tools/', '/sponsor/', '/sponsor/terms/', '/privacy/', '/apps/everyday/', '/apps/dev/', '/apps/qa/', '/tools/pdf-merge/']) {
   await check(p, async (page) => {
     await openPage(page, base + p);
     await page.waitForTimeout(300);
   });
 }
 
-// 2. Every tool in both apps: it renders its header and the sponsor line, with no errors.
+// 2. Every tool in every app: it renders its header and the sponsor line, with no errors.
 const { tools } = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/tools.json'), 'utf8'));
 for (const tool of tools) {
   await check(`${tool.app}: ${tool.id}`, async (page) => {
     await openPage(page, base + tool.appUrl);
     await page.locator('#tool-container .tool-header').first().waitFor({ state: 'visible', timeout: 8000 });
-    await page.locator('#tool-container .ui-sponsor-line').first().waitFor({ state: 'attached', timeout: 4000 });
+    // Pocket QA has no sponsor spots.
+    if (tool.app !== 'qa') await page.locator('#tool-container .ui-sponsor-line').first().waitFor({ state: 'attached', timeout: 4000 });
     const report = page.locator('#tool-container .ui-report a').first();
     await report.waitFor({ state: 'attached', timeout: 4000 });
     const href = await report.getAttribute('href');

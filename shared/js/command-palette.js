@@ -88,20 +88,24 @@
   }
 
   function currentApp() {
-    const match = location.pathname.match(/^\/apps\/(everyday|dev)\//);
+    const match = location.pathname.match(/^\/apps\/(everyday|dev|qa)\//);
     return match ? match[1] : null;
   }
 
   function search(query) {
     const words = query.toLowerCase().split(/\s+/).filter(Boolean);
     const here = currentApp();
+    // Some Pocket Dev tools are in Pocket QA too: list each once, from the app you're in.
+    const inQa = new Set(tools.filter((tool) => tool.copyOf).map((tool) => tool.id));
+    const pool = tools.filter((tool) => here === 'qa' ? !(tool.app === 'dev' && inQa.has(tool.id)) : !tool.copyOf);
     if (!words.length) {
       // No query yet: tools from the app you're in first, then the rest.
-      return [...tools].sort((a, b) => (a.app === here ? 0 : 1) - (b.app === here ? 0 : 1)).slice(0, MAX_RESULTS);
+      return [...pool].sort((a, b) => (a.app === here ? 0 : 1) - (b.app === here ? 0 : 1)).slice(0, MAX_RESULTS);
     }
-    return tools
-      .map((tool) => ({ tool, value: score(tool, words) + (tool.app === here ? 5 : 0) }))
+    return pool
+      .map((tool) => ({ tool, value: score(tool, words) }))
       .filter((entry) => entry.value > 0)
+      .map((entry) => ({ ...entry, value: entry.value + (entry.tool.app === here ? 5 : 0) }))
       .sort((a, b) => b.value - a.value || a.tool.name.localeCompare(b.tool.name))
       .slice(0, MAX_RESULTS)
       .map((entry) => entry.tool);
@@ -119,7 +123,7 @@
       }, [
         el('span', { class: 'pt-palette-name', text: tool.name }),
         el('span', { class: 'pt-palette-desc', text: tool.desc }),
-        el('span', { class: `pt-palette-app pt-palette-app-${tool.app}`, text: tool.app === 'dev' ? 'Dev' : 'Everyday' }),
+        el('span', { class: `pt-palette-app pt-palette-app-${tool.app}`, text: { dev: 'Dev', qa: 'QA' }[tool.app] || 'Everyday' }),
       ]);
       option.addEventListener('mousemove', () => { if (active !== index) { active = index; highlight(); } });
       option.addEventListener('click', () => open(tool));

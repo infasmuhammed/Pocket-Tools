@@ -1,0 +1,28 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Test Data</p>
+  <h2>Test File Generator</h2>
+  <p>Make a file of an exact size to test an upload limit. Each one opens as a real file of its type.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions"><button class="btn" type="button" data-make="exact">Exactly this size</button><button class="btn btn-secondary" type="button" data-make="under">1 byte under</button><button class="btn btn-secondary" type="button" data-make="over">1 byte over</button></div>
+    <div class="formatter-options"><div class="field"><label for="tf-type">Type</label><select id="tf-type" class="select"><option value="pdf">PDF</option><option value="jpg">JPG image</option><option value="png">PNG image</option><option value="txt">Text</option><option value="csv">CSV</option><option value="json">JSON</option><option value="zip">ZIP</option><option value="bin">Binary (.bin)</option></select></div><div class="field"><label for="tf-size">Size</label><input id="tf-size" class="input" value="5" type="number" min="0" max="524288000" step="any"></div><div class="field"><label for="tf-unit">Unit</label><select id="tf-unit" class="select"><option value="b">Bytes</option><option value="kb">KB (1,024 bytes)</option><option value="mb" selected>MB (1,024 KB)</option><option value="kb10">KB (1,000 bytes)</option><option value="mb10">MB (1,000 KB)</option></select></div></div>
+    <div id="tf-status" class="status-line formatter-status" role="status"></div>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Which MB should I pick?</h3>
+      <p>Apps differ. Many count 1 MB as 1,048,576 bytes and some as 1,000,000. Test both if you are not sure which one yours uses. Files can be up to 500 MB.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Pick a file type and enter your upload limit.</li>
+        <li>Download a file exactly at the limit, one byte under and one byte over.</li>
+        <li>Upload all three. The first two should work and the last should be refused with a clear message.</li>
+      </ol>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,38 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Test Data</p>
+  <h2>Edge Case Inputs</h2>
+  <p>Awkward but real values that often break forms. Copy one, paste it into the field you are testing and look for the result described.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions"></div>
+    <div class="formatter-options"><div class="field"><label for="ec-search">Search</label><input id="ec-search" class="input" value="" type="search" autocomplete="off"></div><div class="field"><label for="ec-group">Type</label><select id="ec-group" class="select"></select></div></div>
+  </div>
+  <section class="panel" aria-label="Long text">
+    <div class="panel-title"><h3>Long text of an exact length</h3></div>
+    <div class="qa-row">
+      <div class="field"><label for="ec-length">Length</label><input id="ec-length" class="input" value="256" type="number" min="1" max="1000000"></div>
+      <div class="field"><label for="ec-pattern">Repeat this</label><input id="ec-pattern" class="input" value="a" maxlength="50"></div>
+      <button id="ec-long-copy" class="btn" type="button">Copy long text</button>
+    </div>
+    <p id="ec-long-info" class="inline-status" role="status"></p>
+  </section>
+  <div id="ec-list" class="qa-stack"></div>
+  <p id="ec-empty" class="empty-state" hidden>No values match. Try another word.</p>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Is it safe to paste these?</h3>
+      <p>They are harmless samples: the script ones only try to show a small message. Use them on sites and apps you own or have permission to test.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Search or pick a type.</li>
+        <li>Copy a value and paste it into your form.</li>
+        <li>Check that the app does what the note says.</li>
+      </ol>
+    </section>
+  </div>
+</div>

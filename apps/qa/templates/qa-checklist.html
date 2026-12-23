@@ -1,0 +1,33 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Plan &amp; Report</p>
+  <h2>QA Checklists</h2>
+  <p>Ready checklists for the areas where bugs hide most. Mark each check, add notes and share the result.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="formatter-toolbar">
+    <div class="formatter-actions"><button id="ck-copy" class="btn" type="button">Copy result</button><button id="ck-download" class="btn btn-secondary" type="button">Download</button><button id="ck-reset" class="btn btn-secondary" type="button">Start again</button></div>
+    <div class="formatter-options"><div class="field"><label for="ck-type">Checklist</label><select id="ck-type" class="select"></select></div></div>
+  </div>
+  <div id="ck-stats" class="formatter-metrics"></div>
+  <ul id="ck-list" class="qa-list"></ul>
+  <form id="ck-add-form" class="panel qa-row">
+    <div class="field"><label for="ck-new">Add your own check</label><input id="ck-new" class="input" value="" maxlength="300" autocomplete="off"></div>
+    <button class="btn btn-secondary" type="submit">Add</button>
+  </form>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>When should I use a checklist?</h3>
+      <p>Use one when the same things need checking every time, such as before a release. Progress is saved only in this browser.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Pick a checklist.</li>
+        <li>Mark each check Pass, Fail or N/A and add a note where it helps. Select the same button again to undo it.</li>
+        <li>Copy the result as Markdown.</li>
+      </ol>
+    </section>
+  </div>
+</div>

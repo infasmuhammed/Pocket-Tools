@@ -3,7 +3,10 @@
 /everyday/  /apps/everyday/  301
 /dev  /apps/dev/  301
 /dev/  /apps/dev/  301
+/qa  /apps/qa/  301
+/qa/  /apps/qa/  301
 /apps/everyday  /apps/everyday/  301
 /apps/dev  /apps/dev/  301
+/apps/qa  /apps/qa/  301
 /tools/stopwatch  /tools/pomodoro/  301
 /tools/stopwatch/  /tools/pomodoro/  301

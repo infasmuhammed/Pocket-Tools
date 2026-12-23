@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#121211">
+  <meta name="description" content="Enter a minimum and maximum and get the boundary test values for numbers, text length or dates, with what should pass or fail.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="application-name" content="Pocket Tools">
+  <meta name="author" content="Pocket Tools">
+  <link rel="canonical" href="https://pockettools.in/tools/boundary-value-generator/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pocket Tools">
+  <meta property="og:title" content="Boundary Value Generator | Free Boundary Value Analysis Tool">
+  <meta property="og:description" content="Enter a minimum and maximum and get the boundary test values for numbers, text length or dates, with what should pass or fail.">
+  <meta property="og:url" content="https://pockettools.in/tools/boundary-value-generator/">
+  <meta property="og:image" content="https://pockettools.in/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pocket Tools: free, private browser tools">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Boundary Value Generator | Free Boundary Value Analysis Tool">
+  <meta name="twitter:description" content="Enter a minimum and maximum and get the boundary test values for numbers, text length or dates, with what should pass or fail.">
+  <meta name="twitter:image" content="https://pockettools.in/og-image.png">
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+  <title>Boundary Value Generator | Free Boundary Value Analysis Tool | Pocket Tools</title>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Boundary Value Generator",
+    "applicationCategory": "DeveloperApplication",
+    "operatingSystem": "Any modern browser",
+    "url": "https://pockettools.in/tools/boundary-value-generator/",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Enter a minimum and maximum and get the boundary test values for numbers, text length or dates, with what should pass or fail.",
+    "featureList": [
+      "Whole or decimal",
+      "Ready-made text",
+      "Day by day",
+      "Runs locally"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "What are boundary values for 1 to 100?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "0, 1, 2, 99, 100 and 101, plus one from the middle. 0 and 101 should be refused."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Is this tool free?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. It is free, with no sign-up."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why test boundary values?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Limits are often coded one off, such as \"less than\" where \"less than or equal to\" was meant. Values at the edge show this straight away."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "How do I test prices?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Choose Number and set the smallest step to 0.01."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/tools/tool-page.css?v=80957be49b">
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Pocket Tools",
+            "item": "https://pockettools.in/home/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pocket QA",
+            "item": "https://pockettools.in/apps/qa/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Boundary Value Generator",
+            "item": "https://pockettools.in/tools/boundary-value-generator/"
+        }
+    ]
+}
+  </script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "33237225270849579576825424e6e954"}'></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/home/" aria-label="Pocket Tools home">
+      <img src="/apps/qa/assets/pocket-tools-logo-192.png" alt="" aria-hidden="true">
+      <span>Pocket Tools</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/home/">Home</a>
+      <a href="/apps/qa/">Pocket QA</a>
+      <a href="https://github.com/infasmuhammed/Pocket-Tools" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Free. Private. No uploads.</p>
+        <h1>Boundary Value Generator</h1>
+        <p class="hero-copy">Enter a limit and get the values that find the most bugs: right at it, just inside it and just outside it.</p>
+        <div class="actions">
+          <a class="button primary" href="/apps/qa/#/tool/boundary-values">Open Boundary Value Generator</a>
+          <a class="button secondary" href="/apps/qa/">Open Pocket QA</a>
+        </div>
+        <p class="install-hint"><a href="/apps/qa/?install">Install Pocket QA</a> to open it from your home screen, even offline.</p>
+      </div>
+
+      <aside class="tool-card" aria-label="Boundary Value Generator summary">
+        <div class="tool-card-inner">
+          <img src="/apps/qa/assets/pocket-tools-logo-192.png" alt="" aria-hidden="true">
+          <h2>Free Boundary Value Analysis Tool</h2>
+          <p>Part of Pocket QA, a free set of testing tools that runs in your browser.</p>
+          <div class="metrics">
+            <div class="metric"><span>Cost</span><strong>Free</strong></div>
+            <div class="metric"><span>Upload</span><strong>None</strong></div>
+            <div class="metric"><span>App</span><strong>PWA</strong></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <p class="label">What it does</p>
+      <h2>What you can do with Boundary Value Generator</h2>
+
+      <div class="grid">
+        <article class="card">
+          <span>Numbers</span>
+          <h3>Whole or decimal</h3>
+          <p>Set the smallest step, such as 1 or 0.01 for prices.</p>
+        </article>
+        <article class="card">
+          <span>Text</span>
+          <h3>Ready-made text</h3>
+          <p>Get text of each length, ready to copy into a field.</p>
+        </article>
+        <article class="card">
+          <span>Dates</span>
+          <h3>Day by day</h3>
+          <p>The first and last allowed days, and the days either side.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="label">How to use</p>
+      <h2>How to use Boundary Value Generator</h2>
+      <ol class="steps">
+        <li>Choose number, text length or date.</li>
+        <li>Enter the minimum and maximum.</li>
+        <li>Copy each value into your app.</li>
+        <li>Check it is accepted or refused as shown.</li>
+      </ol>
+    </section>
+
+    <!-- tool-extras:facts (generated by scripts/build-tools-index.mjs) -->
+    <section class="section" aria-labelledby="good-to-know-title">
+      <p class="label">Good to know</p>
+      <h2 id="good-to-know-title">Boundary Value Generator features and limits</h2>
+      <ul class="steps facts">
+        <li>Works for whole numbers, decimals, text length and dates.</li>
+        <li>Decimals are exact, with no rounding errors.</li>
+        <li>Text length up to 100,000 characters.</li>
+        <li>Copy the whole table as CSV.</li>
+      </ul>
+    </section>
+    <!-- /tool-extras:facts -->
+    <section class="section">
+      <p class="label">FAQ</p>
+      <h2>Boundary Value Generator questions</h2>
+      <div class="faq">
+        <article>
+          <h3>What are boundary values for 1 to 100?</h3>
+          <p>0, 1, 2, 99, 100 and 101, plus one from the middle. 0 and 101 should be refused.</p>
+        </article>
+        <article>
+          <h3>Is this tool free?</h3>
+          <p>Yes. It is free, with no sign-up.</p>
+        </article>
+        <!-- tool-extras:faq (generated by scripts/build-tools-index.mjs) -->
+        <article>
+          <h3>Why test boundary values?</h3>
+          <p>Limits are often coded one off, such as &quot;less than&quot; where &quot;less than or equal to&quot; was meant. Values at the edge show this straight away.</p>
+        </article>
+        <article>
+          <h3>How do I test prices?</h3>
+          <p>Choose Number and set the smallest step to 0.01.</p>
+        </article>
+        <!-- /tool-extras:faq -->
+      </div>
+    </section>
+    <section class="section related" aria-labelledby="related-title">
+      <p class="label">Related tools</p>
+      <h2 id="related-title">More free testing tools</h2>
+      <div class="related-grid">
+        <a class="related-link" href="/tools/pairwise-test-generator/">
+          <strong>Pairwise Test Generator</strong>
+          <span>Cover every pair of options with fewer tests</span>
+        </a>
+        <a class="related-link" href="/tools/test-file-generator/">
+          <strong>Test File Generator</strong>
+          <span>Make files of an exact size to test upload limits</span>
+        </a>
+        <a class="related-link" href="/tools/text-json-compare/">
+          <strong>Text &amp; JSON Compare</strong>
+          <span>See what differs between expected and actual</span>
+        </a>
+        <a class="related-link" href="/tools/http-status-codes/">
+          <strong>HTTP Status Codes</strong>
+          <span>What each code means and what to test</span>
+        </a>
+        <a class="related-link" href="/tools/bug-report-builder/">
+          <strong>Bug Report Builder</strong>
+          <span>Write clear bug reports with device details filled in</span>
+        </a>
+        <a class="related-link" href="/tools/test-case-writer/">
+          <strong>Test Case Writer</strong>
+          <span>Write, run and export test cases</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Pocket Tools</span>
+    <div class="footer-links">
+      <a href="/home/">Home</a>
+      <a href="/apps/qa/">Pocket QA</a>
+      <a href="/tools/">All tools</a>
+      <a href="/sponsor/">Sponsor</a>
+      <a href="/privacy/">Privacy</a>
+    </div>
+  </footer>
+</body>
+</html>

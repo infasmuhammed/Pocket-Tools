@@ -1,0 +1,50 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Plan &amp; Report</p>
+  <h2>Bug Report Builder</h2>
+  <p>Fill in what happened and copy a clear report for GitHub, Jira or email. Your browser and screen details are added for you.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="qa-split">
+    <section class="panel" aria-label="Bug details">
+      <div class="field"><label for="br-title">Title</label><input id="br-title" class="input" value="" placeholder="Checkout button does nothing on iPhone"></div>
+      <div class="qa-row">
+        <div class="field"><label for="br-severity">Severity</label><select id="br-severity" class="select"><option value="">Not set</option><option value="Critical">Critical</option><option value="High">High</option><option value="Medium" selected>Medium</option><option value="Low">Low</option></select></div>
+        <div class="field"><label for="br-frequency">How often</label><select id="br-frequency" class="select"><option value="Every time" selected>Every time</option><option value="Sometimes">Sometimes</option><option value="Once">Once</option></select></div>
+      </div>
+      <div class="qa-row">
+        <div class="field"><label for="br-build">Version or build</label><input id="br-build" class="input" value="" placeholder="2.4.1"></div>
+        <div class="field"><label for="br-url">Page or screen</label><input id="br-url" class="input" value="" placeholder="/checkout"></div>
+      </div>
+      <div class="field"><label for="br-before">Before you start (optional)</label><textarea id="br-before" class="textarea" rows="2" placeholder="Signed in, with one item in the cart" spellcheck="false"></textarea></div>
+      <div class="field"><label for="br-steps">Steps to reproduce, one per line</label><textarea id="br-steps" class="textarea" rows="5" placeholder="Open the cart" spellcheck="false"></textarea></div>
+      <div class="field"><label for="br-expected">Expected result</label><textarea id="br-expected" class="textarea" rows="2" placeholder="The payment page opens" spellcheck="false"></textarea></div>
+      <div class="field"><label for="br-actual">Actual result</label><textarea id="br-actual" class="textarea" rows="2" placeholder="Nothing happens" spellcheck="false"></textarea></div>
+      <div class="field"><label for="br-notes">Notes (optional)</label><textarea id="br-notes" class="textarea" rows="2" placeholder="Links, logs or a screenshot name" spellcheck="false"></textarea></div>
+      <label for="br-env"><input id="br-env" type="checkbox" checked> Add this device's browser and screen details</label>
+    </section>
+    <section class="panel" aria-label="Report preview">
+      <div class="qa-row">
+        <div class="field"><label for="br-format">Format</label><select id="br-format" class="select"><option value="markdown">Markdown (GitHub, GitLab)</option><option value="jira">Jira</option><option value="plain">Plain text</option></select></div>
+        <button id="br-copy" class="btn" type="button">Copy report</button><button id="br-download" class="btn btn-secondary" type="button">Download</button><button id="br-clear" class="btn btn-secondary" type="button">Clear</button>
+      </div>
+      <p id="br-status" class="inline-status" role="status"></p>
+      <pre id="br-output" class="output" tabindex="0" aria-label="Bug report preview"></pre>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What makes a good bug report?</h3>
+      <p>A good report lets someone else see the bug without asking you anything: a clear title, exact steps, what should happen and what does happen. Your draft is saved only in this browser.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Write a title that names the problem and the place.</li>
+        <li>Add the steps, one per line, then the expected and actual results.</li>
+        <li>Pick a format and copy the report into your tracker.</li>
+      </ol>
+    </section>
+  </div>
+</div>

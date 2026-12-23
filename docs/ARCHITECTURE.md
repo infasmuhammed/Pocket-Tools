@@ -10,7 +10,7 @@ pocket-tools/
 ├── apps/                       ← All apps live here
 │   ├── everyday/               ← Pocket Everyday  (live)
 │   ├── dev/                   ← Pocket Dev       (live)
-│   ├── qa/                     ← Pocket QA        (planned)
+│   ├── qa/                     ← Pocket QA        (live)
 │   └── design/                 ← Pocket Design    (planned)
 ├── shared/                     ← Reusable core
 │   ├── assets/                 (icons, images used by multiple apps)
@@ -32,7 +32,7 @@ pocket-tools/
 | `/home/`                     | Landing page                 |
 | `/apps/everyday/`            | Pocket Everyday app          |
 | `/apps/dev/`                | Pocket Dev app               |
-| `/apps/qa/`   *(future)*     | Pocket QA app                |
+| `/apps/qa/`                 | Pocket QA app                |
 
 ## Per-app rules
 
@@ -47,6 +47,13 @@ This guarantees:
 - Each app installs as a **separate PWA** on the user's device.
 - A change in one app **cannot break another**.
 - Each app's service-worker cache is isolated → no cross-app eviction.
+
+## Tools in two apps
+
+Pocket QA includes 13 Pocket Dev tools. Edit them in `apps/dev`; `npm run stamp`
+copies them (and `core.js`, `styles.css`, `tool-layouts.css`) to `apps/qa`, and
+`npm test` fails if a copy differs. The list is in `scripts/sync-qa-tools.mjs`.
+Pocket QA's own layout rules are in `apps/qa/css/qa-layouts.css`.
 
 ## Shared folder
 
