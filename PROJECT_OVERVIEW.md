@@ -23,6 +23,7 @@ The project currently has:
 2. Pocket Everyday, an installable PWA for files, PDFs, images, text, money, dates, and daily utilities
 3. Pocket Dev, an installable PWA for code, data, colors, encoding, mobile development, and AI dataset helpers
    Pocket QA, an installable PWA for testers (`apps/qa`), was added on 23 December 2026
+   Pocket Clean, an installable PWA that shows and removes hidden details in files (`apps/clean`), was added on 24 December 2026
 4. Individual SEO landing pages that deep-link into exact tools
 5. Plans for more focused Pocket apps such as Pocket SEO, Design, Creator, Student, and Shop
 

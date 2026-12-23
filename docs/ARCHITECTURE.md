@@ -11,6 +11,7 @@ pocket-tools/
 │   ├── everyday/               ← Pocket Everyday  (live)
 │   ├── dev/                   ← Pocket Dev       (live)
 │   ├── qa/                     ← Pocket QA        (live)
+│   ├── clean/                  ← Pocket Clean     (live)
 │   └── design/                 ← Pocket Design    (planned)
 ├── shared/                     ← Reusable core
 │   ├── assets/                 (icons, images used by multiple apps)
@@ -33,6 +34,7 @@ pocket-tools/
 | `/apps/everyday/`            | Pocket Everyday app          |
 | `/apps/dev/`                | Pocket Dev app               |
 | `/apps/qa/`                 | Pocket QA app                |
+| `/apps/clean/`              | Pocket Clean app             |
 
 ## Per-app rules
 
@@ -54,6 +56,10 @@ Pocket QA includes 13 Pocket Dev tools. Edit them in `apps/dev`; `npm run stamp`
 copies them (and `core.js`, `styles.css`, `tool-layouts.css`) to `apps/qa`, and
 `npm test` fails if a copy differs. The list is in `scripts/sync-qa-tools.mjs`.
 Pocket QA's own layout rules are in `apps/qa/css/qa-layouts.css`.
+
+Pocket Clean has the same shell files, copied the same way. Its own code is in
+`apps/clean/js/metadata.js` (reads and cleans files, no page code, also runs in
+Node for the tests) and `apps/clean/js/findings.js` (shows what was found).
 
 ## Shared folder
 

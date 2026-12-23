@@ -938,4 +938,30 @@ export const EXTRAS = {
       ['Should an API send 400 or 422?', 'Both are used. 400 suits a request that cannot be read, and 422 suits one that can be read but has values that are not allowed.'],
     ],
   },
+  'metadata-viewer': {
+    facts: [
+      'Reads EXIF, GPS, XMP, IPTC, PNG text, Photoshop data and Content Credentials (C2PA).',
+      'JPG, PNG, WebP, GIF, HEIC, AVIF and TIFF, up to 200 MB each. Camera RAW files are not supported.',
+      'Add several pictures at once and copy the list for each one.',
+      'It cannot see invisible watermarks inside the picture itself.',
+    ],
+    faqs: [
+      ['Why does my photo show no location?', 'Location may have been off in the camera app, or the phone or an app removed it before the browser could read the file.'],
+      ['Can it tell me if a picture was made with AI?', 'Only if the file says so. It shows labels, prompts and Content Credentials when they are there. A picture with no label can still be AI-made.'],
+    ],
+  },
+  'image-metadata-remover': {
+    facts: [
+      'JPG, PNG, WebP, GIF, HEIC, AVIF and TIFF, up to 200 MB each. Camera RAW and moving HEIC or AVIF files are not supported.',
+      'The picture is not compressed again, so the quality stays exactly the same.',
+      'Rotation and the colour profile are kept. You can also choose to keep the author, copyright and date taken.',
+      'Pictures stored after a JPG, such as the HDR brightness layer or the video in a motion photo, are removed too.',
+      'HEIC and AVIF files keep the depth map and small preview that belong to the picture.',
+    ],
+    faqs: [
+      ['Will it stop a site from labelling my picture as AI-made?', 'It cannot promise that. It removes the label data in the file, but some AI pictures also carry an invisible watermark in the image, and sites use their own checks. If a site asks you to label AI pictures, please do.'],
+      ['Can I clean many photos at once?', 'Yes. Add them together, remove everything in one go and download a ZIP.'],
+      ['May I remove the copyright details from a picture?', 'From your own pictures, yes. Removing them from other people\'s work can be against the law, so the tool points them out and lets you keep them.'],
+    ],
+  },
 };
