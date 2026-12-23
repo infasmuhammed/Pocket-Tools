@@ -101,7 +101,27 @@ jobs:
           header /sw.js cache-control | grep -q 'max-age=0' || fail "sw.js must not be cached"
           header /apps/everyday/lib/qpdf.wasm content-security-policy | grep -q "default-src 'self'" || fail "CSP missing on cached paths"
           [ "$(curl -s -o /dev/null -w '%{http_code}' -X POST http://localhost:8080/home/)" = 405 ] || fail "POST should be 405"
-          echo "Docker smoke test passed."
+
+          # Self-hosted copies must not call Cloudflare Web Analytics: check the
+          # headers and HTML of every page in the image, plus the 404 page.
+          pages=$(docker exec pt find /usr/share/nginx/html -name '*.html' | sed 's#^/usr/share/nginx/html##')
+          count=$(echo "$pages" | wc -l)
+          [ "$count" -gt 100 ] || fail "only $count pages found in the image"
+          for page in $pages /does-not-exist; do
+            curl -si "http://localhost:8080$page" > page.txt || fail "$page did not load"
+            grep -qi '^content-security-policy:' page.txt || fail "$page has no CSP header"
+            if grep -i 'cloudflareinsights' page.txt; then fail "$page mentions cloudflareinsights"; fi
+          done
+          curl -s http://localhost:8080/privacy/ | grep -q 'This is a self-hosted copy' || fail "privacy page note missing"
+          echo "Docker smoke test passed ($count pages)."
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npx playwright install --with-deps chromium
+      - name: Every app works offline from the container
+        run: BASE_URL=http://localhost:8080 npm run test:tools -- --offline-only
 
   publish:
     name: Publish image

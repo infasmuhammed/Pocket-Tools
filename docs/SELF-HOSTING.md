@@ -35,11 +35,24 @@ scripts, docs and repo config are not copied.
 `sitemap.xml`, `robots.txt` and the canonical links in each page point at
 pockettools.in. Change them if search engines should index your copy.
 
+### No visit counter
+
+pockettools.in counts visits with Cloudflare Web Analytics. The image doesn't:
+`docker/strip-analytics.sh` removes the script from every page during the build
+and takes its hosts out of the security policy, so your copy makes no calls to
+other websites. It also adds a short note about this to the privacy page. The
+rest of that page describes pockettools.in, so edit `privacy/index.html` if your
+visitors need your own policy.
+
+If you serve the files without Docker, run the script on a copy of the site
+first: `sh docker/strip-analytics.sh /path/to/copy`.
+
 ## Keeping it in sync
 
 `docker/nginx.conf` and `docker/pocket-security-headers.conf` mirror the
-Cloudflare `_headers` and `_redirects` files. `npm test` fails if the CSP or the
-redirects drift apart, or if a new public folder isn't copied by the Dockerfile.
+Cloudflare `_headers` and `_redirects` files, apart from the visit counter's
+hosts. `npm test` fails if the CSP or the redirects drift apart, or if a new
+public folder isn't copied by the Dockerfile.
 
 ## Publishing an image
 
