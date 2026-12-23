@@ -3,9 +3,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { execSync } from 'node:child_process';
+import { execFileSync, execSync } from 'node:child_process';
 
 const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
@@ -211,10 +212,42 @@ test('no India-specific or old donation content remains', () => {
 
 // ---------- Docker self-hosting ----------
 
-test('Docker nginx config sends the same CSP as _headers', () => {
+// pockettools.in counts visits with Cloudflare Web Analytics; the image must not.
+const withoutAnalyticsHosts = (text) => text
+  .replaceAll(' https://static.cloudflareinsights.com', '')
+  .replaceAll(' https://cloudflareinsights.com', '');
+
+test('Docker nginx config sends the same CSP as _headers, minus the analytics hosts', () => {
   const cloudflare = /Content-Security-Policy: (.+)/.exec(read('_headers'))[1].trim();
   const nginx = /add_header Content-Security-Policy "([^"]+)"/.exec(read('docker/pocket-security-headers.conf'))[1];
-  assert.equal(nginx, cloudflare);
+  assert.equal(nginx, withoutAnalyticsHosts(cloudflare));
+  assert.doesNotMatch(nginx, /cloudflare/);
+});
+
+test('the Docker build removes the analytics beacon and changes nothing else', () => {
+  assert.match(read('Dockerfile'), /^RUN sh \/usr\/local\/bin\/strip-analytics\.sh \/usr\/share\/nginx\/html\b/m);
+  const copy = fs.mkdtempSync(path.join(os.tmpdir(), 'pocket-docker-'));
+  try {
+    const files = execSync("git ls-files '*.html'", { cwd: root, encoding: 'utf8' }).trim().split('\n');
+    for (const file of files) {
+      fs.mkdirSync(path.join(copy, path.dirname(file)), { recursive: true });
+      fs.copyFileSync(path.join(root, file), path.join(copy, file));
+    }
+    execFileSync('sh', [path.join(root, 'docker/strip-analytics.sh'), copy]);
+    for (const file of files) {
+      let html = fs.readFileSync(path.join(copy, file), 'utf8');
+      assert.doesNotMatch(html, /cloudflareinsights/, `${file} still mentions the beacon`);
+      if (file === 'privacy/index.html') {
+        const note = /^ *<p class="section-copy">This is a self-hosted copy\..*<\/p>\n\n/m;
+        assert.match(html, note, 'the privacy page must say the visit counter is not in this copy');
+        html = html.replace(note, '');
+      }
+      const expected = withoutAnalyticsHosts(read(file)).replace(/^ *<script defer src="https:\/\/static\.cloudflareinsights\.com\/[^\n]*\n/gm, '');
+      assert.equal(html, expected, `${file} changed in some other way`);
+    }
+  } finally {
+    fs.rmSync(copy, { recursive: true, force: true });
+  }
 });
 
 test('Docker nginx config has every redirect from _redirects', () => {

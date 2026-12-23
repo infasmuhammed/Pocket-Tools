@@ -28,7 +28,10 @@ COPY tools ./tools
 COPY shared ./shared
 COPY sponsor ./sponsor
 COPY privacy ./privacy
-RUN chown -R nginx:nginx /usr/share/nginx/html
+# pockettools.in counts visits; a self-hosted copy must not call anyone.
+COPY docker/strip-analytics.sh /usr/local/bin/strip-analytics.sh
+RUN sh /usr/local/bin/strip-analytics.sh /usr/share/nginx/html \
+ && chown -R nginx:nginx /usr/share/nginx/html
 
 USER nginx
 EXPOSE 8080

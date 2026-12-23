@@ -12,6 +12,10 @@
 //
 //   npm run test:tools                    all sets
 //   npm run test:tools -- photos pdf      only these sets
+//   npm run test:tools -- --offline-only  only the offline check
+//
+// BASE_URL=http://localhost:8080 tests a running copy (such as the Docker
+// container) instead of the files in this folder.
 //
 // Sets live in tests/browser/tools/<set>.mjs.
 import fs from 'node:fs';
@@ -30,8 +34,8 @@ const skipOffline = !offlineOnly && (process.argv.includes('--no-offline') || wa
 const { tools } = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/tools.json'), 'utf8'));
 const byKey = new Map(tools.map((t) => [`${t.app}:${t.id}`, t]));
 
-const server = await startServer();
-const base = `http://127.0.0.1:${server.address().port}`;
+const server = process.env.BASE_URL ? null : await startServer();
+const base = server ? `http://127.0.0.1:${server.address().port}` : process.env.BASE_URL.replace(/\/$/, '');
 const browser = await launch();
 const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false, viewport: { width: 1280, height: 900 }, locale: 'en-US', timezoneId: 'Asia/Kolkata' });
 await context.addInitScript(pageInit);
@@ -205,7 +209,7 @@ if (!skipOffline) {
 }
 
 await browser.close();
-server.close();
+server?.close();
 process.stdout.write('\n');
 if (failures.length) {
   console.error(`\n${failures.length} of ${checked} failed:\n  ${failures.join('\n  ')}`);
