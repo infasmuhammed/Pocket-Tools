@@ -4,7 +4,7 @@ import {
   formatBytes,
   registerToolCleanup,
   setStatus,
-} from "../core.js?v=2c1b3a4886";
+} from "../core.js?v=35a46596cb";
 
 export const MAX_BYTES = 500 * 1024 * 1024;
 const CHUNK = 1024 * 1024;
@@ -69,13 +69,15 @@ export function padPng(png, target) {
   return [png.subarray(0, end), head, ...data, crc, png.subarray(end)];
 }
 
-// Extra bytes go in comment segments right after the start marker.
+// Extra bytes go in comment segments after the JFIF header. That header has to come
+// first: Firefox's createImageBitmap() and stricter upload checks refuse the file otherwise.
 export function padJpg(jpg, target) {
   let extra = target - jpg.length;
   if (extra === 0) return [jpg];
   if (extra < 4) tooSmall(jpg.length + 4, "JPG");
   const block = new Uint8Array(65533);
-  const parts = [jpg.subarray(0, 2)];
+  const start = jpg[2] === 0xff && jpg[3] === 0xe0 ? 4 + jpg[4] * 256 + jpg[5] : 2;
+  const parts = [jpg.subarray(0, start)];
   while (extra > 0) {
     let segment = Math.min(extra, 65537);
     if (extra - segment > 0 && extra - segment < 4) segment -= 4;
@@ -83,7 +85,7 @@ export function padJpg(jpg, target) {
     parts.push(new Uint8Array([0xff, 0xfe, length >> 8, length & 255]), block.subarray(0, segment - 4));
     extra -= segment;
   }
-  parts.push(jpg.subarray(2));
+  parts.push(jpg.subarray(start));
   return parts;
 }
 

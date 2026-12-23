@@ -7,6 +7,7 @@
 //   - the primary action with no input doesn't crash
 //   - no sideways scrolling on a 390px-wide phone
 //   - reachable with the keyboard (Tab lands inside the tool)
+//   - no error when it is left straight after an edit
 // And each app is opened offline once its service worker is installed.
 //
 //   npm run test:tools                    all sets
@@ -120,13 +121,26 @@ async function runTest(set, test) {
       });
       if (!told) problems.push('broken file: no message shown to the user');
     }
-    await page.evaluate(() => { document.activeElement?.blur(); document.querySelector('#tool-container')?.scrollIntoView(); });
+    // Tab from the top of the page, not from the button clicked above: Safari's Tab
+    // skips buttons, so from there it may never come back to a field.
+    await page.evaluate(() => {
+      document.body.tabIndex = -1;
+      document.body.focus();
+      document.body.removeAttribute('tabindex');
+      document.querySelector('#tool-container')?.scrollIntoView();
+    });
     let inside = false;
     for (let i = 0; i < 40 && !inside; i += 1) {
       await page.keyboard.press('Tab');
       inside = await page.evaluate(() => Boolean(document.activeElement?.closest('#tool-container .tool-header ~ *, #tool-container section, #tool-container .panel, #tool-container form, #tool-container [class*="-tool"] > *')) && !document.activeElement.closest('.ui-sponsor-line, .ui-report'));
     }
     if (!inside) problems.push('keyboard: Tab never reaches the tool controls');
+    // Leaving straight after an edit: a delayed update must not hit a closed tool.
+    await page.evaluate(() => {
+      document.querySelectorAll('#tool-container :is(input, textarea, select):not([type="file"])').forEach((el) => el.dispatchEvent(new Event('input', { bubbles: true })));
+      location.hash = '#/';
+    });
+    await page.waitForTimeout(400);
   } catch (err) {
     problems.push(`shared checks: ${err.message.split('\n')[0]}`);
   }

@@ -6,7 +6,7 @@ import {
   escapeHtml,
   statGrid,
   toast,
-} from "../core.js?v=2c1b3a4886";
+} from "../core.js?v=35a46596cb";
 
 const STORE_KEY = "pt-qa-checklists";
 const STATES = ["To do", "Pass", "Fail", "N/A"];

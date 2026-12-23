@@ -101,6 +101,9 @@ test('test files: JPG and PNG padding is exact at every awkward size', () => {
     while (bytes[at] === 0xff && bytes[at + 1] === 0xfe) at += 2 + bytes.readUInt16BE(at + 2);
     assert.deepEqual([...bytes.subarray(at)], [1, 2, 3, 0xff, 0xd9], 'segments end exactly where the image goes on');
   }
+  const jfif = [0xff, 0xd8, 0xff, 0xe0, 0, 4, 9, 9];
+  const padded = Buffer.concat(padJpg(new Uint8Array([...jfif, 0xff, 0xd9]), 100));
+  assert.deepEqual([...padded.subarray(0, 10)], [...jfif, 0xff, 0xfe], 'the JFIF header stays first');
   const png = new Uint8Array(60);
   for (const extra of [0, 12, 13, 1048588, 3000000]) assert.equal(total(padPng(png, 60 + extra)), 60 + extra);
   assert.throws(() => padPng(png, 65), /smallest/);

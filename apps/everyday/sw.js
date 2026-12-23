@@ -1,7 +1,7 @@
 // Pocket Tools — service worker.
 // Strategy: full app precache for offline-first install, plus runtime refreshes.
 
-const VERSION = 'pocket-everyday-91c4eedbde';
+const VERSION = 'pocket-everyday-e783825033';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME  = `${VERSION}-runtime`;
 const RUNTIME_MAX_ENTRIES = 120;
@@ -13,8 +13,8 @@ const PRECACHE_URLS = [
   './css/tool-layouts.css?v=fe55b85030',
   '../../shared/css/ui.css?v=1788c955f2',
   './js/theme.js?v=778bf8ced5',
-  './js/app.js?v=e189b1126f',
-  './js/router.js?v=c881812d39',
+  './js/app.js?v=a236fb9c18',
+  './js/router.js?v=8245bf48c3',
   './js/registry.js?v=f884bb8482',
   './js/core/ui.js',
   './js/core/file.js',
@@ -126,7 +126,7 @@ const PRECACHE_URLS = [
   './js/tools/password-generator.js?v=bf2f157a86',
   './js/tools/qr-generator.js?v=16a9246d06',
   './js/tools/random-decision.js?v=cced0dd425',
-  './js/tools/signature-png.js?v=4c1bd3537e',
+  './js/tools/signature-png.js?v=4f6eb7d5f8',
   './js/tools/invoice-maker.js?v=f2ec386c7a',
 ];
 

@@ -11,7 +11,7 @@ import {
   setActiveAction,
   setText,
   statGrid,
-} from "../core.js?v=2c1b3a4886";
+} from "../core.js?v=35a46596cb";
 
 const init = (root) => {
   const setResult = (value, sourceBytes = 0, label = "Ready") => {
@@ -72,6 +72,7 @@ const init = (root) => {
       const base = dataUrl.slice(markerIndex + marker.length);
       setResult(`${prefix}${applyMode(base)}`, file.size, `Encoded ${file.name}`);
     } catch (error) {
+      if (!$("#b64-status", root)) return; // the tool was closed while the file was read
       $("#b64-status", root).className = "status-line error";
       $("#b64-status", root).textContent = `Couldn't read ${file.name}. Try choosing it again.`;
     }

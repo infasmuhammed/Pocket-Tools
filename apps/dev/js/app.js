@@ -11,10 +11,10 @@ import {
   SafeSessionStorage,
   showManualCopy,
   toast,
-} from "./core.js?v=347ad4c8fe";
+} from "./core.js?v=0aa1153c75";
 
 // Set by scripts/stamp-versions.mjs from the tool files' contents (npm run stamp).
-const DEV_TOOLS_VERSION = "eb68e95728";
+const DEV_TOOLS_VERSION = "d5a2d0dcea";
 
 const THEME_KEY = "pt-dev-theme";
 const RECENT_KEY = "pt-dev-recent";

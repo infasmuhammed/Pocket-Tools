@@ -17,7 +17,7 @@ const own = [
       h.expect(/the actual result/.test(await h.text('#br-status')), 'should say what is missing');
       await h.fill('#br-actual', 'Nothing');
       const text = await h.text('#br-output');
-      h.expect(/2\. Select Pay/.test(text) && /<b>does nothing<\/b>/.test(text) && /Browser:\*\* Chrome \d/.test(text), `report wrong: ${text}`);
+      h.expect(/2\. Select Pay/.test(text) && /<b>does nothing<\/b>/.test(text) && /Browser:\*\* (Chrome|Safari|Firefox) \d/.test(text), `report wrong: ${text}`);
       await h.click('#br-copy');
       h.expect((await h.copied()).at(-1)?.startsWith('## Pay button'), 'Copy did not copy the report');
       const file = await h.download(() => h.click('#br-download'));
@@ -25,6 +25,9 @@ const own = [
       await h.page.waitForTimeout(400);
       await h.page.reload();
       await h.waitText('#br-output', /Select Pay/);
+      await h.fill('#br-title', 'Last words');
+      await h.page.reload(); // at once: the save is delayed, but must still happen
+      await h.waitText('#br-output', /Last words/);
       await h.click('#br-clear');
       h.expect(await h.value('#br-title') === '', 'Clear should empty the form');
     },
@@ -44,6 +47,11 @@ const own = [
       await h.page.waitForTimeout(400);
       await h.page.reload();
       await h.waitText('#tc-output', /TC-004/);
+      await h.fill('#tc-title-0', 'Last words');
+      await h.page.evaluate(() => { location.hash = '#/tool/http-status'; });
+      await h.waitText('#tool-container', /Too Many Requests/);
+      await h.page.evaluate(() => { location.hash = '#/tool/test-cases'; });
+      await h.waitText('#tc-output', /Last words/);
       await h.click('#tc-clear');
       h.expect(await h.count('.qa-case') === 0, 'Delete all');
     },

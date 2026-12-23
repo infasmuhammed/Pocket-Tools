@@ -8,7 +8,7 @@ import {
   resultGrid,
   setActiveAction,
   setText,
-} from "../core.js?v=347ad4c8fe";
+} from "../core.js?v=0aa1153c75";
 
 const init = (root) => {
   // Hashing is async: the user may switch tools before it ends, which removes

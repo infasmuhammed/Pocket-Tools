@@ -10,7 +10,7 @@ import {
   escapeHtml,
   setText,
   statGrid,
-} from "../core.js?v=2c1b3a4886";
+} from "../core.js?v=35a46596cb";
 
 const STORE_KEY = "pt-qa-test-cases";
 const PRIORITIES = ["High", "Medium", "Low"];
