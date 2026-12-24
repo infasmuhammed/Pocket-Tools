@@ -25,16 +25,17 @@ export const SW_VERSION_RE = /(const VERSION = ["'])(pocket-[a-z]+-)([\w.-]+)(["
 // Pocket Everyday router: map of tool id → module token.
 export const ROUTER_MAP_RE = /(const toolVersion = \{)([\s\S]*?)(\}\[toolId\])/;
 const ROUTER_ENTRY_RE = /('([a-z0-9-]+)':\s*)(\d+|'[\w.-]+')/g;
-// Pocket Dev and Pocket QA: one token for all of the app's tool modules.
-export const TOOLS_VERSION_RE = /(const (?:DEV|QA)_TOOLS_VERSION = )(\d+|"[\w.-]+")(;)/;
+// Pocket Dev, Pocket QA and Pocket Clean: one token for all of the app's tool modules.
+export const TOOLS_VERSION_RE = /(const (?:DEV|QA|CLEAN)_TOOLS_VERSION = )(\d+|"[\w.-]+")(;)/;
 
-export const SERVICE_WORKERS = ['sw.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'apps/qa/sw.js'];
+export const SERVICE_WORKERS = ['sw.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'apps/qa/sw.js', 'apps/clean/sw.js'];
 export const ROUTER_FILE = 'apps/everyday/js/router.js';
 const EVERYDAY_TOOLS_DIR = 'apps/everyday/js/tools';
 // App shell file → folder of the tool modules it loads.
 const SHELL_TOOLS = new Map([
   ['apps/dev/js/app.js', 'apps/dev/js/tools'],
   ['apps/qa/js/app.js', 'apps/qa/js/tools'],
+  ['apps/clean/js/app.js', 'apps/clean/js/tools'],
 ]);
 
 const TEXT_EXT = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.txt']);

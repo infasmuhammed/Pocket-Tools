@@ -25,7 +25,7 @@ import { BROWSER, launch, openPage } from './launch.mjs';
 import { ROOT, startServer } from './server.mjs';
 import { makeHarness, pageInit } from './tools/harness.mjs';
 
-const SETS = ['photos', 'pdf', 'text-money', 'everyday-more', 'dev-colors-mobile', 'dev-format-encode', 'dev-data-ai', 'qa'];
+const SETS = ['photos', 'pdf', 'text-money', 'everyday-more', 'dev-colors-mobile', 'dev-format-encode', 'dev-data-ai', 'qa', 'clean'];
 const wanted = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 const offlineOnly = process.argv.includes('--offline-only');
 const runSets = offlineOnly ? [] : wanted.length ? SETS.filter((s) => wanted.includes(s)) : SETS;
@@ -166,7 +166,7 @@ for (const set of runSets) {
 // 3. Offline: install each app's service worker, go offline, open every tool.
 if (!skipOffline) {
   process.stdout.write(`\n${'offline'.padEnd(20)} `);
-  for (const app of ['everyday', 'dev', 'qa']) {
+  for (const app of ['everyday', 'dev', 'qa', 'clean']) {
     const ctx = await browser.newContext();
     const page = await ctx.newPage();
     const problems = [];

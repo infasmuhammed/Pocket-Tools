@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/build-tools-index.mjs",
-  "count": 74,
+  "count": 76,
   "tools": [
     {
       "id": "image-compressor",
@@ -971,6 +971,28 @@
       "appUrl": "/apps/qa/#/tool/timestamp-converter",
       "pageUrl": null,
       "copyOf": "dev"
+    },
+    {
+      "id": "metadata-viewer",
+      "app": "clean",
+      "appName": "Pocket Clean",
+      "name": "Metadata Viewer",
+      "desc": "See the location, device, dates and AI labels hidden in a picture",
+      "category": "view",
+      "categoryLabel": "Look Inside",
+      "appUrl": "/apps/clean/#/tool/metadata-viewer",
+      "pageUrl": "/tools/metadata-viewer/"
+    },
+    {
+      "id": "image-cleaner",
+      "app": "clean",
+      "appName": "Pocket Clean",
+      "name": "Image Cleaner",
+      "desc": "Remove hidden details from photos without losing quality",
+      "category": "clean",
+      "categoryLabel": "Clean",
+      "appUrl": "/apps/clean/#/tool/image-cleaner",
+      "pageUrl": "/tools/image-metadata-remover/"
     }
   ]
 }

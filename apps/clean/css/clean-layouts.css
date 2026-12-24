@@ -1,0 +1,65 @@
+/* Pocket Clean: layout for this app's tools. Layout only (no colours, fonts,
+   shadows or backgrounds); the look comes from shared/css/ui.css.
+   tool-layouts.css next to this file is copied from Pocket Dev: don't edit it. */
+
+.tool-container [hidden] {
+  display: none;
+}
+
+.cl-files,
+.cl-keep {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+}
+
+.cl-file {
+  min-width: 0;
+}
+
+.cl-files:empty {
+  display: none;
+}
+
+.cl-file .panel-title {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.cl-file .panel-title > div {
+  flex: 1 1 200px;
+  min-width: 0;
+}
+
+.cl-file h3,
+.cl-group dd {
+  overflow-wrap: anywhere;
+}
+
+.cl-file .panel-title p,
+.cl-keep p,
+.cl-group h4,
+.cl-group dl,
+.cl-group dd {
+  margin: 0;
+}
+
+.cl-group + .cl-group {
+  margin-top: 16px;
+}
+
+.cl-group dl > div {
+  display: grid;
+  grid-template-columns: min(190px, 40%) minmax(0, 1fr);
+  gap: 4px 14px;
+  padding: 7px 0;
+}
+
+.cl-group dd {
+  max-height: 180px;
+  overflow: auto;
+  white-space: pre-wrap;
+}

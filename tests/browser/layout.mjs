@@ -19,7 +19,7 @@ const WIDTHS = [320, 360, 390, 430, 600, 768, 820, 900, 1024, 1180, 1280, 1440, 
 const only = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 const { tools } = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/tools.json'), 'utf8'));
 const pages = [
-  ...['/home/', '/tools/', '/sponsor/', '/sponsor/terms/', '/privacy/', '/apps/everyday/', '/apps/dev/', '/apps/qa/', '/tools/pdf-merge/', '/tools/json-formatter/', '/tools/compress-image-to-50kb/', '/tools/photo-and-signature-for-online-forms/'].map((p) => ({ name: p, url: p, scope: 'body' })),
+  ...['/home/', '/tools/', '/sponsor/', '/sponsor/terms/', '/privacy/', '/apps/everyday/', '/apps/dev/', '/apps/qa/', '/apps/clean/', '/tools/pdf-merge/', '/tools/json-formatter/', '/tools/compress-image-to-50kb/', '/tools/photo-and-signature-for-online-forms/'].map((p) => ({ name: p, url: p, scope: 'body' })),
   ...tools.map((t) => ({ name: `${t.app}: ${t.id}`, id: t.id, url: t.appUrl, scope: '#tool-container', tool: true })),
 ].filter((p) => !only.length || only.some((o) => p.name.includes(o)));
 
@@ -142,7 +142,7 @@ const findings = [];
 // Each tool is also audited after its real workflow (from the tool tests) has
 // run, so previews, results and lists are on screen.
 const workflows = new Map();
-for (const set of ['photos', 'pdf', 'text-money', 'everyday-more', 'dev-colors-mobile', 'dev-format-encode', 'dev-data-ai', 'qa']) {
+for (const set of ['photos', 'pdf', 'text-money', 'everyday-more', 'dev-colors-mobile', 'dev-format-encode', 'dev-data-ai', 'qa', 'clean']) {
   const { tests } = await import(`./tools/${set}.mjs`);
   for (const t of tests) workflows.set(`${t.app}: ${t.id}`, t);
 }

@@ -88,7 +88,7 @@
   }
 
   function currentApp() {
-    const match = location.pathname.match(/^\/apps\/(everyday|dev|qa)\//);
+    const match = location.pathname.match(/^\/apps\/(everyday|dev|qa|clean)\//);
     return match ? match[1] : null;
   }
 
@@ -123,7 +123,7 @@
       }, [
         el('span', { class: 'pt-palette-name', text: tool.name }),
         el('span', { class: 'pt-palette-desc', text: tool.desc }),
-        el('span', { class: `pt-palette-app pt-palette-app-${tool.app}`, text: { dev: 'Dev', qa: 'QA' }[tool.app] || 'Everyday' }),
+        el('span', { class: `pt-palette-app pt-palette-app-${tool.app}`, text: { dev: 'Dev', qa: 'QA', clean: 'Clean' }[tool.app] || 'Everyday' }),
       ]);
       option.addEventListener('mousemove', () => { if (active !== index) { active = index; highlight(); } });
       option.addEventListener('click', () => open(tool));
