@@ -188,7 +188,7 @@ test('wrong and damaged files give a clear message and never a half-cleaned file
 
 test('the ZIP holds every file, unchanged, with names in any language', async () => {
   const files = [{ name: 'a-clean.txt', bytes: bytes('one') }, { name: 'فوتو-clean.txt', bytes: bytes('two') }];
-  const zip = Buffer.from(await makeZip(files).arrayBuffer());
+  const zip = Buffer.from(await (await makeZip(files.map(({ name, bytes }) => ({ name, blob: new Blob([bytes]) })))).arrayBuffer());
   let at = 0;
   for (const file of files) {
     assert.equal(zip.readUInt32LE(at), 0x04034b50);

@@ -4,12 +4,12 @@
 
 <h1>Pocket Tools</h1>
 
-<p><b>78 free tools that run entirely in your browser.</b><br>
+<p><b>79 free tools that run entirely in your browser.</b><br>
 PDFs, photos, money, text and developer utilities. Your files never leave your device.</p>
 
 <p>
 <a href="https://pockettools.in"><img src="https://img.shields.io/badge/Live-pockettools.in-d77855?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live site"></a>
-<a href="https://pockettools.in/tools/"><img src="https://img.shields.io/badge/Tools-78-7c5cff?style=for-the-badge" alt="78 tools"></a>
+<a href="https://pockettools.in/tools/"><img src="https://img.shields.io/badge/Tools-79-7c5cff?style=for-the-badge" alt="79 tools"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge" alt="MIT license"></a>
 </p>
 <p>
@@ -39,7 +39,7 @@ PDFs, photos, money, text and developer utilities. Your files never leave your d
 
 - [Why Pocket Tools](#-why-pocket-tools)
 - [Screenshots](#-screenshots)
-- [All 78 tools](#-all-78-tools)
+- [All 79 tools](#-all-79-tools)
 - [How to use](#-how-to-use)
 - [How it works](#-how-it-works)
 - [Run it yourself](#-run-it-yourself)
@@ -108,7 +108,7 @@ Every tool runs with real files in CI, plus accessibility (axe) and offline chec
 
 <p align="center"><img src="docs/screenshots/phones.jpeg" alt="Pocket Everyday home, Loan / EMI Calculator and Gradient Generator on phones" width="100%"></p>
 
-## 🧰 All 78 tools
+## 🧰 All 79 tools
 
 Every tool has its own page on [pockettools.in/tools](https://pockettools.in/tools/), and every name below links to it.
 
@@ -147,11 +147,11 @@ For testing websites and apps. It has 10 tools of its own, plus copies of 13 Poc
 <tr><td width="170" valign="top" nowrap><b>🔍 Compare &amp; API</b></td><td><a href="https://pockettools.in/tools/text-json-compare/">Text &amp; JSON Compare</a> · <a href="https://pockettools.in/tools/http-status-codes/">HTTP Status Codes</a></td></tr>
 </table>
 
-### [Pocket Clean](https://pockettools.in/apps/clean/) · 4 tools
-For seeing and removing the details hidden in your files: pictures (JPG, PNG, WebP, GIF, HEIC, AVIF and TIFF, without compressing them again), PDFs, and Word, Excel and PowerPoint files.
+### [Pocket Clean](https://pockettools.in/apps/clean/) · 5 tools
+For seeing and removing the details hidden in your files: pictures (JPG, PNG, WebP, GIF, HEIC, AVIF and TIFF, without compressing them again), PDFs, Word, Excel and PowerPoint files, and videos and sound (MP4, MOV, M4A and MP3).
 
 <table>
-<tr><td width="170" valign="top" nowrap><b>🧼 Privacy</b></td><td><a href="https://pockettools.in/tools/metadata-viewer/">Metadata Viewer</a> · <a href="https://pockettools.in/tools/image-metadata-remover/">Image Cleaner</a> · <a href="https://pockettools.in/tools/pdf-metadata-remover/">PDF Cleaner</a> · <a href="https://pockettools.in/tools/office-metadata-remover/">Office Cleaner</a></td></tr>
+<tr><td width="170" valign="top" nowrap><b>🧼 Privacy</b></td><td><a href="https://pockettools.in/tools/metadata-viewer/">Metadata Viewer</a> · <a href="https://pockettools.in/tools/image-metadata-remover/">Image Cleaner</a> · <a href="https://pockettools.in/tools/pdf-metadata-remover/">PDF Cleaner</a> · <a href="https://pockettools.in/tools/office-metadata-remover/">Office Cleaner</a> · <a href="https://pockettools.in/tools/video-metadata-remover/">Video &amp; Audio Cleaner</a></td></tr>
 </table>
 
 ## 🚀 How to use

@@ -34,6 +34,10 @@ export const TYPES = {
   docx: { label: "Word", mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", ext: "docx" },
   xlsx: { label: "Excel", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ext: "xlsx" },
   pptx: { label: "PowerPoint", mime: "application/vnd.openxmlformats-officedocument.presentationml.presentation", ext: "pptx" },
+  mp4: { label: "MP4", mime: "video/mp4", ext: "mp4" },
+  mov: { label: "MOV", mime: "video/quicktime", ext: "mov" },
+  m4a: { label: "M4A", mime: "audio/mp4", ext: "m4a" },
+  mp3: { label: "MP3", mime: "audio/mpeg", ext: "mp3" },
 };
 
 export class MetadataError extends Error {}
@@ -82,12 +86,13 @@ async function inflate(b, limit = 4 * 1048576) {
 }
 
 let crcTable = null;
-export function crc32(...parts) {
+function crcOf(part, start) {
   if (!crcTable) crcTable = Uint32Array.from({ length: 256 }, (_, n) => { let c = n; for (let k = 0; k < 8; k += 1) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1; return c >>> 0; });
-  let crc = 0xffffffff;
-  for (const part of parts) for (let i = 0; i < part.length; i += 1) crc = crcTable[(crc ^ part[i]) & 255] ^ (crc >>> 8);
-  return (crc ^ 0xffffffff) >>> 0;
+  let crc = start;
+  for (let i = 0; i < part.length; i += 1) crc = crcTable[(crc ^ part[i]) & 255] ^ (crc >>> 8);
+  return crc;
 }
+export const crc32 = (...parts) => (parts.reduce((crc, part) => crcOf(part, crc), 0xffffffff) ^ 0xffffffff) >>> 0;
 
 export function detectType(b) {
   if (b[0] === 0xff && b[1] === 0xd8 && b[2] === 0xff) return "jpg";
@@ -111,7 +116,7 @@ const AI_SOURCE = {
   compositesynthetic: "Includes AI-made parts",
   algorithmicmedia: "Made by software",
 };
-const AI_NAMES = /\b(openai|chatgpt|gpt-?\d|dall[\s·.-]?e|midjourney|stable[\s-]?diffusion|sdxl|comfyui|automatic1111|invokeai|novelai|firefly|gemini|google ai|imagen|ideogram|leonardo\.?ai|microsoft designer|bing image creator|meta ai|grok|black forest labs|flux\.?1|recraft|adobe sensei)\b/i;
+const AI_NAMES = /\b(openai|chatgpt|gpt-?\d|dall[\s·.-]?e|midjourney|stable[\s-]?diffusion|sdxl|comfyui|automatic1111|invokeai|novelai|firefly|gemini|google ai|imagen|ideogram|leonardo\.?ai|microsoft designer|bing image creator|meta ai|grok|black forest labs|flux\.?1|recraft|adobe sensei|sora|veo ?\d|runway(?:ml)?|kling|luma ai|elevenlabs|suno|udio)\b/i;
 const AI_KEYS = /^(parameters|prompt|workflow|negative[ _]prompt|sd-metadata|invokeai_metadata|invokeai_graph|dream|generation_data|aigc)$/i;
 // Text that Stable Diffusion tools and Midjourney leave in comments and descriptions.
 const AI_SETTINGS = /\bSteps: \d+, Sampler: |\bJob ID: [0-9a-f]{8}-/;
@@ -351,7 +356,8 @@ export function scanXmp(text, out) {
     else {
       const [space, field = ""] = name.split(":");
       const group = /gps/i.test(field) ? "location" : /date|when/i.test(field) ? "date" : /^(xmpMM|stEvt|stRef|crs|photoshop)$/.test(space) ? "software" : /^(tiff|exif|aux|exifEX)$/.test(space) ? "device" : "other";
-      out.add(group, name, clean, { key: field });
+      // Photoshop's history also has "parameters", which are not AI settings.
+      out.add(group, name, clean, space === "stEvt" ? {} : { key: field });
     }
   };
   const stack = [];
@@ -876,7 +882,7 @@ const guard = async (type, work) => {
 
 function typeOf(bytes) {
   const type = detectType(bytes);
-  if (!type) throw new MetadataError("This file type is not supported here. Use JPG, PNG, WebP, GIF, HEIC, AVIF or TIFF. For other files, try PDF Cleaner or Office Cleaner.");
+  if (!type) throw new MetadataError("This file type is not supported here. Use JPG, PNG, WebP, GIF, HEIC, AVIF or TIFF. For other files, try PDF Cleaner, Office Cleaner or Video & Audio Cleaner.");
   return type;
 }
 
@@ -915,24 +921,28 @@ export async function clean(bytes, { color = true, credit = false, taken = false
   return { type, bytes: out };
 }
 
-// A plain (uncompressed) ZIP: photos don't get smaller by zipping them again.
-export function makeZip(files) {
+// A plain (uncompressed) ZIP: photos and videos don't get smaller by zipping them
+// again. The files are read in pieces, so they don't have to fit in memory.
+export async function makeZip(files) {
+  if (files.reduce((total, { blob }) => total + blob.size + 1024, 0) > 0xffffffff) throw new MetadataError("Together these files are larger than 4 GB, which is too much for one ZIP. Download them one at a time.");
   const parts = [];
   const central = [];
   let at = 0;
-  for (const { name, bytes } of files) {
+  for (const { name, blob } of files) {
     const title = new TextEncoder().encode(name);
-    const crc = crc32(bytes);
+    let crc = 0xffffffff;
+    for (let from = 0; from < blob.size; from += 8388608) crc = crcOf(new Uint8Array(await blob.slice(from, from + 8388608).arrayBuffer()), crc);
+    crc = (crc ^ 0xffffffff) >>> 0;
     const local = new Uint8Array(30);
     put32(local, 0, 0x04034b50, true); put16(local, 4, 20, true); put16(local, 6, 0x0800, true); put16(local, 12, 0x21, true);
-    put32(local, 14, crc, true); put32(local, 18, bytes.length, true); put32(local, 22, bytes.length, true); put16(local, 26, title.length, true);
+    put32(local, 14, crc, true); put32(local, 18, blob.size, true); put32(local, 22, blob.size, true); put16(local, 26, title.length, true);
     const entry = new Uint8Array(46);
     put32(entry, 0, 0x02014b50, true); put16(entry, 4, 20, true);
     entry.set(local.subarray(4, 30), 6);
     put32(entry, 42, at, true);
-    parts.push(local, title, bytes);
+    parts.push(local, title, blob);
     central.push(entry, title);
-    at += 30 + title.length + bytes.length;
+    at += 30 + title.length + blob.size;
   }
   const end = new Uint8Array(22);
   put32(end, 0, 0x06054b50, true); put16(end, 8, files.length, true); put16(end, 10, files.length, true);

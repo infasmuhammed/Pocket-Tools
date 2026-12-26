@@ -1,7 +1,7 @@
 // What the tools in this app share on screen: reading files, showing what was
 // found in them, and handing files from one tool to the next.
 import { escapeHtml, fileTooLarge, formatBytes } from "./core.js?v=315b01ecce";
-import { GROUPS, MetadataError, TYPES, scan } from "./metadata.js?v=52a7f77209";
+import { GROUPS, MetadataError, TYPES, scan } from "./metadata.js?v=2834444a90";
 
 // Left out: parts the file needs, and things that are only pointed out.
 export const personal = (items) => items.filter((item) => !["display", "review"].includes(item.group));
@@ -25,9 +25,12 @@ export function findingsText(name, items) {
   return lines.join("\n");
 }
 
-export async function readFile(file, read = scan) {
-  const tooLarge = fileTooLarge(file);
+// A tool that reads only the parts it needs (`whole` is false) gets the file
+// itself, so large videos never have to fit in memory.
+export async function readFile(file, read = scan, { whole = true, maxMb } = {}) {
+  const tooLarge = fileTooLarge(file, maxMb);
   if (tooLarge) throw new MetadataError(tooLarge);
+  if (!whole) return { bytes: file, ...(await read(file)) };
   const bytes = new Uint8Array(await file.arrayBuffer());
   return { bytes, ...(await read(bytes)) };
 }

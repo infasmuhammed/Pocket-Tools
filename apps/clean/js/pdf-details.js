@@ -10,7 +10,7 @@
 // change, and qpdf writes a new file. Only objects that are still in use are
 // written, so earlier saved versions of the document are gone too. Page content
 // is copied as it is.
-import { MetadataError, clean as cleanPicture, collector, decodeText, inOrder, scan as scanPicture, scanC2pa, scanXmp } from "./metadata.js?v=52a7f77209";
+import { MetadataError, clean as cleanPicture, collector, decodeText, inOrder, scan as scanPicture, scanC2pa, scanXmp } from "./metadata.js?v=2834444a90";
 import { repairedCopies } from "./pdf-repair.js?v=1460130e83";
 
 const LOCKED = "This PDF is locked with a password. Remove the password first with Remove PDF Password in Pocket Everyday, then add it again.";

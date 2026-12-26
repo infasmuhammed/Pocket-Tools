@@ -4,6 +4,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { BROWSER } from '../launch.mjs';
 import { docx, pdf, pptx, xlsx } from '../../fixtures/clean/documents.mjs';
+import { movie, song } from '../../fixtures/clean/media.mjs';
 
 const fixtures = path.join(path.dirname(fileURLToPath(import.meta.url)), '..', '..', 'fixtures', 'clean');
 const file = (name) => ({ name, mimeType: { jpg: 'image/jpeg', tif: 'image/tiff' }[name.split('.').pop()] || `image/${name.split('.').pop()}`, buffer: fs.readFileSync(path.join(fixtures, name)) });
@@ -139,6 +140,44 @@ export const tests = [
       h.expect(await h.page.locator('#oc-download').isDisabled(), 'old result still offered');
       await h.click('#oc-clean');
       await h.waitText('#oc-list', /1 detail kept because you asked/);
+      await h.openAll();
+    },
+  },
+  {
+    app: 'clean', id: 'media-cleaner', file: { sel: '#vc-upload' },
+    async run(h) {
+      const upload = (name, data) => ({ name, mimeType: 'application/octet-stream', buffer: Buffer.from(data) });
+      const last = () => h.page.evaluate(async () => { const saved = window.__downloads.at(-1); const blob = saved.blob || await (await fetch(saved.href)).blob(); return [blob.type, new TextDecoder('latin1').decode(await blob.arrayBuffer())]; });
+      const files = { 'clip.mov': [movie(), 'video/quicktime'], 'clip.mp4': [movie({ brand: 'isom' }), 'video/mp4'], 'song.m4a': [movie({ brand: 'M4A ' }), 'audio/mp4'], 'song.mp3': [song(), 'audio/mpeg'] };
+      for (const [name, [data, type]] of Object.entries(files)) {
+        await add(h, '#vc-upload', [upload(name, data)]);
+        await h.waitText('#vc-status', /hidden details found\s+in 1 file/);
+        await h.openAll();
+        const found = await h.text('#vc-list');
+        h.expect(/48\.8584?\d*, 2\.294/.test(found) && /SecretArtist/.test(found) && /copyright owner|copyright notice/.test(found), `${name}: details missing: ${found.slice(0, 300)}`);
+        await h.click('#vc-clean');
+        await h.waitText('#vc-status', /1 file cleaned and checked/);
+        h.expect(/none left/.test(await h.text('.cl-summary')), `${name}: ${await h.text('.cl-summary')}`);
+        const saved = await h.download(() => h.click('#vc-download'));
+        h.expect(saved?.name === name.replace('.', '-clean.'), `file name: ${saved?.name}`);
+        const [mime, text] = await last();
+        h.expect(mime === type && !/secret|2026|48\.8/i.test(text) && text.length > 700, `${name}: the cleaned file is not right (${mime}, ${text.length})`);
+        await h.click('#vc-clear');
+      }
+      // Several files become one ZIP. Files it can't clean say why and don't stop the others.
+      await add(h, '#vc-upload', [upload('a.mov', movie()), upload('a.mov', movie()), upload('bought.m4a', movie({ brand: 'M4A ', locked: true })), upload('cut.mp4', movie().subarray(0, 400)), upload('film.mkv', Buffer.alloc(600, 5))]);
+      await h.waitText('#vc-status', /in 2 files\. 3 files could not be read/);
+      const reasons = await h.text('#vc-list');
+      h.expect(/copy-protected/.test(reasons) && /damaged/.test(reasons) && /not supported/.test(reasons), `reasons: ${reasons.slice(0, 400)}`);
+      await h.openAll();
+      await h.check('#vc-keep [value="title"]');
+      await h.click('#vc-clean');
+      await h.waitText('#vc-status', /2 files cleaned/);
+      h.expect(/1 detail kept because you asked/.test(await h.text('#vc-list')), 'kept title not listed');
+      const zip = await h.download(() => h.click('#vc-download'));
+      h.expect(zip?.zip && zip.name === 'clean-media.zip', `ZIP: ${JSON.stringify(zip)}`);
+      const [, text] = await last();
+      h.expect(text.includes('a-clean-2.mov') && /SecretTitle/.test(text) && !/SecretArtist|2026/.test(text), 'the ZIP is not right');
       await h.openAll();
     },
   },

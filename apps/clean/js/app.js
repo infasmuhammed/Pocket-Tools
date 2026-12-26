@@ -13,7 +13,7 @@ import {
 } from "./core.js?v=315b01ecce";
 
 // Set by scripts/stamp-versions.mjs from the tool files' contents (npm run stamp).
-const CLEAN_TOOLS_VERSION = "6584e5030a";
+const CLEAN_TOOLS_VERSION = "8a837fe52f";
 
 const THEME_KEY = "pt-clean-theme";
 const RECENT_KEY = "pt-clean-recent";
@@ -32,14 +32,16 @@ const ICONS = {
   eye: "M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z M12 9a3 3 0 1 0 0 6 3 3 0 0 0 0-6z",
   image: "M4 5h16v14H4z M4 16l5-5 4 4 2-2 5 4 M15.5 8.5h.01",
   pdf: "M6 3h8l4 4v14H6z M14 3v4h4 M9 13h6 M9 17h4",
-  office: "M4 5h16v14H4z M4 10h16 M10 10v9"
+  office: "M4 5h16v14H4z M4 10h16 M10 10v9",
+  media: "M4 5h16v14H4z M10 9l5 3-5 3z"
 };
 
 const TOOLS = [
   { id: "metadata-viewer", name: "Metadata Viewer", category: "view", desc: "See the location, device, dates and AI labels hidden in a picture", icon: ICONS.eye },
   { id: "image-cleaner", name: "Image Cleaner", category: "clean", desc: "Remove hidden details from photos without losing quality", icon: ICONS.image },
   { id: "pdf-cleaner", name: "PDF Cleaner", category: "clean", desc: "Remove the author, dates and earlier versions hidden in a PDF", icon: ICONS.pdf },
-  { id: "office-cleaner", name: "Office Cleaner", category: "clean", desc: "Remove names, dates and editing history from Word, Excel and PowerPoint files", icon: ICONS.office }
+  { id: "office-cleaner", name: "Office Cleaner", category: "clean", desc: "Remove names, dates and editing history from Word, Excel and PowerPoint files", icon: ICONS.office },
+  { id: "media-cleaner", name: "Video & Audio Cleaner", category: "clean", desc: "Remove the location, device, dates and AI labels hidden in videos and sound files", icon: ICONS.media }
 ];
 
 let currentCategory = "all";
@@ -370,7 +372,7 @@ async function renderTool(tool) {
     instantScrollTo(0);
   } catch (error) {
     if (token !== renderToken) return;
-    console.error("[qa] tool failed to load:", error);
+    console.error("[clean] tool failed to load:", error);
     const why = navigator.onLine
       ? "Something interrupted the download. Try again. If it keeps happening, reload the page."
       : "You're offline and this tool isn't saved on this device yet. Connect once and it will work offline after that.";

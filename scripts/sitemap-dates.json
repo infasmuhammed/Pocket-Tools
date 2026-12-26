@@ -1,13 +1,13 @@
 {
-  "https://pockettools.in/home/": "5a08b86fa0647a11",
-  "https://pockettools.in/tools/": "a32680f57eb1ef89",
+  "https://pockettools.in/home/": "09881f31a27eaebb",
+  "https://pockettools.in/tools/": "9dfc3eccd905a8ad",
   "https://pockettools.in/sponsor/": "f2bc0a374095c2a6",
   "https://pockettools.in/privacy/": "4a7f3fdae3c52951",
   "https://pockettools.in/sponsor/terms/": "027dcb7927c570f3",
-  "https://pockettools.in/apps/everyday/": "92cafc4eda297607",
-  "https://pockettools.in/apps/dev/": "9c7660c35d82cbca",
-  "https://pockettools.in/apps/qa/": "4828d96ab2c51ede",
-  "https://pockettools.in/apps/clean/": "91031aaed828c8e2",
+  "https://pockettools.in/apps/everyday/": "c11f3aab86f85b8b",
+  "https://pockettools.in/apps/dev/": "39c98d9941a256ef",
+  "https://pockettools.in/apps/qa/": "ed4f9033247ebf2b",
+  "https://pockettools.in/apps/clean/": "200a050fd033ee88",
   "https://pockettools.in/tools/receipt-enhancer/": "c5ade87613e9f238",
   "https://pockettools.in/tools/pdf-merge/": "694d605caa0ab477",
   "https://pockettools.in/tools/pdf-split/": "9a5e1882fe7e7e7e",
@@ -94,8 +94,9 @@
   "https://pockettools.in/tools/test-file-generator/": "93dabda3a788bdda",
   "https://pockettools.in/tools/text-json-compare/": "3226953a13167a88",
   "https://pockettools.in/tools/http-status-codes/": "2c81401c3755ee3b",
-  "https://pockettools.in/tools/metadata-viewer/": "674b2b6c11497740",
-  "https://pockettools.in/tools/image-metadata-remover/": "7158878014e28ff7",
-  "https://pockettools.in/tools/pdf-metadata-remover/": "61a65536890fed7f",
-  "https://pockettools.in/tools/office-metadata-remover/": "8299056a21c0560c"
+  "https://pockettools.in/tools/metadata-viewer/": "e9b733c00c5a5845",
+  "https://pockettools.in/tools/image-metadata-remover/": "462bedd7eb913be3",
+  "https://pockettools.in/tools/pdf-metadata-remover/": "ca0d7ce55031d235",
+  "https://pockettools.in/tools/office-metadata-remover/": "cefd57c06041d652",
+  "https://pockettools.in/tools/video-metadata-remover/": "018e6e4a0c6231a6"
 }

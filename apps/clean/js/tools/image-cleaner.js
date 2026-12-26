@@ -1,5 +1,5 @@
-import { cleaner } from "../cleaner.js?v=0a1c4c6977";
-import { MetadataError, clean, scan } from "../metadata.js?v=52a7f77209";
+import { cleaner } from "../cleaner.js?v=689d4c7ecb";
+import { MetadataError, clean, scan } from "../metadata.js?v=2834444a90";
 
 const AI_NOTE = "This removes the AI label data in the file, but a site may still label the picture, because some AI pictures carry an invisible watermark in the image itself, which this tool does not touch. If a site asks you to say a picture is AI-made, please do.";
 const OWNER_NOTE = "This file names an author or copyright owner. If the picture is not yours, keep those details: removing them can be against the law.";

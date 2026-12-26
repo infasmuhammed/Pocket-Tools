@@ -1,14 +1,14 @@
-const VERSION = "pocket-clean-2984d42e8f";
+const VERSION = "pocket-clean-eef75d62c3";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
 
 const PRECACHE_URLS = [
   "./",
-  "./manifest.json?v=0b1fc978fb",
+  "./manifest.json?v=d863bc2a6c",
   "./css/styles.css?v=9ab81a10d3",
   "./js/theme.js?v=48876d176e",
-  "./js/app.js?v=20b7058922",
+  "./js/app.js?v=1e583a6d85",
   "./js/core.js?v=315b01ecce",
   "./css/tool-layouts.css?v=e73b15ba05",
   "./css/clean-layouts.css?v=fa1954fd8c",
@@ -30,21 +30,24 @@ const PRECACHE_URLS = [
   "./assets/pwa-icon-app-512.png",
   "./assets/pwa-icon-app-maskable-512.png",
   "./templates/image-cleaner",
+  "./templates/media-cleaner",
   "./templates/metadata-viewer",
   "./templates/office-cleaner",
   "./templates/pdf-cleaner",
-  "./js/metadata.js?v=52a7f77209",
-  "./js/findings.js?v=66ef874bf6",
-  "./js/cleaner.js?v=0a1c4c6977",
-  "./js/pdf-details.js?v=7a49e50e4c",
+  "./js/metadata.js?v=2834444a90",
+  "./js/findings.js?v=63c8f5d051",
+  "./js/cleaner.js?v=689d4c7ecb",
+  "./js/pdf-details.js?v=f73db914d0",
   "./js/pdf-repair.js?v=1460130e83",
-  "./js/office-details.js?v=dfba0177fe",
+  "./js/office-details.js?v=e2e6b5756c",
+  "./js/media-details.js?v=4cd2d4fa47",
   "./lib/qpdf.js",
   "./lib/qpdf.wasm",
-  "./js/tools/office-cleaner.js?v=6584e5030a",
-  "./js/tools/pdf-cleaner.js?v=6584e5030a",
-  "./js/tools/image-cleaner.js?v=6584e5030a",
-  "./js/tools/metadata-viewer.js?v=6584e5030a",
+  "./js/tools/media-cleaner.js?v=8a837fe52f",
+  "./js/tools/office-cleaner.js?v=8a837fe52f",
+  "./js/tools/pdf-cleaner.js?v=8a837fe52f",
+  "./js/tools/image-cleaner.js?v=8a837fe52f",
+  "./js/tools/metadata-viewer.js?v=8a837fe52f",
 ];
 
 function offlinePage() {
@@ -108,7 +111,7 @@ self.addEventListener("install", (event) => {
       "./",
       "./css/styles.css?v=9ab81a10d3",
       "./js/theme.js?v=48876d176e",
-      "./js/app.js?v=20b7058922",
+      "./js/app.js?v=1e583a6d85",
       "./js/core.js?v=315b01ecce",
         ]);
     const results = await Promise.allSettled(PRECACHE_URLS.map(async (url) => {
