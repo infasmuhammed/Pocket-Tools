@@ -994,4 +994,19 @@ export const EXTRAS = {
       ['Does it remove macros?', 'No. It tells you when a file has them, because the document may need them to work.'],
     ],
   },
+  'video-metadata-remover': {
+    facts: [
+      'MP4, MOV, M4V and M4A up to 4 GB each, and MP3 up to 500 MB.',
+      'Removes GPS position, camera or phone model, dates, title, artist, comments, software, cover picture, XMP, Content Credentials and other AI label data.',
+      'Extra data tracks, such as motion and GPS records from phones and action cameras, are emptied and taken off the list.',
+      'The picture and sound are copied without compressing them again. Rotation, subtitles and chapters stay.',
+      'Marks inside the picture or sound, such as a logo or a watermark, are not removed.',
+      'Copy-protected and damaged files are left alone.',
+    ],
+    faqs: [
+      ['Will a site still label my video as made with AI?', 'It can. The label data in the file is removed, but some sites check for marks in the picture or sound, or use their own detection. Please follow the rules of the site.'],
+      ['Why is the cleaned video the same size?', 'In MP4 and MOV files the hidden parts are overwritten with zeros instead of cut out. That way nothing in the video has to move.'],
+      ['Can I keep the title and artist?', 'Yes. Open What to keep and choose the title, or the artist and copyright.'],
+    ],
+  },
 };

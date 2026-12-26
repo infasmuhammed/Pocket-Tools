@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/build-tools-index.mjs",
-  "count": 78,
+  "count": 79,
   "tools": [
     {
       "id": "image-compressor",
@@ -1015,6 +1015,17 @@
       "categoryLabel": "Clean",
       "appUrl": "/apps/clean/#/tool/office-cleaner",
       "pageUrl": "/tools/office-metadata-remover/"
+    },
+    {
+      "id": "media-cleaner",
+      "app": "clean",
+      "appName": "Pocket Clean",
+      "name": "Video & Audio Cleaner",
+      "desc": "Remove the location, device, dates and AI labels hidden in videos and sound files",
+      "category": "clean",
+      "categoryLabel": "Clean",
+      "appUrl": "/apps/clean/#/tool/media-cleaner",
+      "pageUrl": "/tools/video-metadata-remover/"
     }
   ]
 }

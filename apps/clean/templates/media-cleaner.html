@@ -1,0 +1,38 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Clean</p>
+  <h2>Video &amp; Audio Cleaner</h2>
+  <p>Remove the location, device, dates, names and AI labels hidden in a video or sound file. The picture and sound stay the same.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="panel">
+    <div id="vc-drop" class="drop-zone" tabindex="0" role="button">
+      <input id="vc-upload" type="file" hidden multiple accept="video/mp4,video/quicktime,video/x-m4v,audio/mp4,audio/x-m4a,audio/mpeg,.mp4,.mov,.m4v,.m4a,.mp3">
+      <span><strong>Choose or drop videos or sound files</strong><span>MP4, MOV, M4V, M4A or MP3. Several at once is fine</span></span>
+    </div>
+    <details id="vc-keep">
+      <summary>What to keep</summary>
+      <div class="cl-keep">
+        <label><input type="checkbox" value="title"> Title</label>
+        <label><input type="checkbox" value="credit"> Artist and copyright</label>
+      </div>
+    </details>
+  </div>
+  <div class="formatter-toolbar">
+    <div class="formatter-actions"><button id="vc-clean" class="btn" type="button" disabled>Remove all</button><button id="vc-download" class="btn btn-secondary" type="button" disabled>Download</button><button id="vc-clear" class="btn btn-secondary" type="button" disabled>Clear</button></div>
+    <div id="vc-status" class="status-line formatter-status" role="status"></div>
+  </div>
+
+  <div id="vc-list" class="cl-files"></div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What it does not do</h3>
+      <p>It does not change what you can see or hear. A logo or watermark in the picture, or a mark hidden in the sound, stays. Some sites check for those and can still show an AI label.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>Good to know</h3>
+      <p>Extra data tracks, such as a phone's or action camera's motion and GPS record, are removed. Subtitles, chapters and rotation stay. Copy-protected files are left alone.</p>
+    </section>
+  </div>
+</div>

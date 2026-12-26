@@ -1,18 +1,19 @@
-// The screen shared by Image Cleaner, PDF Cleaner and Office Cleaner: add
-// files, see what is hidden, clean, check again, download.
+// The screen shared by the cleaners for pictures, PDFs, Office files, and video
+// and sound: add files, see what is hidden, clean, check again, download.
 //
 // Each tool passes: id (prefix of its element ids), thing and things (what it
 // calls a file), done (said after cleaning), zip (name for several files),
 // scan and clean, notes(items, kept), allowed(item, kept, choice): what may
-// still be in a cleaned file, and check(before, after): an extra test.
+// still be in a cleaned file, and check(before, after): an extra test. With
+// read: { whole: false, maxMb }, scan and clean work on files instead of bytes.
 import { $, $all, escapeHtml, formatBytes, registerToolCleanup, setStatus } from "./core.js?v=315b01ecce";
-import { about, count, findingsHtml, personal, problem, readFile, takeFiles, watchFiles } from "./findings.js?v=66ef874bf6";
-import { MetadataError, TYPES, makeZip } from "./metadata.js?v=52a7f77209";
+import { about, count, findingsHtml, personal, problem, readFile, takeFiles, watchFiles } from "./findings.js?v=63c8f5d051";
+import { MetadataError, TYPES, makeZip } from "./metadata.js?v=2834444a90";
 
 const AI_NOTE = "This removes the AI label data in the file. If a person or a site asks whether AI was used, please say so.";
 const OWNER_NOTE = "This file has a copyright notice in its details. If the file is not yours, do not remove it: that can be against the law.";
 
-// PDF Cleaner and Office Cleaner keep and explain the same things.
+// The cleaners for documents, video and sound keep and explain the same things.
 export const documentNotes = (items) => [
   ...(items.some((item) => item.group === "ai") ? [AI_NOTE] : []),
   ...(items.some((item) => item.key === "copyright") ? [OWNER_NOTE] : []),
@@ -115,7 +116,7 @@ export const cleaner = (tool) => (root) => {
     for (const file of files) {
       const entry = { file, element: document.createElement("article") };
       try {
-        const { type, items, ask: asks, blocked } = await readFile(file, tool.scan);
+        const { type, items, ask: asks, blocked } = await readFile(file, tool.scan, tool.read);
         Object.assign(entry, { type, items, ask: asks, blocked });
       } catch (error) { entry.error = problem(error); }
       if (!alive) return;
@@ -129,12 +130,12 @@ export const cleaner = (tool) => (root) => {
   };
 
   const cleanOne = async (entry, kept, chosen) => {
-    const { bytes } = await readFile(entry.file, tool.scan);
+    const { bytes } = await readFile(entry.file, tool.scan, tool.read);
     const cleaned = await tool.clean(bytes, kept, chosen);
     const { mime } = TYPES[cleaned.type];
-    const blob = new Blob([cleaned.bytes], { type: mime });
+    const blob = new Blob([cleaned.blob || cleaned.bytes], { type: mime });
     // Look again at what was made, instead of trusting that it worked.
-    const { items } = await tool.scan(new Uint8Array(await blob.arrayBuffer()));
+    const { items } = await tool.scan(cleaned.blob ? blob : new Uint8Array(await blob.arrayBuffer()));
     if (personal(items).some((item) => !tool.allowed(item, kept, chosen))) throw new MetadataError("Some details could not be removed, so no cleaned file was made. Please report this.");
     await tool.check?.(new Blob([bytes], { type: mime }), blob);
     return { blob, items, kept, name: cleanName(entry.file.name, cleaned.type) };
@@ -178,9 +179,11 @@ export const cleaner = (tool) => (root) => {
       let unique = name;
       for (let n = 2; used.has(unique.toLowerCase()); n += 1) unique = `${name.slice(0, dot)}-${n}${name.slice(dot)}`;
       used.add(unique.toLowerCase());
-      files.push({ name: unique, bytes: new Uint8Array(await blob.arrayBuffer()) });
+      files.push({ name: unique, blob });
     }
-    save(makeZip(files), tool.zip);
+    download.disabled = true;
+    try { save(await makeZip(files), tool.zip); } catch (error) { if (alive) setStatus(status, "error", "The ZIP could not be made.", problem(error)); }
+    download.disabled = false;
   });
 
   clear.addEventListener("click", () => { entries = []; answers.forEach((answer) => { answer.checked = false; }); list.replaceChildren(); refresh(); });

@@ -1,4 +1,4 @@
-const VERSION = 'pocket-shell-a80c1c901b';
+const VERSION = 'pocket-shell-9775aff648';
 const CACHE = `${VERSION}-cache`;
 
 const PRECACHE_URLS = [
@@ -53,12 +53,12 @@ const PRECACHE_URLS = [
   '/apps/qa/assets/pocket-tools-logo-192.png',
   '/apps/qa/assets/pwa-icon-app-192.png',
   '/apps/clean/',
-  '/apps/clean/manifest.json?v=0b1fc978fb',
+  '/apps/clean/manifest.json?v=d863bc2a6c',
   '/apps/clean/css/styles.css?v=9ab81a10d3',
   '/apps/clean/css/tool-layouts.css?v=e73b15ba05',
   '/apps/clean/css/clean-layouts.css?v=fa1954fd8c',
   '/apps/clean/js/theme.js?v=48876d176e',
-  '/apps/clean/js/app.js?v=20b7058922',
+  '/apps/clean/js/app.js?v=1e583a6d85',
   '/apps/clean/js/core.js?v=315b01ecce',
   '/apps/clean/assets/pocket-tools-logo-192.png',
   '/apps/clean/assets/pwa-icon-app-192.png',

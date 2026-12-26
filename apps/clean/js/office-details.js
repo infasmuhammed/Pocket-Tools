@@ -11,7 +11,7 @@
 // Parts that only hold details about people are left out of the new file, and
 // so is anything the document no longer uses. The rest is copied as it is,
 // with single tags or attributes taken out where a detail sits inside the text.
-import { MetadataError, clean as cleanPicture, collector, concat, crc32, detectType, inOrder, put16, put32, scan as scanPicture, u16, u32, unxml } from "./metadata.js?v=52a7f77209";
+import { MetadataError, clean as cleanPicture, collector, concat, crc32, detectType, inOrder, put16, put32, scan as scanPicture, u16, u32, unxml } from "./metadata.js?v=2834444a90";
 
 const DAMAGED = "This file is damaged or not valid, so it was left alone.";
 const SIGNED = "This file has a digital signature. Any change would break the signature, so it was left alone.";

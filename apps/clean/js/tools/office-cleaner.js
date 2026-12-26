@@ -1,5 +1,5 @@
-import { cleaner, documentNotes, documentAllowed } from "../cleaner.js?v=0a1c4c6977";
-import { clean, scan } from "../office-details.js?v=dfba0177fe";
+import { cleaner, documentNotes, documentAllowed } from "../cleaner.js?v=689d4c7ecb";
+import { clean, scan } from "../office-details.js?v=e2e6b5756c";
 
 const init = cleaner({
   id: "oc",
