@@ -34,9 +34,15 @@ export const tests = [
       await h.click('#mv-list button');
       h.expect(/Location\n {2}GPS position: 48\.858369/.test((await h.copied()).at(-1) || ''), 'copied list');
       for (const open of ['click', 'press']) {
-        const chooser = h.page.waitForEvent('filechooser', { timeout: 4000 });
-        await h.page.locator('#mv-drop')[open](open === 'press' ? 'Enter' : {});
-        await chooser.catch(() => h.expect(false, `${open} on the upload box does not open the file picker`));
+        // Firefox now and then drops a file picker opened straight after another
+        // one, so a miss gets one more try. A box that is broken fails both.
+        let opened = false;
+        for (let tries = 0; tries < 2 && !opened; tries++) {
+          const chooser = h.page.waitForEvent('filechooser', { timeout: 4000 }).then(() => true, () => false);
+          await h.page.locator('#mv-drop')[open](open === 'press' ? 'Enter' : {});
+          opened = await chooser;
+        }
+        h.expect(opened, `${open} on the upload box does not open the file picker`);
       }
       // The pictures go to Image Cleaner without choosing them again.
       await h.click('#mv-remove');

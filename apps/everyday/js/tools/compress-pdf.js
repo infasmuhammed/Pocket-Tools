@@ -1,6 +1,7 @@
 import { UI } from '../core/ui.js';
 import { FileHelper } from '../core/file.js';
 import { loadPdfJs, loadPdfLib } from '../core/lazy.js';
+import { runQpdf } from '../core/qpdf.js';
 import { cleanBaseName, formatBytes, isPasswordError, renderPageToCanvas } from '../core/pdf-pages.js';
 
 const MAX_MB = 200;
@@ -12,20 +13,6 @@ const LEVELS = {
   balanced: { dpi: 150, quality: 0.72, note: 'Each page becomes a 150 DPI image. Good for scans and photo-heavy PDFs; text is no longer selectable or searchable.' },
   strong: { dpi: 100, quality: 0.55, note: 'Each page becomes a 100 DPI image. Smallest files, still readable on screen; text is no longer selectable or searchable.' },
 };
-
-let qpdfPromise = null;
-function loadQpdf() {
-  if (!qpdfPromise) {
-    qpdfPromise = import('../../lib/qpdf.js').then(({ default: createModule }) => createModule({
-      locateFile: () => new URL('../../lib/qpdf.wasm', import.meta.url).href,
-      noInitialRun: true,
-    })).catch((error) => {
-      qpdfPromise = null;
-      throw error;
-    });
-  }
-  return qpdfPromise;
-}
 
 let cancelled = false;
 
@@ -82,28 +69,14 @@ export default {
     };
 
     const compressLossless = async (file) => {
-      const stamp = Date.now();
-      const inputPath = `/compress-in-${stamp}.pdf`;
-      const outputPath = `/compress-out-${stamp}.pdf`;
-      const qpdf = await loadQpdf();
-      try {
-        qpdf.FS.writeFile(inputPath, new Uint8Array(await file.arrayBuffer()));
-        const exitCode = qpdf.callMain([
-          '--object-streams=generate',
-          '--compress-streams=y',
-          '--recompress-flate',
-          '--compression-level=9',
-          '--remove-unreferenced-resources=yes',
-          inputPath,
-          outputPath,
-        ]);
-        // qpdf exit code 3 means "succeeded with warnings".
-        if (exitCode !== 0 && exitCode !== 3) throw new Error(`qpdf exited with ${exitCode}`);
-        return new Blob([qpdf.FS.readFile(outputPath)], { type: 'application/pdf' });
-      } finally {
-        try { qpdf.FS.unlink(inputPath); } catch {}
-        try { qpdf.FS.unlink(outputPath); } catch {}
-      }
+      const { bytes } = await runQpdf(new Uint8Array(await file.arrayBuffer()), [
+        '--object-streams=generate',
+        '--compress-streams=y',
+        '--recompress-flate',
+        '--compression-level=9',
+        '--remove-unreferenced-resources=yes',
+      ]);
+      return new Blob([bytes], { type: 'application/pdf' });
     };
 
     const compressAsImages = async (file, { dpi, quality }) => {

@@ -1,7 +1,7 @@
 // Pocket Tools — service worker.
 // Strategy: full app precache for offline-first install, plus runtime refreshes.
 
-const VERSION = 'pocket-everyday-122aa413da';
+const VERSION = 'pocket-everyday-de666e468e';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME  = `${VERSION}-runtime`;
 const RUNTIME_MAX_ENTRIES = 120;
@@ -13,14 +13,15 @@ const PRECACHE_URLS = [
   './css/tool-layouts.css?v=fe55b85030',
   '../../shared/css/ui.css?v=1788c955f2',
   './js/theme.js?v=778bf8ced5',
-  './js/app.js?v=a236fb9c18',
-  './js/router.js?v=8245bf48c3',
+  './js/app.js?v=93b57b7c5a',
+  './js/router.js?v=dd308e7765',
   './js/registry.js?v=f884bb8482',
   './js/core/ui.js',
   './js/core/file.js',
   './js/core/validate.js',
   './js/core/lazy.js',
   './js/core/pdf-pages.js',
+  './js/core/qpdf.js',
   './js/core/currency.js?v=3c6b7e5874',
 
   // Shared site search (served from outside this app's folder)
@@ -91,25 +92,25 @@ const PRECACHE_URLS = [
   './templates/invoice-maker',
 
   // Tool scripts
-  './js/tools/image-compressor.js?v=a21aff13dd',
-  './js/tools/format-converter.js?v=645d60b143',
-  './js/tools/bulk-renamer.js?v=039ae90793',
-  './js/tools/social-resizer.js?v=c7aa2f7df6',
-  './js/tools/ratio-cropper.js?v=d84628f5b4',
-  './js/tools/photo-pdf.js?v=7bf96bba98',
-  './js/tools/color-picker.js?v=8bbbf2c162',
-  './js/tools/watermark.js?v=60691e8e1b',
-  './js/tools/black-and-white.js?v=3ae0e64828',
-  './js/tools/merge-pdf.js?v=d82f94f27f',
-  './js/tools/compress-pdf.js?v=8388e82c37',
-  './js/tools/pdf-to-image.js?v=c74c775928',
-  './js/tools/split-pdf.js?v=e6e6c7c988',
-  './js/tools/protect-pdf.js?v=f01c300127',
-  './js/tools/page-numbers.js?v=fb9c302ea6',
-  './js/tools/rotate-pdf.js?v=fe1c1522eb',
-  './js/tools/unprotect-pdf.js?v=3bbbe1b308',
-  './js/tools/id-masker.js?v=da8fd3a5f1',
-  './js/tools/receipt-enhancer.js?v=94810ae945',
+  './js/tools/image-compressor.js?v=609cfbca9b',
+  './js/tools/format-converter.js?v=ac878d377d',
+  './js/tools/bulk-renamer.js?v=b71bc66251',
+  './js/tools/social-resizer.js?v=c9edbaab4d',
+  './js/tools/ratio-cropper.js?v=0eca6f0807',
+  './js/tools/photo-pdf.js?v=86782e1edd',
+  './js/tools/color-picker.js?v=dedd09ef5d',
+  './js/tools/watermark.js?v=b36870d0ae',
+  './js/tools/black-and-white.js?v=accf645036',
+  './js/tools/merge-pdf.js?v=80f9e68244',
+  './js/tools/compress-pdf.js?v=df2aa05233',
+  './js/tools/pdf-to-image.js?v=cea9fa5c5e',
+  './js/tools/split-pdf.js?v=56b5b2f063',
+  './js/tools/protect-pdf.js?v=5ecd44ba45',
+  './js/tools/page-numbers.js?v=22d94cb6f0',
+  './js/tools/rotate-pdf.js?v=6c6fa6fabc',
+  './js/tools/unprotect-pdf.js?v=0e4fec5ed3',
+  './js/tools/id-masker.js?v=1bab8107ca',
+  './js/tools/receipt-enhancer.js?v=740d84f8a3',
   './js/tools/word-counter.js?v=0bd9287ddf',
   './js/tools/case-converter.js?v=407f630c69',
   './js/tools/bill-splitter.js?v=83debf1444',
@@ -124,10 +125,10 @@ const PRECACHE_URLS = [
   './js/tools/timezone.js?v=decb2cd2da',
   './js/tools/team-generator.js?v=72f649fdc4',
   './js/tools/password-generator.js?v=bf2f157a86',
-  './js/tools/qr-generator.js?v=16a9246d06',
+  './js/tools/qr-generator.js?v=e26a61cc61',
   './js/tools/random-decision.js?v=cced0dd425',
-  './js/tools/signature-png.js?v=4f6eb7d5f8',
-  './js/tools/invoice-maker.js?v=f2ec386c7a',
+  './js/tools/signature-png.js?v=8ea138ad0e',
+  './js/tools/invoice-maker.js?v=8bbef13e04',
 ];
 
 // A redirected response can't answer a page load: Chrome shows ERR_FAILED.

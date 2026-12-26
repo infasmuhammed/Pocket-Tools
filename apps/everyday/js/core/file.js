@@ -26,7 +26,6 @@ const IMAGE_MIMES = [
   'image/avif-sequence',
 ];
 const IMAGE_MIMES_PREFIX = 'image/';
-const PDF_MIME = 'application/pdf';
 const IMAGE_FORMATS = {
   jpeg: {
     extensions: ['jpg', 'jpeg'],
@@ -176,16 +175,11 @@ export const FileHelper = {
   async validatePdf(file, maxMB = LIMITS.PDF_MB) {
     if (!file) return { ok: false, error: 'No file selected.' };
     if (file.size > maxMB * MB) return { ok: false, error: `PDF too large. Max ${maxMB} MB.` };
-    if (file.type && file.type !== PDF_MIME) {
-      return { ok: false, error: 'That doesn\'t look like a PDF.' };
-    }
-    if (ext(file.name) !== 'pdf') return { ok: false, error: 'File must end in .pdf' };
-    // Magic-byte check: %PDF
+    // Go by the content only: phones often hand over a real PDF with another
+    // file type or without ".pdf". "%PDF" may come a little after the start.
     try {
-      const head = await file.slice(0, 4).arrayBuffer();
-      const bytes = new Uint8Array(head);
-      const magic = String.fromCharCode(...bytes);
-      if (magic !== '%PDF') return { ok: false, error: 'File is not a valid PDF.' };
+      const bytes = new Uint8Array(await file.slice(0, 1024).arrayBuffer());
+      if (!String.fromCharCode(...bytes).includes('%PDF')) return { ok: false, error: 'File is not a valid PDF.' };
     } catch {
       return { ok: false, error: 'Could not read file.' };
     }
