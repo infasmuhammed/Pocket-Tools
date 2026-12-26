@@ -1,0 +1,93 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Pages</p>
+  <h2>Search &amp; Social Preview</h2>
+  <p>See how a page looks on Google and when its link is shared, then copy the tags for it.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <details class="panel">
+    <summary>Fill this in from a page&#39;s code</summary>
+    <div class="seo-stack">
+      <div class="field"><label for="sp-html">Paste the page's HTML</label><textarea id="sp-html" class="textarea" rows="5" spellcheck="false" placeholder="&lt;head&gt; ... &lt;/head&gt;"></textarea></div>
+      <div class="seo-row"><button id="sp-read" class="btn btn-secondary" type="button">Fill in from this code</button></div>
+    </div>
+  </details>
+  <div class="seo-split">
+    <section class="panel" aria-label="Page details">
+      <div class="field"><label for="sp-url">Page address</label><input id="sp-url" class="input" value="" placeholder="https://example.com/page" autocomplete="off" inputmode="url"></div>
+      <div class="field"><label for="sp-title">Title</label><input id="sp-title" class="input" value="" autocomplete="off"></div>
+      <div class="field"><label for="sp-description">Description</label><textarea id="sp-description" class="textarea" rows="3" spellcheck="false"></textarea></div>
+      <div class="field"><label for="sp-site">Site name</label><input id="sp-site" class="input" value="" placeholder="Example" autocomplete="off"></div>
+      <div class="field"><label for="sp-image">Picture address</label><input id="sp-image" class="input" value="" placeholder="https://example.com/picture.jpg" autocomplete="off" inputmode="url"></div>
+      <div class="field"><label for="sp-alt">What the picture shows</label><input id="sp-alt" class="input" value="" autocomplete="off"></div>
+      <div class="field"><label for="sp-picture">Picture file, for the preview only</label><input id="sp-picture" class="input" type="file" accept="image/*"></div>
+      <button id="sp-picture-clear" class="btn btn-secondary" type="button" hidden>Remove the picture</button>
+      <div class="field"><label for="sp-type">Kind of page</label><select id="sp-type" class="select"><option value="website">Website or page</option><option value="article">Article</option></select></div>
+      <details id="sp-more">
+        <summary>Use a different title or text when shared</summary>
+        <div class="seo-stack">
+          <div class="field"><label for="sp-socialTitle">Title when shared</label><input id="sp-socialTitle" class="input" value="" autocomplete="off"></div>
+          <div class="field"><label for="sp-socialDescription">Description when shared</label><textarea id="sp-socialDescription" class="textarea" rows="2" spellcheck="false"></textarea></div>
+        </div>
+      </details>
+    </section>
+    <section class="panel" aria-label="Google preview and checks">
+      <div class="seo-stack">
+        <article class="ui-card seo-preview" aria-label="Google preview">
+          <span class="mini-label">Google</span>
+          <p><strong data-show="site"></strong></p>
+          <p data-show="trail"></p>
+          <h3 data-show="google-title"></h3>
+          <p data-show="google-description"></p>
+        </article>
+      </div>
+      <p id="sp-status" class="inline-status" role="status"></p>
+      <ul id="sp-checks" class="seo-list"></ul>
+    </section>
+  </div>
+  <section class="panel seo-stack" aria-label="Previews when shared">
+    <div class="seo-previews">
+      <article class="ui-card seo-preview" aria-label="WhatsApp preview">
+        <span class="mini-label">WhatsApp</span>
+        <div class="seo-picture"><span>Your picture</span></div>
+        <h3 data-show="title"></h3>
+        <p data-show="description"></p>
+        <p data-show="host"></p>
+      </article>
+      <article class="ui-card seo-preview" aria-label="Facebook preview">
+        <span class="mini-label">Facebook</span>
+        <div class="seo-picture"><span>Your picture</span></div>
+        <p data-show="host"></p>
+        <h3 data-show="title"></h3>
+        <p data-show="description"></p>
+      </article>
+      <article class="ui-card seo-preview" aria-label="X preview">
+        <span class="mini-label">X</span>
+        <div class="seo-picture"><span>Your picture</span></div>
+        <h3 data-show="title"></h3>
+        <p data-show="from"></p>
+      </article>
+    </div>
+    <p class="field-hint">A close guide. Each app changes its design and cuts text in its own way.</p>
+  </section>
+  <section class="panel seo-stack" aria-label="Tags">
+    <div class="panel-title"><h3>Tags for your page</h3></div>
+    <pre id="sp-output" class="output seo-code" role="region" tabindex="0" aria-label="Tags for your page"></pre>
+    <div class="seo-row"><button id="sp-copy" class="btn" type="button">Copy tags</button></div>
+  </section>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Why does an app still show my old picture?</h3>
+      <p>Apps keep a saved copy of a link for a while. Facebook has a Sharing Debugger that fetches the page again. For the others, wait or share the link with ?v=2 at the end.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Type the page details, or paste the page&#39;s code to fill them in.</li>
+        <li>Choose the picture file to see it in the previews.</li>
+        <li>Copy the tags into the &lt;head&gt; of your page.</li>
+      </ol>
+    </section>
+  </div>
+</div>

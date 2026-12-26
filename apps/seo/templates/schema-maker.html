@@ -1,0 +1,36 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Pages</p>
+  <h2>Structured Data Maker</h2>
+  <p>Fill in the details and copy the JSON-LD code that tells search engines what your page is about.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="seo-split">
+    <section class="panel" aria-label="Details">
+      <div class="field"><label for="sc-type">What is the page about?</label><select id="sc-type" class="select"><option value="article">An article</option><option value="product">A product</option><option value="business">A local business</option><option value="faq">Questions and answers</option></select></div>
+      <p id="sc-note" class="field-hint"></p>
+      <div id="sc-fields" class="seo-stack"></div>
+    </section>
+    <section class="panel" aria-label="Code">
+      <pre id="sc-output" class="output seo-code" role="region" tabindex="0" aria-label="Structured data code"></pre>
+      <div class="seo-row"><button id="sc-copy" class="btn" type="button">Copy code</button></div>
+      <p id="sc-status" class="inline-status" role="status"></p>
+      <ul id="sc-checks" class="seo-list"></ul>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Will Google show my page differently?</h3>
+      <p>It can, but Google decides and does not promise it. The details must be true and visible on the page too. After publishing, check the page with Google&#39;s Rich Results Test.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Pick what the page is about.</li>
+        <li>Fill in the details. Empty ones are left out of the code.</li>
+        <li>Copy the code into the &lt;head&gt; or &lt;body&gt; of the page.</li>
+      </ol>
+    </section>
+  </div>
+</div>

@@ -1,0 +1,58 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Crawling</p>
+  <h2>Robots.txt Maker &amp; Tester</h2>
+  <p>Make a robots.txt file, or paste one and see which pages it blocks.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="seo-split">
+    <section id="rt-options" class="panel" aria-label="Options">
+      <div class="panel-title"><h3>Make a file</h3></div>
+      <div class="field"><label for="rt-access">Search engines and other crawlers</label><select id="rt-access" class="select"><option value="all">May open the site</option><option value="none">Block the whole site</option></select></div>
+      <div class="field"><label for="rt-block">Block these folders or pages, one per line</label><textarea id="rt-block" class="textarea" rows="3" spellcheck="false" placeholder="/admin/"></textarea></div>
+      <div class="field"><label for="rt-allow">But allow these, one per line</label><textarea id="rt-allow" class="textarea" rows="2" spellcheck="false" placeholder="/admin/help/"></textarea></div>
+      <div class="seo-choices" role="group" aria-labelledby="rt-ai">
+        <span id="rt-ai" class="mini-label">Block AI crawlers</span>
+        <label><input type="checkbox" data-bot="GPTBot"> GPTBot (ChatGPT training)</label>
+        <label><input type="checkbox" data-bot="ClaudeBot"> ClaudeBot (Claude training)</label>
+        <label><input type="checkbox" data-bot="Google-Extended"> Google-Extended (Gemini training)</label>
+        <label><input type="checkbox" data-bot="Applebot-Extended"> Applebot-Extended (Apple training)</label>
+        <label><input type="checkbox" data-bot="meta-externalagent"> meta-externalagent (Meta training)</label>
+        <label><input type="checkbox" data-bot="CCBot"> CCBot (Common Crawl, a public web copy)</label>
+        <label><input type="checkbox" data-bot="OAI-SearchBot"> OAI-SearchBot (ChatGPT search)</label>
+        <label><input type="checkbox" data-bot="Claude-SearchBot"> Claude-SearchBot (Claude search)</label>
+        <label><input type="checkbox" data-bot="PerplexityBot"> PerplexityBot (Perplexity search)</label>
+      </div>
+      <div class="field"><label for="rt-sitemaps">Sitemap addresses, one per line</label><textarea id="rt-sitemaps" class="textarea" rows="2" spellcheck="false" placeholder="https://example.com/sitemap.xml"></textarea></div>
+      <div class="seo-row"><button id="rt-make" class="btn btn-secondary" type="button">Use these options in the file</button></div>
+    </section>
+    <section class="panel" aria-label="File">
+      <div class="field"><label for="rt-file">robots.txt, made here or pasted</label><textarea id="rt-file" class="textarea" rows="14" spellcheck="false"></textarea></div>
+      <div id="rt-status" class="status-line" role="status"></div>
+      <ul id="rt-issues" class="seo-list"></ul>
+      <div class="seo-row"><button id="rt-copy" class="btn" type="button">Copy</button><button id="rt-download" class="btn btn-secondary" type="button">Download</button></div>
+    </section>
+  </div>
+  <section class="panel seo-stack" aria-label="Test pages">
+    <div class="panel-title"><h3>Test pages</h3></div>
+    <div class="field"><label for="rt-bot">Crawler</label><input id="rt-bot" class="input" value="Googlebot" list="rt-bots" autocomplete="off" spellcheck="false"></div>
+    <datalist id="rt-bots"><option value="Googlebot"></option><option value="Googlebot-Image"></option><option value="Bingbot"></option><option value="DuckDuckBot"></option><option value="GPTBot"></option><option value="ClaudeBot"></option><option value="Google-Extended"></option><option value="Applebot-Extended"></option><option value="meta-externalagent"></option><option value="CCBot"></option><option value="OAI-SearchBot"></option><option value="Claude-SearchBot"></option><option value="PerplexityBot"></option></datalist>
+    <div class="field"><label for="rt-urls">Pages to test, one per line</label><textarea id="rt-urls" class="textarea" rows="3" spellcheck="false" placeholder="/admin/settings"></textarea></div>
+    <ul id="rt-results" class="seo-list" aria-live="polite"></ul>
+  </section>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Does blocking a page hide it from Google?</h3>
+      <p>No. It stops the crawler from reading the page, but the address can still show in results if other sites link to it. To keep a page out of search, let it be crawled and add a noindex tag. Robots.txt is also a request, not a lock: some bots ignore it, and anyone can read the file.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose what to block. The file is written as you type.</li>
+        <li>Test a few pages to be sure the right ones are blocked.</li>
+        <li>Put the file at the top of your site, as example.com/robots.txt.</li>
+      </ol>
+    </section>
+  </div>
+</div>

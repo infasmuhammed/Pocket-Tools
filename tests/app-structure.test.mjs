@@ -12,7 +12,7 @@ const root = path.join(path.dirname(fileURLToPath(import.meta.url)), '..');
 const read = (p) => fs.readFileSync(path.join(root, p), 'utf8');
 const exists = (p) => fs.existsSync(path.join(root, p));
 
-// ---------- Pocket Dev, Pocket QA and Pocket Clean (same shell) ----------
+// ---------- Pocket Dev, Pocket QA, Pocket Clean and Pocket SEO (same shell) ----------
 
 const shellApp = (app, name, count, constant) => {
   const source = read(`apps/${app}/js/app.js`);
@@ -24,7 +24,7 @@ const shellApp = (app, name, count, constant) => {
     coreImport: /from "(\.\/core\.js\?v=[\w.-]+)";/.exec(source)[1],
   };
 };
-const shellApps = [shellApp('dev', 'Pocket Dev', 27, 'DEV_TOOLS_VERSION'), shellApp('qa', 'Pocket QA', 23, 'QA_TOOLS_VERSION'), shellApp('clean', 'Pocket Clean', 5, 'CLEAN_TOOLS_VERSION')];
+const shellApps = [shellApp('dev', 'Pocket Dev', 27, 'DEV_TOOLS_VERSION'), shellApp('qa', 'Pocket QA', 23, 'QA_TOOLS_VERSION'), shellApp('clean', 'Pocket Clean', 5, 'CLEAN_TOOLS_VERSION'), shellApp('seo', 'Pocket SEO', 5, 'SEO_TOOLS_VERSION')];
 
 for (const { app, name, count, sw, ids, toolsVersion, coreImport } of shellApps) {
   test(`${name} registry lists ${count} tools`, () => {
@@ -74,13 +74,13 @@ for (const { app, name, count, sw, ids, toolsVersion, coreImport } of shellApps)
   });
 }
 
-for (const [app, name] of [['qa', 'Pocket QA'], ['clean', 'Pocket Clean']]) {
+for (const [app, name] of [['qa', 'Pocket QA'], ['clean', 'Pocket Clean'], ['seo', 'Pocket SEO']]) {
   test(`${name} keeps its own settings and loads its own layout file`, () => {
     for (const file of ['js/app.js', 'js/theme.js', 'sw.js']) {
-      const others = ['everyday', 'dev', 'qa', 'clean'].filter((other) => other !== app).join('|');
+      const others = ['everyday', 'dev', 'qa', 'clean', 'seo'].filter((other) => other !== app).join('|');
       assert.doesNotMatch(read(`apps/${app}/${file}`), new RegExp(`pt-(${others})-|pocket-(${others})-`), `apps/${app}/${file} must not share storage or caches with another app`);
     }
-    const otherNames = ['Pocket Everyday', 'Pocket Dev', 'Pocket QA', 'Pocket Clean'].filter((other) => other !== name).join('|');
+    const otherNames = ['Pocket Everyday', 'Pocket Dev', 'Pocket QA', 'Pocket Clean', 'Pocket SEO'].filter((other) => other !== name).join('|');
     assert.doesNotMatch(read(`apps/${app}/js/app.js`).replace(/\/\/.*/g, ''), new RegExp(otherNames), `${app} app.js shows another app's name`);
     const index = read(`apps/${app}/index.html`);
     const v = new RegExp(`css/${app}-layouts\\.css\\?v=([\\w.-]+)`).exec(index)?.[1];
@@ -141,7 +141,7 @@ const htmlFiles = (() => {
 })();
 
 test('search loads only on the home page and the app home pages, at one version', () => {
-  const withSearch = ['home/index.html', 'apps/everyday/index.html', 'apps/dev/index.html', 'apps/qa/index.html', 'apps/clean/index.html'];
+  const withSearch = ['home/index.html', 'apps/everyday/index.html', 'apps/dev/index.html', 'apps/qa/index.html', 'apps/clean/index.html', 'apps/seo/index.html'];
   const versions = new Set();
   for (const file of htmlFiles) {
     const m = read(file).match(/\/shared\/js\/command-palette\.js\?v=([\w.-]+)/);
@@ -159,12 +159,13 @@ test('search loads only on the home page and the app home pages, at one version'
   assert.ok(read('apps/dev/sw.js').includes(`"../../shared/js/command-palette.js?v=${v}"`), 'dev sw.js must precache the search script');
   assert.ok(read('apps/qa/sw.js').includes(`"../../shared/js/command-palette.js?v=${v}"`), 'qa sw.js must precache the search script');
   assert.ok(read('apps/clean/sw.js').includes(`"../../shared/js/command-palette.js?v=${v}"`), 'clean sw.js must precache the search script');
+  assert.ok(read('apps/seo/sw.js').includes(`"../../shared/js/command-palette.js?v=${v}"`), 'seo sw.js must precache the search script');
   assert.match(read('home/index.html'), /data-tool-search/, 'home page needs the search box');
 });
 
 test('pages that use the shared stylesheet all load the same version', () => {
   const versions = new Set();
-  for (const file of ['home/index.html', 'apps/everyday/index.html', 'apps/dev/index.html', 'apps/qa/index.html', 'apps/clean/index.html', 'tools/index.html', 'sponsor/index.html']) {
+  for (const file of ['home/index.html', 'apps/everyday/index.html', 'apps/dev/index.html', 'apps/qa/index.html', 'apps/clean/index.html', 'apps/seo/index.html', 'tools/index.html', 'sponsor/index.html']) {
     const m = read(file).match(/\/shared\/css\/site\.css\?v=([\w.-]+)/);
     assert.ok(m, `${file} must load /shared/css/site.css`);
     versions.add(m[1]);
@@ -176,16 +177,17 @@ test('pages that use the shared stylesheet all load the same version', () => {
   assert.ok(read('apps/dev/sw.js').includes(`"../../shared/css/site.css?v=${v}"`), 'dev sw.js must precache site.css');
   assert.ok(read('apps/qa/sw.js').includes(`"../../shared/css/site.css?v=${v}"`), 'qa sw.js must precache site.css');
   assert.ok(read('apps/clean/sw.js').includes(`"../../shared/css/site.css?v=${v}"`), 'clean sw.js must precache site.css');
+  assert.ok(read('apps/seo/sw.js').includes(`"../../shared/css/site.css?v=${v}"`), 'seo sw.js must precache site.css');
 });
 
 test('the ⌘K search loads the generated tool list', () => {
   const palette = read('shared/js/command-palette.js');
   assert.match(palette, /const TOOLS_URL = '\/tools\/tools\.json';/);
   const data = JSON.parse(read('tools/tools.json'));
-  assert.equal(data.count, 79);
+  assert.equal(data.count, 84);
   // 13 Pocket Dev tools are also in Pocket QA; they are counted once and keep one public page.
   assert.equal(data.tools.filter((t) => t.copyOf).length, 13);
-  assert.equal(data.tools.length, 92);
+  assert.equal(data.tools.length, 97);
   assert.ok(data.tools.every((t) => (t.pageUrl || t.copyOf) && t.appUrl && t.name && t.desc), 'every tool has a page, app link, name and description');
 });
 
@@ -197,7 +199,7 @@ test('no India-specific or old donation content remains', () => {
   const banned = { test: (line) => bannedWords.test(line) || bannedAcronyms.test(line) };
   const files = [
     ...htmlFiles.filter((f) => !f.startsWith('node_modules')),
-    ...['apps/everyday/js', 'apps/dev/js', 'apps/qa/js', 'apps/clean/js', 'shared/js', 'home'].flatMap((dir) => {
+    ...['apps/everyday/js', 'apps/dev/js', 'apps/qa/js', 'apps/clean/js', 'apps/seo/js', 'shared/js', 'home'].flatMap((dir) => {
       const out = [];
       const walk = (d) => fs.readdirSync(path.join(root, d), { withFileTypes: true }).forEach((e) => {
         const rel = path.join(d, e.name);
@@ -373,7 +375,7 @@ for (const { app, name } of shellApps) {
 // ---------- Sponsorship ----------
 
 test('sponsorship: no donation links, honest wording, rows match the data file', () => {
-  const pages = htmlFiles.filter((f) => /^(home|tools|sponsor|privacy|apps\/everyday\/index|apps\/dev\/index|apps\/qa\/index|apps\/clean\/index)/.test(f));
+  const pages = htmlFiles.filter((f) => /^(home|tools|sponsor|privacy|apps\/everyday\/index|apps\/dev\/index|apps\/qa\/index|apps\/clean\/index|apps\/seo\/index)/.test(f));
   for (const file of pages) {
     const html = read(file);
     assert.doesNotMatch(html, /donate|github\.com\/sponsors|ko-fi\.com|buymeacoffee/i, `${file}: donations are not offered`);
@@ -466,13 +468,13 @@ test('no page allows inline scripts', () => {
 
 test('cache-busting tokens are generated, not hand-numbered', () => {
   // scripts/stamp-versions.mjs writes 10-character content hashes; npm test runs it with --check.
-  const files = ['home/index.html', 'apps/everyday/index.html', 'apps/dev/index.html', 'apps/qa/index.html', 'apps/clean/index.html', 'sw.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'apps/qa/sw.js', 'apps/clean/sw.js', 'apps/everyday/js/router.js', 'apps/everyday/js/core/lazy.js'];
+  const files = ['home/index.html', 'apps/everyday/index.html', 'apps/dev/index.html', 'apps/qa/index.html', 'apps/clean/index.html', 'apps/seo/index.html', 'sw.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'apps/qa/sw.js', 'apps/clean/sw.js', 'apps/seo/sw.js', 'apps/everyday/js/router.js', 'apps/everyday/js/core/lazy.js'];
   for (const file of files) {
     for (const m of read(file).matchAll(/\?v=([\w.-]+)/g)) {
       assert.match(m[1], /^[0-9a-f]{10}$/, `${file}: ?v=${m[1]} is not a generated token (run npm run stamp)`);
     }
   }
-  for (const sw of ['sw.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'apps/qa/sw.js', 'apps/clean/sw.js']) {
+  for (const sw of ['sw.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'apps/qa/sw.js', 'apps/clean/sw.js', 'apps/seo/sw.js']) {
     assert.match(read(sw), /const VERSION = ["']pocket-[a-z]+-[0-9a-f]{10}["']/, `${sw}: VERSION must be generated`);
   }
 });
@@ -489,7 +491,7 @@ test('Pocket Everyday loads PDF.js as a module from lib/, and the old UMD build 
 // Cloudflare answers templates/<id>.html with a 307 to templates/<id>, so a
 // ".html" URL costs every first tool load an extra round trip.
 test('tool templates are fetched and precached without .html', () => {
-  for (const file of ['apps/everyday/js/router.js', 'apps/dev/js/app.js', 'apps/qa/js/app.js', 'apps/clean/js/app.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'apps/qa/sw.js', 'apps/clean/sw.js', 'sw.js']) {
+  for (const file of ['apps/everyday/js/router.js', 'apps/dev/js/app.js', 'apps/qa/js/app.js', 'apps/clean/js/app.js', 'apps/seo/js/app.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'apps/qa/sw.js', 'apps/clean/sw.js', 'apps/seo/sw.js', 'sw.js']) {
     assert.doesNotMatch(read(file), /templates\/[^"'`\s]*\.html/, `${file}: use templates/<id>, not templates/<id>.html`);
   }
   const everydaySw = read('apps/everyday/sw.js');
@@ -505,7 +507,7 @@ test('tool templates are fetched and precached without .html', () => {
 
 test('every page loads Cloudflare Web Analytics and its CSP allows it', () => {
   const pages = execSync("git ls-files '*.html'", { cwd: root, encoding: 'utf8' }).trim().split('\n')
-    .filter((f) => !/^apps\/(everyday|dev|qa|clean)\/templates\//.test(f) && read(f).includes('</head>'));
+    .filter((f) => !/^apps\/(everyday|dev|qa|clean|seo)\/templates\//.test(f) && read(f).includes('</head>'));
   for (const file of pages) {
     const html = read(file);
     assert.match(html, /<script defer src="https:\/\/static\.cloudflareinsights\.com\/beacon\.min\.js" data-cf-beacon='\{"token": "[0-9a-f]{32}"\}'><\/script>/, `${file} is missing the analytics beacon`);

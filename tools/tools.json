@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/build-tools-index.mjs",
-  "count": 79,
+  "count": 84,
   "tools": [
     {
       "id": "image-compressor",
@@ -1026,6 +1026,61 @@
       "categoryLabel": "Clean",
       "appUrl": "/apps/clean/#/tool/media-cleaner",
       "pageUrl": "/tools/video-metadata-remover/"
+    },
+    {
+      "id": "social-preview",
+      "app": "seo",
+      "appName": "Pocket SEO",
+      "name": "Search & Social Preview",
+      "desc": "See how a page looks on Google, WhatsApp, Facebook and X, and copy its tags",
+      "category": "pages",
+      "categoryLabel": "Pages",
+      "appUrl": "/apps/seo/#/tool/social-preview",
+      "pageUrl": "/tools/open-graph-preview/"
+    },
+    {
+      "id": "schema-maker",
+      "app": "seo",
+      "appName": "Pocket SEO",
+      "name": "Structured Data Maker",
+      "desc": "Make JSON-LD for articles, products, local businesses and FAQs",
+      "category": "pages",
+      "categoryLabel": "Pages",
+      "appUrl": "/apps/seo/#/tool/schema-maker",
+      "pageUrl": "/tools/schema-markup-generator/"
+    },
+    {
+      "id": "slug-maker",
+      "app": "seo",
+      "appName": "Pocket SEO",
+      "name": "Slug Maker",
+      "desc": "Turn titles into clean web addresses, many at once",
+      "category": "pages",
+      "categoryLabel": "Pages",
+      "appUrl": "/apps/seo/#/tool/slug-maker",
+      "pageUrl": "/tools/slug-generator/"
+    },
+    {
+      "id": "robots-txt",
+      "app": "seo",
+      "appName": "Pocket SEO",
+      "name": "Robots.txt Maker & Tester",
+      "desc": "Make a robots.txt file and check which pages it blocks",
+      "category": "crawling",
+      "categoryLabel": "Crawling",
+      "appUrl": "/apps/seo/#/tool/robots-txt",
+      "pageUrl": "/tools/robots-txt-generator/"
+    },
+    {
+      "id": "sitemap-maker",
+      "app": "seo",
+      "appName": "Pocket SEO",
+      "name": "Sitemap Maker & Checker",
+      "desc": "Turn a list of links into a sitemap, or find mistakes in one",
+      "category": "crawling",
+      "categoryLabel": "Crawling",
+      "appUrl": "/apps/seo/#/tool/sitemap-maker",
+      "pageUrl": "/tools/sitemap-generator/"
     }
   ]
 }

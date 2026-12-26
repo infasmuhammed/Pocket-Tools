@@ -1,0 +1,40 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Crawling</p>
+  <h2>Sitemap Maker &amp; Checker</h2>
+  <p>Turn a list of addresses into an XML sitemap, or check one you already have.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <section class="panel seo-stack" aria-label="Make a sitemap">
+    <div class="panel-title"><h3>Make a sitemap</h3></div>
+    <div class="field"><label for="sm-site">Your site, if the list has short addresses like /about</label><input id="sm-site" class="input" value="" placeholder="https://example.com" autocomplete="off" inputmode="url"></div>
+    <div class="field"><label for="sm-urls">Page addresses, one per line</label><textarea id="sm-urls" class="textarea" rows="8" spellcheck="false" placeholder="https://example.com/&#10;https://example.com/about 2026-12-27"></textarea></div>
+    <p class="field-hint">Add a date after an address to say when that page last really changed. Leave it out if you are not sure.</p>
+    <div id="sm-status" class="status-line" role="status"></div>
+    <pre id="sm-output" class="output seo-code" role="region" tabindex="0" aria-label="Sitemap"></pre>
+    <div class="seo-row"><button id="sm-download" class="btn" type="button">Download sitemap.xml</button><button id="sm-copy" class="btn btn-secondary" type="button">Copy</button></div>
+    <div id="sm-files" class="seo-row"></div>
+  </section>
+  <section class="panel seo-stack" aria-label="Check a sitemap">
+    <div class="panel-title"><h3>Check a sitemap</h3></div>
+    <div class="field"><label for="sm-xml">Paste the sitemap</label><textarea id="sm-xml" class="textarea" rows="6" spellcheck="false" placeholder="&lt;?xml version=&quot;1.0&quot; encoding=&quot;UTF-8&quot;?&gt;"></textarea></div>
+    <div class="field"><label for="sm-open">Or open the file</label><input id="sm-open" class="input" type="file" accept=".xml,text/xml,application/xml"></div>
+    <div id="sm-check-status" class="status-line" role="status"></div>
+    <ul id="sm-problems" class="seo-list"></ul>
+  </section>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Does it open my site to find the pages?</h3>
+      <p>No. It works only with the list you give it, and it does not check that the pages exist. You can copy a list from your website&#39;s editor or a spreadsheet.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Paste your page addresses, one per line.</li>
+        <li>Download the sitemap and put it in the main folder of your site.</li>
+        <li>Add its address to robots.txt, or send it in Google Search Console and Bing Webmaster Tools.</li>
+      </ol>
+    </section>
+  </div>
+</div>

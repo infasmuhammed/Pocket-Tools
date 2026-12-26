@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#121211">
+  <meta name="description" content="Make a robots.txt file, block AI crawlers, and test which pages Google and other bots may open. Free, private and works offline.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="application-name" content="Pocket Tools">
+  <meta name="author" content="Pocket Tools">
+  <link rel="canonical" href="https://pockettools.in/tools/robots-txt-generator/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pocket Tools">
+  <meta property="og:title" content="Robots.txt Maker &amp; Tester | Make and Test a robots.txt File">
+  <meta property="og:description" content="Make a robots.txt file, block AI crawlers, and test which pages Google and other bots may open. Free, private and works offline.">
+  <meta property="og:url" content="https://pockettools.in/tools/robots-txt-generator/">
+  <meta property="og:image" content="https://pockettools.in/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pocket Tools: free, private browser tools">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Robots.txt Maker &amp; Tester | Make and Test a robots.txt File">
+  <meta name="twitter:description" content="Make a robots.txt file, block AI crawlers, and test which pages Google and other bots may open. Free, private and works offline.">
+  <meta name="twitter:image" content="https://pockettools.in/og-image.png">
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+  <title>Robots.txt Maker &amp; Tester | Make and Test a robots.txt File | Pocket Tools</title>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Robots.txt Maker & Tester",
+    "applicationCategory": "BusinessApplication",
+    "operatingSystem": "Any modern browser",
+    "url": "https://pockettools.in/tools/robots-txt-generator/",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Make a robots.txt file, block AI crawlers, and test which pages Google and other bots may open. Free, private and works offline.",
+    "featureList": [
+      "Rules without the syntax",
+      "Choose which AI bots may read",
+      "See what is blocked",
+      "Runs locally"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Is my file uploaded?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It is made and tested in your browser."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Does robots.txt keep a page out of Google?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. It stops the crawler from reading the page, but the address can still show in results. To keep a page out, let it be crawled and add a noindex tag."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Will blocking AI bots hurt my place in Google?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Blocking the training bots, such as GPTBot, does not block Googlebot. Blocking an AI search bot, such as OAI-SearchBot, can keep your site out of that service's answers."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Do all bots follow robots.txt?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The big search engines do, but it is a request, not a lock. Do not use it to protect private pages."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/tools/tool-page.css?v=80957be49b">
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Pocket Tools",
+            "item": "https://pockettools.in/home/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pocket SEO",
+            "item": "https://pockettools.in/apps/seo/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Robots.txt Maker & Tester",
+            "item": "https://pockettools.in/tools/robots-txt-generator/"
+        }
+    ]
+}
+  </script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "33237225270849579576825424e6e954"}'></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/home/" aria-label="Pocket Tools home">
+      <img src="/apps/seo/assets/pocket-tools-logo-192.png" alt="" aria-hidden="true">
+      <span>Pocket Tools</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/home/">Home</a>
+      <a href="/apps/seo/">Pocket SEO</a>
+      <a href="https://github.com/infasmuhammed/Pocket-Tools" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Free. Private. No uploads.</p>
+        <h1>Robots.txt Maker &amp; Tester</h1>
+        <p class="hero-copy">Choose what crawlers may open and get a ready robots.txt file. Or paste the one you have, find its mistakes and test which pages it blocks.</p>
+        <div class="actions">
+          <a class="button primary" href="/apps/seo/#/tool/robots-txt">Open Robots.txt Maker &amp; Tester</a>
+          <a class="button secondary" href="/apps/seo/">Open Pocket SEO</a>
+        </div>
+        <p class="install-hint"><a href="/apps/seo/?install">Install Pocket SEO</a> to open it from your home screen, even offline.</p>
+      </div>
+
+      <aside class="tool-card" aria-label="Robots.txt Maker &amp; Tester summary">
+        <div class="tool-card-inner">
+          <img src="/apps/seo/assets/pocket-tools-logo-192.png" alt="" aria-hidden="true">
+          <h2>Make and Test a robots.txt File</h2>
+          <p>Part of Pocket SEO, a free app with offline SEO tools that run in your browser.</p>
+          <div class="metrics">
+            <div class="metric"><span>Cost</span><strong>Free</strong></div>
+            <div class="metric"><span>Upload</span><strong>None</strong></div>
+            <div class="metric"><span>App</span><strong>PWA</strong></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <p class="label">What it does</p>
+      <h2>What you can do with Robots.txt Maker &amp; Tester</h2>
+
+      <div class="grid">
+        <article class="card">
+          <span>Make</span>
+          <h3>Rules without the syntax</h3>
+          <p>List the folders to block and your sitemap. The file is written as you type.</p>
+        </article>
+        <article class="card">
+          <span>AI</span>
+          <h3>Choose which AI bots may read</h3>
+          <p>Block GPTBot, ClaudeBot, Google-Extended and others with one tick each.</p>
+        </article>
+        <article class="card">
+          <span>Test</span>
+          <h3>See what is blocked</h3>
+          <p>Test many pages for any crawler and see which line decides.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="label">How to use</p>
+      <h2>How to use Robots.txt Maker &amp; Tester</h2>
+      <ol class="steps">
+        <li>Choose what to block, or paste your own file.</li>
+        <li>Test a few pages to be sure the right ones are blocked.</li>
+        <li>Put the file at example.com/robots.txt.</li>
+      </ol>
+    </section>
+
+    <!-- tool-extras:facts (generated by scripts/build-tools-index.mjs) -->
+    <section class="section" aria-labelledby="good-to-know-title">
+      <p class="label">Good to know</p>
+      <h2 id="good-to-know-title">Robots.txt Maker &amp; Tester features and limits</h2>
+      <ul class="steps facts">
+        <li>The tester follows the robots.txt standard (RFC 9309) and Google's rules: the longest matching rule wins, and Allow wins a tie.</li>
+        <li>Understands * and $ in paths, and groups for more than one crawler.</li>
+        <li>Points out lines most crawlers skip, such as Noindex, and Crawl-delay, which Google ignores.</li>
+        <li>Paste the file to test it. The app cannot open it from your site.</li>
+      </ul>
+    </section>
+    <!-- /tool-extras:facts -->
+    <section class="section">
+      <p class="label">FAQ</p>
+      <h2>Robots.txt Maker &amp; Tester questions</h2>
+      <div class="faq">
+        <article>
+          <h3>Is my file uploaded?</h3>
+          <p>No. It is made and tested in your browser.</p>
+        </article>
+        <article>
+          <h3>Does robots.txt keep a page out of Google?</h3>
+          <p>No. It stops the crawler from reading the page, but the address can still show in results. To keep a page out, let it be crawled and add a noindex tag.</p>
+        </article>
+        <!-- tool-extras:faq (generated by scripts/build-tools-index.mjs) -->
+        <article>
+          <h3>Will blocking AI bots hurt my place in Google?</h3>
+          <p>Blocking the training bots, such as GPTBot, does not block Googlebot. Blocking an AI search bot, such as OAI-SearchBot, can keep your site out of that service's answers.</p>
+        </article>
+        <article>
+          <h3>Do all bots follow robots.txt?</h3>
+          <p>No. The big search engines do, but it is a request, not a lock. Do not use it to protect private pages.</p>
+        </article>
+        <!-- /tool-extras:faq -->
+      </div>
+    </section>
+    <section class="section related" aria-labelledby="related-title">
+      <p class="label">Related tools</p>
+      <h2 id="related-title">More free SEO and web tools</h2>
+      <div class="related-grid">
+        <a class="related-link" href="/tools/open-graph-preview/">
+          <strong>Search &amp; Social Preview</strong>
+          <span>See how a page looks on Google, WhatsApp, Facebook and X, and copy its tags</span>
+        </a>
+        <a class="related-link" href="/tools/schema-markup-generator/">
+          <strong>Structured Data Maker</strong>
+          <span>Make JSON-LD for articles, products, local businesses and FAQs</span>
+        </a>
+        <a class="related-link" href="/tools/slug-generator/">
+          <strong>Slug Maker</strong>
+          <span>Turn titles into clean web addresses, many at once</span>
+        </a>
+        <a class="related-link" href="/tools/sitemap-generator/">
+          <strong>Sitemap Maker &amp; Checker</strong>
+          <span>Turn a list of links into a sitemap, or find mistakes in one</span>
+        </a>
+        <a class="related-link" href="/tools/html-formatter/">
+          <strong>HTML Formatter</strong>
+          <span>Format, minify, preview and copy HTML</span>
+        </a>
+        <a class="related-link" href="/tools/url-encoder-decoder/">
+          <strong>URL Encoder Decoder</strong>
+          <span>Encode, decode and parse URLs</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Pocket Tools</span>
+    <div class="footer-links">
+      <a href="/home/">Home</a>
+      <a href="/apps/seo/">Pocket SEO</a>
+      <a href="/tools/">All tools</a>
+      <a href="/sponsor/">Sponsor</a>
+      <a href="/privacy/">Privacy</a>
+    </div>
+  </footer>
+</body>
+</html>
