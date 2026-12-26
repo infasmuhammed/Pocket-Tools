@@ -1,4 +1,7 @@
 // Set 2: Pocket Everyday → Documents (7 tools).
+import fs from 'node:fs';
+
+const sample = (name) => ({ name: 'payslip.pdf', mimeType: 'application/pdf', buffer: fs.readFileSync(new URL(`../../fixtures/pdf/${name}.pdf`, import.meta.url)) });
 const pdf = (label, pages) => ({ kind: 'pdf', label, pages, name: `${label}.pdf` });
 
 async function waitEnabled(h, sel, what, timeout = 15000) {
@@ -150,10 +153,50 @@ export const tests = [
       await h.click('#up-generate');
       await h.page.waitForTimeout(3000);
       h.expect((await h.downloads()) === before, 'a wrong password still produced a file');
-      h.expect(/incorrect password|wrong password/i.test(await h.text('#tool-container')), 'wrong password: no message shown');
+      h.expect(/password did not open/i.test(await h.text('#up-validation')), 'wrong password: no message shown');
       await h.fill('#up-pass', 'open-sesame-42');
       const out = await h.download(() => h.click('#up-generate'), { timeout: 60000 });
       h.expect(out?.pdfPages === 2 && !out.pdfEncrypted && out.pdfText?.[0] === 'Locked 1', `expected an unlocked 2-page PDF, got ${JSON.stringify(out)}`);
+      // Locked PDFs as payroll and bank programs write them, each with a small
+      // fault that PDF viewers ignore. The right password must open them all.
+      const unlocks = async (name, password, spec = sample(name)) => {
+        await h.page.locator('#up-upload').setInputFiles(spec);
+        await h.waitText('#up-status', /selected/);
+        await h.fill('#up-pass', password);
+        await waitEnabled(h, '#up-generate', 'Unlock button', 30000);
+        const file = await h.download(() => h.click('#up-generate'), { timeout: 30000 });
+        h.expect(file?.pdfPages === 2 && !file.pdfEncrypted && file.pdfText?.join() === 'Sample payslip 1,Sample payslip 2', `${name}: not unlocked: ${JSON.stringify(file)} / ${await h.text('#up-validation')}`);
+      };
+      for (const name of ['locked-fault', 'locked-extra-data', 'locked-index', 'locked-pointer', 'locked-cut-short', 'locked-rc4']) await unlocks(name, 'payslip-2026');
+      await unlocks('locked-accent', 'Gehälter26');
+      await unlocks('locked-rc4', ' payslip-2026 ');
+      await unlocks('locked-rc4', 'owner-2026');
+      // Phones may pass on a PDF without its name ending or type.
+      await unlocks('no type', 'payslip-2026', { ...sample('locked-fault'), name: 'payslip', mimeType: 'application/octet-stream' });
+      // What is wrong is said plainly, and nothing is downloaded.
+      const refuses = async (name, password, message) => {
+        const count = await h.downloads();
+        await h.page.locator('#up-upload').setInputFiles(sample(name));
+        await h.waitText('#up-status', /selected/);
+        await h.fill('#up-pass', password);
+        await h.click('#up-generate');
+        await h.waitText('#up-validation', message);
+        h.expect((await h.downloads()) === count, `${name}: a file was downloaded`);
+      };
+      for (const name of ['locked-fault', 'locked-index', 'locked-pointer']) await refuses(name, 'not-this-one', /password did not open/);
+      await refuses('limits-only', 'not-this-one', /already opens without a password/);
+      // The other PDF tools name the real problem too.
+      await h.page.evaluate(() => { location.hash = '#/tool/rotate-pdf'; });
+      await h.page.locator('#rp-upload').waitFor({ state: 'attached' });
+      await h.page.locator('#rp-upload').setInputFiles(sample('locked-rc4'));
+      await h.waitText('#tool-container', /password protected\. Remove the password first/);
+      await h.page.evaluate(() => { location.hash = '#/tool/compress-pdf'; });
+      await h.page.locator('#cp-upload').waitFor({ state: 'attached' });
+      await h.page.locator('#cp-upload').setInputFiles(sample('locked-rc4'));
+      await h.waitText('#cp-status', /is ready/);
+      await h.page.selectOption('#cp-level', 'lossless');
+      await h.click('#cp-generate');
+      await h.waitText('#cp-status', /password protected/);
     },
   },
   {

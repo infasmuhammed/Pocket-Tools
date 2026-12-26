@@ -1,6 +1,7 @@
 import { UI } from '../core/ui.js';
 import { FileHelper } from '../core/file.js';
 import { loadPdfLib } from '../core/lazy.js';
+import { runQpdf } from '../core/qpdf.js';
 
 const MAX_MB = 200;
 const DEFAULT_OUTPUT_NAME = 'Protected-PDF.pdf';
@@ -15,21 +16,6 @@ const COMMON_PASSWORDS = new Set([
   'welcome',
   'iloveyou',
 ]);
-
-let qpdfPromise = null;
-
-async function loadQpdf() {
-  if (!qpdfPromise) {
-    qpdfPromise = import('../../lib/qpdf.js').then(({ default: createModule }) => createModule({
-      locateFile: () => new URL('../../lib/qpdf.wasm', import.meta.url).href,
-      noInitialRun: true,
-    })).catch((error) => {
-      qpdfPromise = null;
-      throw error;
-    });
-  }
-  return qpdfPromise;
-}
 
 const formatBytes = (bytes) => {
   const value = Number(bytes) || 0;
@@ -343,8 +329,6 @@ export default {
       }
 
       let password = passEl.value;
-      const inputPath = `/input-${Date.now()}.pdf`;
-      const outputPath = `/output-${Date.now()}.pdf`;
       let protectedFilename = cleanPdfName(outputNameEl?.value, protectedName(currentFile.name));
       let protectedSize = 0;
       let succeeded = false;
@@ -356,24 +340,10 @@ export default {
       setStatus('Applying password protection locally...', 'busy');
 
       try {
-        const qpdf = await loadQpdf();
         const inputBytes = new Uint8Array(await currentFile.arrayBuffer());
-        qpdf.FS.writeFile(inputPath, inputBytes);
+
+        const { bytes: outputBytes } = await runQpdf(inputBytes, ['--encrypt', password, password, '256', '--']);
         inputBytes.fill(0);
-
-        const exitCode = qpdf.callMain([
-          '--encrypt',
-          password,
-          password,
-          '256',
-          '--',
-          inputPath,
-          outputPath,
-        ]);
-
-        if (exitCode) throw new Error(`qpdf exited with ${exitCode}`);
-
-        const outputBytes = qpdf.FS.readFile(outputPath);
         protectedSize = outputBytes.byteLength || outputBytes.length || 0;
         const blob = new Blob([outputBytes], { type: 'application/pdf' });
         FileHelper.downloadBlob(protectedFilename, blob);
@@ -390,11 +360,6 @@ export default {
         UI.showError(message);
       } finally {
         password = '';
-        try {
-          const qpdf = await qpdfPromise;
-          try { qpdf.FS.unlink(inputPath); } catch {}
-          try { qpdf.FS.unlink(outputPath); } catch {}
-        } catch {}
         if (succeeded) {
           clearPasswords();
           showResult(protectedFilename, protectedSize);

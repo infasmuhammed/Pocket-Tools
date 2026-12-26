@@ -1,20 +1,18 @@
 import { UI } from '../core/ui.js';
 import { FileHelper } from '../core/file.js';
+import { unlockPdf as removePassword } from '../core/qpdf.js';
 
 const MAX_MB = 200;
 const DEFAULT_OUTPUT_NAME = 'Unlocked-PDF.pdf';
 
-let qpdfPromise = null;
-
-async function loadQpdf() {
-  if (!qpdfPromise) {
-    qpdfPromise = import('../../lib/qpdf.js').then(({ default: createModule }) => createModule({
-      locateFile: () => 'lib/qpdf.wasm',
-      noInitialRun: true,
-    }));
-  }
-  return qpdfPromise;
-}
+// What to say for each kind of failure from core/qpdf.js.
+const PROBLEMS = {
+  password: 'That password did not open this PDF. Check capital letters and try again.',
+  open: 'This PDF already opens without a password. It only limits things like printing or editing, and removing those limits needs the owner password.',
+  unsupported: 'This PDF is locked in a way this tool cannot read, such as with a certificate instead of a password.',
+  damaged: 'This PDF has a fault that this tool cannot repair, so it could not be unlocked. This is not about your password.',
+  engine: 'The PDF engine could not start in this browser. Check your connection, reload the page and try again.',
+};
 
 const cleanPdfName = (name, fallback = DEFAULT_OUTPUT_NAME) => {
   const cleaned = String(name || fallback)
@@ -131,14 +129,6 @@ export default {
       loadFile(file);
     };
 
-    const cleanupQpdfFiles = async (inputPath, outputPath) => {
-      try {
-        const qpdf = await qpdfPromise;
-        try { qpdf.FS.unlink(inputPath); } catch {}
-        try { qpdf.FS.unlink(outputPath); } catch {}
-      } catch {}
-    };
-
     const unlockPdf = async () => {
       updateControls();
       if (!currentFile) {
@@ -151,8 +141,6 @@ export default {
         return;
       }
 
-      const inputPath = `/input-${Date.now()}.pdf`;
-      const outputPath = `/output-${Date.now()}.pdf`;
       const currentPassword = passEl.value;
 
       processing = true;
@@ -163,23 +151,9 @@ export default {
       updateControls();
 
       try {
-        const qpdf = await loadQpdf();
-        qpdf.FS.writeFile(inputPath, new Uint8Array(await currentFile.arrayBuffer()));
-
-        const exitCode = qpdf.callMain([
-          `--password=${currentPassword}`,
-          '--decrypt',
-          inputPath,
-          outputPath,
-        ]);
-
-        if (exitCode) {
-          throw new Error('Incorrect password or unsupported PDF.');
-        }
-
-        const outputBytes = qpdf.FS.readFile(outputPath);
+        const result = await removePassword(new Uint8Array(await currentFile.arrayBuffer()), currentPassword);
         const filename = cleanPdfName(outputNameEl.value, DEFAULT_OUTPUT_NAME);
-        FileHelper.downloadBlob(filename, new Blob([outputBytes], { type: 'application/pdf' }));
+        FileHelper.downloadBlob(filename, new Blob([result.bytes], { type: 'application/pdf' }));
 
         passEl.value = '';
         passEl.type = 'password';
@@ -187,16 +161,18 @@ export default {
         toggleBtn.textContent = 'Show Password';
         resultNameEl.textContent = filename;
         resultEl.classList.remove('hidden');
-        setStatus('Unlocked PDF downloaded.', 'ready');
+        setStatus(result.warnings
+          ? 'Unlocked PDF downloaded. The original has a small fault in how it was made, so check that every page looks right.'
+          : 'Unlocked PDF downloaded.', 'ready');
         setValidation('Password accepted. The unlocked PDF was downloaded.', true, true);
         UI.showSuccess('Unlocked PDF downloaded.');
       } catch (error) {
         console.warn(error);
-        setStatus('Could not unlock this PDF. Check the password and try again.', 'error');
-        setValidation('Incorrect password, unsupported PDF, or corrupted file.', false, true);
-        UI.showError('Incorrect password, unsupported PDF, or corrupted file.');
+        const message = PROBLEMS[error?.kind] || 'Could not unlock this PDF. Your browser may be low on memory; close other tabs and try again.';
+        setStatus('This PDF was not unlocked.', 'error');
+        setValidation(message, false, true);
+        UI.showError(message);
       } finally {
-        await cleanupQpdfFiles(inputPath, outputPath);
         processing = false;
         UI.setLoading(generateBtn, false, 'Unlock PDF');
         updateControls();
