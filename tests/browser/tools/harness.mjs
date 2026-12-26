@@ -151,6 +151,10 @@ export function pageInit() {
       out.pdfEncrypted = /\/Encrypt\b/.test(raw);
       try {
         const { loadPdfLib } = await import(new URL('/apps/everyday/js/core/lazy.js', location.href).href);
+        if (!window.PDFLib && !location.pathname.startsWith('/apps/everyday/')) {
+          // Other apps don't have pdf-lib, so read their PDFs with Pocket Everyday's copy.
+          await new Promise((resolve, reject) => document.head.append(Object.assign(document.createElement('script'), { src: '/apps/everyday/lib/pdf-lib.min.js', onload: resolve, onerror: reject })));
+        }
         const PDFLib = await loadPdfLib();
         const doc = await PDFLib.PDFDocument.load(await blob.arrayBuffer(), { ignoreEncryption: true });
         out.pdfPages = doc.getPageCount();

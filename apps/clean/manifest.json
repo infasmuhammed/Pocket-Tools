@@ -1,7 +1,7 @@
 {
   "name": "Pocket Clean",
   "short_name": "PT Clean",
-  "description": "See and remove the hidden details in photos: location, camera, dates, author and AI labels. Works offline.",
+  "description": "See and remove the hidden details in photos, PDFs and Office files: location, names, dates, editing history and AI labels. Works offline.",
   "start_url": "./",
   "scope": "./",
   "id": "./",

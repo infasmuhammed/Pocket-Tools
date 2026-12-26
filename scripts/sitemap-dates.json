@@ -1,13 +1,13 @@
 {
-  "https://pockettools.in/home/": "dd111805ce2f1d04",
-  "https://pockettools.in/tools/": "81c98fb0f1291471",
+  "https://pockettools.in/home/": "5a08b86fa0647a11",
+  "https://pockettools.in/tools/": "a32680f57eb1ef89",
   "https://pockettools.in/sponsor/": "f2bc0a374095c2a6",
   "https://pockettools.in/privacy/": "4a7f3fdae3c52951",
   "https://pockettools.in/sponsor/terms/": "027dcb7927c570f3",
-  "https://pockettools.in/apps/everyday/": "3fc131e83a2ccd5f",
-  "https://pockettools.in/apps/dev/": "48d4c8b3dabdf89e",
-  "https://pockettools.in/apps/qa/": "38d15c8336c8774f",
-  "https://pockettools.in/apps/clean/": "87285fe8244889a4",
+  "https://pockettools.in/apps/everyday/": "92cafc4eda297607",
+  "https://pockettools.in/apps/dev/": "9c7660c35d82cbca",
+  "https://pockettools.in/apps/qa/": "4828d96ab2c51ede",
+  "https://pockettools.in/apps/clean/": "91031aaed828c8e2",
   "https://pockettools.in/tools/receipt-enhancer/": "c5ade87613e9f238",
   "https://pockettools.in/tools/pdf-merge/": "694d605caa0ab477",
   "https://pockettools.in/tools/pdf-split/": "9a5e1882fe7e7e7e",
@@ -94,6 +94,8 @@
   "https://pockettools.in/tools/test-file-generator/": "93dabda3a788bdda",
   "https://pockettools.in/tools/text-json-compare/": "3226953a13167a88",
   "https://pockettools.in/tools/http-status-codes/": "2c81401c3755ee3b",
-  "https://pockettools.in/tools/metadata-viewer/": "4c5543f96a619831",
-  "https://pockettools.in/tools/image-metadata-remover/": "99d9fc14872da799"
+  "https://pockettools.in/tools/metadata-viewer/": "674b2b6c11497740",
+  "https://pockettools.in/tools/image-metadata-remover/": "7158878014e28ff7",
+  "https://pockettools.in/tools/pdf-metadata-remover/": "61a65536890fed7f",
+  "https://pockettools.in/tools/office-metadata-remover/": "8299056a21c0560c"
 }

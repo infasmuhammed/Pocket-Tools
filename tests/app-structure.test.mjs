@@ -24,7 +24,7 @@ const shellApp = (app, name, count, constant) => {
     coreImport: /from "(\.\/core\.js\?v=[\w.-]+)";/.exec(source)[1],
   };
 };
-const shellApps = [shellApp('dev', 'Pocket Dev', 27, 'DEV_TOOLS_VERSION'), shellApp('qa', 'Pocket QA', 23, 'QA_TOOLS_VERSION'), shellApp('clean', 'Pocket Clean', 2, 'CLEAN_TOOLS_VERSION')];
+const shellApps = [shellApp('dev', 'Pocket Dev', 27, 'DEV_TOOLS_VERSION'), shellApp('qa', 'Pocket QA', 23, 'QA_TOOLS_VERSION'), shellApp('clean', 'Pocket Clean', 4, 'CLEAN_TOOLS_VERSION')];
 
 for (const { app, name, count, sw, ids, toolsVersion, coreImport } of shellApps) {
   test(`${name} registry lists ${count} tools`, () => {
@@ -46,12 +46,12 @@ for (const { app, name, count, sw, ids, toolsVersion, coreImport } of shellApps)
     for (const id of ids) {
       const source = read(`apps/${app}/js/tools/${id}.js`);
       const imports = [...source.matchAll(/from "([^"]+)"/g)].map((m) => m[1]);
-      // Pocket Clean's tools also share two files next to core.js; both must be precached.
+      // Pocket Clean's tools also share files next to core.js; all must be precached.
       const others = imports.filter((url) => url !== expected);
       if (app === 'clean') {
-        for (const url of others) assert.ok(/^\.\.\/(metadata|findings)\.js\?v=/.test(url) && sw.includes(`"${url.replace('../', './js/')}"`), `${id}.js imports ${url}, which sw.js must precache`);
+        for (const url of others) assert.ok(/^\.\.\/(metadata|findings|cleaner|pdf-details|office-details)\.js\?v=/.test(url) && sw.includes(`"${url.replace('../', './js/')}"`), `${id}.js imports ${url}, which sw.js must precache`);
       } else assert.deepEqual(others, [], `${id}.js may only import ${expected}`);
-      assert.ok(imports.includes(expected), `${id}.js must import ${expected}`);
+      assert.ok(imports.includes(expected) || (app === 'clean' && others.some((url) => url.includes('/cleaner.js'))), `${id}.js must import ${expected}`);
       assert.match(source, /export default init;\s*$/, `${id}.js must default-export its init function`);
     }
   });
@@ -182,10 +182,10 @@ test('the ⌘K search loads the generated tool list', () => {
   const palette = read('shared/js/command-palette.js');
   assert.match(palette, /const TOOLS_URL = '\/tools\/tools\.json';/);
   const data = JSON.parse(read('tools/tools.json'));
-  assert.equal(data.count, 76);
+  assert.equal(data.count, 78);
   // 13 Pocket Dev tools are also in Pocket QA; they are counted once and keep one public page.
   assert.equal(data.tools.filter((t) => t.copyOf).length, 13);
-  assert.equal(data.tools.length, 89);
+  assert.equal(data.tools.length, 91);
   assert.ok(data.tools.every((t) => (t.pageUrl || t.copyOf) && t.appUrl && t.name && t.desc), 'every tool has a page, app link, name and description');
 });
 

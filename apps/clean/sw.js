@@ -1,17 +1,17 @@
-const VERSION = "pocket-clean-9c7c18054b";
+const VERSION = "pocket-clean-2984d42e8f";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
 
 const PRECACHE_URLS = [
   "./",
-  "./manifest.json?v=4792a9a147",
+  "./manifest.json?v=0b1fc978fb",
   "./css/styles.css?v=9ab81a10d3",
   "./js/theme.js?v=48876d176e",
-  "./js/app.js?v=693db15c24",
+  "./js/app.js?v=20b7058922",
   "./js/core.js?v=315b01ecce",
   "./css/tool-layouts.css?v=e73b15ba05",
-  "./css/clean-layouts.css?v=6c9d6d4179",
+  "./css/clean-layouts.css?v=fa1954fd8c",
   "../../shared/css/ui.css?v=1788c955f2",
   "../../shared/js/command-palette.js?v=e251fc02c4",
   "../../shared/css/site.css?v=b5bb6c9fd3",
@@ -31,10 +31,20 @@ const PRECACHE_URLS = [
   "./assets/pwa-icon-app-maskable-512.png",
   "./templates/image-cleaner",
   "./templates/metadata-viewer",
-  "./js/metadata.js?v=589aa7ff28",
-  "./js/findings.js?v=eec9b488b9",
-  "./js/tools/image-cleaner.js?v=2377b510ee",
-  "./js/tools/metadata-viewer.js?v=2377b510ee",
+  "./templates/office-cleaner",
+  "./templates/pdf-cleaner",
+  "./js/metadata.js?v=52a7f77209",
+  "./js/findings.js?v=66ef874bf6",
+  "./js/cleaner.js?v=0a1c4c6977",
+  "./js/pdf-details.js?v=7a49e50e4c",
+  "./js/pdf-repair.js?v=1460130e83",
+  "./js/office-details.js?v=dfba0177fe",
+  "./lib/qpdf.js",
+  "./lib/qpdf.wasm",
+  "./js/tools/office-cleaner.js?v=6584e5030a",
+  "./js/tools/pdf-cleaner.js?v=6584e5030a",
+  "./js/tools/image-cleaner.js?v=6584e5030a",
+  "./js/tools/metadata-viewer.js?v=6584e5030a",
 ];
 
 function offlinePage() {
@@ -98,7 +108,7 @@ self.addEventListener("install", (event) => {
       "./",
       "./css/styles.css?v=9ab81a10d3",
       "./js/theme.js?v=48876d176e",
-      "./js/app.js?v=693db15c24",
+      "./js/app.js?v=20b7058922",
       "./js/core.js?v=315b01ecce",
         ]);
     const results = await Promise.allSettled(PRECACHE_URLS.map(async (url) => {

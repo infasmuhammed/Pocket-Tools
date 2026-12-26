@@ -1,0 +1,56 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Clean</p>
+  <h2>Office Cleaner</h2>
+  <p>Remove the names, company, dates, editing history and file paths hidden in Word, Excel and PowerPoint files.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="panel">
+    <div id="oc-drop" class="drop-zone" tabindex="0" role="button">
+      <input id="oc-upload" type="file" hidden multiple accept=".docx,.docm,.dotx,.dotm,.xlsx,.xlsm,.xltx,.xltm,.pptx,.pptm,.potx,.potm,.ppsx,.ppsm,application/vnd.openxmlformats-officedocument.wordprocessingml.document,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet,application/vnd.openxmlformats-officedocument.presentationml.presentation">
+      <span><strong>Choose or drop files</strong><span>DOCX, XLSX or PPTX</span></span>
+    </div>
+    <details id="oc-keep">
+      <summary>What to keep</summary>
+      <div class="cl-keep">
+        <label><input type="checkbox" value="title"> Title</label>
+        <label><input type="checkbox" value="credit"> Author</label>
+      </div>
+    </details>
+  </div>
+  <div id="oc-ask" class="panel cl-ask" hidden>
+    <div class="panel-title"><div><h3>Your choice is needed</h3><p>People add these on purpose, so nothing is removed until you choose.</p></div></div>
+    <div class="cl-keep" role="radiogroup" data-ask="comments" aria-labelledby="oc-ask-comments" hidden>
+      <h4 id="oc-ask-comments">Comments</h4>
+      <label><input type="radio" name="oc-comments" value="names"> Keep them, without names and dates</label>
+      <label><input type="radio" name="oc-comments" value="remove"> Remove them</label>
+    </div>
+    <div class="cl-keep" role="radiogroup" data-ask="changes" aria-labelledby="oc-ask-changes" hidden>
+      <h4 id="oc-ask-changes">Tracked changes, which can show deleted words</h4>
+      <label><input type="radio" name="oc-changes" value="names"> Keep them, without names and dates</label>
+      <label><input type="radio" name="oc-changes" value="remove"> Accept them all, so deleted words are gone</label>
+    </div>
+    <div class="cl-keep" role="radiogroup" data-ask="notes" aria-labelledby="oc-ask-notes" hidden>
+      <h4 id="oc-ask-notes">Speaker notes</h4>
+      <label><input type="radio" name="oc-notes" value="keep"> Keep them</label>
+      <label><input type="radio" name="oc-notes" value="remove"> Remove them</label>
+    </div>
+  </div>
+  <div class="formatter-toolbar">
+    <div class="formatter-actions"><button id="oc-clean" class="btn" type="button" disabled>Remove all</button><button id="oc-download" class="btn btn-secondary" type="button" disabled>Download</button><button id="oc-clear" class="btn btn-secondary" type="button" disabled>Clear</button></div>
+    <div id="oc-status" class="status-line formatter-status" role="status"></div>
+  </div>
+
+  <div id="oc-list" class="cl-files"></div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What it only points out</h3>
+      <p>Hidden sheets, slides and text, macros, links to files, and video or sound are listed but not removed, because the document may need them. Check those yourself.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>Files it leaves alone</h3>
+      <p>Signed files, files with a password, and old DOC, XLS and PPT files. Save an old file as DOCX, XLSX or PPTX first.</p>
+    </section>
+  </div>
+</div>

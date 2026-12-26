@@ -63,3 +63,11 @@
   overflow: auto;
   white-space: pre-wrap;
 }
+
+.cl-ask .cl-keep + .cl-keep:not([hidden]) {
+  margin-top: 16px;
+}
+
+.cl-ask h4 {
+  margin: 0;
+}

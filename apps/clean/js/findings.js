@@ -1,10 +1,10 @@
 // What the tools in this app share on screen: reading files, showing what was
 // found in them, and handing files from one tool to the next.
 import { escapeHtml, fileTooLarge, formatBytes } from "./core.js?v=315b01ecce";
-import { GROUPS, MetadataError, TYPES, scan } from "./metadata.js?v=589aa7ff28";
+import { GROUPS, MetadataError, TYPES, scan } from "./metadata.js?v=52a7f77209";
 
-// Parts that only affect how the picture looks say nothing about you.
-export const personal = (items) => items.filter((item) => item.group !== "display");
+// Left out: parts the file needs, and things that are only pointed out.
+export const personal = (items) => items.filter((item) => !["display", "review"].includes(item.group));
 export const count = (number, word) => `${number} ${word}${number === 1 ? "" : "s"}`;
 export const about = (type, size) => `${TYPES[type].label} · ${formatBytes(size)}`;
 
@@ -25,11 +25,11 @@ export function findingsText(name, items) {
   return lines.join("\n");
 }
 
-export async function readFile(file) {
+export async function readFile(file, read = scan) {
   const tooLarge = fileTooLarge(file);
   if (tooLarge) throw new MetadataError(tooLarge);
   const bytes = new Uint8Array(await file.arrayBuffer());
-  return { bytes, ...(await scan(bytes)) };
+  return { bytes, ...(await read(bytes)) };
 }
 
 export const problem = (error) => (error instanceof MetadataError ? error.message : "This file could not be read.");
