@@ -434,7 +434,7 @@ class Router {
         'merge-pdf': '80f9e68244',
         'split-pdf': '56b5b2f063',
         'protect-pdf': 'b6789fb4f1',
-        'page-numbers': '22d94cb6f0',
+        'page-numbers': 'b3916bfb28',
         'rotate-pdf': '6c6fa6fabc',
         'unprotect-pdf': '995c0c4588',
         'compress-pdf': 'b7e0447c0f',

@@ -2,6 +2,14 @@
 import fs from 'node:fs';
 
 const sample = (name) => ({ name: 'payslip.pdf', mimeType: 'application/pdf', buffer: fs.readFileSync(new URL(`../../fixtures/pdf/${name}.pdf`, import.meta.url)) });
+// One page with 60,000 lines on it.
+const slowPdf = () => {
+  const lines = `0.5 w\n${Array.from({ length: 60000 }, (_, i) => `${(i * 37) % 600} ${(i * 91) % 800} m ${(i * 53) % 600} ${(i * 17) % 800} l S`).join('\n')}`;
+  const objects = ['<</Type/Catalog/Pages 2 0 R>>', '<</Type/Pages/Kids[3 0 R]/Count 1>>', '<</Type/Page/Parent 2 0 R/MediaBox[0 0 600 800]/Contents 4 0 R>>', `<</Length ${lines.length}>>stream\n${lines}\nendstream`];
+  let file = '%PDF-1.4\n';
+  const offsets = objects.map((object, i) => { const at = file.length; file += `${i + 1} 0 obj${object}endobj\n`; return at; });
+  return Buffer.from(`${file}xref\n0 5\n0000000000 65535 f \n${offsets.map((at) => `${String(at).padStart(10, '0')} 00000 n \n`).join('')}trailer<</Size 5/Root 1 0 R>>\nstartxref\n${file.length}\n%%EOF`);
+};
 const pdf = (label, pages) => ({ kind: 'pdf', label, pages, name: `${label}.pdf` });
 
 async function waitEnabled(h, sel, what, timeout = 15000) {
@@ -117,6 +125,20 @@ export const tests = [
       const out = await h.download(() => h.click('#pn-generate'), { timeout: 30000 });
       h.expect(out?.pdfPages === 4, `expected 4 pages, got ${out?.pdfPages}`);
       h.expect(/\b5\b/.test(out?.pdfText?.[0] || '') && /\b8\b/.test(out?.pdfText?.[3] || ''), `numbers 5..8 not found: ${JSON.stringify(out?.pdfText)}`);
+      // A page that is slow to draw, with settings changed while it is being drawn.
+      // PDF.js logs an error when two previews share a canvas, which fails this test.
+      await h.page.locator('#pn-upload').setInputFiles({ name: 'slow.pdf', mimeType: 'application/pdf', buffer: slowPdf() });
+      await h.waitText('#pn-preview-status', /preview: "/, 20000);
+      await h.page.evaluate(async () => {
+        const start = document.querySelector('#pn-start');
+        for (let i = 0; i < 24; i += 1) {
+          start.value = 100 + i;
+          start.dispatchEvent(new Event('input', { bubbles: true }));
+          await new Promise((resolve) => setTimeout(resolve, 20 + i * 6));
+        }
+      });
+      await h.waitText('#pn-preview-status', /123/, 20000);
+      h.expect(await h.visible('#pn-preview'), 'quick changes lost the preview');
     },
   },
   {
