@@ -33,16 +33,16 @@ export const tests = [
       h.expect(/not supported/.test(text), 'no message for the PDF');
       await h.click('#mv-list button');
       h.expect(/Location\n {2}GPS position: 48\.858369/.test((await h.copied()).at(-1) || ''), 'copied list');
+      // One listener for both: Playwright only catches file pickers while someone
+      // listens, and turning that off and on again can let a real one open in
+      // Firefox, which then blocks every later one.
+      let pickers = 0;
+      h.page.on('filechooser', () => { pickers += 1; });
       for (const open of ['click', 'press']) {
-        // Firefox now and then drops a file picker opened straight after another
-        // one, so a miss gets one more try. A box that is broken fails both.
-        let opened = false;
-        for (let tries = 0; tries < 2 && !opened; tries++) {
-          const chooser = h.page.waitForEvent('filechooser', { timeout: 4000 }).then(() => true, () => false);
-          await h.page.locator('#mv-drop')[open](open === 'press' ? 'Enter' : {});
-          opened = await chooser;
-        }
-        h.expect(opened, `${open} on the upload box does not open the file picker`);
+        const before = pickers;
+        await h.page.locator('#mv-drop')[open](open === 'press' ? 'Enter' : {});
+        for (let i = 0; i < 80 && pickers === before; i += 1) await h.page.waitForTimeout(50);
+        h.expect(pickers > before, `${open} on the upload box does not open the file picker`);
       }
       // The pictures go to Image Cleaner without choosing them again.
       await h.click('#mv-remove');
