@@ -388,7 +388,25 @@ class Router {
   async loadTool(toolId, container, tool = getTool(toolId), token = this.renderToken) {
     this.destroyCurrentTool();
 
-    // 1. Fetch template (cached after first load)
+    // The page and the code load together, and the tool is shown once both are
+    // here. Shown earlier, it would ignore a file chosen or a button pressed.
+    const [html, module] = await Promise.all([this.loadTemplate(toolId), this.loadModule(toolId)]);
+    if (token !== this.renderToken) return;
+
+    // Templates are static, served from same origin, gated by CSP.
+    container.innerHTML = html;
+    ensureToolInfo(toolId, container, tool);
+    collapseToolInfo(container);
+
+    if (module.default && typeof module.default.init === 'function') {
+      module.default.init();
+      this.currentToolId = toolId;
+      this.currentToolModule = module.default;
+    }
+  }
+
+  // Both are kept after the first load.
+  async loadTemplate(toolId) {
     let html = this.templateCache.get(toolId);
     if (!html) {
       const res = await fetch(`templates/${toolId}`);
@@ -396,14 +414,10 @@ class Router {
       html = await res.text();
       this.templateCache.set(toolId, html);
     }
+    return html;
+  }
 
-    // 2. Inject template. Templates are static, served from same origin, gated by CSP.
-    if (token !== this.renderToken) return;
-    container.innerHTML = html;
-    ensureToolInfo(toolId, container, tool);
-    collapseToolInfo(container);
-
-    // 3. Lazy load tool JS module
+  async loadModule(toolId) {
     let module = this.moduleCache.get(toolId);
     if (!module) {
       const toolVersion = {
@@ -451,13 +465,7 @@ class Router {
       module = await import(moduleUrl);
       this.moduleCache.set(toolId, module);
     }
-    if (token !== this.renderToken) return;
-
-    if (module.default && typeof module.default.init === 'function') {
-      module.default.init();
-      this.currentToolId = toolId;
-      this.currentToolModule = module.default;
-    }
+    return module;
   }
 }
 
