@@ -964,4 +964,34 @@ export const EXTRAS = {
       ['May I remove the copyright details from a picture?', 'From your own pictures, yes. Removing them from other people\'s work can be against the law, so the tool points them out and lets you keep them.'],
     ],
   },
+  'pdf-metadata-remover': {
+    facts: [
+      'PDF files up to 200 MB each. Add several and download a ZIP.',
+      'Removes the document details, XMP data, earlier saved versions, private app data, small page previews, and names and dates on comments.',
+      'JPG pictures in the PDF are cleaned without compressing them again. Other kinds of picture are left as they are.',
+      'You can keep the title and author. Comments and attached files are only touched the way you choose.',
+      'Signed PDFs are left alone, because any change breaks the signature. PDFs with a password need it removed first.',
+      'Scripts, hidden layers and links to files on a computer are pointed out, not removed.',
+    ],
+    faqs: [
+      ['Can I use it to black out private text?', 'No. It removes hidden details, not what is on the page. Text under a black box can often still be copied.'],
+      ['Why is the cleaned file sometimes smaller?', 'Earlier saved versions and unused parts are not copied into the new file.'],
+      ['Does it work for archive files (PDF/A)?', 'It cleans them, but the note that says the file follows PDF/A is removed with the other details.'],
+    ],
+  },
+  'office-metadata-remover': {
+    facts: [
+      'DOCX, XLSX and PPTX up to 200 MB each, with their macro and template versions. Old DOC, XLS and PPT files are not supported.',
+      'Removes author, company, dates, custom properties, custom data, editing session IDs, template and printer details, and the folder a workbook was saved in.',
+      'Asks before touching comments, tracked changes and speaker notes.',
+      'JPG, PNG and other pictures in the file are cleaned too, and so are Office files placed inside it.',
+      'Hidden sheets, slides and text, macros, and links to files are pointed out, not removed.',
+      'Signed files and files with a password are left alone.',
+    ],
+    faqs: [
+      ['What happens to tracked changes?', 'You choose. Keep them without names and dates, or accept them all, which removes the deleted words from the file.'],
+      ['Will my document look the same?', 'Text, layout and formulas are not touched. If you accept tracked changes or remove comments, those are the only visible differences.'],
+      ['Does it remove macros?', 'No. It tells you when a file has them, because the document may need them to work.'],
+    ],
+  },
 };

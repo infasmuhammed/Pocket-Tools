@@ -6,7 +6,7 @@ import {
   registerToolCleanup,
   setStatus,
 } from "../core.js?v=315b01ecce";
-import { about, count, findingsHtml, findingsText, passFiles, personal, problem, readFile, watchFiles } from "../findings.js?v=eec9b488b9";
+import { about, count, findingsHtml, findingsText, passFiles, personal, problem, readFile, watchFiles } from "../findings.js?v=66ef874bf6";
 
 const init = (root) => {
   let alive = true;

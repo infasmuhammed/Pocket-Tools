@@ -15,9 +15,11 @@ export const GROUPS = [
   { id: "device", label: "Camera and device" },
   { id: "date", label: "Dates" },
   { id: "software", label: "Software and editing" },
+  { id: "notes", label: "Comments, changes and attachments" },
   { id: "hidden", label: "Hidden files and previews" },
   { id: "other", label: "Other details" },
-  { id: "display", label: "Needed to show the picture" },
+  { id: "display", label: "Needed to show the file" },
+  { id: "review", label: "Not removed: check these yourself" },
 ];
 
 export const TYPES = {
@@ -28,6 +30,10 @@ export const TYPES = {
   heic: { label: "HEIC", mime: "image/heic", ext: "heic" },
   avif: { label: "AVIF", mime: "image/avif", ext: "avif" },
   tiff: { label: "TIFF", mime: "image/tiff", ext: "tif" },
+  pdf: { label: "PDF", mime: "application/pdf", ext: "pdf" },
+  docx: { label: "Word", mime: "application/vnd.openxmlformats-officedocument.wordprocessingml.document", ext: "docx" },
+  xlsx: { label: "Excel", mime: "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", ext: "xlsx" },
+  pptx: { label: "PowerPoint", mime: "application/vnd.openxmlformats-officedocument.presentationml.presentation", ext: "pptx" },
 };
 
 export class MetadataError extends Error {}
@@ -35,10 +41,10 @@ const unreadable = (what) => new MetadataError(`This ${what} file is damaged or 
 
 // ---------- bytes ----------
 
-const u16 = (b, o, le = false) => (le ? b[o] | (b[o + 1] << 8) : (b[o] << 8) | b[o + 1]);
-const u32 = (b, o, le = false) => (le ? (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) : ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3])) >>> 0;
-const put16 = (b, o, v, le = false) => { b[le ? o : o + 1] = v & 255; b[le ? o + 1 : o] = (v >>> 8) & 255; };
-const put32 = (b, o, v, le = false) => { for (let i = 0; i < 4; i += 1) b[le ? o + i : o + 3 - i] = (v >>> (8 * i)) & 255; };
+export const u16 = (b, o, le = false) => (le ? b[o] | (b[o + 1] << 8) : (b[o] << 8) | b[o + 1]);
+export const u32 = (b, o, le = false) => (le ? (b[o] | (b[o + 1] << 8) | (b[o + 2] << 16) | (b[o + 3] << 24)) : ((b[o] << 24) | (b[o + 1] << 16) | (b[o + 2] << 8) | b[o + 3])) >>> 0;
+export const put16 = (b, o, v, le = false) => { b[le ? o : o + 1] = v & 255; b[le ? o + 1 : o] = (v >>> 8) & 255; };
+export const put32 = (b, o, v, le = false) => { for (let i = 0; i < 4; i += 1) b[le ? o + i : o + 3 - i] = (v >>> (8 * i)) & 255; };
 const latin1 = (b, from = 0, to = b.length) => { let s = ""; for (let i = from; i < to; i += 8192) s += String.fromCharCode(...b.subarray(i, Math.min(to, i + 8192))); return s; };
 const ascii = (text) => Uint8Array.from(text, (c) => c.charCodeAt(0));
 const starts = (b, o, text) => { for (let i = 0; i < text.length; i += 1) if (b[o + i] !== text.charCodeAt(i)) return false; return true; };
@@ -50,13 +56,13 @@ export function concat(parts) {
   return out;
 }
 
-function decodeText(b) {
+export function decodeText(b) {
   let text;
   try { text = new TextDecoder("utf-8", { fatal: true }).decode(b); } catch { text = latin1(b); }
   return text.replace(/\0+$/, "").trim();
 }
 
-function sizeLabel(bytes) {
+export function sizeLabel(bytes) {
   if (bytes < 1024) return `${bytes} bytes`;
   return bytes < 1048576 ? `${Math.round(bytes / 1024)} KB` : `${(bytes / 1048576).toFixed(1)} MB`;
 }
@@ -110,7 +116,7 @@ const AI_KEYS = /^(parameters|prompt|workflow|negative[ _]prompt|sd-metadata|inv
 // Text that Stable Diffusion tools and Midjourney leave in comments and descriptions.
 const AI_SETTINGS = /\bSteps: \d+, Sampler: |\bJob ID: [0-9a-f]{8}-/;
 
-function collector() {
+export function collector() {
   const items = [];
   return {
     items,
@@ -329,13 +335,15 @@ const XMP_NAMES = {
   "Iptc4xmpExt:DigitalSourceType": ["ai", "Digital source type"], "Iptc4xmpCore:Location": ["location", "Place"], "Iptc4xmpCore:CountryCode": ["location", "Country code"],
   "tiff:Make": ["device", "Camera maker"], "tiff:Model": ["device", "Camera model"], "aux:SerialNumber": ["device", "Camera serial number"], "exifEX:BodySerialNumber": ["device", "Camera serial number"], "aux:Lens": ["device", "Lens model"], "aux:OwnerName": ["person", "Camera owner"], "exifEX:CameraOwnerName": ["person", "Camera owner"],
   "exif:GPSLatitude": ["location", "GPS latitude"], "exif:GPSLongitude": ["location", "GPS longitude"], "exif:DateTimeOriginal": ["date", "Date taken"], "mwg-rs:Name": ["person", "Named person"], "MPReg:PersonDisplayName": ["person", "Named person"],
+  "pdf:Producer": ["software", "PDF made with"], "pdf:Creator": ["software", "Software"], "pdf:CreationDate": ["date", "Date created"], "pdf:ModDate": ["date", "Last changed"], "dc:format": ["other", "File type"], "pdf:Keywords": ["other", "Keywords"], "pdf:Trapped": ["other", "Trapped"], "pdfaid:part": ["other", "PDF/A level"],
   "xmpMM:DocumentID": ["software", "Document ID"], "xmpMM:InstanceID": ["software", "Version ID"], "xmpMM:OriginalDocumentID": ["software", "Original document ID"],
 };
-const unxml = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(Math.min(parseInt(n, 16), 0x10ffff))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Math.min(Number(n), 0x10ffff))).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
+export const unxml = (s) => s.replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(Math.min(parseInt(n, 16), 0x10ffff))).replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(Math.min(Number(n), 0x10ffff))).replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&apos;/g, "'").replace(/&amp;/g, "&");
 
-function scanXmp(text, out) {
+export function scanXmp(text, out) {
   const before = out.items.length;
-  const found = (name, value) => {
+  const found = (raw, value) => {
+    const name = raw.replace(/^xap/, "xmp"); // the name old Adobe apps used
     const clean = unxml(value).trim();
     if (!clean || /^(xmlns|xml|rdf|x):/.test(name)) return;
     const known = XMP_NAMES[name];
@@ -397,9 +405,9 @@ function scanPhotoshop(b, out) {
 }
 
 // Content Credentials. The signed record is not decoded, only searched for the parts people care about.
-function scanC2pa(b, out) {
+export function scanC2pa(b, out) {
   const text = latin1(b.subarray(0, Math.min(b.length, 2 * 1048576)));
-  out.add("ai", "Content Credentials (C2PA)", `${sizeLabel(b.length)}. A signed record of how the picture was made`);
+  out.add("ai", "Content Credentials (C2PA)", `${sizeLabel(b.length)}. A signed record of how it was made`);
   for (const [, source] of text.matchAll(/digitalsourcetype\/(\w+)/gi)) {
     const name = Object.keys(AI_SOURCE).find((key) => source.toLowerCase().startsWith(key));
     if (name) out.add("ai", "Digital source type", AI_SOURCE[name]);
@@ -868,9 +876,12 @@ const guard = async (type, work) => {
 
 function typeOf(bytes) {
   const type = detectType(bytes);
-  if (!type) throw new MetadataError("This file type is not supported. Use JPG, PNG, WebP, GIF, HEIC, AVIF or TIFF.");
+  if (!type) throw new MetadataError("This file type is not supported here. Use JPG, PNG, WebP, GIF, HEIC, AVIF or TIFF. For other files, try PDF Cleaner or Office Cleaner.");
   return type;
 }
+
+const order = GROUPS.map((group) => group.id);
+export const inOrder = (items) => items.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group));
 
 export async function scan(bytes) {
   const type = typeOf(bytes);
@@ -882,8 +893,7 @@ export async function scan(bytes) {
     else if (type === "gif") scanGif(bytes, out);
     else if (type === "tiff") { checkTiff(bytes); scanExif(bytes, 0, bytes.length, out, { tiffFile: true }); } else scanHeif(bytes, type, out);
   });
-  const order = GROUPS.map((group) => group.id);
-  return { type, items: out.items.sort((a, b) => order.indexOf(a.group) - order.indexOf(b.group)) };
+  return { type, items: inOrder(out.items) };
 }
 
 export async function clean(bytes, { color = true, credit = false, taken = false } = {}) {

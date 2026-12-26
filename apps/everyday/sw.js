@@ -1,7 +1,7 @@
 // Pocket Tools — service worker.
 // Strategy: full app precache for offline-first install, plus runtime refreshes.
 
-const VERSION = 'pocket-everyday-de666e468e';
+const VERSION = 'pocket-everyday-4531296a13';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME  = `${VERSION}-runtime`;
 const RUNTIME_MAX_ENTRIES = 120;
@@ -13,8 +13,8 @@ const PRECACHE_URLS = [
   './css/tool-layouts.css?v=fe55b85030',
   '../../shared/css/ui.css?v=1788c955f2',
   './js/theme.js?v=778bf8ced5',
-  './js/app.js?v=93b57b7c5a',
-  './js/router.js?v=dd308e7765',
+  './js/app.js?v=b4a5aa9021',
+  './js/router.js?v=738978c7a2',
   './js/registry.js?v=f884bb8482',
   './js/core/ui.js',
   './js/core/file.js',
@@ -22,6 +22,7 @@ const PRECACHE_URLS = [
   './js/core/lazy.js',
   './js/core/pdf-pages.js',
   './js/core/qpdf.js',
+  './js/core/pdf-repair.js',
   './js/core/currency.js?v=3c6b7e5874',
 
   // Shared site search (served from outside this app's folder)
@@ -102,13 +103,13 @@ const PRECACHE_URLS = [
   './js/tools/watermark.js?v=b36870d0ae',
   './js/tools/black-and-white.js?v=accf645036',
   './js/tools/merge-pdf.js?v=80f9e68244',
-  './js/tools/compress-pdf.js?v=df2aa05233',
+  './js/tools/compress-pdf.js?v=b7e0447c0f',
   './js/tools/pdf-to-image.js?v=cea9fa5c5e',
   './js/tools/split-pdf.js?v=56b5b2f063',
-  './js/tools/protect-pdf.js?v=5ecd44ba45',
+  './js/tools/protect-pdf.js?v=b6789fb4f1',
   './js/tools/page-numbers.js?v=22d94cb6f0',
   './js/tools/rotate-pdf.js?v=6c6fa6fabc',
-  './js/tools/unprotect-pdf.js?v=0e4fec5ed3',
+  './js/tools/unprotect-pdf.js?v=995c0c4588',
   './js/tools/id-masker.js?v=1bab8107ca',
   './js/tools/receipt-enhancer.js?v=740d84f8a3',
   './js/tools/word-counter.js?v=0bd9287ddf',

@@ -2,6 +2,7 @@
 // Pocket QA and Pocket Clean use Pocket Dev's shell files, and Pocket QA also
 // includes some of its tools. Each app keeps its own files, so this script
 // copies them from apps/dev. Edit the Pocket Dev file, never the copy.
+// Pocket Clean's PDF engine is copied from Pocket Everyday in the same way.
 //
 //   node scripts/sync-qa-tools.mjs          copy (part of npm run stamp)
 //   node scripts/sync-qa-tools.mjs --check  fail if a copy has drifted (npm test)
@@ -21,7 +22,12 @@ const SHELL = ['js/core.js', 'js/regex-worker.js', 'css/styles.css', 'css/tool-l
 const COPIES = [
   ...[...SHELL, ...SHARED_WITH_DEV.flatMap((id) => [`js/tools/${id}.js`, `templates/${id}.html`])].map((file) => ['qa', file]),
   ...SHELL.map((file) => ['clean', file]),
-];
+].map(([app, file]) => [`apps/dev/${file}`, `apps/${app}/${file}`]);
+COPIES.push(
+  ['apps/everyday/lib/qpdf.js', 'apps/clean/lib/qpdf.js'],
+  ['apps/everyday/lib/qpdf.wasm', 'apps/clean/lib/qpdf.wasm'],
+  ['apps/everyday/js/core/pdf-repair.js', 'apps/clean/js/pdf-repair.js'],
+);
 
 // ?v= tokens differ between the apps (they depend on the file's path).
 const blank = (text) => text.replace(/\?v=[\w.-]+/g, '?v=');
@@ -29,21 +35,23 @@ const blank = (text) => text.replace(/\?v=[\w.-]+/g, '?v=');
 function main() {
   const check = process.argv.includes('--check');
   const stale = [];
-  for (const [app, file] of COPIES) {
-    const source = fs.readFileSync(path.join(ROOT, 'apps/dev', file), 'utf8');
-    const target = path.join(ROOT, 'apps', app, file);
-    if (fs.existsSync(target) && blank(fs.readFileSync(target, 'utf8')) === blank(source)) continue;
-    stale.push(`apps/${app}/${file}`);
+  for (const [from, to] of COPIES) {
+    const [source, target] = [path.join(ROOT, from), path.join(ROOT, to)];
+    const same = /\.wasm$/.test(from)
+      ? () => fs.readFileSync(target).equals(fs.readFileSync(source))
+      : () => blank(fs.readFileSync(target, 'utf8')) === blank(fs.readFileSync(source, 'utf8'));
+    if (fs.existsSync(target) && same()) continue;
+    stale.push(to);
     if (!check) {
       fs.mkdirSync(path.dirname(target), { recursive: true });
-      fs.writeFileSync(target, source);
+      fs.copyFileSync(source, target);
     }
   }
   if (check && stale.length) {
-    console.error(`These copies differ from apps/dev:\n  ${stale.join('\n  ')}\nEdit the apps/dev file, then run: npm run stamp`);
+    console.error(`These copies differ from the original in apps/dev or apps/everyday:\n  ${stale.join('\n  ')}\nEdit the original, then run: npm run stamp`);
     process.exit(1);
   }
-  console.log(stale.length ? `Copied ${stale.length} file(s) from apps/dev.` : 'Copies match Pocket Dev.');
+  console.log(stale.length ? `Copied ${stale.length} file(s).` : 'Copies match the originals.');
 }
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) main();

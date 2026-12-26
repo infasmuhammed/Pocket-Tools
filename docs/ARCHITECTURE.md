@@ -58,8 +58,11 @@ copies them (and `core.js`, `styles.css`, `tool-layouts.css`) to `apps/qa`, and
 Pocket QA's own layout rules are in `apps/qa/css/qa-layouts.css`.
 
 Pocket Clean has the same shell files, copied the same way. Its own code is in
-`apps/clean/js/metadata.js` (reads and cleans files, no page code, also runs in
-Node for the tests) and `apps/clean/js/findings.js` (shows what was found).
+`apps/clean/js/metadata.js` (pictures), `pdf-details.js` (PDFs) and
+`office-details.js` (Word, Excel, PowerPoint), which read and clean files, have
+no page code and also run in Node for the tests. `cleaner.js` is the screen the
+three cleaners share, and `findings.js` shows what was found. `lib/qpdf.*` and
+`js/pdf-repair.js` are copies from `apps/everyday`, made by the same script.
 
 ## Shared folder
 

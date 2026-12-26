@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/build-tools-index.mjs",
-  "count": 76,
+  "count": 78,
   "tools": [
     {
       "id": "image-compressor",
@@ -993,6 +993,28 @@
       "categoryLabel": "Clean",
       "appUrl": "/apps/clean/#/tool/image-cleaner",
       "pageUrl": "/tools/image-metadata-remover/"
+    },
+    {
+      "id": "pdf-cleaner",
+      "app": "clean",
+      "appName": "Pocket Clean",
+      "name": "PDF Cleaner",
+      "desc": "Remove the author, dates and earlier versions hidden in a PDF",
+      "category": "clean",
+      "categoryLabel": "Clean",
+      "appUrl": "/apps/clean/#/tool/pdf-cleaner",
+      "pageUrl": "/tools/pdf-metadata-remover/"
+    },
+    {
+      "id": "office-cleaner",
+      "app": "clean",
+      "appName": "Pocket Clean",
+      "name": "Office Cleaner",
+      "desc": "Remove names, dates and editing history from Word, Excel and PowerPoint files",
+      "category": "clean",
+      "categoryLabel": "Clean",
+      "appUrl": "/apps/clean/#/tool/office-cleaner",
+      "pageUrl": "/tools/office-metadata-remover/"
     }
   ]
 }

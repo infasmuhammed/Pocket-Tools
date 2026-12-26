@@ -1,0 +1,51 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Clean</p>
+  <h2>PDF Cleaner</h2>
+  <p>Remove the author, dates, software, earlier versions and picture details hidden in a PDF. The pages stay the same.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="panel">
+    <div id="pc-drop" class="drop-zone" tabindex="0" role="button">
+      <input id="pc-upload" type="file" hidden multiple accept="application/pdf,.pdf">
+      <span><strong>Choose or drop PDFs</strong><span>Several at once is fine</span></span>
+    </div>
+    <details id="pc-keep">
+      <summary>What to keep</summary>
+      <div class="cl-keep">
+        <label><input type="checkbox" value="title"> Title</label>
+        <label><input type="checkbox" value="credit"> Author</label>
+      </div>
+    </details>
+  </div>
+  <div id="pc-ask" class="panel cl-ask" hidden>
+    <div class="panel-title"><div><h3>Your choice is needed</h3><p>People add these on purpose, so nothing is removed until you choose.</p></div></div>
+    <div class="cl-keep" role="radiogroup" data-ask="comments" aria-labelledby="pc-ask-comments" hidden>
+      <h4 id="pc-ask-comments">Comments and markup, such as highlights and notes</h4>
+      <label><input type="radio" name="pc-comments" value="names"> Keep them, without names and dates</label>
+      <label><input type="radio" name="pc-comments" value="remove"> Remove them</label>
+    </div>
+    <div class="cl-keep" role="radiogroup" data-ask="attachments" aria-labelledby="pc-ask-attachments" hidden>
+      <h4 id="pc-ask-attachments">Files attached to the PDF</h4>
+      <label><input type="radio" name="pc-attachments" value="keep"> Keep them</label>
+      <label><input type="radio" name="pc-attachments" value="remove"> Remove them</label>
+    </div>
+  </div>
+  <div class="formatter-toolbar">
+    <div class="formatter-actions"><button id="pc-clean" class="btn" type="button" disabled>Remove all</button><button id="pc-download" class="btn btn-secondary" type="button" disabled>Download</button><button id="pc-clear" class="btn btn-secondary" type="button" disabled>Clear</button></div>
+    <div id="pc-status" class="status-line formatter-status" role="status"></div>
+  </div>
+
+  <div id="pc-list" class="cl-files"></div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What it does not do</h3>
+      <p>It does not hide anything you can see on the page. Text under a black box can often still be copied, so do not use this tool to black out private words.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>Files it leaves alone</h3>
+      <p>A signed PDF is not changed, because any change breaks the signature. For a PDF with a password, remove the password first with Remove PDF Password in Pocket Everyday.</p>
+    </section>
+  </div>
+</div>

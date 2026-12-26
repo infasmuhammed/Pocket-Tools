@@ -1,4 +1,4 @@
-const VERSION = "pocket-dev-48615f0297";
+const VERSION = "pocket-dev-82ffcd9d7d";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
