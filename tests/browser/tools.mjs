@@ -174,8 +174,11 @@ if (!skipOffline) {
     page.on('pageerror', (err) => problems.push(`${current}: JS error: ${err.message} ${(err.stack || '').split('\n')[1]?.trim() || ''}`));
     try {
       await page.goto(`${base}/apps/${app}/`, { waitUntil: 'load' });
-      await page.waitForFunction(async () => (await navigator.serviceWorker.getRegistration())?.active?.state === 'activated', null, { timeout: 30000 });
-      await page.waitForTimeout(1500); // let the precache finish
+      // Active means every file is saved. (Asked again and again here, because
+      // waitForFunction takes the promise itself for a yes and doesn't wait.)
+      const saved = () => page.evaluate(async () => (await navigator.serviceWorker.getRegistration())?.active?.state === 'activated');
+      for (let i = 0; i < 300 && !(await saved()); i += 1) await page.waitForTimeout(100);
+      if (!(await saved())) problems.push('not ready for offline use after 30 seconds');
       // A real page load served by the service worker (opening or reloading a
       // tool link). Switching tools only changes the #hash, so this is the one
       // path that catches a bad cached page (e.g. ERR_FAILED from a redirect).

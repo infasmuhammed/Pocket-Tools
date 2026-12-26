@@ -149,6 +149,23 @@ for (const [app, slow, next] of [['everyday', 'photo-pdf', 'color-picker'], ['de
   });
 }
 
+// 4b. A tool may only appear once its code has loaded. Shown earlier, it looks
+//     ready but ignores the file someone chooses or the button they press.
+for (const [app, id] of [['everyday', 'compress-pdf'], ['dev', 'json-formatter'], ['qa', 'bug-report'], ['clean', 'pdf-cleaner']]) {
+  await check(`${app}: nothing to press before the tool's code has loaded`, async (page) => {
+    let release;
+    const held = new Promise((r) => { release = r; });
+    await page.route(new RegExp(`/tools/${id}\\.js`), async (route) => { await held; await route.continue(); });
+    await page.goto(`${base}/apps/${app}/#/tool/${id}`, { waitUntil: 'domcontentloaded' });
+    await page.waitForTimeout(700);
+    const early = await page.locator('#tool-container :is(input, button, select, textarea)').count();
+    const loading = await page.locator('#tool-container .ui-loader').count();
+    release();
+    await page.locator('#tool-container .tool-header').first().waitFor({ state: 'visible', timeout: 8000 });
+    if (early || !loading) throw new Error(`${early} controls were shown before the tool could use them`);
+  });
+}
+
 // 5. Link settings (#/tool/<id>?name=value) from the exact-search pages set the
 //    marked controls, and values a control does not accept are ignored.
 const presetCases = [
