@@ -1,0 +1,40 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Reading &amp; Writing</p>
+  <h2>Read Aloud</h2>
+  <p>Listen to your notes, or hear your essay to find mistakes. The voice runs on your own device.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="st-split">
+    <section class="panel" aria-label="Your text">
+      <div class="field"><label for="ra-text">Text</label><textarea id="ra-text" class="textarea" rows="12">Plants make their own food from light, water and air. This is called photosynthesis. It happens in the green parts of the plant, mostly in the leaves.</textarea></div>
+      <p id="ra-time" class="inline-status" role="status"></p>
+    </section>
+    <section class="panel" aria-label="Player">
+      <p id="ra-none" class="inline-status" role="status"></p>
+      <div class="st-row">
+        <div class="field"><label for="ra-voice">Voice</label><select id="ra-voice" class="select"></select></div>
+        <div class="field"><label for="ra-rate">Speed: <span id="ra-rate-name">1x</span></label><input id="ra-rate" type="range" min="0.5" max="2" step="0.1" value="1"></div>
+      </div>
+      <div class="st-row"><button id="ra-play" class="btn" type="button">Play</button><button id="ra-back" class="btn btn-secondary" type="button">Back</button><button id="ra-next" class="btn btn-secondary" type="button">Next</button><button id="ra-start" class="btn btn-secondary" type="button">Start again</button></div>
+      <p id="ra-status" class="inline-status" role="status"></p>
+      <div id="ra-reader" class="output st-post st-code" role="region" tabindex="0" aria-label="Text being read"></div>
+      <p class="muted small">Press a sentence to hear it from there.</p>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Is my text sent anywhere?</h3>
+      <p>No. Some browsers also offer voices that send your text to a server. This tool leaves those out and only lists the voices your browser marks as being on your device. That is why the list can be shorter here.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Paste your text.</li>
+        <li>Choose a voice that speaks the language of the text.</li>
+        <li>Press Play and follow the marked sentence.</li>
+      </ol>
+    </section>
+  </div>
+</div>

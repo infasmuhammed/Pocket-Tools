@@ -32,6 +32,9 @@
 /apps/creator/sw.js
   Cache-Control: public, max-age=0, must-revalidate
 
+/apps/student/sw.js
+  Cache-Control: public, max-age=0, must-revalidate
+
 /apps/everyday/lib/*
   Cache-Control: public, max-age=31536000
 
@@ -57,6 +60,9 @@
   Cache-Control: public, max-age=2592000
 
 /apps/creator/assets/*
+  Cache-Control: public, max-age=2592000
+
+/apps/student/assets/*
   Cache-Control: public, max-age=2592000
 
 /shared/*

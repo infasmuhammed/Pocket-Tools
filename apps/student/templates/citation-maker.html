@@ -1,0 +1,72 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Reading &amp; Writing</p>
+  <h2>Citation Maker</h2>
+  <p>Fill in what you know about a source, and copy the reference and the citation for your text.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="st-split">
+    <section class="panel" aria-label="Your source">
+      <div class="st-row">
+        <div class="field"><label for="cm-style">Style</label><select id="cm-style" class="select"><option value="apa">APA 7</option><option value="mla">MLA 9</option><option value="harvard">Harvard</option></select></div>
+        <div class="field"><label for="cm-kind">Kind of source</label><select id="cm-kind" class="select"><option value="book">Book</option><option value="chapter">Chapter in a book</option><option value="article">Journal article</option><option value="web">Web page</option><option value="video">Online video</option></select></div>
+      </div>
+      <div class="field"><label for="cm-authors">Authors, one per line: Last name, First name</label><textarea id="cm-authors" class="textarea" rows="3" data-field="authors" placeholder="Smith, Jane&#10;World Health Organization"></textarea></div>
+      <div class="field"><label for="cm-title">Title</label><input id="cm-title" class="input" data-field="title" autocomplete="off" ></div>
+      <div class="field"><label for="cm-editors">Editors of the book, one per line: Last name, First name</label><textarea id="cm-editors" class="textarea" rows="3" data-field="editors" ></textarea></div>
+      <div class="field"><label for="cm-book">Title of the book</label><input id="cm-book" class="input" data-field="book" autocomplete="off" ></div>
+      <div class="field"><label for="cm-journal">Journal</label><input id="cm-journal" class="input" data-field="journal" autocomplete="off" ></div>
+      <div class="field"><label for="cm-channel">Channel</label><input id="cm-channel" class="input" data-field="channel" autocomplete="off" ></div>
+      <div class="field"><label for="cm-site">Name of the site</label><input id="cm-site" class="input" data-field="site" autocomplete="off" ></div>
+      <div class="st-row">
+        <div class="field"><label for="cm-year">Year</label><input id="cm-year" class="input" data-field="year" autocomplete="off" inputmode="numeric" maxlength="12"></div>
+        <div class="field"><label for="cm-month">Month</label><select id="cm-month" class="select" data-field="month"><option value="">–</option><option value="1">January</option><option value="2">February</option><option value="3">March</option><option value="4">April</option><option value="5">May</option><option value="6">June</option><option value="7">July</option><option value="8">August</option><option value="9">September</option><option value="10">October</option><option value="11">November</option><option value="12">December</option></select></div>
+        <div class="field"><label for="cm-day">Day</label><input id="cm-day" class="input" data-field="day" autocomplete="off" inputmode="numeric" maxlength="2"></div>
+        <div class="field"><label for="cm-volume">Volume</label><input id="cm-volume" class="input" data-field="volume" autocomplete="off" maxlength="20"></div>
+        <div class="field"><label for="cm-issue">Issue</label><input id="cm-issue" class="input" data-field="issue" autocomplete="off" maxlength="20"></div>
+        <div class="field"><label for="cm-pages">Pages</label><input id="cm-pages" class="input" data-field="pages" autocomplete="off" placeholder="45-60" maxlength="40"></div>
+        <div class="field"><label for="cm-edition">Edition</label><input id="cm-edition" class="input" data-field="edition" autocomplete="off" placeholder="2" maxlength="40"></div>
+      </div>
+      <div class="st-row">
+        <div class="field"><label for="cm-publisher">Publisher</label><input id="cm-publisher" class="input" data-field="publisher" autocomplete="off" ></div>
+        <div class="field"><label for="cm-place">City (only for Harvard)</label><input id="cm-place" class="input" data-field="place" autocomplete="off" ></div>
+      </div>
+      <div class="field"><label for="cm-link">Link or DOI</label><input id="cm-link" class="input" data-field="link" autocomplete="off" placeholder="https:// or 10.1000/xyz"></div>
+      <div class="field"><label for="cm-accessed">Day you looked at it</label><input id="cm-accessed" class="input" data-field="accessed" autocomplete="off" type="date"></div>
+      <div class="st-row"><button id="cm-clear" class="btn btn-secondary" type="button">Clear</button></div>
+    </section>
+    <section class="panel" aria-label="Your citation">
+      <span class="mini-label">For your reference list</span>
+      <p id="cm-reference" class="output st-post st-hang" role="region" aria-label="Reference"></p>
+      <p id="cm-note" class="inline-status" role="status"></p>
+      <div class="st-row"><button id="cm-copy" class="btn" type="button">Copy reference</button><button id="cm-add" class="btn btn-secondary" type="button">Add to my list</button></div>
+      <div class="field"><label for="cm-page">Page you quote (optional)</label><input id="cm-page" class="input" data-field="page" maxlength="20" autocomplete="off"></div>
+      <span class="mini-label">In your text</span>
+      <p id="cm-in-text" class="output st-post" role="region" aria-label="Citation in the text"></p>
+      <span class="mini-label">As part of a sentence</span>
+      <p id="cm-sentence" class="output st-post" role="region" aria-label="Citation in a sentence"></p>
+      <div class="st-row"><button id="cm-copy-in" class="btn btn-secondary" type="button">Copy citation</button></div>
+    </section>
+  </div>
+  <section class="panel st-stack" aria-label="My reference list">
+    <span class="mini-label">My reference list</span>
+    <p id="cm-empty" class="inline-status"></p>
+    <ul id="cm-list" class="st-list"></ul>
+    <div class="st-row"><button id="cm-copy-all" class="btn btn-secondary" type="button" hidden>Copy the whole list</button></div>
+  </section>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Can I hand it in like this?</h3>
+      <p>Check it first. The tool puts your words in the right order and form, but it cannot look up a source or know if a name is spelled right. Harvard has many versions, so compare one reference with your school's guide.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose the style your teacher asks for and the kind of source.</li>
+        <li>Fill in the boxes. The note tells you what is still empty.</li>
+        <li>Copy the reference, or add it to your list and copy everything at the end.</li>
+      </ol>
+    </section>
+  </div>
+</div>

@@ -1225,4 +1225,100 @@ export const EXTRAS = {
       ['When is a subtitle hard to read?', 'The tool uses the limits Netflix sets for English: 2 lines, 42 characters on each line and 20 characters a second. Other languages have other limits.'],
     ],
   },
+  'gpa-calculator': {
+    facts: [
+      'Scales: 4.0 with plus and minus, 4.0 with only A to F, and 4.3.',
+      'You can also type the points yourself, for scales such as 5, 10 or 20.',
+      'A course without a grade is left out until you add one.',
+      'An F gets no extra points, also in an AP or honors class.',
+    ],
+    faqs: [
+      ['How is a GPA worked out?', 'Multiply the points of each grade by the credits of the course, add them up, and divide by all the credits. An A (4.0) in 3 credits and a B (3.0) in 3 credits give 3.5.'],
+      ['What is a weighted GPA?', 'One where harder classes give extra points, so it can be higher than 4.0. An unweighted GPA treats every class the same.'],
+    ],
+  },
+  'final-grade-calculator': {
+    facts: [
+      'Scores work as 85, 85% or 17/20.',
+      'More than one part can still be open. You then see the average you need on them.',
+      'If your goal is out of reach, it says so.',
+      'Up to 60 parts for one class.',
+    ],
+    faqs: [
+      ['How do I work out what I need on my final?', 'Take your goal, subtract the points you already have, and divide by the weight of the final. With 83% on 55% of the grade and a goal of 85%, the final has to be about 87%.'],
+      ['Where do I find the weights?', 'Usually in the syllabus or on the course page, for example homework 20%, midterm 35% and final exam 45%.'],
+    ],
+  },
+  'flashcard-maker': {
+    facts: [
+      'Reads text and CSV files with tabs, semicolons, commas or dashes between the two sides.',
+      'Up to 3,000 cards in a deck and 100 decks.',
+      'Change a deck later and the cards you kept remember how well you know them.',
+      'A line with only one side is named, so nothing disappears unseen.',
+    ],
+    faqs: [
+      ['Why do cards come back after some days?', 'Looking at something again just before you forget it helps you remember it longer than reading it many times in one evening.'],
+      ['Can I practice before a card is due?', 'Yes. When nothing is due, Study gives you extra practice. Right answers then do not change when a card comes back.'],
+    ],
+  },
+  'study-planner': {
+    facts: [
+      'Plan up to 20 exams together.',
+      'The calendar file has one entry for each topic, as an all-day entry.',
+      'You are told when a day gets more than one topic, or when there is no free day.',
+      'The exam can be up to 400 days away.',
+    ],
+    faqs: [
+      ['In which order should I put my topics?', 'Put the hardest ones first. If one takes longer than planned, you still have time left.'],
+      ['What if I miss a day?', 'Remove the topics you have finished and set the start to today. The rest is spread over the days that are left.'],
+    ],
+  },
+  'exam-timer': {
+    facts: [
+      'Extra time of 25%, 50% or 100% can be added.',
+      'A sound at 10, 5 and 1 minutes left, and at the end. You can turn it off.',
+      'Pause and go on whenever you want.',
+      'From 1 to 500 questions, and up to 24 hours.',
+    ],
+    faqs: [
+      ['How much time should I spend on each question?', 'Take the exam time, subtract a few minutes for checking, and divide by the number of questions. 60 minutes with 5 to check and 20 questions gives 2 minutes 45 seconds each.'],
+      ['What should I do when I am behind?', 'Move on and come back later. One hard question should not cost you three easy ones.'],
+    ],
+  },
+  'citation-generator': {
+    facts: [
+      'Kinds: books, chapters, journal articles, web pages and online videos.',
+      'A name without a comma is used as an organization, and you are told if it looks like a person.',
+      'Your list is saved in this browser on this device.',
+      'The Chicago style is not included.',
+    ],
+    faqs: [
+      ['Which style should I use?', 'The one your teacher or school asks for. APA is common in psychology and social sciences, MLA in language and literature, and Harvard at many universities in the United Kingdom and Australia.'],
+      ['Why does my Harvard guide look different?', 'Harvard has no single rule book, so universities have their own versions. Compare one reference with the guide of your school.'],
+    ],
+  },
+  'text-to-speech': {
+    facts: [
+      'Speed from half to double.',
+      'Reads up to 200,000 characters.',
+      'Shows how many words there are and about how long it takes.',
+      'Voices and languages depend on your device and browser.',
+    ],
+    faqs: [
+      ['Can I save the voice as an MP3?', 'No. Browsers let a page play these voices, but not save them.'],
+      ['Can it read a PDF?', 'Not by itself. Copy the text from the PDF and paste it.'],
+    ],
+  },
+  'printable-lined-paper': {
+    facts: [
+      'From 1 to 200 pages in one PDF.',
+      'Lines are real lines, not a picture, so they print sharp.',
+      'Gray, light blue or dark gray.',
+      'The PDF is made in your browser and works offline.',
+    ],
+    faqs: [
+      ['What are Cornell notes?', 'A page in three parts. Write notes in the big part during class, questions on the left afterwards, and a short summary at the bottom.'],
+      ['Can I use it on a tablet?', 'Yes. Open the PDF in a notes app that can write on PDFs.'],
+    ],
+  },
 };

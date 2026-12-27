@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#121211">
+  <meta name="description" content="Make flashcards from a list and study them. Cards you know come back later. No account, works offline, and opens text files from Anki.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="application-name" content="Pocket Tools">
+  <meta name="author" content="Pocket Tools">
+  <link rel="canonical" href="https://pockettools.in/tools/flashcard-maker/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pocket Tools">
+  <meta property="og:title" content="Flashcards | Make and Study Flashcards Offline">
+  <meta property="og:description" content="Make flashcards from a list and study them. Cards you know come back later. No account, works offline, and opens text files from Anki.">
+  <meta property="og:url" content="https://pockettools.in/tools/flashcard-maker/">
+  <meta property="og:image" content="https://pockettools.in/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pocket Tools: free, private browser tools">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Flashcards | Make and Study Flashcards Offline">
+  <meta name="twitter:description" content="Make flashcards from a list and study them. Cards you know come back later. No account, works offline, and opens text files from Anki.">
+  <meta name="twitter:image" content="https://pockettools.in/og-image.png">
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+  <title>Flashcards | Make and Study Flashcards Offline | Pocket Tools</title>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Flashcards",
+    "applicationCategory": "EducationalApplication",
+    "operatingSystem": "Any modern browser",
+    "url": "https://pockettools.in/tools/flashcard-maker/",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Make flashcards from a list and study them. Cards you know come back later. No account, works offline, and opens text files from Anki.",
+    "featureList": [
+      "One card on each line",
+      "Answer, then look",
+      "The right cards each day",
+      "Runs locally"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Where are my cards saved?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "In this browser on this device. They are not sent anywhere. Clearing the data of your browser deletes them, so download the decks you want to keep."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I use my cards in Anki?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. The download is a text file that Anki can import, and text files saved from Anki open here. Pictures and sounds are not read."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Why do cards come back after some days?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Looking at something again just before you forget it helps you remember it longer than reading it many times in one evening."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "Can I practice before a card is due?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Yes. When nothing is due, Study gives you extra practice. Right answers then do not change when a card comes back."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/tools/tool-page.css?v=80957be49b">
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Pocket Tools",
+            "item": "https://pockettools.in/home/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pocket Student",
+            "item": "https://pockettools.in/apps/student/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Flashcards",
+            "item": "https://pockettools.in/tools/flashcard-maker/"
+        }
+    ]
+}
+  </script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "33237225270849579576825424e6e954"}'></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/home/" aria-label="Pocket Tools home">
+      <img src="/apps/student/assets/pocket-tools-logo-192.png" alt="" aria-hidden="true">
+      <span>Pocket Tools</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/home/">Home</a>
+      <a href="/apps/student/">Pocket Student</a>
+      <a href="https://github.com/infasmuhammed/Pocket-Tools" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Free. Private. No uploads.</p>
+        <h1>Flashcards</h1>
+        <p class="hero-copy">Type or paste your cards and test yourself. Cards you know come back later, and cards you miss come back soon.</p>
+        <div class="actions">
+          <a class="button primary" href="/apps/student/#/tool/flashcards">Open Flashcards</a>
+          <a class="button secondary" href="/apps/student/">Open Pocket Student</a>
+        </div>
+        <p class="install-hint"><a href="/apps/student/?install">Install Pocket Student</a> to open it from your home screen, even offline.</p>
+      </div>
+
+      <aside class="tool-card" aria-label="Flashcards summary">
+        <div class="tool-card-inner">
+          <img src="/apps/student/assets/pocket-tools-logo-192.png" alt="" aria-hidden="true">
+          <h2>Make and Study Flashcards Offline</h2>
+          <p>Part of Pocket Student, a free app with offline study tools that run in your browser.</p>
+          <div class="metrics">
+            <div class="metric"><span>Cost</span><strong>Free</strong></div>
+            <div class="metric"><span>Upload</span><strong>None</strong></div>
+            <div class="metric"><span>App</span><strong>PWA</strong></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <p class="label">What it does</p>
+      <h2>What you can do with Flashcards</h2>
+
+      <div class="grid">
+        <article class="card">
+          <span>Make</span>
+          <h3>One card on each line</h3>
+          <p>Write front ; back, or open a text or CSV file with your cards.</p>
+        </article>
+        <article class="card">
+          <span>Study</span>
+          <h3>Answer, then look</h3>
+          <p>Say if you knew it. Cards you missed come round again until you do.</p>
+        </article>
+        <article class="card">
+          <span>Repeat</span>
+          <h3>The right cards each day</h3>
+          <p>A card you know comes back after 1, 3, 7, 14, 30 and then 60 days.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="label">How to use</p>
+      <h2>How to use Flashcards</h2>
+      <ol class="steps">
+        <li>Type or open your cards, and save them as a deck.</li>
+        <li>Press Study, answer in your head, then look.</li>
+        <li>Come back each day for the cards that are due.</li>
+      </ol>
+    </section>
+
+    <!-- tool-extras:facts (generated by scripts/build-tools-index.mjs) -->
+    <section class="section" aria-labelledby="good-to-know-title">
+      <p class="label">Good to know</p>
+      <h2 id="good-to-know-title">Flashcards features and limits</h2>
+      <ul class="steps facts">
+        <li>Reads text and CSV files with tabs, semicolons, commas or dashes between the two sides.</li>
+        <li>Up to 3,000 cards in a deck and 100 decks.</li>
+        <li>Change a deck later and the cards you kept remember how well you know them.</li>
+        <li>A line with only one side is named, so nothing disappears unseen.</li>
+      </ul>
+    </section>
+    <!-- /tool-extras:facts -->
+    <section class="section">
+      <p class="label">FAQ</p>
+      <h2>Flashcards questions</h2>
+      <div class="faq">
+        <article>
+          <h3>Where are my cards saved?</h3>
+          <p>In this browser on this device. They are not sent anywhere. Clearing the data of your browser deletes them, so download the decks you want to keep.</p>
+        </article>
+        <article>
+          <h3>Can I use my cards in Anki?</h3>
+          <p>Yes. The download is a text file that Anki can import, and text files saved from Anki open here. Pictures and sounds are not read.</p>
+        </article>
+        <!-- tool-extras:faq (generated by scripts/build-tools-index.mjs) -->
+        <article>
+          <h3>Why do cards come back after some days?</h3>
+          <p>Looking at something again just before you forget it helps you remember it longer than reading it many times in one evening.</p>
+        </article>
+        <article>
+          <h3>Can I practice before a card is due?</h3>
+          <p>Yes. When nothing is due, Study gives you extra practice. Right answers then do not change when a card comes back.</p>
+        </article>
+        <!-- /tool-extras:faq -->
+      </div>
+    </section>
+    <section class="section related" aria-labelledby="related-title">
+      <p class="label">Related tools</p>
+      <h2 id="related-title">More free study tools</h2>
+      <div class="related-grid">
+        <a class="related-link" href="/tools/study-planner/">
+          <strong>Study Planner</strong>
+          <span>Spread your topics over the days before each exam</span>
+        </a>
+        <a class="related-link" href="/tools/exam-timer/">
+          <strong>Exam Timer</strong>
+          <span>Practice exams and see the time for each question</span>
+        </a>
+        <a class="related-link" href="/tools/citation-generator/">
+          <strong>Citation Maker</strong>
+          <span>Make references in APA, MLA and Harvard style</span>
+        </a>
+        <a class="related-link" href="/tools/pomodoro/">
+          <strong>Pomodoro Timer</strong>
+          <span>Study in short rounds with breaks</span>
+        </a>
+        <a class="related-link" href="/tools/pdf-merge/">
+          <strong>PDF Merge</strong>
+          <span>Join your PDF files into one</span>
+        </a>
+        <a class="related-link" href="/tools/word-counter/">
+          <strong>Word Counter</strong>
+          <span>Count the words of your essay</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Pocket Tools</span>
+    <div class="footer-links">
+      <a href="/home/">Home</a>
+      <a href="/apps/student/">Pocket Student</a>
+      <a href="/tools/">All tools</a>
+      <a href="/sponsor/">Sponsor</a>
+      <a href="/privacy/">Privacy</a>
+    </div>
+  </footer>
+</body>
+</html>

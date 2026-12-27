@@ -1,5 +1,5 @@
 // "Something not working? Report a problem" at the bottom of every tool in
-// Pocket Everyday, Pocket Dev, Pocket QA, Pocket Clean, Pocket SEO, Pocket Design and Pocket Creator. Opens a GitHub issue with the app, tool and
+// Pocket Everyday, Pocket Dev, Pocket QA, Pocket Clean, Pocket SEO, Pocket Design, Pocket Creator and Pocket Student. Opens a GitHub issue with the app, tool and
 // browser filled in; the visitor sees and edits it before anything is sent.
 // Pocket Tools has no error reporting (only cookie-free page-visit counts), so this is how we hear
 // about bugs.
@@ -13,7 +13,8 @@
       : location.pathname.includes('/apps/clean/') ? 'Pocket Clean'
         : location.pathname.includes('/apps/seo/') ? 'Pocket SEO'
         : location.pathname.includes('/apps/design/') ? 'Pocket Design'
-        : location.pathname.includes('/apps/creator/') ? 'Pocket Creator' : 'Pocket Everyday';
+        : location.pathname.includes('/apps/creator/') ? 'Pocket Creator'
+        : location.pathname.includes('/apps/student/') ? 'Pocket Student' : 'Pocket Everyday';
   let scheduled = false;
 
   const toolId = () => (location.hash.match(/^#\/tool\/([\w-]+)/) || [])[1] || null;

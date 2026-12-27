@@ -1,0 +1,50 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Grades</p>
+  <h2>GPA Calculator</h2>
+  <p>Add your courses to see your GPA, and find out what you need to reach the one you want.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="st-split st-more">
+    <section class="panel" aria-label="Courses">
+      <div class="st-row st-middle">
+        <div class="field"><label for="gp-scale">Grade scale</label><select id="gp-scale" class="select"><option value="plus">4.0, with plus and minus</option><option value="top">4.3, where A+ is 4.3</option><option value="plain">4.0, only A to F</option><option value="own">I type the points</option></select></div>
+        <label for="gp-weighted" id="gp-weighted-box"><input id="gp-weighted" type="checkbox"> Honors, AP or IB classes count more</label>
+      </div>
+      <ul id="gp-rows" class="st-list"></ul>
+      <div class="st-row"><button id="gp-add" class="btn" type="button" data-add-row>Add a course</button></div>
+    </section>
+    <section class="panel" aria-label="Your GPA">
+      <div class="stats-grid" role="status">
+        <div class="stat"><span>These courses</span><strong id="gp-term">–</strong><small id="gp-term-note" class="muted"></small></div>
+        <div id="gp-all-box" class="stat" hidden><span>All terms</span><strong id="gp-all">–</strong><small id="gp-all-note" class="muted"></small></div>
+      </div>
+      <span class="mini-label">Earlier terms (optional)</span>
+      <div class="st-row">
+        <div class="field"><label for="gp-gpa">GPA so far</label><input id="gp-gpa" class="input" inputmode="decimal" maxlength="6" autocomplete="off" data-option></div>
+        <div class="field"><label for="gp-credits">Credits so far</label><input id="gp-credits" class="input" inputmode="decimal" maxlength="6" autocomplete="off" data-option></div>
+      </div>
+      <span class="mini-label">Your goal (optional)</span>
+      <div class="st-row">
+        <div class="field"><label for="gp-goal">GPA you want</label><input id="gp-goal" class="input" inputmode="decimal" maxlength="6" autocomplete="off" data-option></div>
+        <div class="field"><label for="gp-next">Credits still to come</label><input id="gp-next" class="input" inputmode="decimal" maxlength="6" autocomplete="off" data-option></div>
+      </div>
+      <p id="gp-need" class="inline-status" role="status"></p>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Will my school get the same number?</h3>
+      <p>Check your school's own rules. Schools use different points, and some leave out repeated or pass/fail courses. If your school has another scale, choose "I type the points". That works for any scale, such as 5, 10 or 20 points.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose the scale of your school.</li>
+        <li>Add each course with its grade and credits.</li>
+        <li>Add your earlier GPA or a goal if you want.</li>
+      </ol>
+    </section>
+  </div>
+</div>

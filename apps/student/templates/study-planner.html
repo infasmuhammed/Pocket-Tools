@@ -1,0 +1,48 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Study &amp; Exams</p>
+  <h2>Study Planner</h2>
+  <p>Write your exams and topics, and get a plan for every day until then.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="st-split">
+    <section class="panel" aria-label="Your exams">
+      <ul id="sp-exams" class="st-list"></ul>
+      <div class="st-row"><button id="sp-add" class="btn btn-secondary" type="button" data-add-row>Add an exam</button></div>
+      <div class="st-row">
+        <div class="field"><label for="sp-start">Start on</label><input id="sp-start" class="input" type="date" data-option></div>
+        <div class="field"><label for="sp-review">Days to go over everything</label><select id="sp-review" class="select" data-option><option value="0">None</option><option value="1" selected>1 day</option><option value="2">2 days</option><option value="3">3 days</option></select></div>
+      </div>
+      <div class="st-choices" role="group" aria-label="Days off">
+        <span class="mini-label">Days off</span>
+        <label><input type="checkbox" value="1" data-weekday data-option> Monday</label>
+        <label><input type="checkbox" value="2" data-weekday data-option> Tuesday</label>
+        <label><input type="checkbox" value="3" data-weekday data-option> Wednesday</label>
+        <label><input type="checkbox" value="4" data-weekday data-option> Thursday</label>
+        <label><input type="checkbox" value="5" data-weekday data-option> Friday</label>
+        <label><input type="checkbox" value="6" data-weekday data-option> Saturday</label>
+        <label><input type="checkbox" value="0" data-weekday data-option> Sunday</label>
+      </div>
+    </section>
+    <section class="panel" aria-label="Your plan">
+      <p id="sp-note" class="inline-status" role="status"></p>
+      <div class="st-row"><button id="sp-calendar" class="btn" type="button">Download for calendar</button><button id="sp-copy" class="btn btn-secondary" type="button">Copy plan</button></div>
+      <ul id="sp-days" class="st-list"></ul>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>How are the topics spread?</h3>
+      <p>Evenly and in your order, over the free days before each exam. The last days before it are kept for going over everything. Put hard topics first, so you have time left if one takes longer.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Add each exam with its date and topics.</li>
+        <li>Choose your days off.</li>
+        <li>Copy the plan, or open the file in your calendar app.</li>
+      </ol>
+    </section>
+  </div>
+</div>

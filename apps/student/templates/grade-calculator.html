@@ -1,0 +1,39 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Grades</p>
+  <h2>Grade Calculator</h2>
+  <p>See your grade in a class so far, and what you need on the final exam.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="st-split st-more">
+    <section class="panel" aria-label="Parts of your grade">
+      <ul id="gr-rows" class="st-list"></ul>
+      <p class="muted small">Leave the score empty for a part that has no grade yet. 17/20 works too.</p>
+      <div class="st-row"><button id="gr-add" class="btn" type="button" data-add-row>Add a part</button></div>
+    </section>
+    <section class="panel" aria-label="Your grade">
+      <div class="stats-grid" role="status">
+        <div class="stat"><span>So far</span><strong id="gr-now">–</strong><small id="gr-now-note" class="muted"></small></div>
+        <div class="stat"><span>You can still finish with</span><strong id="gr-range">–</strong></div>
+      </div>
+      <p id="gr-note" class="inline-status" role="status"></p>
+      <div class="field"><label for="gr-goal">Grade you want, %</label><input id="gr-goal" class="input" inputmode="decimal" maxlength="6" autocomplete="off" data-option></div>
+      <ul id="gr-goals" class="st-list"></ul>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Where do I find the weights?</h3>
+      <p>Usually in the syllabus or course page, for example: homework 20%, midterm 35%, final exam 45%. If your class uses points instead, type the points each part is worth as its weight.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Add each part of your grade with its weight.</li>
+        <li>Type the scores you have.</li>
+        <li>Type the grade you want to see what is still needed.</li>
+      </ol>
+    </section>
+  </div>
+</div>
