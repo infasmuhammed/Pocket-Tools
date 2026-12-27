@@ -1,0 +1,50 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Type &amp; Shadows</p>
+  <h2>Shadow Maker</h2>
+  <p>Put a few light shadows on top of each other for a softer look, and copy the CSS.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="dz-split">
+    <section class="panel" aria-label="Shadows">
+      <span class="mini-label">Start from</span>
+      <div class="dz-row">
+        <button class="btn btn-secondary" type="button" data-preset="soft">Soft</button>
+        <button class="btn btn-secondary" type="button" data-preset="card">Card</button>
+        <button class="btn btn-secondary" type="button" data-preset="floating">Floating</button>
+        <button class="btn btn-secondary" type="button" data-preset="sharp">Sharp</button>
+        <button class="btn btn-secondary" type="button" data-preset="outline">Outline</button>
+        <button class="btn btn-secondary" type="button" data-preset="pressed">Pressed in</button>
+      </div>
+      <div id="sh-layers" class="dz-stack"></div>
+      <div class="dz-row"><button id="sh-add" class="btn btn-secondary" type="button">Add a shadow</button></div>
+    </section>
+    <section class="panel" aria-label="Preview and CSS">
+      <div id="sh-stage" class="dz-stage" role="img" aria-label="Preview of the shadow"><div id="sh-box" class="dz-box" aria-hidden="true">Shadow</div></div>
+      <div class="dz-numbers">
+        <div class="field"><label for="sh-color">Box color</label><input id="sh-color" class="input" type="color" value="#ffffff"></div>
+        <div class="field"><label for="sh-back">Behind it</label><input id="sh-back" class="input" type="color" value="#e9edf2"></div>
+        <div class="field"><label for="sh-radius">Corners</label><input id="sh-radius" class="input" type="number" min="0" max="200" value="16"></div>
+      </div>
+      <div class="field"><label for="sh-kind">Use it on</label><select id="sh-kind" class="select"><option value="box">A box (box-shadow)</option><option value="drop">A picture with a clear background (drop-shadow)</option><option value="text">Text (text-shadow)</option></select></div>
+      <pre id="sh-output" class="output dz-code" role="region" tabindex="0" aria-label="CSS code"></pre>
+      <p id="sh-note" class="inline-status" role="status"></p>
+      <button id="sh-copy" class="btn" type="button">Copy CSS</button>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Why more than one shadow?</h3>
+      <p>Real shadows are dark and tight near an object and light and wide further away. Two or three faint shadows together look closer to that than one strong shadow.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Pick a starting point.</li>
+        <li>Change the numbers until the preview looks right.</li>
+        <li>Copy the CSS into your style sheet.</li>
+      </ol>
+    </section>
+  </div>
+</div>

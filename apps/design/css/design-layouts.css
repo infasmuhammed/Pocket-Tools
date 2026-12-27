@@ -1,0 +1,163 @@
+/* Pocket Design: layout for this app's tools. Layout only (no colours, fonts,
+   shadows or backgrounds); the look comes from shared/css/ui.css.
+   tool-layouts.css next to this file is copied from Pocket Dev: don't edit it. */
+
+.tool-container [hidden] {
+  display: none;
+}
+
+.dz-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.dz-split > .panel,
+.dz-stack {
+  display: grid;
+  gap: 14px;
+  min-width: 0;
+}
+
+.dz-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  align-items: flex-end;
+}
+
+.dz-row > .field {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+.dz-middle {
+  align-items: center;
+}
+
+.dz-row:empty,
+.dz-list:empty,
+.tool-container .inline-status:empty {
+  display: none;
+}
+
+.dz-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  overflow-wrap: anywhere;
+}
+
+.dz-list > li {
+  display: grid;
+  gap: 4px;
+}
+
+.dz-choices {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 210px), 1fr));
+  gap: 8px;
+}
+
+.dz-choices > .mini-label {
+  grid-column: 1 / -1;
+}
+
+.dz-code {
+  max-height: 460px;
+  overflow: auto;
+}
+
+.dz-numbers {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 76px), 1fr));
+  gap: 10px;
+  align-items: end;
+}
+
+.dz-stage {
+  display: grid;
+  place-items: center;
+  min-height: 260px;
+  padding: 40px 20px;
+  overflow: hidden;
+}
+
+.dz-box {
+  display: grid;
+  place-items: center;
+  width: min(100%, 210px);
+  min-height: 130px;
+}
+
+.dz-line {
+  overflow: hidden;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.dz-pictures {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 14px;
+  align-items: start;
+}
+
+.dz-pictures > * {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+
+.dz-pictures canvas,
+.dz-pictures img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.dz-icons {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  align-items: flex-end;
+}
+
+.dz-icons > figure {
+  display: grid;
+  gap: 6px;
+  justify-items: center;
+  margin: 0;
+}
+
+.dz-swatches {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.dz-swatch {
+  min-height: 44px;
+}
+
+.dz-heads {
+  align-items: end;
+  overflow-wrap: anywhere;
+}
+
+.dz-results img {
+  display: block;
+  max-width: 100%;
+  max-height: 240px;
+  width: auto;
+  height: auto;
+}
+
+@media (max-width: 860px) {
+  .dz-split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

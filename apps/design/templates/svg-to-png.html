@@ -1,0 +1,43 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Icons &amp; Images</p>
+  <h2>SVG to PNG</h2>
+  <p>Turn SVG files or code into PNG or JPG pictures. They are drawn at the size you choose, so they stay sharp.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="dz-split">
+    <section class="panel" aria-label="Your SVG">
+      <div class="field"><label for="sv-file">SVG files</label><input id="sv-file" class="input" type="file" accept=".svg,image/svg+xml" multiple></div>
+      <div class="field"><label for="sv-code">Or paste SVG code</label><textarea id="sv-code" class="textarea" rows="6" spellcheck="false" placeholder="&lt;svg viewBox=&quot;0 0 24 24&quot;&gt;...&lt;/svg&gt;"></textarea></div>
+      <div class="dz-row">
+        <div class="field"><label for="sv-size">Size</label><select id="sv-size" class="select" data-option><option value="1">Same as the SVG</option><option value="2">2 times</option><option value="3">3 times</option><option value="4">4 times</option><option value="width" selected>Set the width</option><option value="height">Set the height</option></select></div>
+        <div id="sv-pixels-field" class="field"><label for="sv-pixels">Pixels</label><input id="sv-pixels" class="input" type="number" min="1" max="8192" value="1024" data-option></div>
+      </div>
+      <div class="dz-row">
+        <div class="field"><label for="sv-type">Save as</label><select id="sv-type" class="select" data-option><option value="png">PNG</option><option value="jpg">JPG</option></select></div>
+        <div class="field"><label for="sv-back">Background</label><input id="sv-back" class="input" type="color" value="#ffffff" data-option></div>
+      </div>
+      <label for="sv-clear"><input id="sv-clear" type="checkbox" checked data-option> See-through background (PNG only)</label>
+    </section>
+    <section class="panel" aria-label="Pictures">
+      <p id="sv-status" class="inline-status" role="status"></p>
+      <ul id="sv-list" class="dz-list dz-results"></ul>
+      <button id="sv-download" class="btn" type="button" disabled>Download</button>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Why does the text look different?</h3>
+      <p>An SVG only names its font. If that font is not on your device, another one is used. In your design app, turn the text into shapes (often called outlines or paths) before you save the SVG.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose SVG files, or paste the code.</li>
+        <li>Set the size and the background.</li>
+        <li>Download the pictures. More than one comes as a ZIP file.</li>
+      </ol>
+    </section>
+  </div>
+</div>

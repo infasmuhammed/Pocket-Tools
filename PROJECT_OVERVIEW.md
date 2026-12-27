@@ -25,8 +25,9 @@ The project currently has:
    Pocket QA, an installable PWA for testers (`apps/qa`), was added on 23 December 2026
    Pocket Clean, an installable PWA that shows and removes hidden details in files (`apps/clean`), was added on 24 December 2026
    Pocket SEO, an installable PWA for link previews, structured data, slugs, robots.txt and sitemaps (`apps/seo`), was added on 27 December 2026
+   Pocket Design, an installable PWA for icons, colors, shadows and text sizes (`apps/design`), was added on 27 December 2026
 4. Individual SEO landing pages that deep-link into exact tools
-5. Plans for more focused Pocket apps such as Pocket Design, Creator, Student, and Shop
+5. Plans for more focused Pocket apps such as Pocket Creator, Student, and Shop
 
 This is a static, client-side project built with vanilla HTML, CSS, and JavaScript. There is no backend, database, authentication system, framework, bundler, or server-side file processing. It is deployed as static assets through Cloudflare Workers.
 
@@ -126,7 +127,6 @@ The working tree currently contains **63 tool landing pages**, plus the exact-se
 
 The main site currently presents these as planned:
 
-- **Pocket Design**: color, palette, contrast, image, and social-size tools
 - **Pocket Creator**: captions, hashtags, titles, thumbnails, and watermarks
 - **Pocket Student**: study timers, GPA, notes, PDFs, and reading tools
 - **Pocket Shop**: sales tax, margins, invoices, QR codes, receipts, and chat links

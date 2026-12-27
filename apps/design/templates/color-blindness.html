@@ -1,0 +1,45 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Colors</p>
+  <h2>Color Blindness Check</h2>
+  <p>See your colors, charts and screens the way color-blind people may see them.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="dz-split">
+    <section class="panel" aria-label="Your colors">
+      <div class="field"><label for="cb-colors">Colors, one per line</label><textarea id="cb-colors" class="textarea" rows="8" spellcheck="false">#d62728
+#2ca02c
+#1f77b4
+#ff7f0e</textarea></div>
+      <div class="dz-row">
+        <button class="btn btn-secondary" type="button" data-colors="#000000 #e69f00 #56b4e9 #009e73 #f0e442 #0072b2 #d55e00 #cc79a7">Try a color-blind friendly set</button>
+      </div>
+    </section>
+    <section class="panel" aria-label="How they may look">
+      <p id="cb-status" class="inline-status" role="status"></p>
+      <ul id="cb-notes" class="dz-list"></ul>
+      <div id="cb-table" class="dz-stack"></div>
+    </section>
+  </div>
+
+  <section class="panel dz-stack" aria-label="Check a picture">
+    <div class="field"><label for="cb-file">Check a picture or screenshot</label><input id="cb-file" class="input" type="file" accept="image/*"></div>
+    <p id="cb-picture-status" class="inline-status" role="status"></p>
+    <div id="cb-pictures" class="dz-pictures"></div>
+  </section>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>How close is this to real life?</h3>
+      <p>It shows the strongest form of each type. Many people have a milder form and see more color than this. Use it to find problems, not as an eye test.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Paste your colors, or choose a picture.</li>
+        <li>Look for colors that turn into the same color.</li>
+        <li>Make one lighter or darker, or add a label, icon or pattern, so color is never the only clue.</li>
+      </ol>
+    </section>
+  </div>
+</div>

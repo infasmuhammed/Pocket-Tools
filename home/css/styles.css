@@ -302,7 +302,7 @@ h3 {
 
 .mockup-board {
   display: grid;
-  grid-template-columns: repeat(5, minmax(0, 1fr));
+  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 16px;
   max-width: 1040px;
   margin: 0 auto;
@@ -441,6 +441,10 @@ h3 {
   gap: 16px;
   margin-top: 44px;
   text-align: left;
+}
+
+.app-grid {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
 }
 
 .app-card,

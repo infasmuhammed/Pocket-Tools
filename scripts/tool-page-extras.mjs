@@ -1069,4 +1069,64 @@ export const EXTRAS = {
       ['Do I need a sitemap?', 'It helps with large or new sites. A small site whose pages all link to each other can do without one.'],
     ],
   },
+  'favicon-generator': {
+    facts: [
+      'Works with PNG, JPG, WebP and SVG pictures. 512 x 512 pixels or more is best.',
+      'The Android icon keeps your whole picture inside the part that is never cut off.',
+      'iPhone and Android icons always get a background color, so they look right on any screen.',
+      'You can also download only favicon.ico.',
+    ],
+    faqs: [
+      ['What size should a favicon be?', 'Google asks for a square icon and recommends one larger than 48 x 48 pixels. Browser tabs show it at about 16 or 32 pixels, so simple shapes work best.'],
+      ['Why does my site still show the old icon?', 'Browsers keep icons for a long time. Open the site in a private window to check. Google can take several days or longer.'],
+    ],
+  },
+  'svg-to-png': {
+    facts: [
+      'Reads the width, height and viewBox, and works when the size is missing.',
+      'Pasted code works even without the xmlns part.',
+      'The biggest picture is 4096 x 4096 pixels, or up to 8192 pixels on the long side.',
+      'Pictures and fonts the SVG loads from the internet are left out.',
+    ],
+    faqs: [
+      ['Why does the text look different?', 'An SVG only names its font. If that font is not on your device, another one is used. Turn the text into outlines in your design app first.'],
+      ['Should I use PNG or JPG?', 'PNG for icons, logos and anything see-through. JPG has no see-through parts and suits photos.'],
+    ],
+  },
+  'color-blindness-simulator': {
+    facts: [
+      'Reads HEX, RGB, HSL and color names, up to 20 colors at a time.',
+      'Uses the Vienot 1999 method for red and green and Brettel 1997 for blue.',
+      'Shows the strongest form of each type. Many people have a milder form.',
+      'Big pictures are shown and saved at up to 1600 pixels.',
+    ],
+    faqs: [
+      ['How common is color blindness?', 'About 1 in 12 men have it, says the US National Eye Institute. It is much less common in women.'],
+      ['What can I do about colors that look alike?', 'Change how light or dark they are, not only the color. And never let color be the only clue: add text, an icon or a pattern.'],
+    ],
+  },
+  'box-shadow-generator': {
+    facts: [
+      'Inside shadows and spread work only in box-shadow. The tool tells you when it leaves them out.',
+      'Try your own box and background colors in the preview.',
+      'The code has no prefixes, because today\'s browsers do not need them.',
+      'Shadows can be drawn inside the box for a pressed-in look.',
+    ],
+    faqs: [
+      ['Why use more than one shadow?', 'Real shadows are dark and tight near an object, and light and wide further away. Two or three faint shadows look closer to that than one strong shadow.'],
+      ['Do shadows make a page slow?', 'A few do not. Very large blurs on many moving things can.'],
+    ],
+  },
+  'type-scale-generator': {
+    facts: [
+      'Sizes are in rem, so they follow the text size people set in their browser.',
+      'Gives you CSS variables and ready rules for body and the headings.',
+      'Move the slider to see the sizes at any screen width in between.',
+      'The same size on both screens gives one plain rem size.',
+    ],
+    faqs: [
+      ['Is clamp() bad for zooming?', 'It can be when a size grows a lot. If the biggest size is at most 2.5 times the smallest, people can still zoom the text to twice its size in modern browsers. The tool warns you above that.'],
+      ['Which step should I choose?', 'Small steps, such as 1.2, suit apps and pages with a lot of text. Bigger ones, such as 1.333, suit pages with big headings.'],
+    ],
+  },
 };

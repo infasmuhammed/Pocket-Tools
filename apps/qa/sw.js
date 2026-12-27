@@ -1,4 +1,4 @@
-const VERSION = "pocket-qa-b60a98b434";
+const VERSION = "pocket-qa-af2e5995e3";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -13,9 +13,9 @@ const PRECACHE_URLS = [
   "./css/tool-layouts.css?v=3105294b09",
   "./css/qa-layouts.css?v=8f2e043c88",
   "../../shared/css/ui.css?v=1788c955f2",
-  "../../shared/js/command-palette.js?v=466a21917d",
+  "../../shared/js/command-palette.js?v=18f62c9a2c",
   "../../shared/css/site.css?v=b5bb6c9fd3",
-  "../../shared/js/tool-report.js?v=8af0fabe8b",
+  "../../shared/js/tool-report.js?v=0a1ba8931e",
   "../../shared/js/pwa-install.js?v=18b6f66a7e",
   "../../tools/tools.json",
   "./js/regex-worker.js?v=a7a6d37b6e",
