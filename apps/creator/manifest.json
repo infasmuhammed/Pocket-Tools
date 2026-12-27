@@ -1,0 +1,33 @@
+{
+  "name": "Pocket Creator",
+  "short_name": "PT Creator",
+  "description": "Check captions, organize hashtags, make thumbnails, add your logo to photos, split carousels, and fix chapters and subtitles. Works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e0e0d",
+  "theme_color": "#0e0e0d",
+  "categories": ["productivity", "utilities", "photo"],
+  "icons": [
+    {
+      "src": "assets/pwa-icon-app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/pwa-icon-app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/pwa-icon-app-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

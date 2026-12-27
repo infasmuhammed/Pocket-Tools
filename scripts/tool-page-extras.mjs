@@ -1129,4 +1129,100 @@ export const EXTRAS = {
       ['Which step should I choose?', 'Small steps, such as 1.2, suit apps and pages with a lot of text. Bigger ones, such as 1.333, suit pages with big headings.'],
     ],
   },
+  'social-media-character-counter': {
+    facts: [
+      'X allows 280 characters on free accounts, Threads 500, Bluesky 300 and Instagram captions 2,200.',
+      'Threads turns only the first hashtag into a link to its topic.',
+      'YouTube allows 100 characters in a title and 5,000 in a description.',
+      'Threads can be made for X, Threads, Bluesky and Mastodon.',
+    ],
+    faqs: [
+      ['How many hashtags can I use on Instagram?', 'For years the limit was 30. In December 2025 Instagram said it was moving to a limit of 5, so the tool warns you above 5.'],
+      ['Are the limits always right?', 'Apps change their limits now and then, and paid accounts sometimes get more. Facebook and some others do not clearly publish theirs, so check before an important post.'],
+    ],
+  },
+  'hashtag-organizer': {
+    facts: [
+      'Repeated hashtags are removed, also when only the capital letters differ.',
+      'A hashtag with only numbers does not work, so it is left out and you are told.',
+      'Works with letters from any language.',
+      'You can save up to 100 sets.',
+    ],
+    faqs: [
+      ['Why use capital letters in a hashtag?', '#StreetFood is easier to read than #streetfood, and screen readers can say the two words. Apps treat both as the same hashtag.'],
+      ['How many hashtags should I use?', 'It depends on the app. Instagram said in December 2025 that it was moving to a limit of 5, and Threads uses only the first one.'],
+    ],
+  },
+  'youtube-thumbnail-maker': {
+    facts: [
+      'Sizes: 1280 x 720 and 3840 x 2160 for videos, and vertical sizes for Shorts.',
+      'Up to five lines of text. Letters get smaller by themselves so that they always fit.',
+      'Move and zoom the picture to choose which part shows.',
+      'Uses fonts that are already on your device, so nothing is loaded from other sites.',
+    ],
+    faqs: [
+      ['What size should a YouTube thumbnail be?', 'YouTube suggests 3840 x 2160 pixels, with a 16:9 shape and at least 640 pixels wide. 1280 x 720 also works and makes a smaller file.'],
+      ['How much text should a thumbnail have?', 'A few words. Most people see thumbnails on a phone, so check the small preview before you download.'],
+    ],
+  },
+  'logo-watermark': {
+    facts: [
+      'Photos keep their size, up to about 16 megapixels. Bigger ones are made smaller.',
+      'The new files leave out the hidden details of the old ones, such as the location.',
+      'One photo downloads as a picture, more photos as a ZIP file.',
+      'A photo that cannot be opened is named and skipped.',
+    ],
+    faqs: [
+      ['Can someone remove my logo?', 'A small logo in a corner can be cut off or painted over. Repeating it all over the photo is harder to remove, but hides more of the photo. No visible mark stops everyone.'],
+      ['Can I write text instead of a logo?', 'Yes, with the Text Watermark tool in Pocket Everyday.'],
+    ],
+  },
+  'instagram-carousel-splitter': {
+    facts: [
+      'Shapes: 3:4, 4:5 and square, each 1080 pixels wide.',
+      'The number of pictures that loses the least of your photo is chosen for you.',
+      'Pictures are saved as JPG or PNG.',
+      'Small photos look soft when they are made bigger, and the tool tells you.',
+    ],
+    faqs: [
+      ['Which shape is best for a profile grid?', 'Instagram shows profile pictures in a 3:4 shape, so 3:4 keeps the big picture whole. Square and 4:5 posts lose a little at the edges there.'],
+      ['How many pictures can a carousel have?', 'Instagram and Threads allow up to 20. Other apps can have a lower limit.'],
+    ],
+  },
+  'youtube-title-preview': {
+    facts: [
+      'YouTube allows 100 characters in a title, and does not allow < or >.',
+      'A thumbnail should be 16:9 and at least 640 pixels wide.',
+      'YouTube shows the video length in the bottom right corner of the thumbnail.',
+      'There is a light and a dark preview.',
+    ],
+    faqs: [
+      ['How long should a YouTube title be?', 'There is no perfect number. Put the important words first, so the title still makes sense when the end is cut off.'],
+      ['Can I make the thumbnail here too?', 'Yes. Use the Thumbnail Maker in the same app, then open the file here.'],
+    ],
+  },
+  'youtube-chapters': {
+    facts: [
+      'The time can be before or after the title, with brackets, dashes or numbers around it.',
+      'Videos longer than an hour work too, such as 1:02:03.',
+      'Give the length of the video to check the last chapter as well.',
+      'Lines without a time are named, so nothing disappears unseen.',
+    ],
+    faqs: [
+      ['Why are my YouTube chapters not showing?', 'The first time must be 00:00, and you need at least three times in order, each 10 seconds or longer. YouTube can also hide chapters, for example when a channel has an active strike.'],
+      ['Where do I put the chapters?', 'In the description of the video. YouTube turns the times into chapters by itself.'],
+    ],
+  },
+  'srt-to-vtt': {
+    facts: [
+      'Reads SRT, VTT and SBV files. Saves SRT, VTT and plain text.',
+      'Overlaps can be fixed, and empty subtitles removed.',
+      'Italic, bold and underlined words are kept when you go from SRT to VTT and back.',
+      'Files with old letter codes are read too, so accents usually come out right.',
+    ],
+    faqs: [
+      ['My subtitles start right and drift away. Why?', 'The file was probably made for another frame rate, such as 25 instead of 23.976 pictures a second. Choose the matching change under "Subtitles drift more and more".'],
+      ['When is a subtitle hard to read?', 'The tool uses the limits Netflix sets for English: 2 lines, 42 characters on each line and 20 characters a second. Other languages have other limits.'],
+    ],
+  },
 };

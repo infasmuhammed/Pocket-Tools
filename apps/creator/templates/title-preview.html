@@ -1,0 +1,42 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Video</p>
+  <h2>Title &amp; Thumbnail Preview</h2>
+  <p>See your YouTube titles and thumbnail at the sizes viewers see, and find out where a title is cut off.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="cr-split">
+    <section class="panel" aria-label="Your video">
+      <div class="field"><label for="tp-titles">Titles to compare, one per line</label><textarea id="tp-titles" class="textarea" rows="4" data-option>I cooked with one pan for 30 days
+I cooked every meal with only one pan for 30 days and this is what I learned about cooking</textarea></div>
+      <div class="field"><label for="tp-file">Thumbnail (optional)</label><input id="tp-file" class="input" type="file" accept="image/*"></div>
+      <p id="tp-picture-note" class="inline-status" role="status"></p>
+      <div class="cr-row">
+        <div class="field"><label for="tp-channel">Channel name</label><input id="tp-channel" class="input" placeholder="Your channel" autocomplete="off" data-option></div>
+        <div class="field"><label for="tp-length">Video length</label><input id="tp-length" class="input" placeholder="10:24" maxlength="8" autocomplete="off" data-option></div>
+      </div>
+      <label for="tp-dark"><input id="tp-dark" type="checkbox" data-option> Dark background</label>
+      <p id="tp-empty" class="inline-status"></p>
+      <ul id="tp-list" class="cr-list"></ul>
+    </section>
+    <section class="panel" aria-label="Preview">
+      <div id="tp-previews" class="cr-videos"></div>
+      <div id="tp-measure" class="cr-measure" aria-hidden="true"></div>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Is this exactly what YouTube shows?</h3>
+      <p>It is close, not exact. Screen sizes, text settings and YouTube's own changes move the cut by a word or two. Put the important words first, and keep the bottom right corner of the thumbnail free, because the video's length covers it.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Type a few titles, one per line.</li>
+        <li>Choose your thumbnail.</li>
+        <li>Press Show to look at each title.</li>
+      </ol>
+    </section>
+  </div>
+</div>

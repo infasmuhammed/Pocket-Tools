@@ -1,0 +1,44 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Words</p>
+  <h2>Caption Checker</h2>
+  <p>Write your post once and see where it fits. Too long? Split it into a thread.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="cr-split">
+    <section class="panel" aria-label="Your post">
+      <div class="field"><label for="cc-text">Your post</label><textarea id="cc-text" class="textarea" rows="12" placeholder="Write or paste your caption"></textarea></div>
+      <p id="cc-total" class="inline-status" role="status"></p>
+      <div class="cr-row"><button id="cc-copy" class="btn" type="button">Copy post</button></div>
+    </section>
+    <section class="panel" aria-label="Where it fits">
+      <span class="mini-label">Where it fits</span>
+      <ul id="cc-results" class="cr-list"></ul>
+    </section>
+  </div>
+
+  <section class="panel cr-stack" aria-label="Thread">
+    <span class="mini-label">Split into a thread</span>
+    <div class="cr-row cr-middle">
+      <div class="field"><label for="cc-place">Post it on</label><select id="cc-place" class="select"></select></div>
+      <label for="cc-numbers"><input id="cc-numbers" type="checkbox" checked> Number the posts (1/3)</label>
+    </div>
+    <p id="cc-thread-note" class="inline-status" role="status"></p>
+    <ul id="cc-posts" class="cr-list"></ul>
+  </section>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Why is the count different in each app?</h3>
+      <p>Each app counts in its own way. X counts every link as 23 characters and every emoji as 2. Threads counts an emoji by its size, so one emoji can use 4 characters or more. The apps change their limits now and then, so check before an important post.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Write or paste your post.</li>
+        <li>Look for the warnings under each app.</li>
+        <li>Shorten it, or copy it as a thread.</li>
+      </ol>
+    </section>
+  </div>
+</div>

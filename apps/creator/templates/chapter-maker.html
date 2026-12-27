@@ -1,0 +1,42 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Video</p>
+  <h2>YouTube Chapters</h2>
+  <p>Paste your list of times and titles. See what stops YouTube from showing it as chapters, and copy a clean list.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="cr-split">
+    <section class="panel" aria-label="Your list">
+      <div class="field"><label for="ch-text">Times and titles, one per line</label><textarea id="ch-text" class="textarea" rows="10" data-option>0:00 Intro
+0:45 What you need
+2:10 Step by step</textarea></div>
+      <div class="cr-row">
+        <div class="field"><label for="ch-length">Video length (optional)</label><input id="ch-length" class="input" placeholder="12:34" autocomplete="off" data-option></div>
+        <div class="field"><label for="ch-move">Move all by, seconds</label><input id="ch-move" class="input" type="number" min="-36000" max="36000" step="1" value="0" data-option></div>
+      </div>
+      <p class="muted small">Added a 5-second opening? Move all by 5. A chapter at 0:00 stays there.</p>
+    </section>
+    <section class="panel" aria-label="Chapters">
+      <span class="mini-label">For your video description</span>
+      <pre id="ch-output" class="output cr-post" role="region" tabindex="0" aria-label="Chapter list"></pre>
+      <p id="ch-status" class="inline-status" role="status"></p>
+      <ul id="ch-problems" class="cr-list"></ul>
+      <div class="cr-row"><button id="ch-copy" class="btn" type="button">Copy chapters</button><button id="ch-sort" class="btn btn-secondary" type="button" hidden>Put in order</button><button id="ch-start" class="btn btn-secondary" type="button" hidden>Add 00:00 Intro</button></div>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Why are my chapters not showing?</h3>
+      <p>YouTube needs the first time to be 00:00, at least three times in order, and 10 seconds or more for each chapter. Even then YouTube decides. It may hide them if the channel has an active strike, for example.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Type or paste your times and titles.</li>
+        <li>Fix what the list says.</li>
+        <li>Copy the chapters into your video's description.</li>
+      </ol>
+    </section>
+  </div>
+</div>

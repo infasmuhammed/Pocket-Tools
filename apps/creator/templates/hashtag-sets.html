@@ -1,0 +1,50 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Words</p>
+  <h2>Hashtag Organizer</h2>
+  <p>Clean up your hashtags, save them in sets and copy only the ones you need.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="cr-split">
+    <section class="panel" aria-label="Your hashtags">
+      <div class="field"><label for="ht-text">Hashtags or words</label><textarea id="ht-text" class="textarea" rows="7" placeholder="street food, travel, #sunset" data-option></textarea></div>
+      <p class="muted small">With commas, the words between them become one tag: street food, travel gives #StreetFood #travel.</p>
+      <div class="cr-row">
+        <div class="field"><label for="ht-order">Order</label><select id="ht-order" class="select" data-option><option value="typed">As you typed them</option><option value="az">A to Z</option><option value="mix">Mixed up</option></select></div>
+        <div class="field"><label for="ht-most">How many</label><select id="ht-most" class="select" data-option><option value="0">All</option><option value="1">1</option><option value="3">3</option><option value="5">5</option><option value="10">10</option><option value="20">20</option><option value="30">30</option></select></div>
+      </div>
+      <label for="ht-lines"><input id="ht-lines" type="checkbox" data-option> One on each line</label>
+    </section>
+    <section class="panel" aria-label="Ready to copy">
+      <span class="mini-label">Ready to copy</span>
+      <pre id="ht-output" class="output cr-post" role="region" tabindex="0" aria-label="Cleaned hashtags"></pre>
+      <p id="ht-note" class="inline-status" role="status"></p>
+      <div class="cr-row"><button id="ht-copy" class="btn" type="button">Copy hashtags</button><button id="ht-again" class="btn btn-secondary" type="button" hidden>Mix again</button></div>
+    </section>
+  </div>
+
+  <section class="panel cr-stack" aria-label="Saved sets">
+    <span class="mini-label">Saved sets</span>
+    <div class="cr-row">
+      <div class="field"><label for="ht-name">Name for this set</label><input id="ht-name" class="input" maxlength="60" placeholder="Travel posts" autocomplete="off"></div>
+      <button id="ht-save" class="btn btn-secondary" type="button">Save set</button>
+    </div>
+    <p id="ht-empty" class="inline-status"></p>
+    <ul id="ht-sets" class="cr-list"></ul>
+  </section>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Does it suggest popular hashtags?</h3>
+      <p>No. It works offline and cannot see what is popular today. It keeps your own hashtags tidy and ready. Saved sets stay in this browser on this device, and clearing the browser's data deletes them.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Paste hashtags, or type words with commas between them.</li>
+        <li>Pick the order and how many you want.</li>
+        <li>Copy them, or save them as a set for next time.</li>
+      </ol>
+    </section>
+  </div>
+</div>

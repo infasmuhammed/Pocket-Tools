@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#121211">
+  <meta name="description" content="Convert SRT, VTT and SBV subtitles, fix the timing, and find lines that are hard to read. Free, private and works offline.">
+  <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large">
+  <meta name="application-name" content="Pocket Tools">
+  <meta name="author" content="Pocket Tools">
+  <link rel="canonical" href="https://pockettools.in/tools/srt-to-vtt/">
+
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Pocket Tools">
+  <meta property="og:title" content="Subtitle Converter | SRT to VTT, SBV to SRT">
+  <meta property="og:description" content="Convert SRT, VTT and SBV subtitles, fix the timing, and find lines that are hard to read. Free, private and works offline.">
+  <meta property="og:url" content="https://pockettools.in/tools/srt-to-vtt/">
+  <meta property="og:image" content="https://pockettools.in/og-image.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Pocket Tools: free, private browser tools">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Subtitle Converter | SRT to VTT, SBV to SRT">
+  <meta name="twitter:description" content="Convert SRT, VTT and SBV subtitles, fix the timing, and find lines that are hard to read. Free, private and works offline.">
+  <meta name="twitter:image" content="https://pockettools.in/og-image.png">
+
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://static.cloudflareinsights.com; style-src 'self'; img-src 'self' data:; font-src 'self' data:; connect-src 'self' https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'self';">
+
+  <title>Subtitle Converter | SRT to VTT, SBV to SRT | Pocket Tools</title>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Subtitle Converter",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Any modern browser",
+    "url": "https://pockettools.in/tools/srt-to-vtt/",
+    "isAccessibleForFree": true,
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "description": "Convert SRT, VTT and SBV subtitles, fix the timing, and find lines that are hard to read. Free, private and works offline.",
+    "featureList": [
+      "SRT, VTT and SBV",
+      "Early, late or drifting",
+      "Too fast or too long",
+      "Runs locally"
+    ]
+  }
+  </script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": [
+      {
+        "@type": "Question",
+        "name": "Are my subtitles uploaded?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "No. The file is changed in your browser and stays on your device."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "What is the difference between SRT and VTT?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "Both hold the words and times of subtitles. SRT works in most video apps. VTT is the format web pages use for video."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "My subtitles start right and drift away. Why?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The file was probably made for another frame rate, such as 25 instead of 23.976 pictures a second. Choose the matching change under \"Subtitles drift more and more\"."
+        }
+      },
+      {
+        "@type": "Question",
+        "name": "When is a subtitle hard to read?",
+        "acceptedAnswer": {
+          "@type": "Answer",
+          "text": "The tool uses the limits Netflix sets for English: 2 lines, 42 characters on each line and 20 characters a second. Other languages have other limits."
+        }
+      }
+    ]
+  }
+  </script>
+
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96x96.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192x192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+  <link rel="stylesheet" href="/tools/tool-page.css?v=80957be49b">
+  <script type="application/ld+json">
+{
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "itemListElement": [
+        {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Pocket Tools",
+            "item": "https://pockettools.in/home/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pocket Creator",
+            "item": "https://pockettools.in/apps/creator/"
+        },
+        {
+            "@type": "ListItem",
+            "position": 3,
+            "name": "Subtitle Converter",
+            "item": "https://pockettools.in/tools/srt-to-vtt/"
+        }
+    ]
+}
+  </script>
+  <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon='{"token": "33237225270849579576825424e6e954"}'></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/home/" aria-label="Pocket Tools home">
+      <img src="/apps/creator/assets/pocket-tools-logo-192.png" alt="" aria-hidden="true">
+      <span>Pocket Tools</span>
+    </a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="/home/">Home</a>
+      <a href="/apps/creator/">Pocket Creator</a>
+      <a href="https://github.com/infasmuhammed/Pocket-Tools" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Free. Private. No uploads.</p>
+        <h1>Subtitle Converter</h1>
+        <p class="hero-copy">Change subtitle files between SRT and VTT, move the timing when it is early or late, and find lines that are hard to read.</p>
+        <div class="actions">
+          <a class="button primary" href="/apps/creator/#/tool/subtitle-tool">Open Subtitle Converter</a>
+          <a class="button secondary" href="/apps/creator/">Open Pocket Creator</a>
+        </div>
+        <p class="install-hint"><a href="/apps/creator/?install">Install Pocket Creator</a> to open it from your home screen, even offline.</p>
+      </div>
+
+      <aside class="tool-card" aria-label="Subtitle Converter summary">
+        <div class="tool-card-inner">
+          <img src="/apps/creator/assets/pocket-tools-logo-192.png" alt="" aria-hidden="true">
+          <h2>SRT to VTT, SBV to SRT</h2>
+          <p>Part of Pocket Creator, a free app with offline tools for creators that run in your browser.</p>
+          <div class="metrics">
+            <div class="metric"><span>Cost</span><strong>Free</strong></div>
+            <div class="metric"><span>Upload</span><strong>None</strong></div>
+            <div class="metric"><span>App</span><strong>PWA</strong></div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section">
+      <p class="label">What it does</p>
+      <h2>What you can do with Subtitle Converter</h2>
+
+      <div class="grid">
+        <article class="card">
+          <span>Convert</span>
+          <h3>SRT, VTT and SBV</h3>
+          <p>Save as SRT, VTT or only the words. SBV is the older YouTube format.</p>
+        </article>
+        <article class="card">
+          <span>Time</span>
+          <h3>Early, late or drifting</h3>
+          <p>Move every subtitle by a number of seconds, or change the speed.</p>
+        </article>
+        <article class="card">
+          <span>Check</span>
+          <h3>Too fast or too long</h3>
+          <p>Find subtitles that are too fast, too long or still on screen when the next one starts.</p>
+        </article>
+      </div>
+    </section>
+
+    <section class="section">
+      <p class="label">How to use</p>
+      <h2>How to use Subtitle Converter</h2>
+      <ol class="steps">
+        <li>Choose a subtitle file, or paste it.</li>
+        <li>Pick the new format, and move the timing if you need to.</li>
+        <li>Download the file and play your video once to check it.</li>
+      </ol>
+    </section>
+
+    <!-- tool-extras:facts (generated by scripts/build-tools-index.mjs) -->
+    <section class="section" aria-labelledby="good-to-know-title">
+      <p class="label">Good to know</p>
+      <h2 id="good-to-know-title">Subtitle Converter features and limits</h2>
+      <ul class="steps facts">
+        <li>Reads SRT, VTT and SBV files. Saves SRT, VTT and plain text.</li>
+        <li>Overlaps can be fixed, and empty subtitles removed.</li>
+        <li>Italic, bold and underlined words are kept when you go from SRT to VTT and back.</li>
+        <li>Files with old letter codes are read too, so accents usually come out right.</li>
+      </ul>
+    </section>
+    <!-- /tool-extras:facts -->
+    <section class="section">
+      <p class="label">FAQ</p>
+      <h2>Subtitle Converter questions</h2>
+      <div class="faq">
+        <article>
+          <h3>Are my subtitles uploaded?</h3>
+          <p>No. The file is changed in your browser and stays on your device.</p>
+        </article>
+        <article>
+          <h3>What is the difference between SRT and VTT?</h3>
+          <p>Both hold the words and times of subtitles. SRT works in most video apps. VTT is the format web pages use for video.</p>
+        </article>
+        <!-- tool-extras:faq (generated by scripts/build-tools-index.mjs) -->
+        <article>
+          <h3>My subtitles start right and drift away. Why?</h3>
+          <p>The file was probably made for another frame rate, such as 25 instead of 23.976 pictures a second. Choose the matching change under &quot;Subtitles drift more and more&quot;.</p>
+        </article>
+        <article>
+          <h3>When is a subtitle hard to read?</h3>
+          <p>The tool uses the limits Netflix sets for English: 2 lines, 42 characters on each line and 20 characters a second. Other languages have other limits.</p>
+        </article>
+        <!-- /tool-extras:faq -->
+      </div>
+    </section>
+    <section class="section related" aria-labelledby="related-title">
+      <p class="label">Related tools</p>
+      <h2 id="related-title">More free tools for creators</h2>
+      <div class="related-grid">
+        <a class="related-link" href="/tools/social-media-character-counter/">
+          <strong>Caption Checker</strong>
+          <span>Write a post once and see if it fits each social app</span>
+        </a>
+        <a class="related-link" href="/tools/hashtag-organizer/">
+          <strong>Hashtag Organizer</strong>
+          <span>Clean up hashtags, save them in sets and copy the ones you need</span>
+        </a>
+        <a class="related-link" href="/tools/youtube-thumbnail-maker/">
+          <strong>Thumbnail Maker</strong>
+          <span>Put big, clear text on a picture for YouTube and Shorts</span>
+        </a>
+        <a class="related-link" href="/tools/social-resizer/">
+          <strong>Social Media Resizer</strong>
+          <span>Crop photos to the sizes social apps use</span>
+        </a>
+        <a class="related-link" href="/tools/video-metadata-remover/">
+          <strong>Video &amp; Audio Cleaner</strong>
+          <span>See and remove the hidden details in a video</span>
+        </a>
+        <a class="related-link" href="/tools/watermark/">
+          <strong>Text Watermark</strong>
+          <span>Write text on your photos</span>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Pocket Tools</span>
+    <div class="footer-links">
+      <a href="/home/">Home</a>
+      <a href="/apps/creator/">Pocket Creator</a>
+      <a href="/tools/">All tools</a>
+      <a href="/sponsor/">Sponsor</a>
+      <a href="/privacy/">Privacy</a>
+    </div>
+  </footer>
+</body>
+</html>
