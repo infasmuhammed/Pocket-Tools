@@ -1,4 +1,4 @@
-const VERSION = "pocket-design-cc8b44e30e";
+const VERSION = "pocket-design-e26e5270cd";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -13,9 +13,9 @@ const PRECACHE_URLS = [
   "./css/tool-layouts.css?v=1b53ea6fde",
   "./css/design-layouts.css?v=beb3a233ae",
   "../../shared/css/ui.css?v=1788c955f2",
-  "../../shared/js/command-palette.js?v=18f62c9a2c",
+  "../../shared/js/command-palette.js?v=b7e1e437ae",
   "../../shared/css/site.css?v=b5bb6c9fd3",
-  "../../shared/js/tool-report.js?v=0a1ba8931e",
+  "../../shared/js/tool-report.js?v=1c2e97d6ea",
   "../../shared/js/pwa-install.js?v=18b6f66a7e",
   "../../tools/tools.json",
   "./js/regex-worker.js?v=d697118638",

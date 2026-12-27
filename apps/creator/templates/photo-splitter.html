@@ -1,0 +1,49 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Pictures</p>
+  <h2>Carousel &amp; Grid Splitter</h2>
+  <p>Cut one wide picture into posts people swipe through, or one big picture into a profile grid.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="cr-split">
+    <section class="panel" aria-label="Picture and settings">
+      <div class="field"><label for="ps-file">Picture</label><input id="ps-file" class="input" type="file" accept="image/*,.svg"></div>
+      <div class="cr-row">
+        <div class="field"><label for="ps-kind">Make</label><select id="ps-kind" class="select" data-option><option value="carousel">A swipe post (carousel)</option><option value="grid">A profile grid</option></select></div>
+        <div id="ps-count-field" class="field"><label for="ps-count">Pictures to swipe</label><input id="ps-count" class="input" type="number" min="2" max="20" value="3" data-option></div>
+        <div id="ps-rows-field" class="field" hidden><label for="ps-rows">Rows of 3</label><select id="ps-rows" class="select" data-option><option value="1">1 row, 3 posts</option><option value="2">2 rows, 6 posts</option><option value="3" selected>3 rows, 9 posts</option><option value="4">4 rows, 12 posts</option></select></div>
+      </div>
+      <div class="cr-row">
+        <div class="field"><label for="ps-shape">Shape of each picture</label><select id="ps-shape" class="select" data-option><option value="3:4">3:4, 1080 x 1440</option><option value="4:5">4:5, 1080 x 1350</option><option value="1:1">Square, 1080 x 1080</option></select></div>
+        <div class="field"><label for="ps-fit">Edges</label><select id="ps-fit" class="select" data-option><option value="fill">Fill, cut the edges</option><option value="all">Show all, add space</option></select></div>
+      </div>
+      <div class="cr-row">
+        <div class="field" data-move><label for="ps-x">Move left or right</label><input id="ps-x" type="range" min="0" max="100" value="50" data-option></div>
+        <div class="field" data-move><label for="ps-y">Move up or down</label><input id="ps-y" type="range" min="0" max="100" value="50" data-option></div>
+        <div id="ps-back-field" class="field" hidden><label for="ps-back">Space color</label><input id="ps-back" class="input" type="color" value="#ffffff" data-option></div>
+      </div>
+      <div class="field"><label for="ps-type">Save as</label><select id="ps-type" class="select"><option value="jpg">JPG</option><option value="png">PNG</option></select></div>
+    </section>
+    <section class="panel" aria-label="Result">
+      <span class="mini-label">Preview</span>
+      <div id="ps-preview" class="cr-tiles"></div>
+      <p id="ps-note" class="inline-status" role="status"></p>
+      <div class="cr-row"><button id="ps-download" class="btn" type="button">Download as ZIP</button></div>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Which shape should I choose?</h3>
+      <p>Instagram shows profile pictures in a 3:4 shape, so 3:4 keeps a grid whole. A 4:5 or square post loses a little at the edges there. In a swipe post, use one shape for all pictures.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose a picture. Wide ones suit a swipe post.</li>
+        <li>Set the number of pictures and the shape.</li>
+        <li>Download the ZIP and post the pictures in number order.</li>
+      </ol>
+    </section>
+  </div>
+</div>

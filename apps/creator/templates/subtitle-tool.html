@@ -1,0 +1,45 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Video</p>
+  <h2>Subtitle Converter</h2>
+  <p>Change SRT, VTT and SBV files, move the timing, and find subtitles that are hard to read.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="cr-split">
+    <section class="panel" aria-label="Your subtitles">
+      <div class="field"><label for="su-file">Subtitle file</label><input id="su-file" class="input" type="file" accept=".srt,.vtt,.sbv,.txt,text/vtt,application/x-subrip"></div>
+      <div class="field"><label for="su-text">Or paste it</label><textarea id="su-text" class="textarea" rows="9" spellcheck="false" placeholder="1
+00:00:01,000 --> 00:00:04,000
+Hello and welcome."></textarea></div>
+      <div class="cr-row">
+        <div class="field"><label for="su-to">Change to</label><select id="su-to" class="select" data-option><option value="srt">SRT</option><option value="vtt">VTT, for websites</option><option value="txt">Only the words (TXT)</option></select></div>
+        <div class="field"><label for="su-move">Move by, seconds</label><input id="su-move" class="input" type="number" min="-36000" max="36000" step="0.1" value="0" data-option></div>
+      </div>
+      <p class="muted small">Subtitles come too early? Use a number such as 1.5. Too late? Use -1.5.</p>
+      <div class="field"><label for="su-rate">Subtitles drift more and more</label><select id="su-rate" class="select" data-option><option value="1">They don't, leave the speed</option><option value="0.95904095904">23.976 to 25 frames a second</option><option value="1.04270833333">25 to 23.976 frames a second</option><option value="0.96">24 to 25 frames a second</option><option value="1.04166666667">25 to 24 frames a second</option><option value="0.999000999">23.976 to 24 frames a second</option><option value="1.001">24 to 23.976 frames a second</option></select></div>
+      <label for="su-tidy"><input id="su-tidy" type="checkbox" checked data-option> Put in order, fix overlaps and drop empty ones</label>
+    </section>
+    <section class="panel" aria-label="New file">
+      <p id="su-status" class="inline-status" role="status"></p>
+      <pre id="su-output" class="output cr-code" role="region" tabindex="0" aria-label="New subtitles"></pre>
+      <div class="cr-row"><button id="su-download" class="btn" type="button">Download</button><button id="su-copy" class="btn btn-secondary" type="button">Copy</button></div>
+      <ul id="su-problems" class="cr-list"></ul>
+      <p id="su-more" class="muted small"></p>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>When is a subtitle hard to read?</h3>
+      <p>This tool uses the limits Netflix sets for English: 2 lines, 42 characters on each line, and 20 characters a second. They are a guide, and other languages have other limits.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose a subtitle file, or paste it.</li>
+        <li>Pick the new kind of file, and move the timing if you need to.</li>
+        <li>Download it. Play your video once to check the timing.</li>
+      </ol>
+    </section>
+  </div>
+</div>

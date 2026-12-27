@@ -13,7 +13,8 @@ pocket-tools/
 │   ├── qa/                     ← Pocket QA        (live)
 │   ├── clean/                  ← Pocket Clean     (live)
 │   ├── seo/                    ← Pocket SEO       (live)
-│   └── design/                 ← Pocket Design    (live)
+│   ├── design/                 ← Pocket Design    (live)
+│   └── creator/                ← Pocket Creator   (live)
 ├── shared/                     ← Reusable core
 │   ├── assets/                 (icons, images used by multiple apps)
 │   ├── common-css/             (resets, buttons, typography, modals, toast)
@@ -38,6 +39,7 @@ pocket-tools/
 | `/apps/clean/`              | Pocket Clean app             |
 | `/apps/seo/`                | Pocket SEO app               |
 | `/apps/design/`             | Pocket Design app            |
+| `/apps/creator/`            | Pocket Creator app           |
 
 ## Per-app rules
 
@@ -77,6 +79,11 @@ Pocket Design includes 5 Pocket Dev color tools, copied the same way as Pocket Q
 (`DESIGN_FROM_DEV` in `scripts/sync-qa-tools.mjs`). Its own five tools are in
 `apps/design/js/tools`; `apps/design/js/files.js` makes the pictures, `.ico` and ZIP
 files. `tests/design-tools.test.mjs` runs their logic in Node.
+
+Pocket Creator has eight tools of its own in `apps/creator/js/tools`.
+`apps/creator/js/pictures.js` opens and crops pictures, and `js/files.js` is copied
+from Pocket Design by `scripts/sync-qa-tools.mjs`. `tests/creator-tools.test.mjs`
+runs their logic in Node.
 
 ## Shared folder
 

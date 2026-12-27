@@ -4,12 +4,12 @@
 
 <h1>Pocket Tools</h1>
 
-<p><b>89 free tools that run entirely in your browser.</b><br>
+<p><b>97 free tools that run entirely in your browser.</b><br>
 PDFs, photos, money, text and developer utilities. Your files never leave your device.</p>
 
 <p>
 <a href="https://pockettools.in"><img src="https://img.shields.io/badge/Live-pockettools.in-d77855?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Live site"></a>
-<a href="https://pockettools.in/tools/"><img src="https://img.shields.io/badge/Tools-89-7c5cff?style=for-the-badge" alt="89 tools"></a>
+<a href="https://pockettools.in/tools/"><img src="https://img.shields.io/badge/Tools-97-7c5cff?style=for-the-badge" alt="97 tools"></a>
 <a href="LICENSE"><img src="https://img.shields.io/badge/License-MIT-22c55e?style=for-the-badge" alt="MIT license"></a>
 </p>
 <p>
@@ -29,6 +29,7 @@ PDFs, photos, money, text and developer utilities. Your files never leave your d
 <a href="https://pockettools.in/apps/clean/"><b>🧼 Open Pocket Clean</b></a> &nbsp;·&nbsp;
 <a href="https://pockettools.in/apps/seo/"><b>📈 Open Pocket SEO</b></a> &nbsp;·&nbsp;
 <a href="https://pockettools.in/apps/design/"><b>🎨 Open Pocket Design</b></a> &nbsp;·&nbsp;
+<a href="https://pockettools.in/apps/creator/"><b>🎬 Open Pocket Creator</b></a> &nbsp;·&nbsp;
 <a href="https://pockettools.in/tools/"><b>🔎 Browse all tools</b></a> &nbsp;·&nbsp;
 <a href="docs/SELF-HOSTING.md"><b>🐳 Self-host</b></a>
 </p>
@@ -41,7 +42,7 @@ PDFs, photos, money, text and developer utilities. Your files never leave your d
 
 - [Why Pocket Tools](#-why-pocket-tools)
 - [Screenshots](#-screenshots)
-- [All 89 tools](#-all-89-tools)
+- [All 97 tools](#-all-97-tools)
 - [How to use](#-how-to-use)
 - [How it works](#-how-it-works)
 - [Run it yourself](#-run-it-yourself)
@@ -110,7 +111,7 @@ Every tool runs with real files in CI, plus accessibility (axe) and offline chec
 
 <p align="center"><img src="docs/screenshots/phones.jpeg" alt="Pocket Everyday home, Loan / EMI Calculator and Gradient Generator on phones" width="100%"></p>
 
-## 🧰 All 89 tools
+## 🧰 All 97 tools
 
 Every tool has its own page on [pockettools.in/tools](https://pockettools.in/tools/), and every name below links to it.
 
@@ -173,6 +174,15 @@ For small design jobs. It has 5 tools of its own, plus copies of 5 Pocket Dev co
 <tr><td width="170" valign="top" nowrap><b>🔤 Type &amp; Shadows</b></td><td><a href="https://pockettools.in/tools/type-scale-generator/">Type Scale Maker</a> · <a href="https://pockettools.in/tools/box-shadow-generator/">Shadow Maker</a></td></tr>
 </table>
 
+### [Pocket Creator](https://pockettools.in/apps/creator/) · 8 tools
+For people who post videos and pictures. It never connects to your social accounts.
+
+<table>
+<tr><td width="170" valign="top" nowrap><b>✍️ Words</b></td><td><a href="https://pockettools.in/tools/social-media-character-counter/">Caption Checker</a> · <a href="https://pockettools.in/tools/hashtag-organizer/">Hashtag Organizer</a></td></tr>
+<tr><td width="170" valign="top" nowrap><b>🖼️ Pictures</b></td><td><a href="https://pockettools.in/tools/youtube-thumbnail-maker/">Thumbnail Maker</a> · <a href="https://pockettools.in/tools/logo-watermark/">Logo Watermark</a> · <a href="https://pockettools.in/tools/instagram-carousel-splitter/">Carousel &amp; Grid Splitter</a></td></tr>
+<tr><td width="170" valign="top" nowrap><b>🎞️ Video</b></td><td><a href="https://pockettools.in/tools/youtube-title-preview/">Title &amp; Thumbnail Preview</a> · <a href="https://pockettools.in/tools/youtube-chapters/">YouTube Chapters</a> · <a href="https://pockettools.in/tools/srt-to-vtt/">Subtitle Converter</a></td></tr>
+</table>
+
 ## 🚀 How to use
 
 1. **Open a tool** at [pockettools.in](https://pockettools.in), or search with <kbd>⌘</kbd> <kbd>K</kbd> / <kbd>Ctrl</kbd> <kbd>K</kbd>.
@@ -189,7 +199,7 @@ For small design jobs. It has 5 tools of its own, plus copies of 5 Pocket Dev co
 | **iPhone / iPad (Safari)** | Open an app → Share → **Add to Home Screen** |
 | **Desktop (Chrome, Edge)** | Click the install icon in the address bar |
 
-Pocket Everyday, Pocket Dev, Pocket QA, Pocket Clean, Pocket SEO and Pocket Design install separately, so you can keep just the one you need.
+Pocket Everyday, Pocket Dev, Pocket QA, Pocket Clean, Pocket SEO, Pocket Design and Pocket Creator install separately, so you can keep just the one you need.
 
 </details>
 
@@ -285,7 +295,7 @@ Pocket Tools is free and stays free. If it saves you time:
 
 ## 📄 License
 
-[MIT](LICENSE). Bundled libraries keep their own licenses: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The names "Pocket Tools", "Pocket Everyday", "Pocket Dev", "Pocket QA", "Pocket Clean", "Pocket SEO", "Pocket Design" and their logos aren't covered by the MIT license.
+[MIT](LICENSE). Bundled libraries keep their own licenses: see [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). The names "Pocket Tools", "Pocket Everyday", "Pocket Dev", "Pocket QA", "Pocket Clean", "Pocket SEO", "Pocket Design", "Pocket Creator" and their logos aren't covered by the MIT license.
 
 <div align="center">
 <br>

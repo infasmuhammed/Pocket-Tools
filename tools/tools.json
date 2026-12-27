@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/build-tools-index.mjs",
-  "count": 89,
+  "count": 97,
   "tools": [
     {
       "id": "image-compressor",
@@ -1196,6 +1196,94 @@
       "categoryLabel": "Type & Shadows",
       "appUrl": "/apps/design/#/tool/type-scale",
       "pageUrl": "/tools/type-scale-generator/"
+    },
+    {
+      "id": "caption-checker",
+      "app": "creator",
+      "appName": "Pocket Creator",
+      "name": "Caption Checker",
+      "desc": "Write a post once and see if it fits each social app",
+      "category": "words",
+      "categoryLabel": "Words",
+      "appUrl": "/apps/creator/#/tool/caption-checker",
+      "pageUrl": "/tools/social-media-character-counter/"
+    },
+    {
+      "id": "hashtag-sets",
+      "app": "creator",
+      "appName": "Pocket Creator",
+      "name": "Hashtag Organizer",
+      "desc": "Clean up hashtags, save them in sets and copy the ones you need",
+      "category": "words",
+      "categoryLabel": "Words",
+      "appUrl": "/apps/creator/#/tool/hashtag-sets",
+      "pageUrl": "/tools/hashtag-organizer/"
+    },
+    {
+      "id": "thumbnail-maker",
+      "app": "creator",
+      "appName": "Pocket Creator",
+      "name": "Thumbnail Maker",
+      "desc": "Put big, clear text on a picture for YouTube and Shorts",
+      "category": "pictures",
+      "categoryLabel": "Pictures",
+      "appUrl": "/apps/creator/#/tool/thumbnail-maker",
+      "pageUrl": "/tools/youtube-thumbnail-maker/"
+    },
+    {
+      "id": "logo-watermark",
+      "app": "creator",
+      "appName": "Pocket Creator",
+      "name": "Logo Watermark",
+      "desc": "Put your logo on many photos at once",
+      "category": "pictures",
+      "categoryLabel": "Pictures",
+      "appUrl": "/apps/creator/#/tool/logo-watermark",
+      "pageUrl": "/tools/logo-watermark/"
+    },
+    {
+      "id": "photo-splitter",
+      "app": "creator",
+      "appName": "Pocket Creator",
+      "name": "Carousel & Grid Splitter",
+      "desc": "Cut one wide or big picture into swipe or profile grid posts",
+      "category": "pictures",
+      "categoryLabel": "Pictures",
+      "appUrl": "/apps/creator/#/tool/photo-splitter",
+      "pageUrl": "/tools/instagram-carousel-splitter/"
+    },
+    {
+      "id": "title-preview",
+      "app": "creator",
+      "appName": "Pocket Creator",
+      "name": "Title & Thumbnail Preview",
+      "desc": "See your YouTube titles and thumbnail at the sizes viewers see",
+      "category": "video",
+      "categoryLabel": "Video",
+      "appUrl": "/apps/creator/#/tool/title-preview",
+      "pageUrl": "/tools/youtube-title-preview/"
+    },
+    {
+      "id": "chapter-maker",
+      "app": "creator",
+      "appName": "Pocket Creator",
+      "name": "YouTube Chapters",
+      "desc": "Check a list of times so YouTube can show it as chapters",
+      "category": "video",
+      "categoryLabel": "Video",
+      "appUrl": "/apps/creator/#/tool/chapter-maker",
+      "pageUrl": "/tools/youtube-chapters/"
+    },
+    {
+      "id": "subtitle-tool",
+      "app": "creator",
+      "appName": "Pocket Creator",
+      "name": "Subtitle Converter",
+      "desc": "Change SRT and VTT files, fix the timing and find hard-to-read lines",
+      "category": "video",
+      "categoryLabel": "Video",
+      "appUrl": "/apps/creator/#/tool/subtitle-tool",
+      "pageUrl": "/tools/srt-to-vtt/"
     }
   ]
 }

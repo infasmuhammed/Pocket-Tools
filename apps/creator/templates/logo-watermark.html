@@ -1,0 +1,40 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Pictures</p>
+  <h2>Logo Watermark</h2>
+  <p>Put your logo on up to 50 photos at once. It gets the same place and size on every photo.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="cr-split">
+    <section class="panel" aria-label="Photos and logo">
+      <div class="field"><label for="lw-photos">Photos</label><input id="lw-photos" class="input" type="file" accept="image/*" multiple></div>
+      <div class="field"><label for="lw-logo">Logo (a PNG or SVG with a see-through background is best)</label><input id="lw-logo" class="input" type="file" accept="image/*,.svg"></div>
+      <div class="field"><label for="lw-place">Place</label><select id="lw-place" class="select" data-option><option value="br">Bottom right</option><option value="bl">Bottom left</option><option value="bc">Bottom middle</option><option value="tr">Top right</option><option value="tl">Top left</option><option value="tc">Top middle</option><option value="mc">Middle</option><option value="tile">All over the photo</option></select></div>
+      <div class="field"><label for="lw-size">Logo size</label><input id="lw-size" type="range" min="5" max="90" value="22" data-option></div>
+      <div class="field"><label for="lw-edge">Space to the edge</label><input id="lw-edge" type="range" min="0" max="20" value="4" data-option></div>
+      <div class="field"><label for="lw-strength">Strength</label><input id="lw-strength" type="range" min="5" max="100" value="80" data-option></div>
+    </section>
+    <section class="panel" aria-label="Result">
+      <span class="mini-label">Preview of the first photo</span>
+      <div id="lw-preview" class="cr-picture"></div>
+      <p id="lw-status" class="inline-status" role="status"></p>
+      <ul id="lw-skipped" class="cr-list"></ul>
+      <div class="cr-row"><button id="lw-download" class="btn" type="button">Download</button></div>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Can someone remove my logo?</h3>
+      <p>A small logo in a corner can be cut off or painted over. "All over the photo" is harder to remove, but it also hides more of the photo. No visible mark stops everyone.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose your photos and your logo.</li>
+        <li>Set the place, size and strength.</li>
+        <li>Download the photos. More than one comes as a ZIP file.</li>
+      </ol>
+    </section>
+  </div>
+</div>

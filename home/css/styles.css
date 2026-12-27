@@ -309,6 +309,11 @@ h3 {
   padding: 72px 40px 74px;
 }
 
+/* A last card on a row of its own fills that row. */
+.mockup-card:last-child:nth-child(3n + 1) {
+  grid-column: 1 / -1;
+}
+
 .mockup-card {
   --rx: 50%;
   --ry: 50%;
@@ -444,7 +449,7 @@ h3 {
 }
 
 .app-grid {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
+  grid-template-columns: repeat(2, minmax(0, 1fr));
 }
 
 .app-card,
