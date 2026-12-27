@@ -165,7 +165,8 @@ export const tests = [
       await h.click('#rs-copy');
       h.expect(/Paper cups: \d+ \(order on/.test((await h.copied()).at(-1)), `copy: ${(await h.copied()).at(-1)}`);
       await h.page.reload();
-      h.expect(await h.count('#rs-rows li') === 3, 'the list stays');
+      await h.waitFor(() => document.querySelectorAll('#rs-rows li').length === 3, null, { what: 'the three saved products' });
+      h.expect((await h.value('[data-row="2"] [data-field="name"]')).startsWith('<img'), 'the list stays');
     },
   },
   {
