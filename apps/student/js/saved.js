@@ -1,4 +1,4 @@
-// What Pocket Student keeps on the device, and lists of rows people can edit.
+// What a tool keeps on the device, and lists of rows people can edit.
 import { createSafeStorage } from "./core.js?v=c0e03c4342";
 
 const storage = createSafeStorage("localStorage");

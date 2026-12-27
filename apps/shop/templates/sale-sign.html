@@ -1,0 +1,37 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Tags &amp; Signs</p>
+  <h2>Sale Sign Maker</h2>
+  <p>Make a sign for the window or shelf that people can read from far away.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="sh-split">
+    <section class="panel" aria-label="Your sign">
+      <div class="field"><label for="sg-title">Big text</label><input id="sg-title" class="input" maxlength="80" autocomplete="off" value="Summer sale" data-option></div>
+      <div class="sh-row"><div class="field"><label for="sg-price">Price or offer</label><input id="sg-price" class="input" maxlength="20" autocomplete="off" value="$19" data-option></div><div class="field"><label for="sg-old">Old price (optional)</label><input id="sg-old" class="input" maxlength="20" autocomplete="off" value="$29" data-option></div></div>
+      <div class="field"><label for="sg-small">Small text (optional)</label><input id="sg-small" class="input" maxlength="200" autocomplete="off" value="Until Sunday" data-option></div>
+      <div class="field"><label for="sg-link">Link for a QR code (optional)</label><input id="sg-link" class="input" maxlength="500" inputmode="url" placeholder="https://" autocomplete="off" data-option></div>
+      <div class="sh-row"><div class="field"><label for="sg-look">Colors</label><select id="sg-look" class="select" data-option><option value="white">White paper</option><option value="red">White on red</option><option value="yellow">Black on yellow</option><option value="black">White on black</option><option value="green">White on green</option></select></div><div class="field"><label for="sg-size">Size</label><select id="sg-size" class="select" data-option><option value="a4">A4</option><option value="letter">US Letter</option><option value="a5">A5</option><option value="square">Square, for social posts</option></select></div><div class="field"><label for="sg-way">Direction</label><select id="sg-way" class="select" data-option><option value="tall">Upright</option><option value="wide">Sideways</option></select></div></div>
+      <p id="sg-note" class="inline-status" role="status"></p>
+      <div class="sh-row"><button id="sg-pdf" class="btn" type="button">Download PDF</button><button id="sg-png" class="btn btn-secondary" type="button">Save as PNG</button></div>
+    </section>
+    <section class="panel" aria-label="Preview">
+      <div class="output sh-paper"><canvas id="sg-preview" role="img" aria-label="Preview of the sign"></canvas></div>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What makes a good sign?</h3>
+      <p>Few words. Say what it is, what it costs and until when. White paper uses the least ink. Only show an old price that you really asked before, because many countries have rules about that.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Type the big text and the price.</li>
+        <li>Add a link if people should scan a QR code.</li>
+        <li>Choose the colors and size, then print the PDF or post the PNG.</li>
+      </ol>
+    </section>
+  </div>
+</div>

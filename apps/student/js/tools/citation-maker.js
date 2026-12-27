@@ -1,5 +1,5 @@
 import { $, $all, copyText, escapeHtml, setText, toast } from "../core.js?v=c0e03c4342";
-import { load, save, words } from "../saved.js?v=f1d035b06b";
+import { load, save, words } from "../saved.js?v=2c6fabfb91";
 
 const KEY = "pt-student-citations";
 const MAX_SAVED = 300;

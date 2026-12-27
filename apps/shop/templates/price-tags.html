@@ -1,0 +1,38 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Tags &amp; Signs</p>
+  <h2>Price Tag Maker</h2>
+  <p>Turn a list of products into price tags you can print and cut, or print on label sheets.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="sh-split">
+    <section class="panel" aria-label="Your products">
+      <div class="field"><label for="pt-text">One per line: name ; price ; old price ; small text</label><textarea id="pt-text" class="textarea" rows="8" data-option>Olive oil, 500 ml ; $8.90 ; $11.50 ; $17.80 per liter
+Sourdough bread ; $4.20
+Tomatoes ; $2.99 ; ; per kilo</textarea></div>
+      <div class="field"><label for="pt-sheet">Paper</label><select id="pt-sheet" class="select" data-option></select></div>
+      <div class="sh-row"><div class="field"><label for="pt-copies">Copies of each</label><input id="pt-copies" class="input" inputmode="numeric" maxlength="3" autocomplete="off" value="1" data-option></div><div class="field" id="pt-start-box"><label for="pt-start">First free label on the sheet</label><input id="pt-start" class="input" inputmode="numeric" maxlength="3" autocomplete="off" value="1" data-option></div></div>
+      <div class="sh-row"><div class="field"><label for="pt-color">Color of a lowered price</label><select id="pt-color" class="select" data-option><option value="#c81e1e">Red</option><option value="#000000">Black</option><option value="#0f6b3a">Green</option></select></div><div class="field"><label for="pt-align">Text</label><select id="pt-align" class="select" data-option><option value="center">In the middle</option><option value="left">On the left</option></select></div></div>
+      <p id="pt-note" class="inline-status" role="status"></p>
+      <div class="sh-row"><button id="pt-download" class="btn" type="button">Download PDF</button></div>
+    </section>
+    <section class="panel" aria-label="Preview">
+      <div class="output sh-paper"><canvas id="pt-preview" role="img" aria-label="Preview of the first page"></canvas></div>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>How do I print them in the right place?</h3>
+      <p>Choose "Actual size" or 100% in the print window. Print one page on normal paper first and hold it against a label sheet, because printers move the page a little.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Type or paste your products. A list copied from a spreadsheet works too.</li>
+        <li>Choose your paper.</li>
+        <li>Download the PDF and print it.</li>
+      </ol>
+    </section>
+  </div>
+</div>

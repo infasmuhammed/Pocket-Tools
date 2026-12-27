@@ -15,7 +15,8 @@ pocket-tools/
 │   ├── seo/                    ← Pocket SEO       (live)
 │   ├── design/                 ← Pocket Design    (live)
 │   ├── creator/                ← Pocket Creator   (live)
-│   └── student/                ← Pocket Student   (live)
+│   ├── student/                ← Pocket Student   (live)
+│   └── shop/                   ← Pocket Shop      (live)
 ├── shared/                     ← Reusable core
 │   ├── assets/                 (icons, images used by multiple apps)
 │   ├── common-css/             (resets, buttons, typography, modals, toast)
@@ -42,6 +43,7 @@ pocket-tools/
 | `/apps/design/`             | Pocket Design app            |
 | `/apps/creator/`            | Pocket Creator app           |
 | `/apps/student/`            | Pocket Student app           |
+| `/apps/shop/`               | Pocket Shop app              |
 
 ## Per-app rules
 
@@ -91,6 +93,13 @@ Pocket Student has eight tools of its own in `apps/student/js/tools`.
 `apps/student/js/saved.js` keeps grades, cards and lists on the device and draws rows
 people can edit; `js/files.js` is copied from Pocket Design by
 `scripts/sync-qa-tools.mjs`. `tests/student-tools.test.mjs` runs their logic in Node.
+
+Pocket Shop has nine tools of its own in `apps/shop/js/tools`. `money.js` reads amounts
+and lists the way different countries write them, `barcode.js` and `qr.js` make the codes,
+and `sheets.js` places labels on paper and writes the PDF: words as a 300 dpi picture, so
+every language works, and bars as shapes on top, so they print sharp. `files.js` and
+`saved.js` are copied by `scripts/sync-qa-tools.mjs`. `tests/shop-tools.test.mjs` runs
+their logic in Node.
 
 ## Shared folder
 

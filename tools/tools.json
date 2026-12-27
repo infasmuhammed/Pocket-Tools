@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/build-tools-index.mjs",
-  "count": 105,
+  "count": 114,
   "tools": [
     {
       "id": "image-compressor",
@@ -1372,6 +1372,105 @@
       "categoryLabel": "Reading & Writing",
       "appUrl": "/apps/student/#/tool/paper-maker",
       "pageUrl": "/tools/printable-lined-paper/"
+    },
+    {
+      "id": "margin-calculator",
+      "app": "shop",
+      "appName": "Pocket Shop",
+      "name": "Profit Margin Calculator",
+      "desc": "Find the profit, margin and markup of a price, or the price to ask",
+      "category": "prices",
+      "categoryLabel": "Prices & Profit",
+      "appUrl": "/apps/shop/#/tool/margin-calculator",
+      "pageUrl": "/tools/profit-margin-calculator/"
+    },
+    {
+      "id": "sales-tax",
+      "app": "shop",
+      "appName": "Pocket Shop",
+      "name": "Sales Tax & VAT Calculator",
+      "desc": "Add tax to prices or take it out, one price or a whole list",
+      "category": "prices",
+      "categoryLabel": "Prices & Profit",
+      "appUrl": "/apps/shop/#/tool/sales-tax",
+      "pageUrl": "/tools/sales-tax-calculator/"
+    },
+    {
+      "id": "break-even",
+      "app": "shop",
+      "appName": "Pocket Shop",
+      "name": "Break-Even Calculator",
+      "desc": "See how much you have to sell before you earn money",
+      "category": "prices",
+      "categoryLabel": "Prices & Profit",
+      "appUrl": "/apps/shop/#/tool/break-even",
+      "pageUrl": "/tools/break-even-calculator/"
+    },
+    {
+      "id": "price-tags",
+      "app": "shop",
+      "appName": "Pocket Shop",
+      "name": "Price Tag Maker",
+      "desc": "Print price tags for the shelf or for label sheets",
+      "category": "print",
+      "categoryLabel": "Tags & Signs",
+      "appUrl": "/apps/shop/#/tool/price-tags",
+      "pageUrl": "/tools/price-tag-maker/"
+    },
+    {
+      "id": "barcode-labels",
+      "app": "shop",
+      "appName": "Pocket Shop",
+      "name": "Barcode Label Maker",
+      "desc": "Print EAN, UPC and Code 128 barcodes on labels",
+      "category": "print",
+      "categoryLabel": "Tags & Signs",
+      "appUrl": "/apps/shop/#/tool/barcode-labels",
+      "pageUrl": "/tools/barcode-label-maker/"
+    },
+    {
+      "id": "sale-sign",
+      "app": "shop",
+      "appName": "Pocket Shop",
+      "name": "Sale Sign Maker",
+      "desc": "Make a big sign for a price or offer, with a QR code if you want",
+      "category": "print",
+      "categoryLabel": "Tags & Signs",
+      "appUrl": "/apps/shop/#/tool/sale-sign",
+      "pageUrl": "/tools/sale-sign-maker/"
+    },
+    {
+      "id": "cash-counter",
+      "app": "shop",
+      "appName": "Pocket Shop",
+      "name": "Cash Counter",
+      "desc": "Count the cash drawer and see if it is over or short",
+      "category": "daily",
+      "categoryLabel": "Running the Shop",
+      "appUrl": "/apps/shop/#/tool/cash-counter",
+      "pageUrl": "/tools/cash-counter/"
+    },
+    {
+      "id": "restock-planner",
+      "app": "shop",
+      "appName": "Pocket Shop",
+      "name": "Restock Planner",
+      "desc": "See what to order, how much and when",
+      "category": "daily",
+      "categoryLabel": "Running the Shop",
+      "appUrl": "/apps/shop/#/tool/restock-planner",
+      "pageUrl": "/tools/reorder-point-calculator/"
+    },
+    {
+      "id": "chat-links",
+      "app": "shop",
+      "appName": "Pocket Shop",
+      "name": "Chat Link Maker",
+      "desc": "Make links that open a chat with you, with the message ready",
+      "category": "daily",
+      "categoryLabel": "Running the Shop",
+      "appUrl": "/apps/shop/#/tool/chat-links",
+      "pageUrl": "/tools/whatsapp-link-generator/"
     }
   ]
 }

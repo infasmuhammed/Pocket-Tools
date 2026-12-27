@@ -1,0 +1,38 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Prices &amp; Profit</p>
+  <h2>Profit Margin Calculator</h2>
+  <p>Find the profit in a price, or the price you need for the profit you want.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="sh-split">
+    <section class="panel" aria-label="Your numbers">
+      <div class="field"><label for="mg-know">What do you want to know?</label><select id="mg-know" class="select" data-option><option value="price">The profit in my price</option><option value="margin">The price for a margin</option><option value="markup">The price for a markup</option><option value="cost">The most I can pay for it</option></select></div>
+      <div class="sh-row"><div class="field"><label for="mg-first" id="mg-first-name">What it costs you</label><input id="mg-first" class="input" inputmode="decimal" maxlength="20" autocomplete="off" value="6" data-option></div><div class="field"><label for="mg-second" id="mg-second-name">Price you ask</label><input id="mg-second" class="input" inputmode="decimal" maxlength="20" autocomplete="off" value="10" data-option></div></div>
+      <span class="mini-label">Fees on each sale (optional)</span>
+      <div class="sh-row"><div class="field"><label for="mg-fee">Card or shop fee, %</label><input id="mg-fee" class="input" inputmode="decimal" maxlength="20" autocomplete="off" data-option></div><div class="field"><label for="mg-fixed">Fixed fee, amount</label><input id="mg-fixed" class="input" inputmode="decimal" maxlength="20" autocomplete="off" data-option></div></div>
+      <p class="muted small">Use prices without sales tax or VAT.</p>
+    </section>
+    <section class="panel" aria-label="Result">
+      <div id="mg-stats" role="status"></div>
+      <p id="mg-note" class="inline-status" role="status"></p>
+      <div class="sh-row"><button id="mg-copy" class="btn btn-secondary" type="button">Copy result</button></div>
+      <div id="mg-table" class="sh-table" role="region" tabindex="0" aria-label="If you give a discount" hidden><table><thead><tr><th scope="col">Discount</th><th scope="col">Price</th><th scope="col">Profit</th><th scope="col">Sales for the same profit</th></tr></thead><tbody id="mg-discounts"></tbody></table></div>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is the difference between margin and markup?</h3>
+      <p>Both compare the profit with something. Margin compares it with the price, and markup with the cost. Buy for 6 and sell for 10: the profit is 4, the margin is 40% and the markup is 66.67%.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose what you want to know.</li>
+        <li>Type the two numbers, and the fees if there are any.</li>
+        <li>Look at the table before you give a discount.</li>
+      </ol>
+    </section>
+  </div>
+</div>

@@ -1,6 +1,6 @@
 import { $, $all, setText, toast } from "../core.js?v=c0e03c4342";
 import { downloadBlob } from "../files.js?v=19744a7bb2";
-import { readNumber } from "../saved.js?v=f1d035b06b";
+import { readNumber } from "../saved.js?v=2c6fabfb91";
 
 // Sizes in millimeters, upright.
 export const SIZES = { a4: [210, 297], letter: [215.9, 279.4], a5: [148, 210], legal: [215.9, 355.6] };

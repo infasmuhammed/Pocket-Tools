@@ -1,0 +1,37 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Prices &amp; Profit</p>
+  <h2>Break-Even Calculator</h2>
+  <p>See how many sales pay for your rent, wages and other fixed costs.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="sh-split">
+    <section class="panel" aria-label="Your costs">
+      <div class="field"><label for="be-fixed">Fixed costs each month, such as rent and wages</label><input id="be-fixed" class="input" inputmode="decimal" maxlength="20" autocomplete="off" value="3000" data-option></div>
+      <div class="sh-row"><div class="field"><label for="be-price">Price of one sale</label><input id="be-price" class="input" inputmode="decimal" maxlength="20" autocomplete="off" value="12" data-option></div><div class="field"><label for="be-cost">What one sale costs you</label><input id="be-cost" class="input" inputmode="decimal" maxlength="20" autocomplete="off" value="4.50" data-option></div></div>
+      <div class="sh-row"><div class="field"><label for="be-days">Days open each month</label><input id="be-days" class="input" inputmode="numeric" maxlength="4" autocomplete="off" value="26" data-option></div><div class="field"><label for="be-goal">Profit you want each month (optional)</label><input id="be-goal" class="input" inputmode="decimal" maxlength="20" autocomplete="off" data-option></div></div>
+      <p class="muted small">If you sell many things, use the average sale and its average cost.</p>
+    </section>
+    <section class="panel" aria-label="Result">
+      <div id="be-stats" role="status"></div>
+      <p id="be-note" class="inline-status" role="status"></p>
+      <p id="be-goal-text" role="status"></p>
+      <div id="be-table" class="sh-table" role="region" tabindex="0" aria-label="If you change the price" hidden><table><thead><tr><th scope="col">Change</th><th scope="col">Price</th><th scope="col">Sales each month</th></tr></thead><tbody id="be-prices"></tbody></table></div>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What belongs in fixed costs?</h3>
+      <p>Everything you pay even in a month without sales: rent, wages, insurance, software and loans. The cost of one sale is what you only pay when you sell, such as the product, the bag and the card fee.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Add up your fixed costs for one month.</li>
+        <li>Type the price and the cost of a normal sale.</li>
+        <li>Compare the sales each day with what you really sell.</li>
+      </ol>
+    </section>
+  </div>
+</div>

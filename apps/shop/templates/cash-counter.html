@@ -1,0 +1,37 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Running the Shop</p>
+  <h2>Cash Counter</h2>
+  <p>Count the notes and coins in the drawer, and see if the day adds up.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="sh-split">
+    <section class="panel" aria-label="Notes and coins">
+      <div class="field"><label for="ca-kind">Money</label><select id="ca-kind" class="select"></select></div>
+      <div class="field" id="ca-own-box"><label for="ca-own">Your notes and coins</label><textarea id="ca-own" class="textarea" rows="2">500, 100, 50, 20, 10, 5, 1, 0.5</textarea></div>
+      <div class="sh-table"><table aria-label="How many of each"><thead><tr><th scope="col">Value</th><th scope="col">How many</th><th scope="col">Total</th></tr></thead><tbody id="ca-rows"></tbody></table></div>
+    </section>
+    <section class="panel" aria-label="Result">
+      <div id="ca-stats" role="status"></div>
+      <p id="ca-note" class="inline-status" role="status"></p>
+      <div class="field"><label for="ca-float">In the drawer at the start</label><input id="ca-float" class="input" inputmode="decimal" maxlength="20" autocomplete="off"></div>
+      <div class="field"><label for="ca-sales">Cash sales today</label><input id="ca-sales" class="input" inputmode="decimal" maxlength="20" autocomplete="off"></div>
+      <div class="sh-row"><button id="ca-copy" class="btn" type="button">Copy count</button><button id="ca-clear" class="btn btn-secondary" type="button">Clear for tomorrow</button></div>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What if it is over or short?</h3>
+      <p>Count again first. Then look for a card sale entered as cash, change given twice, or cash paid out without a note. Take out what is above the starting amount, and tomorrow begins the same way.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose your money and type how many you have of each. Enter goes to the next one.</li>
+        <li>Type what was in the drawer at the start and the cash sales.</li>
+        <li>Copy the count for your records.</li>
+      </ol>
+    </section>
+  </div>
+</div>
