@@ -1,0 +1,52 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Icons &amp; Images</p>
+  <h2>Favicon Maker</h2>
+  <p>Turn a picture, letters or an emoji into the icons a website needs for tabs, bookmarks and phones.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="dz-split">
+    <section class="panel" aria-label="Your icon">
+      <div class="field"><label for="fm-kind">Make it from</label><select id="fm-kind" class="select" data-option><option value="letters">Letters or an emoji</option><option value="picture">A picture</option></select></div>
+      <div id="fm-picture-field" class="field" hidden><label for="fm-file">Picture (PNG, JPG, SVG or WebP)</label><input id="fm-file" class="input" type="file" accept="image/*,.svg"></div>
+      <div id="fm-letters-field" class="dz-row">
+        <div class="field"><label for="fm-text">Letters or emoji</label><input id="fm-text" class="input" value="A" autocomplete="off" data-option></div>
+        <div class="field"><label for="fm-ink">Letter color</label><input id="fm-ink" class="input" type="color" value="#ffffff" data-option></div>
+      </div>
+      <div class="dz-row">
+        <div class="field"><label for="fm-back">Background</label><input id="fm-back" class="input" type="color" value="#1f5fd0" data-option></div>
+        <div class="field"><label for="fm-shape">Shape</label><select id="fm-shape" class="select" data-option><option value="rounded">Rounded</option><option value="square">Square</option><option value="circle">Circle</option></select></div>
+        <div class="field"><label for="fm-padding">Space around, %</label><input id="fm-padding" class="input" type="number" min="0" max="40" value="16" data-option></div>
+      </div>
+      <label for="fm-clear"><input id="fm-clear" type="checkbox" data-option> See-through background (phones still get the color)</label>
+      <div class="field"><label for="fm-name">Site name (optional)</label><input id="fm-name" class="input" placeholder="My Site" autocomplete="off"></div>
+    </section>
+    <section class="panel" aria-label="Icons">
+      <span class="mini-label">Preview</span>
+      <div id="fm-preview" class="dz-icons"></div>
+      <p id="fm-note" class="inline-status" role="status"></p>
+      <div class="dz-row"><button id="fm-download" class="btn" type="button">Download all icons</button><button id="fm-ico" class="btn btn-secondary" type="button">Only favicon.ico</button></div>
+    </section>
+  </div>
+
+  <section class="panel dz-stack" aria-label="Tags for your page">
+    <span class="mini-label">Put this in the head of your pages</span>
+    <pre id="fm-tags" class="output dz-code" role="region" tabindex="0" aria-label="Tags"></pre>
+    <div class="dz-row"><button id="fm-copy" class="btn btn-secondary" type="button">Copy tags</button></div>
+  </section>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Why do I still see the old icon?</h3>
+      <p>Browsers keep icons for a long time. Open your site in a private window to see the new one. Google can take days or longer to show a new icon.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose a picture, or type letters or an emoji.</li>
+        <li>Download the icons and put the files in the main folder of your site.</li>
+        <li>Add the tags to the head of your pages.</li>
+      </ol>
+    </section>
+  </div>
+</div>

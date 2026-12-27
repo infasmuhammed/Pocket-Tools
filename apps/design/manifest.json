@@ -1,0 +1,33 @@
+{
+  "name": "Pocket Design",
+  "short_name": "PT Design",
+  "description": "Make favicons, turn SVG into PNG, check colors, and build palettes, gradients, shadows and type scales. Works offline.",
+  "start_url": "./",
+  "scope": "./",
+  "id": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0e0e0d",
+  "theme_color": "#0e0e0d",
+  "categories": ["productivity", "utilities", "design"],
+  "icons": [
+    {
+      "src": "assets/pwa-icon-app-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/pwa-icon-app-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/pwa-icon-app-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

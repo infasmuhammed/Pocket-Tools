@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/build-tools-index.mjs",
-  "count": 84,
+  "count": 89,
   "tools": [
     {
       "id": "image-compressor",
@@ -1081,6 +1081,121 @@
       "categoryLabel": "Crawling",
       "appUrl": "/apps/seo/#/tool/sitemap-maker",
       "pageUrl": "/tools/sitemap-generator/"
+    },
+    {
+      "id": "favicon-maker",
+      "app": "design",
+      "appName": "Pocket Design",
+      "name": "Favicon Maker",
+      "desc": "Turn a picture, letters or an emoji into every icon a website needs",
+      "category": "images",
+      "categoryLabel": "Icons & Images",
+      "appUrl": "/apps/design/#/tool/favicon-maker",
+      "pageUrl": "/tools/favicon-generator/"
+    },
+    {
+      "id": "svg-to-png",
+      "app": "design",
+      "appName": "Pocket Design",
+      "name": "SVG to PNG",
+      "desc": "Turn SVG files into sharp PNG or JPG pictures at any size",
+      "category": "images",
+      "categoryLabel": "Icons & Images",
+      "appUrl": "/apps/design/#/tool/svg-to-png",
+      "pageUrl": "/tools/svg-to-png/"
+    },
+    {
+      "id": "color-blindness",
+      "app": "design",
+      "appName": "Pocket Design",
+      "name": "Color Blindness Check",
+      "desc": "See colors and pictures the way color-blind people may see them",
+      "category": "colors",
+      "categoryLabel": "Colors",
+      "appUrl": "/apps/design/#/tool/color-blindness",
+      "pageUrl": "/tools/color-blindness-simulator/"
+    },
+    {
+      "id": "contrast-checker",
+      "app": "design",
+      "appName": "Pocket Design",
+      "name": "Contrast Checker",
+      "desc": "WCAG contrast ratio",
+      "category": "colors",
+      "categoryLabel": "Colors",
+      "appUrl": "/apps/design/#/tool/contrast-checker",
+      "pageUrl": null,
+      "copyOf": "dev"
+    },
+    {
+      "id": "palette-generator",
+      "app": "design",
+      "appName": "Pocket Design",
+      "name": "Palette Generator",
+      "desc": "Generate UI palettes from a seed",
+      "category": "colors",
+      "categoryLabel": "Colors",
+      "appUrl": "/apps/design/#/tool/palette-generator",
+      "pageUrl": null,
+      "copyOf": "dev"
+    },
+    {
+      "id": "color-converter",
+      "app": "design",
+      "appName": "Pocket Design",
+      "name": "HEX RGB HSL Converter",
+      "desc": "Convert colors both ways",
+      "category": "colors",
+      "categoryLabel": "Colors",
+      "appUrl": "/apps/design/#/tool/color-converter",
+      "pageUrl": null,
+      "copyOf": "dev"
+    },
+    {
+      "id": "gradient-generator",
+      "app": "design",
+      "appName": "Pocket Design",
+      "name": "Gradient Generator",
+      "desc": "Build CSS gradients visually",
+      "category": "colors",
+      "categoryLabel": "Colors",
+      "appUrl": "/apps/design/#/tool/gradient-generator",
+      "pageUrl": null,
+      "copyOf": "dev"
+    },
+    {
+      "id": "image-color-extractor",
+      "app": "design",
+      "appName": "Pocket Design",
+      "name": "Image Color Extractor",
+      "desc": "Extract OKLCH, Display P3 and Tailwind palettes from local images",
+      "category": "colors",
+      "categoryLabel": "Colors",
+      "appUrl": "/apps/design/#/tool/image-color-extractor",
+      "pageUrl": null,
+      "copyOf": "dev"
+    },
+    {
+      "id": "shadow-maker",
+      "app": "design",
+      "appName": "Pocket Design",
+      "name": "Shadow Maker",
+      "desc": "Build soft, layered CSS shadows and see them change",
+      "category": "styles",
+      "categoryLabel": "Type & Shadows",
+      "appUrl": "/apps/design/#/tool/shadow-maker",
+      "pageUrl": "/tools/box-shadow-generator/"
+    },
+    {
+      "id": "type-scale",
+      "app": "design",
+      "appName": "Pocket Design",
+      "name": "Type Scale Maker",
+      "desc": "Make matching text sizes that grow with the screen",
+      "category": "styles",
+      "categoryLabel": "Type & Shadows",
+      "appUrl": "/apps/design/#/tool/type-scale",
+      "pageUrl": "/tools/type-scale-generator/"
     }
   ]
 }

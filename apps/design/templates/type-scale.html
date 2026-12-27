@@ -1,0 +1,61 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Type &amp; Shadows</p>
+  <h2>Type Scale Maker</h2>
+  <p>Get heading and text sizes that belong together, and that grow smoothly from phones to big screens.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="dz-split">
+    <section class="panel" aria-label="Settings">
+      <div class="dz-stack" role="group" aria-label="Narrow screens">
+        <span class="mini-label">Narrow screens</span>
+        <div class="dz-row">
+          <div class="field"><label for="ts-narrow">Screen width, px</label><input id="ts-narrow" class="input" type="number" min="200" max="4000" step="1" value="360"></div>
+          <div class="field"><label for="ts-from">Normal text, px</label><input id="ts-from" class="input" type="number" min="6" max="60" step="0.5" value="16"></div>
+        </div>
+        <div class="field"><label for="ts-ratio-from">Step between sizes</label><select id="ts-ratio-from" class="select"><option value="1.067">Very small (1.067)</option><option value="1.125">Small (1.125)</option><option value="1.2" selected>Medium (1.2)</option><option value="1.25">Clear (1.25)</option><option value="1.333">Strong (1.333)</option><option value="1.414">Very strong (1.414)</option><option value="1.5">Large (1.5)</option><option value="1.618">Golden ratio (1.618)</option></select></div>
+      </div>
+      <div class="dz-stack" role="group" aria-label="Wide screens">
+        <span class="mini-label">Wide screens</span>
+        <div class="dz-row">
+          <div class="field"><label for="ts-wide">Screen width, px</label><input id="ts-wide" class="input" type="number" min="200" max="4000" step="1" value="1240"></div>
+          <div class="field"><label for="ts-to">Normal text, px</label><input id="ts-to" class="input" type="number" min="6" max="60" step="0.5" value="18"></div>
+        </div>
+        <div class="field"><label for="ts-ratio-to">Step between sizes</label><select id="ts-ratio-to" class="select"><option value="1.067">Very small (1.067)</option><option value="1.125">Small (1.125)</option><option value="1.2">Medium (1.2)</option><option value="1.25" selected>Clear (1.25)</option><option value="1.333">Strong (1.333)</option><option value="1.414">Very strong (1.414)</option><option value="1.5">Large (1.5)</option><option value="1.618">Golden ratio (1.618)</option></select></div>
+      </div>
+      <div class="dz-row">
+        <div class="field"><label for="ts-up">Bigger sizes</label><input id="ts-up" class="input" type="number" min="1" max="8" step="1" value="5"></div>
+        <div class="field"><label for="ts-down">Smaller sizes</label><input id="ts-down" class="input" type="number" min="0" max="3" step="1" value="1"></div>
+      </div>
+    </section>
+    <section class="panel" aria-label="CSS">
+      <span class="mini-label">CSS</span>
+      <pre id="ts-output" class="output dz-code" role="region" tabindex="0" aria-label="CSS code"></pre>
+      <ul id="ts-checks" class="dz-list" role="status"></ul>
+      <div class="dz-row"><button id="ts-copy" class="btn" type="button">Copy CSS</button><button id="ts-download" class="btn btn-secondary" type="button">Download CSS</button></div>
+    </section>
+  </div>
+
+  <section class="panel dz-stack" aria-label="Preview">
+    <div class="dz-row">
+      <div class="field"><label for="ts-text">Your text</label><input id="ts-text" class="input" value="The quick brown fox" autocomplete="off"></div>
+      <div class="field"><label id="ts-width-label" for="ts-width">Screen width</label><input id="ts-width" type="range" min="360" max="1240" value="1240"></div>
+    </div>
+    <ul id="ts-preview" class="dz-list"></ul>
+  </section>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Can people still zoom in?</h3>
+      <p>Yes. The sizes use rem, so they follow the text size people set in their browser. If a size grows too much between screens, zooming may not make it twice as big, and this tool tells you.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Set the normal text size for narrow and wide screens.</li>
+        <li>Pick how big the steps between sizes are.</li>
+        <li>Copy the CSS and use the sizes in your style sheet.</li>
+      </ol>
+    </section>
+  </div>
+</div>

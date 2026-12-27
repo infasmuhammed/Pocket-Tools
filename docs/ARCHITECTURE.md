@@ -13,7 +13,7 @@ pocket-tools/
 │   ├── qa/                     ← Pocket QA        (live)
 │   ├── clean/                  ← Pocket Clean     (live)
 │   ├── seo/                    ← Pocket SEO       (live)
-│   └── design/                 ← Pocket Design    (planned)
+│   └── design/                 ← Pocket Design    (live)
 ├── shared/                     ← Reusable core
 │   ├── assets/                 (icons, images used by multiple apps)
 │   ├── common-css/             (resets, buttons, typography, modals, toast)
@@ -37,6 +37,7 @@ pocket-tools/
 | `/apps/qa/`                 | Pocket QA app                |
 | `/apps/clean/`              | Pocket Clean app             |
 | `/apps/seo/`                | Pocket SEO app               |
+| `/apps/design/`             | Pocket Design app            |
 
 ## Per-app rules
 
@@ -71,6 +72,11 @@ Pocket SEO uses the same shell files too. Each tool is one file in
 `apps/seo/js/tools`, and exports its logic so `tests/seo-tools.test.mjs` can run it
 in Node. The tools work only on pasted text and chosen files, because the Content
 Security Policy blocks requests to other sites.
+
+Pocket Design includes 5 Pocket Dev color tools, copied the same way as Pocket QA's
+(`DESIGN_FROM_DEV` in `scripts/sync-qa-tools.mjs`). Its own five tools are in
+`apps/design/js/tools`; `apps/design/js/files.js` makes the pictures, `.ico` and ZIP
+files. `tests/design-tools.test.mjs` runs their logic in Node.
 
 ## Shared folder
 

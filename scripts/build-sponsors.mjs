@@ -42,8 +42,8 @@ for (const row of data.rows || []) {
   if (taken > row.slots) problems.push(`row "${row.id}" has ${taken} sponsors but only ${row.slots} slots`);
 }
 // ---- in-tool sponsors ----
-// Pocket QA, Pocket Clean and Pocket SEO have no sponsor spots, so their tools are left out of the slot counts.
-const allTools = JSON.parse(read('tools/tools.json')).tools.filter((t) => !['qa', 'clean', 'seo'].includes(t.app)); // { id, app, category, … }
+// Pocket QA, Pocket Clean, Pocket SEO and Pocket Design have no sponsor spots, so their tools are left out of the slot counts.
+const allTools = JSON.parse(read('tools/tools.json')).tools.filter((t) => !['qa', 'clean', 'seo', 'design'].includes(t.app)); // { id, app, category, … }
 const inTool = data.inTool || { maxPerTool: 3, packages: [] };
 const pkg = Object.fromEntries((inTool.packages || []).map((p) => [p.id, p]));
 for (const p of inTool.packages || []) {
