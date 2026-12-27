@@ -14,7 +14,8 @@ pocket-tools/
 │   ├── clean/                  ← Pocket Clean     (live)
 │   ├── seo/                    ← Pocket SEO       (live)
 │   ├── design/                 ← Pocket Design    (live)
-│   └── creator/                ← Pocket Creator   (live)
+│   ├── creator/                ← Pocket Creator   (live)
+│   └── student/                ← Pocket Student   (live)
 ├── shared/                     ← Reusable core
 │   ├── assets/                 (icons, images used by multiple apps)
 │   ├── common-css/             (resets, buttons, typography, modals, toast)
@@ -40,6 +41,7 @@ pocket-tools/
 | `/apps/seo/`                | Pocket SEO app               |
 | `/apps/design/`             | Pocket Design app            |
 | `/apps/creator/`            | Pocket Creator app           |
+| `/apps/student/`            | Pocket Student app           |
 
 ## Per-app rules
 
@@ -84,6 +86,11 @@ Pocket Creator has eight tools of its own in `apps/creator/js/tools`.
 `apps/creator/js/pictures.js` opens and crops pictures, and `js/files.js` is copied
 from Pocket Design by `scripts/sync-qa-tools.mjs`. `tests/creator-tools.test.mjs`
 runs their logic in Node.
+
+Pocket Student has eight tools of its own in `apps/student/js/tools`.
+`apps/student/js/saved.js` keeps grades, cards and lists on the device and draws rows
+people can edit; `js/files.js` is copied from Pocket Design by
+`scripts/sync-qa-tools.mjs`. `tests/student-tools.test.mjs` runs their logic in Node.
 
 ## Shared folder
 

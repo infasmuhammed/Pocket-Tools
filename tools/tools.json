@@ -1,6 +1,6 @@
 {
   "generatedBy": "scripts/build-tools-index.mjs",
-  "count": 97,
+  "count": 105,
   "tools": [
     {
       "id": "image-compressor",
@@ -1284,6 +1284,94 @@
       "categoryLabel": "Video",
       "appUrl": "/apps/creator/#/tool/subtitle-tool",
       "pageUrl": "/tools/srt-to-vtt/"
+    },
+    {
+      "id": "gpa-calculator",
+      "app": "student",
+      "appName": "Pocket Student",
+      "name": "GPA Calculator",
+      "desc": "Work out your GPA, and what you need to reach the one you want",
+      "category": "grades",
+      "categoryLabel": "Grades",
+      "appUrl": "/apps/student/#/tool/gpa-calculator",
+      "pageUrl": "/tools/gpa-calculator/"
+    },
+    {
+      "id": "grade-calculator",
+      "app": "student",
+      "appName": "Pocket Student",
+      "name": "Grade Calculator",
+      "desc": "See your grade in a class and what you need on the final exam",
+      "category": "grades",
+      "categoryLabel": "Grades",
+      "appUrl": "/apps/student/#/tool/grade-calculator",
+      "pageUrl": "/tools/final-grade-calculator/"
+    },
+    {
+      "id": "flashcards",
+      "app": "student",
+      "appName": "Pocket Student",
+      "name": "Flashcards",
+      "desc": "Make cards and let the app pick the ones to review today",
+      "category": "learn",
+      "categoryLabel": "Study & Exams",
+      "appUrl": "/apps/student/#/tool/flashcards",
+      "pageUrl": "/tools/flashcard-maker/"
+    },
+    {
+      "id": "study-planner",
+      "app": "student",
+      "appName": "Pocket Student",
+      "name": "Study Planner",
+      "desc": "Spread your topics over the days before each exam",
+      "category": "learn",
+      "categoryLabel": "Study & Exams",
+      "appUrl": "/apps/student/#/tool/study-planner",
+      "pageUrl": "/tools/study-planner/"
+    },
+    {
+      "id": "exam-timer",
+      "app": "student",
+      "appName": "Pocket Student",
+      "name": "Exam Timer",
+      "desc": "Share your time between questions, and stay on pace",
+      "category": "learn",
+      "categoryLabel": "Study & Exams",
+      "appUrl": "/apps/student/#/tool/exam-timer",
+      "pageUrl": "/tools/exam-timer/"
+    },
+    {
+      "id": "citation-maker",
+      "app": "student",
+      "appName": "Pocket Student",
+      "name": "Citation Maker",
+      "desc": "Make references and in-text citations for books, articles and websites",
+      "category": "papers",
+      "categoryLabel": "Reading & Writing",
+      "appUrl": "/apps/student/#/tool/citation-maker",
+      "pageUrl": "/tools/citation-generator/"
+    },
+    {
+      "id": "read-aloud",
+      "app": "student",
+      "appName": "Pocket Student",
+      "name": "Read Aloud",
+      "desc": "Listen to your notes with a voice on your own device",
+      "category": "papers",
+      "categoryLabel": "Reading & Writing",
+      "appUrl": "/apps/student/#/tool/read-aloud",
+      "pageUrl": "/tools/text-to-speech/"
+    },
+    {
+      "id": "paper-maker",
+      "app": "student",
+      "appName": "Pocket Student",
+      "name": "Printable Paper",
+      "desc": "Make lined, grid, dotted and Cornell note pages as a PDF",
+      "category": "papers",
+      "categoryLabel": "Reading & Writing",
+      "appUrl": "/apps/student/#/tool/paper-maker",
+      "pageUrl": "/tools/printable-lined-paper/"
     }
   ]
 }

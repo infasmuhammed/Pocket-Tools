@@ -1,0 +1,40 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Reading &amp; Writing</p>
+  <h2>Printable Paper</h2>
+  <p>Make lined, grid, dotted, Cornell, handwriting and music pages, and print them or use them on a tablet.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="st-split">
+    <section class="panel" aria-label="Your paper">
+      <div class="st-row">
+        <div class="field"><label for="pm-kind">Kind</label><select id="pm-kind" class="select"><option value="lined">Lined</option><option value="grid">Grid</option><option value="dotted">Dotted</option><option value="cornell">Cornell notes</option><option value="writing">Handwriting practice</option><option value="music">Music</option></select></div>
+        <div class="field"><label for="pm-size">Paper size</label><select id="pm-size" class="select" data-option><option value="a4">A4</option><option value="letter">US Letter</option><option value="a5">A5</option><option value="legal">US Legal</option></select></div>
+      </div>
+      <div class="st-row">
+        <div class="field"><label for="pm-way">Direction</label><select id="pm-way" class="select" data-option><option value="tall">Upright</option><option value="wide">Sideways</option></select></div>
+        <div class="field"><label for="pm-ink">Line color</label><select id="pm-ink" class="select" data-option><option value="gray">Gray</option><option value="blue">Light blue</option><option value="dark">Dark gray</option></select></div>
+      </div>
+      <div class="field"><label for="pm-gap">Space between lines: <span id="pm-gap-name">7 mm</span></label><input id="pm-gap" type="range" min="4" max="15" step="0.5" value="7" data-option></div>
+      <label for="pm-margin" id="pm-margin-box"><input id="pm-margin" type="checkbox" data-option> Red line on the left</label>
+      <label for="pm-header"><input id="pm-header" type="checkbox" data-option> Place for name and date</label>
+      <div class="field"><label for="pm-pages">Pages</label><input id="pm-pages" class="input" inputmode="numeric" maxlength="3" value="1" autocomplete="off" data-option></div>
+      <p id="pm-note" class="inline-status" role="status"></p>
+      <div class="st-row"><button id="pm-download" class="btn" type="button">Download PDF</button></div>
+    </section>
+    <section class="panel" aria-label="Preview">
+      <div id="pm-preview" class="st-paper"></div>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>How do I print it at the right size?</h3>
+      <p>Choose "Actual size" or 100% when you print. "Fit to page" makes the lines a little closer together.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>What are Cornell notes?</h3>
+      <p>A page in three parts. Write notes in the big part during class, questions on the left afterwards, and a short summary at the bottom. Cover the notes to test yourself with the questions.</p>
+    </section>
+  </div>
+</div>

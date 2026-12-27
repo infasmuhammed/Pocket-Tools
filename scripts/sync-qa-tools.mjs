@@ -1,9 +1,9 @@
 #!/usr/bin/env node
-// Pocket QA, Pocket Clean, Pocket SEO, Pocket Design and Pocket Creator use Pocket Dev's shell
+// Pocket QA, Pocket Clean, Pocket SEO, Pocket Design, Pocket Creator and Pocket Student use Pocket Dev's shell
 // files. Pocket QA and Pocket Design also include some of its tools. Each app keeps its own files, so this script
 // copies them from apps/dev. Edit the Pocket Dev file, never the copy.
 // Pocket Clean's PDF engine is copied from Pocket Everyday in the same way, and
-// Pocket Creator's files.js from Pocket Design.
+// files.js in Pocket Creator and Pocket Student from Pocket Design.
 //
 //   node scripts/sync-qa-tools.mjs          copy (part of npm run stamp)
 //   node scripts/sync-qa-tools.mjs --check  fail if a copy has drifted (npm test)
@@ -28,12 +28,13 @@ export const FROM_DEV = { qa: SHARED_WITH_DEV, design: DESIGN_FROM_DEV };
 
 const SHELL = ['js/core.js', 'js/regex-worker.js', 'css/styles.css', 'css/tool-layouts.css'];
 const COPIES = [
-  ...['qa', 'clean', 'seo', 'design', 'creator'].flatMap((app) => SHELL.map((file) => [app, file])),
+  ...['qa', 'clean', 'seo', 'design', 'creator', 'student'].flatMap((app) => SHELL.map((file) => [app, file])),
   ...Object.entries(FROM_DEV).flatMap(([app, ids]) => ids.flatMap((id) => [[app, `js/tools/${id}.js`], [app, `templates/${id}.html`]])),
 ].map(([app, file]) => [`apps/dev/${file}`, `apps/${app}/${file}`]);
 COPIES.push(
   ['apps/dev/js/color-worker.js', 'apps/design/js/color-worker.js'],
   ['apps/design/js/files.js', 'apps/creator/js/files.js'],
+  ['apps/design/js/files.js', 'apps/student/js/files.js'],
   ['apps/everyday/lib/qpdf.js', 'apps/clean/lib/qpdf.js'],
   ['apps/everyday/lib/qpdf.wasm', 'apps/clean/lib/qpdf.wasm'],
   ['apps/everyday/js/core/pdf-repair.js', 'apps/clean/js/pdf-repair.js'],

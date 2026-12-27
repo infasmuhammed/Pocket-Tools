@@ -309,9 +309,13 @@ h3 {
   padding: 72px 40px 74px;
 }
 
-/* A last card on a row of its own fills that row. */
+/* The last cards fill their row, so no gap is left. */
 .mockup-card:last-child:nth-child(3n + 1) {
   grid-column: 1 / -1;
+}
+
+.mockup-card:last-child:nth-child(3n + 2) {
+  grid-column: span 2;
 }
 
 .mockup-card {
@@ -449,7 +453,8 @@ h3 {
 }
 
 .app-grid {
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: minmax(0, 520px);
+  justify-content: center;
 }
 
 .app-card,
@@ -583,7 +588,8 @@ h3 {
 
 .footer div {
   display: flex;
-  gap: 16px;
+  flex-wrap: wrap;
+  gap: 8px 16px;
 }
 
 .footer a:hover {
@@ -592,6 +598,7 @@ h3 {
 
 .footer-badge {
   display: block;
+  flex-shrink: 0;
   line-height: 0;
 }
 
@@ -623,6 +630,10 @@ h3 {
     padding: 28px;
   }
 
+  .mockup-card:last-child:nth-child(3n + 2) {
+    grid-column: auto;
+  }
+
   .mockup,
   .mockup-card,
   .app-card,
@@ -652,10 +663,6 @@ h3 {
   .footer {
     align-items: flex-start;
     flex-direction: column;
-  }
-
-  .footer div {
-    flex-wrap: wrap;
   }
 }
 

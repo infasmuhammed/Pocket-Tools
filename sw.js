@@ -1,15 +1,15 @@
-const VERSION = 'pocket-shell-72f46671db';
+const VERSION = 'pocket-shell-760c4f60e6';
 const CACHE = `${VERSION}-cache`;
 
 const PRECACHE_URLS = [
   '/home/',
-  '/home/css/styles.css?v=9359025a9d',
+  '/home/css/styles.css?v=a759df1a49',
   '/tools/receipt-enhancer/',
   '/tools/tool-page.css?v=80957be49b',
-  '/shared/js/command-palette.js?v=b7e1e437ae',
+  '/shared/js/command-palette.js?v=d2c4b5b53b',
   '/shared/css/site.css?v=b5bb6c9fd3',
   '/tools/tools.json',
-  '/home/script.js?v=65e5c63d83',
+  '/home/script.js?v=9196fc97b3',
   '/apps/everyday/',
   '/apps/everyday/manifest.json?v=28ce511d53',
   '/apps/everyday/css/styles.css?v=7a170605ac',
@@ -92,6 +92,16 @@ const PRECACHE_URLS = [
   '/apps/creator/js/core.js?v=c9e0eee19f',
   '/apps/creator/assets/pocket-tools-logo-192.png',
   '/apps/creator/assets/pwa-icon-app-192.png',
+  '/apps/student/',
+  '/apps/student/manifest.json?v=982fc6a687',
+  '/apps/student/css/styles.css?v=17c3871909',
+  '/apps/student/css/tool-layouts.css?v=3ed950ce6e',
+  '/apps/student/css/student-layouts.css?v=0b099607d8',
+  '/apps/student/js/theme.js?v=b7a1cf58f2',
+  '/apps/student/js/app.js?v=a2ffa24a0c',
+  '/apps/student/js/core.js?v=c0e03c4342',
+  '/apps/student/assets/pocket-tools-logo-192.png',
+  '/apps/student/assets/pwa-icon-app-192.png',
 ];
 
 const FALLBACKS = new Map([
@@ -112,6 +122,8 @@ const FALLBACKS = new Map([
   ['/apps/design/', '/apps/design/'],
   ['/apps/creator', '/apps/creator/'],
   ['/apps/creator/', '/apps/creator/'],
+  ['/apps/student', '/apps/student/'],
+  ['/apps/student/', '/apps/student/'],
 ]);
 
 // A redirected response can't answer a page load: Chrome shows ERR_FAILED.

@@ -13,6 +13,8 @@
 /design/  /apps/design/  301
 /creator  /apps/creator/  301
 /creator/  /apps/creator/  301
+/student  /apps/student/  301
+/student/  /apps/student/  301
 /apps/everyday  /apps/everyday/  301
 /apps/dev  /apps/dev/  301
 /apps/qa  /apps/qa/  301
@@ -20,5 +22,6 @@
 /apps/seo  /apps/seo/  301
 /apps/design  /apps/design/  301
 /apps/creator  /apps/creator/  301
+/apps/student  /apps/student/  301
 /tools/stopwatch  /tools/pomodoro/  301
 /tools/stopwatch/  /tools/pomodoro/  301

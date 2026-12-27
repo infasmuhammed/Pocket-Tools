@@ -1,0 +1,50 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Study &amp; Exams</p>
+  <h2>Exam Timer</h2>
+  <p>Practice with a real time limit. See how long each question may take, and if you are behind.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <section id="et-setup" class="panel st-stack" aria-label="Your exam">
+    <div class="st-row">
+      <div class="field"><label for="et-minutes">Exam time, minutes</label><input id="et-minutes" class="input" inputmode="decimal" maxlength="5" value="60" autocomplete="off" data-option></div>
+      <div class="field"><label for="et-questions">Questions</label><input id="et-questions" class="input" inputmode="numeric" maxlength="3" value="20" autocomplete="off" data-option></div>
+      <div class="field"><label for="et-check">Minutes to check at the end</label><input id="et-check" class="input" inputmode="decimal" maxlength="4" value="5" autocomplete="off" data-option></div>
+      <div class="field"><label for="et-extra">Extra time</label><select id="et-extra" class="select" data-option><option value="0">None</option><option value="25">25% more</option><option value="50">50% more</option><option value="100">Double time</option></select></div>
+    </div>
+    <label for="et-sound"><input id="et-sound" type="checkbox" checked> Sound at 10, 5 and 1 minutes left, and at the end</label>
+    <p id="et-plan" class="inline-status" role="status"></p>
+    <div class="st-row"><button id="et-start" class="btn" type="button">Start</button></div>
+  </section>
+
+  <section id="et-run" class="panel st-stack st-center" aria-label="Timer" hidden>
+    <span class="mini-label">Time left</span>
+    <p id="et-left" role="timer" aria-label="Time left">00:00</p>
+    <progress id="et-bar" class="st-wide-bar" max="1" value="0" aria-label="Time used"></progress>
+    <strong id="et-now" role="status"></strong>
+    <span id="et-pace"></span>
+    <p id="et-warn" class="inline-status" role="status"></p>
+    <div class="st-row"><button id="et-next" class="btn" type="button">Next question</button><button id="et-back" class="btn btn-secondary" type="button">Back one</button><button id="et-pause" class="btn btn-secondary" type="button">Pause</button><button id="et-stop" class="btn btn-secondary" type="button">Finish</button></div>
+  </section>
+
+  <section id="et-result" class="panel st-stack" aria-label="Your result" hidden>
+    <div id="et-stats"></div>
+    <p id="et-slow"></p>
+    <div class="st-row"><button id="et-again" class="btn btn-secondary" type="button">New exam</button></div>
+  </section>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Does it keep running if I leave?</h3>
+      <p>Yes. The time goes on when you switch tabs, reload or lock your phone, and it is right when you come back. The sound only plays while the page is open and awake.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Type the exam time and the number of questions.</li>
+        <li>Press Next question each time you finish one.</li>
+        <li>Look at the end which questions took too long.</li>
+      </ol>
+    </section>
+  </div>
+</div>

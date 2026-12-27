@@ -1,0 +1,49 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Study &amp; Exams</p>
+  <h2>Flashcards</h2>
+  <p>Type your cards and test yourself. Cards you know come back later, and cards you miss come back soon.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <section id="fc-study" class="panel st-stack" aria-label="Study" hidden>
+    <div class="st-row st-middle"><strong id="fc-name"></strong><span id="fc-progress" class="muted small" role="status"></span></div>
+    <p id="fc-mode" class="inline-status"></p>
+    <div id="fc-card" class="result-card st-card">
+      <p id="fc-front" class="st-side"></p>
+      <div id="fc-answer" role="status"><hr><p id="fc-back" class="st-side"></p></div>
+    </div>
+    <div class="st-row"><button id="fc-show" class="btn" type="button">Show answer</button><button id="fc-good" class="btn" type="button">I knew it</button><button id="fc-again" class="btn btn-secondary" type="button">Ask me again</button><button id="fc-close" class="btn btn-secondary" type="button">Close</button></div>
+  </section>
+
+  <div class="st-split">
+    <section class="panel" aria-label="Make a deck">
+      <div class="field"><label for="fc-text">Cards, one per line: front ; back</label><textarea id="fc-text" class="textarea" rows="9">Capital of Japan ; Tokyo
+7 x 8 ; 56
+to eat (Spanish) ; comer</textarea></div>
+      <div class="field"><label for="fc-file">Or open a text or CSV file</label><input id="fc-file" class="input" type="file" accept=".txt,.csv,.tsv,text/plain,text/csv"></div>
+      <div class="field"><label for="fc-deck">Name of the deck</label><input id="fc-deck" class="input" maxlength="60" autocomplete="off" placeholder="Spanish, week 3"></div>
+      <p id="fc-note" class="inline-status" role="status"></p>
+      <div class="st-row"><button id="fc-make" class="btn" type="button">Save deck</button></div>
+    </section>
+    <section class="panel" aria-label="Your decks">
+      <div class="field"><label for="fc-most">Cards at a time</label><select id="fc-most" class="select"><option value="10">10</option><option value="20" selected>20</option><option value="50">50</option><option value="0">All</option></select></div>
+      <p id="fc-empty" class="inline-status"></p>
+      <ul id="fc-decks" class="st-list"></ul>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>When does a card come back?</h3>
+      <p>After 1 day, then 3, 7, 14, 30 and 60 days, as long as you keep knowing it. If you miss it, it starts again. Decks stay in this browser on this device, and clearing the browser's data deletes them, so download the ones you want to keep.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Type or open your cards, and save them as a deck.</li>
+        <li>Press Study, answer in your head, then look.</li>
+        <li>Come back each day for the cards that are due.</li>
+      </ol>
+    </section>
+  </div>
+</div>
