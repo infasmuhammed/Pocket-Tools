@@ -1009,4 +1009,64 @@ export const EXTRAS = {
       ['Can I keep the title and artist?', 'Yes. Open What to keep and choose the title, or the artist and copyright.'],
     ],
   },
+  'open-graph-preview': {
+    facts: [
+      'Reads the title, description, canonical, Open Graph and X (Twitter) tags from pasted HTML.',
+      'The picture preview uses a file from your device. Recommended size: 1200 x 630 pixels.',
+      'The previews are close guides. Each app changes its design and cuts text in its own way.',
+      'You can set a different title and description for shared links.',
+    ],
+    faqs: [
+      ['How long should a title or description be?', 'Google has no fixed limit. It cuts text to fit the screen, so put the important words first. About 60 characters for a title and 160 for a description usually fit on a computer.'],
+      ['Why does an app still show my old picture?', 'Apps keep a saved copy of a link for a while. For Facebook, open the link in its Sharing Debugger and fetch it again.'],
+    ],
+  },
+  'schema-markup-generator': {
+    facts: [
+      'Article (also blog post and news), Product with price, stock and rating, LocalBusiness with opening hours, and FAQPage.',
+      'Opening hours can be typed as Mon-Fri 09:00-17:00.',
+      'Prices work with any three-letter currency code.',
+      'It does not check that the details are also on your page. Google asks for that.',
+    ],
+    faqs: [
+      ['Will my page get a better place in search?', 'Structured data does not promise that. It helps search engines understand the page, and can make some results show more, such as a price or a picture.'],
+      ['Where do I put the code?', 'Anywhere in the head or body of the page it describes.'],
+    ],
+  },
+  'slug-generator': {
+    facts: [
+      'Repeated titles get -2, -3 and so on, so every slug is different.',
+      'A longest length cuts at a whole word when it can.',
+      'You can keep letters from every alphabet, or allow only a-z and 0-9.',
+      'Leaving out small words works for English.',
+    ],
+    faqs: [
+      ['Should I use hyphens or underscores?', 'Hyphens. Google recommends them because they separate words more clearly.'],
+      ['Can I change the slug of a page that is already online?', 'Yes, but add a redirect from the old address, or old links will stop working.'],
+    ],
+  },
+  'robots-txt-generator': {
+    facts: [
+      'The tester follows the robots.txt standard (RFC 9309) and Google\'s rules: the longest matching rule wins, and Allow wins a tie.',
+      'Understands * and $ in paths, and groups for more than one crawler.',
+      'Points out lines most crawlers skip, such as Noindex, and Crawl-delay, which Google ignores.',
+      'Paste the file to test it. The app cannot open it from your site.',
+    ],
+    faqs: [
+      ['Will blocking AI bots hurt my place in Google?', 'Blocking the training bots, such as GPTBot, does not block Googlebot. Blocking an AI search bot, such as OAI-SearchBot, can keep your site out of that service\'s answers.'],
+      ['Do all bots follow robots.txt?', 'No. The big search engines do, but it is a request, not a lock. Do not use it to protect private pages.'],
+    ],
+  },
+  'sitemap-generator': {
+    facts: [
+      'Keeps to the limits search engines use: 50,000 addresses and 50 MB for each file.',
+      'Short addresses such as /about work when you add your site address.',
+      'Leaves out priority and changefreq, because Google ignores them.',
+      'It does not check that the pages exist.',
+    ],
+    faqs: [
+      ['Should I add a date to each page?', 'Only if it is the day the page last really changed. Google uses the date when it is reliable, so leave it out if you are not sure.'],
+      ['Do I need a sitemap?', 'It helps with large or new sites. A small site whose pages all link to each other can do without one.'],
+    ],
+  },
 };

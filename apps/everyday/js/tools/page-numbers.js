@@ -231,11 +231,18 @@ export default {
         const baseViewport = page.getViewport({ scale: 1 });
         const scale = Math.min(1.35, 520 / Math.max(baseViewport.width, 1));
         const viewport = page.getViewport({ scale });
-        const ctx = previewCanvas.getContext('2d');
-
-        previewCanvas.width = Math.round(viewport.width);
-        previewCanvas.height = Math.round(viewport.height);
+        // Each preview is drawn on its own canvas: changing two settings quickly
+        // starts a second one before the first is done, and PDF.js can't draw
+        // both on the same canvas.
+        const canvas = document.createElement('canvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = Math.round(viewport.width);
+        canvas.height = Math.round(viewport.height);
         await page.render({ canvasContext: ctx, viewport }).promise;
+        if (token !== previewToken) {
+          if (loading.destroy) loading.destroy();
+          return;
+        }
 
         if (shouldNumberPage(pageIndex)) {
           const fontSize = clamp(sizeEl?.value, 10, 18) * scale;
@@ -245,12 +252,15 @@ export default {
           ctx.save();
           ctx.font = `${fontSize}px sans-serif`;
           const textWidth = ctx.measureText(text).width;
-          const drawPos = positionFor(currentPosition, textWidth, previewCanvas.width, previewCanvas.height, fontSize, marginX, marginY);
+          const drawPos = positionFor(currentPosition, textWidth, canvas.width, canvas.height, fontSize, marginX, marginY);
           ctx.fillStyle = colorEl?.value || '#111111';
-          ctx.fillText(text, drawPos.x, previewCanvas.height - drawPos.y);
+          ctx.fillText(text, drawPos.x, canvas.height - drawPos.y);
           ctx.restore();
         }
 
+        previewCanvas.width = canvas.width;
+        previewCanvas.height = canvas.height;
+        previewCanvas.getContext('2d').drawImage(canvas, 0, 0);
         previewCanvas.classList.remove('hidden');
         previewEmpty.classList.add('hidden');
         if (previewStatusEl) {
@@ -260,6 +270,7 @@ export default {
         }
         if (loading.destroy) loading.destroy();
       } catch (error) {
+        if (token !== previewToken) return;
         console.error(error);
         resetPreview('Preview is not available for this PDF.');
         if (previewStatusEl) previewStatusEl.textContent = 'Preview is not available for this PDF.';

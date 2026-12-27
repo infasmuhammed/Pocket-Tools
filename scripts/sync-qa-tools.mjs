@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Pocket QA and Pocket Clean use Pocket Dev's shell files, and Pocket QA also
-// includes some of its tools. Each app keeps its own files, so this script
+// Pocket QA, Pocket Clean and Pocket SEO use Pocket Dev's shell files, and
+// Pocket QA also includes some of its tools. Each app keeps its own files, so this script
 // copies them from apps/dev. Edit the Pocket Dev file, never the copy.
 // Pocket Clean's PDF engine is copied from Pocket Everyday in the same way.
 //
@@ -21,7 +21,7 @@ export const SHARED_WITH_DEV = [
 const SHELL = ['js/core.js', 'js/regex-worker.js', 'css/styles.css', 'css/tool-layouts.css'];
 const COPIES = [
   ...[...SHELL, ...SHARED_WITH_DEV.flatMap((id) => [`js/tools/${id}.js`, `templates/${id}.html`])].map((file) => ['qa', file]),
-  ...SHELL.map((file) => ['clean', file]),
+  ...['clean', 'seo'].flatMap((app) => SHELL.map((file) => [app, file])),
 ].map(([app, file]) => [`apps/dev/${file}`, `apps/${app}/${file}`]);
 COPIES.push(
   ['apps/everyday/lib/qpdf.js', 'apps/clean/lib/qpdf.js'],

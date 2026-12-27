@@ -12,6 +12,7 @@ pocket-tools/
 │   ├── dev/                   ← Pocket Dev       (live)
 │   ├── qa/                     ← Pocket QA        (live)
 │   ├── clean/                  ← Pocket Clean     (live)
+│   ├── seo/                    ← Pocket SEO       (live)
 │   └── design/                 ← Pocket Design    (planned)
 ├── shared/                     ← Reusable core
 │   ├── assets/                 (icons, images used by multiple apps)
@@ -35,6 +36,7 @@ pocket-tools/
 | `/apps/dev/`                | Pocket Dev app               |
 | `/apps/qa/`                 | Pocket QA app                |
 | `/apps/clean/`              | Pocket Clean app             |
+| `/apps/seo/`                | Pocket SEO app               |
 
 ## Per-app rules
 
@@ -64,6 +66,11 @@ M4A, MP3), which read and clean files, have no page code and also run in Node
 for the tests. `media-details.js` works on files instead of bytes, so large
 videos don't have to fit in memory. `cleaner.js` is the screen the four cleaners share, and `findings.js` shows what was found. `lib/qpdf.*` and
 `js/pdf-repair.js` are copies from `apps/everyday`, made by the same script.
+
+Pocket SEO uses the same shell files too. Each tool is one file in
+`apps/seo/js/tools`, and exports its logic so `tests/seo-tools.test.mjs` can run it
+in Node. The tools work only on pasted text and chosen files, because the Content
+Security Policy blocks requests to other sites.
 
 ## Shared folder
 

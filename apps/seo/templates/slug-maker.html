@@ -1,0 +1,41 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Pages</p>
+  <h2>Slug Maker</h2>
+  <p>Turn titles into short, readable web addresses. Paste one title or a whole list.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="seo-split">
+    <section class="panel" aria-label="Titles">
+      <div class="field"><label for="sl-titles">Titles, one per line</label><textarea id="sl-titles" class="textarea" rows="10" spellcheck="false" placeholder="10 Easy Recipes for Busy Days"></textarea></div>
+      <div class="seo-row">
+        <div class="field"><label for="sl-separator">Between words</label><select id="sl-separator" class="select"><option value="-">Hyphen (-)</option><option value="_">Underscore (_)</option></select></div>
+        <div class="field"><label for="sl-max">Longest length, 0 for any</label><input id="sl-max" class="input" type="number" min="0" max="500" value="0"></div>
+      </div>
+      <div class="field"><label for="sl-prefix">Put this in front (optional)</label><input id="sl-prefix" class="input" value="" placeholder="https://example.com/blog/" autocomplete="off"></div>
+      <label for="sl-small"><input id="sl-small" type="checkbox"> Leave out small English words (a, the, of)</label>
+      <label for="sl-plain"><input id="sl-plain" type="checkbox"> Only use a-z and 0-9</label>
+    </section>
+    <section class="panel" aria-label="Slugs">
+      <span class="mini-label">Slugs</span>
+      <pre id="sl-output" class="output seo-code" role="region" tabindex="0" aria-label="Finished slugs"></pre>
+      <p id="sl-status" class="inline-status" role="status"></p>
+      <div class="seo-row"><button id="sl-copy" class="btn" type="button">Copy slugs</button><button id="sl-download" class="btn btn-secondary" type="button">Download CSV</button></div>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>What is a slug?</h3>
+      <p>The last part of a web address, such as easy-recipes in example.com/blog/easy-recipes. Short, readable words help people know what a page is about. If a page is already online, changing its slug breaks old links unless you add a redirect.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Paste your titles, one per line.</li>
+        <li>Choose the options you want.</li>
+        <li>Copy the slugs, or download them next to their titles.</li>
+      </ol>
+    </section>
+  </div>
+</div>
