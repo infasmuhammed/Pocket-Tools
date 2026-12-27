@@ -1,0 +1,37 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Prices &amp; Profit</p>
+  <h2>Sales Tax &amp; VAT Calculator</h2>
+  <p>Add tax to a price or find out how much tax is inside it, for one price or a whole list.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="sh-split">
+    <section class="panel" aria-label="Your prices">
+      <div class="field"><label for="tx-way">What should happen?</label><select id="tx-way" class="select" data-option><option value="add">Add tax to my prices</option><option value="out">Take tax out of my prices</option></select></div>
+      <div class="sh-row"><div class="field"><label for="tx-rate">Tax rate, %</label><input id="tx-rate" class="input" inputmode="decimal" maxlength="10" autocomplete="off" value="10" data-option></div><div class="field"><label for="tx-second">Second rate, % (optional)</label><input id="tx-second" class="input" inputmode="decimal" maxlength="10" autocomplete="off" data-option></div></div>
+      <div class="field"><label for="tx-text">Prices, one per line. A name in front is fine.</label><textarea id="tx-text" class="textarea" rows="7" data-option>Coffee 4.50
+Cake 6.25</textarea></div>
+    </section>
+    <section class="panel" aria-label="Result">
+      <div id="tx-stats" role="status"></div>
+      <p id="tx-note" class="inline-status" role="status"></p>
+      <div class="sh-row"><button id="tx-copy" class="btn btn-secondary" type="button">Copy table</button><button id="tx-csv" class="btn btn-secondary" type="button">Download CSV</button></div>
+      <div id="tx-table" class="sh-table" role="region" tabindex="0" aria-label="Each price" hidden><table><thead><tr><th scope="col">Name</th><th scope="col">Without tax</th><th scope="col">Tax</th><th scope="col">With tax</th></tr></thead><tbody id="tx-rows"></tbody></table></div>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Which rate should I use?</h3>
+      <p>The one your tax office gives for your place and product. This tool does not know any rates and is not tax advice. Every line is rounded to two decimals, so the total can differ by a cent or so from a system that only rounds at the end.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose if the tax is added or already inside.</li>
+        <li>Type your rate. Use the second one for a city or state tax on top.</li>
+        <li>Type one price or paste a list.</li>
+      </ol>
+    </section>
+  </div>
+</div>

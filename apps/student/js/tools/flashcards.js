@@ -1,5 +1,5 @@
 import { $, downloadTextFile, escapeHtml, fileTooLarge, setText, toast } from "../core.js?v=c0e03c4342";
-import { load, localToday, save, toDay, words } from "../saved.js?v=f1d035b06b";
+import { load, localToday, save, toDay, words } from "../saved.js?v=2c6fabfb91";
 
 const KEY = "pt-student-flashcards";
 const MAX_CARDS = 3000;

@@ -1,0 +1,37 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Tags &amp; Signs</p>
+  <h2>Barcode Label Maker</h2>
+  <p>Print barcodes for your products, with the name and price if you like.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="sh-split">
+    <section class="panel" aria-label="Your codes">
+      <div class="field"><label for="bc-kind">Kind of barcode</label><select id="bc-kind" class="select" data-option><option value="code128">Code 128, for your own codes</option><option value="ean13">EAN-13, on products worldwide</option><option value="upca">UPC-A, on products in the US and Canada</option><option value="ean8">EAN-8, for small products</option></select></div>
+      <div class="field"><label for="bc-text">One per line: code ; name ; price</label><textarea id="bc-text" class="textarea" rows="7" data-option>MUG-001 ; Blue mug ; $12.00
+MUG-002 ; Green mug ; $12.00</textarea></div>
+      <div class="field"><label for="bc-sheet">Paper</label><select id="bc-sheet" class="select" data-option></select></div>
+      <div class="sh-row"><div class="field"><label for="bc-copies">Copies of each</label><input id="bc-copies" class="input" inputmode="numeric" maxlength="3" autocomplete="off" value="1" data-option></div><div class="field" id="bc-start-box"><label for="bc-start">First free label on the sheet</label><input id="bc-start" class="input" inputmode="numeric" maxlength="3" autocomplete="off" value="1" data-option></div></div>
+      <p id="bc-note" class="inline-status" role="status"></p>
+      <div class="sh-row"><button id="bc-download" class="btn" type="button">Download PDF</button><button id="bc-png" class="btn btn-secondary" type="button">Save the first as PNG</button></div>
+    </section>
+    <section class="panel" aria-label="Preview">
+      <div class="output sh-paper"><canvas id="bc-preview" role="img" aria-label="Preview of the first page"></canvas></div>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Can I make up my own numbers?</h3>
+      <p>For your own shop, yes: use Code 128 with any short code. EAN and UPC numbers that other shops will scan have to come from GS1, which gives out the numbers. This tool draws the bars, but it does not register a number. Try one label with your scanner before you print many.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose the kind of barcode.</li>
+        <li>Type your codes. The last check digit of EAN and UPC is added if it is missing.</li>
+        <li>Choose your labels, download the PDF and print it at actual size.</li>
+      </ol>
+    </section>
+  </div>
+</div>

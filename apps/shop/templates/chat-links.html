@@ -1,0 +1,38 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Running the Shop</p>
+  <h2>Chat Link Maker</h2>
+  <p>Make a link or QR code that opens a chat with your shop, with a message already typed.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="sh-split">
+    <section class="panel" aria-label="Your chat">
+      <div class="field"><label for="cl-app">Where?</label><select id="cl-app" class="select" data-option><option value="whatsapp">WhatsApp</option><option value="telegram">Telegram</option><option value="messenger">Messenger</option><option value="sms">Text message (SMS)</option><option value="email">Email</option><option value="call">Phone call</option></select></div>
+      <div class="field"><label for="cl-who" id="cl-who-name">Phone number with country code</label><input id="cl-who" class="input" maxlength="200" autocomplete="off" data-option></div>
+      <div class="field" id="cl-subject-box"><label for="cl-subject">Subject</label><input id="cl-subject" class="input" maxlength="200" autocomplete="off" data-option></div>
+      <div class="field" id="cl-message-box"><label for="cl-message">Message that is already typed (optional)</label><textarea id="cl-message" class="textarea" rows="4" data-option>Hello! I have a question about</textarea></div>
+    </section>
+    <section class="panel" aria-label="Your link">
+      <p id="cl-link" class="output sh-post" role="region" aria-label="Link"></p>
+      <p id="cl-note" class="inline-status" role="status"></p>
+      <div class="sh-row"><button id="cl-copy" class="btn" type="button">Copy link</button><button id="cl-html" class="btn btn-secondary" type="button">Copy as HTML</button><a id="cl-try" class="btn btn-secondary" target="_blank" rel="noopener noreferrer" hidden>Try it</a></div>
+      <div class="sh-code-picture"><canvas id="cl-qr" role="img" aria-label="QR code of your link" hidden></canvas></div>
+      <div class="sh-row"><button id="cl-png" class="btn btn-secondary" type="button">Save QR code</button></div>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>Does it send the message?</h3>
+      <p>No. The chat opens with the message typed, and the customer can change it before sending. Everyone with the link can see your number or name, so use the ones of your shop.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Choose the app and type your number or name.</li>
+        <li>Write the message customers should start with.</li>
+        <li>Copy the link for your website or bio, or print the QR code.</li>
+      </ol>
+    </section>
+  </div>
+</div>

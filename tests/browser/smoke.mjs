@@ -55,7 +55,7 @@ async function check(name, fn) {
 }
 
 // 1. Site pages.
-for (const p of ['/home/', '/tools/', '/sponsor/', '/sponsor/terms/', '/privacy/', '/apps/everyday/', '/apps/dev/', '/apps/qa/', '/apps/clean/', '/apps/seo/', '/apps/design/', '/apps/creator/', '/apps/student/', '/tools/pdf-merge/']) {
+for (const p of ['/home/', '/tools/', '/sponsor/', '/sponsor/terms/', '/privacy/', '/apps/everyday/', '/apps/dev/', '/apps/qa/', '/apps/clean/', '/apps/seo/', '/apps/design/', '/apps/creator/', '/apps/student/', '/apps/shop/', '/tools/pdf-merge/']) {
   await check(p, async (page) => {
     await openPage(page, base + p);
     await page.waitForTimeout(300);
@@ -69,7 +69,7 @@ for (const tool of tools) {
     await openPage(page, base + tool.appUrl);
     await page.locator('#tool-container .tool-header').first().waitFor({ state: 'visible', timeout: 8000 });
     // Pocket QA has no sponsor spots.
-    if (!['qa', 'clean', 'seo', 'design', 'creator', 'student'].includes(tool.app)) await page.locator('#tool-container .ui-sponsor-line').first().waitFor({ state: 'attached', timeout: 4000 });
+    if (!['qa', 'clean', 'seo', 'design', 'creator', 'student', 'shop'].includes(tool.app)) await page.locator('#tool-container .ui-sponsor-line').first().waitFor({ state: 'attached', timeout: 4000 });
     const report = page.locator('#tool-container .ui-report a').first();
     await report.waitFor({ state: 'attached', timeout: 4000 });
     const href = await report.getAttribute('href');
@@ -151,7 +151,7 @@ for (const [app, slow, next] of [['everyday', 'photo-pdf', 'color-picker'], ['de
 
 // 4b. A tool may only appear once its code has loaded. Shown earlier, it looks
 //     ready but ignores the file someone chooses or the button they press.
-for (const [app, id] of [['everyday', 'compress-pdf'], ['dev', 'json-formatter'], ['qa', 'bug-report'], ['clean', 'pdf-cleaner'], ['seo', 'robots-txt'], ['design', 'shadow-maker'], ['creator', 'subtitle-tool'], ['student', 'gpa-calculator']]) {
+for (const [app, id] of [['everyday', 'compress-pdf'], ['dev', 'json-formatter'], ['qa', 'bug-report'], ['clean', 'pdf-cleaner'], ['seo', 'robots-txt'], ['design', 'shadow-maker'], ['creator', 'subtitle-tool'], ['student', 'gpa-calculator'], ['shop', 'margin-calculator']]) {
   await check(`${app}: nothing to press before the tool's code has loaded`, async (page) => {
     let release;
     const held = new Promise((r) => { release = r; });

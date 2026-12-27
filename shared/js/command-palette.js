@@ -88,7 +88,7 @@
   }
 
   function currentApp() {
-    const match = location.pathname.match(/^\/apps\/(everyday|dev|qa|clean|seo|design|creator|student)\//);
+    const match = location.pathname.match(/^\/apps\/(everyday|dev|qa|clean|seo|design|creator|student|shop)\//);
     return match ? match[1] : null;
   }
 
@@ -123,7 +123,7 @@
       }, [
         el('span', { class: 'pt-palette-name', text: tool.name }),
         el('span', { class: 'pt-palette-desc', text: tool.desc }),
-        el('span', { class: `pt-palette-app pt-palette-app-${tool.app}`, text: { dev: 'Dev', qa: 'QA', clean: 'Clean', seo: 'SEO', design: 'Design', creator: 'Creator', student: 'Student' }[tool.app] || 'Everyday' }),
+        el('span', { class: `pt-palette-app pt-palette-app-${tool.app}`, text: { dev: 'Dev', qa: 'QA', clean: 'Clean', seo: 'SEO', design: 'Design', creator: 'Creator', student: 'Student', shop: 'Shop' }[tool.app] || 'Everyday' }),
       ]);
       option.addEventListener('mousemove', () => { if (active !== index) { active = index; highlight(); } });
       option.addEventListener('click', () => open(tool));

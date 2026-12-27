@@ -1,0 +1,35 @@
+<div class="tool-header tool-header-compact">
+  <p class="tool-kicker">Running the Shop</p>
+  <h2>Restock Planner</h2>
+  <p>See what to order today, how much, and what can wait.</p>
+</div>
+
+<div class="tool-dashboard formatter-dashboard">
+  <div class="sh-split sh-more">
+    <section class="panel" aria-label="Your products">
+      <div class="sh-row"><div class="field"><label for="rs-delivery">Days until a delivery comes</label><input id="rs-delivery" class="input" inputmode="numeric" maxlength="4" autocomplete="off" value="5" data-option></div><div class="field"><label for="rs-spare">Spare days, to be safe</label><input id="rs-spare" class="input" inputmode="numeric" maxlength="4" autocomplete="off" value="3" data-option></div><div class="field"><label for="rs-cover">Days an order should last</label><input id="rs-cover" class="input" inputmode="numeric" maxlength="4" autocomplete="off" value="21" data-option></div></div>
+      <ul id="rs-rows" class="sh-list"></ul>
+      <div class="sh-row"><button id="rs-add" class="btn btn-secondary" type="button" data-add-row>Add a product</button></div>
+    </section>
+    <section class="panel" aria-label="What to order">
+      <p id="rs-note" class="inline-status" role="status"></p>
+      <ul id="rs-list" class="sh-list" aria-live="polite"></ul>
+      <div class="sh-row"><button id="rs-copy" class="btn" type="button">Copy order list</button></div>
+    </section>
+  </div>
+
+  <div class="tool-info">
+    <section class="tool-info-section">
+      <h3>How is this worked out?</h3>
+      <p>From what you sell in a week. You order when the stock is down to what sells until the delivery comes, plus your spare days. It does not know about holidays or seasons, so change the weekly sales before a busy time.</p>
+    </section>
+    <section class="tool-info-section">
+      <h3>How to use</h3>
+      <ol>
+        <li>Type how long a delivery takes and how long an order should last.</li>
+        <li>Add your products with the stock and the weekly sales.</li>
+        <li>Order what is at the top of the list.</li>
+      </ol>
+    </section>
+  </div>
+</div>

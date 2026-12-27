@@ -25,10 +25,10 @@ export const SW_VERSION_RE = /(const VERSION = ["'])(pocket-[a-z]+-)([\w.-]+)(["
 // Pocket Everyday router: map of tool id → module token.
 export const ROUTER_MAP_RE = /(const toolVersion = \{)([\s\S]*?)(\}\[toolId\])/;
 const ROUTER_ENTRY_RE = /('([a-z0-9-]+)':\s*)(\d+|'[\w.-]+')/g;
-// Pocket Dev, Pocket QA, Pocket Clean, Pocket SEO, Pocket Design, Pocket Creator and Pocket Student: one token for all of the app's tool modules.
-export const TOOLS_VERSION_RE = /(const (?:DEV|QA|CLEAN|SEO|DESIGN|CREATOR|STUDENT)_TOOLS_VERSION = )(\d+|"[\w.-]+")(;)/;
+// Pocket Dev, Pocket QA, Pocket Clean, Pocket SEO, Pocket Design, Pocket Creator, Pocket Student and Pocket Shop: one token for all of the app's tool modules.
+export const TOOLS_VERSION_RE = /(const (?:DEV|QA|CLEAN|SEO|DESIGN|CREATOR|STUDENT|SHOP)_TOOLS_VERSION = )(\d+|"[\w.-]+")(;)/;
 
-export const SERVICE_WORKERS = ['sw.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'apps/qa/sw.js', 'apps/clean/sw.js', 'apps/seo/sw.js', 'apps/design/sw.js', 'apps/creator/sw.js', 'apps/student/sw.js'];
+export const SERVICE_WORKERS = ['sw.js', 'apps/everyday/sw.js', 'apps/dev/sw.js', 'apps/qa/sw.js', 'apps/clean/sw.js', 'apps/seo/sw.js', 'apps/design/sw.js', 'apps/creator/sw.js', 'apps/student/sw.js', 'apps/shop/sw.js'];
 export const ROUTER_FILE = 'apps/everyday/js/router.js';
 const EVERYDAY_TOOLS_DIR = 'apps/everyday/js/tools';
 // App shell file → folder of the tool modules it loads.
@@ -40,6 +40,7 @@ const SHELL_TOOLS = new Map([
   ['apps/design/js/app.js', 'apps/design/js/tools'],
   ['apps/creator/js/app.js', 'apps/creator/js/tools'],
   ['apps/student/js/app.js', 'apps/student/js/tools'],
+  ['apps/shop/js/app.js', 'apps/shop/js/tools'],
 ]);
 
 const TEXT_EXT = new Set(['.html', '.js', '.mjs', '.css', '.json', '.svg', '.txt']);

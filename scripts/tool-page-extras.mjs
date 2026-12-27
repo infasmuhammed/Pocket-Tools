@@ -1321,4 +1321,112 @@ export const EXTRAS = {
       ['Can I use it on a tablet?', 'Yes. Open the PDF in a notes app that can write on PDFs.'],
     ],
   },
+  'profit-margin-calculator': {
+    facts: [
+      'Fees can be a percent of the price, a fixed amount, or both.',
+      'It can also show the most you can pay for a product and still reach your margin.',
+      'Works with 12.50 and with 12,50.',
+      'It tells you when a price loses money.',
+    ],
+    faqs: [
+      ['What is the difference between margin and markup?', 'Margin compares the profit with the price, and markup compares it with the cost. Buy for 6 and sell for 10: the margin is 40% and the markup is 66.67%.'],
+      ['How do I get a price from a margin?', 'Divide the cost by 1 minus the margin. For a cost of 6 and a margin of 40%, that is 6 / 0.6 = 10.'],
+    ],
+  },
+  'sales-tax-calculator': {
+    facts: [
+      'A second rate can be added, for example for a city tax or two sales taxes.',
+      'Both rates are counted on the price without tax.',
+      'Each line is rounded to two decimals, so a total can differ by a cent from systems that round once at the end.',
+      'The CSV file opens in spreadsheet apps.',
+    ],
+    faqs: [
+      ['How do I take VAT out of a price?', 'Divide the price by 1 plus the rate. With 20% VAT, 120 / 1.2 = 100, so 20 is tax. Taking 20% off 120 gives 96, which is wrong.'],
+      ['Can I use names in the list?', 'Yes. Write Coffee 4.50, or put a semicolon or tab between the name and the price.'],
+    ],
+  },
+  'break-even-calculator': {
+    facts: [
+      'Sales are rounded up, because part of a sale does not pay a bill.',
+      'You can add a monthly profit as a goal.',
+      'If each sale costs as much as it brings in, it says so.',
+      'Your numbers are saved only in your browser.',
+    ],
+    faqs: [
+      ['What is the break-even formula?', 'Fixed costs divided by what is left from each sale. With 3,000 of fixed costs, a price of 12 and a cost of 4.50, that is 3,000 / 7.50 = 400 sales.'],
+      ['Does break-even include my own pay?', 'Only if you add it to the fixed costs. It is a good idea to do that.'],
+    ],
+  },
+  'price-tag-maker': {
+    facts: [
+      'Up to 1,000 tags in one PDF.',
+      'Names can be in any language your device can show.',
+      'Start at any label, so a sheet that is partly used is not wasted.',
+      'Label sheets: 21, 24 and 65 on A4, and 10 and 30 on US Letter.',
+    ],
+    faqs: [
+      ['Why is the print a little off?', 'Choose "Actual size" or 100% instead of "Fit to page". Print one page on normal paper first and hold it against the label sheet.'],
+      ['What goes in the small text?', 'The price per kilo or liter, the size, or a product number. Some countries require the price per unit, so check your local rules.'],
+    ],
+  },
+  'barcode-label-maker': {
+    facts: [
+      'Up to 1,000 labels in one PDF, on sheets or for a label printer.',
+      'The first barcode can also be saved as a PNG picture.',
+      'You are warned when the bars get too thin for the label.',
+      'Code 128 holds English letters, digits and signs, up to 60 of them.',
+    ],
+    faqs: [
+      ['What is a check digit?', 'The last digit of an EAN or UPC number. It is worked out from the others, so a scanner notices a mistake.'],
+      ['How big should a barcode be?', 'In shops, the usual EAN-13 has thin bars of 0.33 mm, and 0.264 mm is the smallest that GS1 allows. This tool uses 0.33 mm when the label has room.'],
+    ],
+  },
+  'sale-sign-maker': {
+    facts: [
+      'Five color styles. White paper uses the least ink.',
+      'Upright or sideways, on A4, US Letter or A5.',
+      'The square picture is 2160 by 2160 pixels.',
+      'An old price can be shown crossed out.',
+    ],
+    faqs: [
+      ['What should I write on a sale sign?', 'What it is, what it costs, and until when. Three to six big words are enough.'],
+      ['Can I show any old price?', 'Only one you really asked before. Many countries have rules about old prices on sale signs.'],
+    ],
+  },
+  'cash-counter': {
+    facts: [
+      'US, Canadian and Australian dollar, euro, British pound and Japanese yen.',
+      'Your own list can have up to 30 notes and coins.',
+      'The count is still there if the page closes.',
+      '"Clear for tomorrow" keeps the starting amount.',
+    ],
+    faqs: [
+      ['What does over and short mean?', 'Over is more cash than there should be, and short is less. The drawer should hold the starting cash plus the cash sales.'],
+      ['How much cash should a drawer start with?', 'Enough small notes and coins to give change for the first hours. Use the same amount every day, because that makes counting easier.'],
+    ],
+  },
+  'reorder-point-calculator': {
+    facts: [
+      'Up to 300 products.',
+      'It warns you when something runs out before a delivery can come.',
+      'The same delivery time is used for all products.',
+      'Holidays and seasons are not known, so change the weekly sales before a busy time.',
+    ],
+    faqs: [
+      ['What is a reorder point?', 'The stock at which you order again. It is what sells until the delivery comes, plus something extra to be safe.'],
+      ['How is the reorder point worked out?', 'Sales per day times the delivery days plus the spare days. If you sell 14 a week, a delivery takes 5 days and you keep 3 spare days, you order at 2 x 8 = 16.'],
+    ],
+  },
+  'whatsapp-link-generator': {
+    facts: [
+      'The link goes straight to the app. There is no short link in between that can stop working.',
+      'Phone numbers need the country code, and you are told if it is missing.',
+      'The link can be copied as HTML for a website.',
+      'It is not made by or connected with WhatsApp, Telegram or Messenger.',
+    ],
+    faqs: [
+      ['How is a WhatsApp link built?', 'It is https://wa.me/ and the full number with the country code, only digits, without + or zeros at the start. The message follows after ?text=.'],
+      ['Where can I use the link?', 'On your website, in the bio of your social pages, in an email signature, or as a QR code on paper.'],
+    ],
+  },
 };
