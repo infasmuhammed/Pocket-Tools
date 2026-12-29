@@ -78,6 +78,8 @@ export const tests = [
   },
   {
     app: 'everyday', id: 'merge-pdf', file: { sel: '#mp-upload', pdf: true },
+    // The tool logs why pdf-lib refused the PDF with limits.
+    allowConsole: [/is encrypted/, /: Error$/],
     async run(h) {
       await h.upload('#mp-upload', [pdf('Alpha', 2), pdf('Beta', 3), pdf('Gamma', 1)]);
       await h.waitText('#tool-container', /3 PDFs added/);
@@ -85,6 +87,9 @@ export const tests = [
       const out = await h.download(() => h.click('#mp-merge'), { timeout: 30000 });
       h.expect(out?.pdfPages === 6, `expected 6 pages, got ${JSON.stringify(out?.pdfPages)}`);
       h.expect(out?.pdfText?.[0] === 'Alpha 1' && out?.pdfText?.[2] === 'Beta 1' && out?.pdfText?.[5] === 'Gamma 1', `pages out of order: ${JSON.stringify(out?.pdfText)}`);
+      // Opens without a password, but may not be changed: says so, and how to unlock it.
+      await h.page.locator('#mp-upload').setInputFiles([sample('limits-only'), sample('limits-only')]);
+      await h.waitText('body', /opens without a password, but whoever made it has blocked changes/);
     },
   },
   {
@@ -97,6 +102,12 @@ export const tests = [
       const out = await h.download(() => h.click('#sp-generate'), { timeout: 30000 });
       h.expect(out?.pdfPages === 3, `expected 3 pages, got ${JSON.stringify(out?.pdfPages)}`);
       h.expect(out?.pdfText?.[0] === 'Page 2' && out?.pdfText?.[2] === 'Page 4', `wrong pages: ${JSON.stringify(out?.pdfText)}`);
+      // One page, and a range written with a long dash.
+      for (const [range, count] of [['3', 1], ['2–3', 2]]) {
+        await h.fill('#sp-range', range);
+        const some = await h.download(() => h.click('#sp-generate'), { timeout: 30000 });
+        h.expect(some?.pdfPages === count, `"${range}" should give ${count} page(s), got ${JSON.stringify(some?.pdfPages)}`);
+      }
       // Invalid range: must not download, must explain.
       const before = await h.downloads();
       await h.fill('#sp-range', '9-12');

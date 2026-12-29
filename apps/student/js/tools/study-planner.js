@@ -1,5 +1,5 @@
-import { $, $all, copyText, downloadTextFile, escapeHtml, setText, toast } from "../core.js?v=c0e03c4342";
-import { DAY, editRows, load, localToday, save, toDay, toText, words } from "../saved.js?v=2c6fabfb91";
+import { $, $all, copyText, downloadTextFile, escapeHtml, setText, toast } from "../core.js?v=142961e2c5";
+import { DAY, editRows, load, localToday, save, toDay, toText, words } from "../saved.js?v=21eaa1b4fd";
 
 const KEY = "pt-student-plan";
 const MAX_SUBJECTS = 20;

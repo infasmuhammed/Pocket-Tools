@@ -1,5 +1,5 @@
 // Reading and writing amounts and lists the way people type them in different countries.
-import { parseCsv } from "./core.js?v=777a4b6121";
+import { parseCsv } from "./core.js?v=5f9741dcef";
 
 const decimalSign = (locale) => {
   try { return new Intl.NumberFormat(locale).formatToParts(1.5).find((part) => part.type === "decimal").value; } catch { return "."; }

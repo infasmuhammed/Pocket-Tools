@@ -1,6 +1,7 @@
 import { UI } from '../core/ui.js';
 import { FileHelper } from '../core/file.js';
 import { loadPdfLib, loadPdfJs } from '../core/lazy.js';
+import { lockedMessage } from '../core/pdf-pages.js';
 
 const MAX_PAGES = 1000;
 const MAX_MB = 200;
@@ -61,8 +62,8 @@ const parsePageList = (value, max) => {
   const pages = new Set();
   const invalid = [];
   String(value || '').split(',').map((part) => part.trim()).filter(Boolean).forEach((part) => {
-    if (part.includes('-')) {
-      const match = part.match(/^(\d+)\s*-\s*(\d+)$/);
+    if (/[-–—]/.test(part)) {
+      const match = part.match(/^(\d+)\s*[-–—]\s*(\d+)$/);
       if (!match) {
         invalid.push(part);
         return;
@@ -93,10 +94,10 @@ const parsePageList = (value, max) => {
 
 const parseSingleRange = (value, max) => {
   const trimmed = String(value || '').trim();
-  const match = trimmed.match(/^(\d+)\s*-\s*(\d+)$/);
-  if (!match) return { indices: [], error: 'Enter a range like 5-10.' };
+  const match = trimmed.match(/^(\d+)(?:\s*(?:-|–|—|to)\s*(\d+))?$/i);
+  if (!match) return { indices: [], error: 'Enter a range like 5-10, or one page like 5.' };
   const start = Number.parseInt(match[1], 10);
-  const end = Number.parseInt(match[2], 10);
+  const end = Number.parseInt(match[2] ?? match[1], 10);
   if (start < 1 || end < start || end > max) {
     return { indices: [], error: `Range must be between 1 and ${max}.` };
   }
@@ -448,7 +449,7 @@ export default {
         console.error(error);
         resetFile();
         const message = encryptedMessage(error)
-          ? 'This PDF is password-protected. Remove the password and try again.'
+          ? await lockedMessage(file)
           : 'Could not read this PDF. It may be corrupted or too large for this browser.';
         setStatus(message, 'error');
         UI.showError(message);
@@ -600,7 +601,7 @@ export default {
       } catch (error) {
         console.error(error);
         const message = encryptedMessage(error)
-          ? 'This PDF is password-protected. Remove the password and try again.'
+          ? await lockedMessage(currentFile)
           : 'Failed to split this PDF. It may be corrupted, damaged, or too large for this browser.';
         setStatus(message, 'error');
         UI.showError(message);

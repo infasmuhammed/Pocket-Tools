@@ -173,7 +173,7 @@ export const tests = [
     },
   },
   {
-    app: 'creator', id: 'subtitle-tool', empty: PRIMARY, file: { sel: '#su-file' },
+    app: 'creator', id: 'subtitle-tool', empty: PRIMARY, imperfect: false, file: { sel: '#su-file' },
     async run(h) {
       const srt = '1\n00:00:01,000 --> 00:00:04,000\nHello <i>you</i>\n\n2\n00:00:03,500 --> 00:00:04,500\nThis one is far too long to read in a single second & more\n';
       await h.upload('#su-file', [{ kind: 'text', name: 'talk.en.srt', type: 'application/x-subrip', text: srt }]);

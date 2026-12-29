@@ -438,7 +438,6 @@ Heavy libraries are stored locally and loaded only when needed:
 - `pdf.js` and its worker for reading and previewing PDFs
 - `pdfjs/cmaps` and `pdfjs/standard_fonts` from the same PDF.js release, which PDF.js fetches only for PDFs that need them (many Chinese, Japanese and Korean fonts, and the standard 14 fonts when not embedded). Update them together with `pdf.min.mjs`.
 - `qpdf` WebAssembly for PDF encryption and decryption
-- `qrcode` for QR generation
 - EFF large word list for passphrase generation
 
 The browser is not expected to fetch these libraries from a CDN.

@@ -5,7 +5,7 @@ import {
   debounce,
   escapeHtml,
   setText,
-} from "../core.js?v=c9e0eee19f";
+} from "../core.js?v=5fb92f2546";
 
 const segmenter = new Intl.Segmenter();
 const graphemes = (text) => [...segmenter.segment(text)].map((part) => part.segment);

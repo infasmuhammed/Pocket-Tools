@@ -3,7 +3,6 @@ import { UI } from '../core/ui.js';
 
 const MAX_IMAGE_MB = 50;
 const MAX_PREVIEW_AREA = 2_000_000;
-const MAX_EXPORT_AREA = 36_000_000;
 const SUPPORTED_FORMATS = new Set(['jpeg', 'png', 'webp', 'avif', 'heic']);
 const EXTENSIONS = { 'image/png': 'png', 'image/jpeg': 'jpg' };
 
@@ -386,17 +385,12 @@ export default {
         UI.showError('Select an image first.');
         return;
       }
-      if (state.sourceWidth * state.sourceHeight > MAX_EXPORT_AREA) {
-        UI.showError('Image exceeds available browser memory. Try a smaller image.');
-        return;
-      }
 
       try {
         els.download.disabled = true;
         setStatus('Preparing download locally...');
         const image = await FileHelper.loadImage(state.file);
-        const width = image.width || image.naturalWidth;
-        const height = image.height || image.naturalHeight;
+        const { width, height, note } = FileHelper.fitCanvas(image.width || image.naturalWidth, image.height || image.naturalHeight);
         const mime = els.format.value;
 
         els.exportCanvas.width = width;
@@ -413,7 +407,7 @@ export default {
         FileHelper.downloadBlob(`${safeBaseName(state.file.name)}-${state.preset}-black-white.${EXTENSIONS[mime] || 'png'}`, blob);
         if (typeof image.close === 'function') image.close();
         resetCanvas(els.exportCanvas);
-        setStatus('Download ready.');
+        setStatus(note ? `Download ready. ${note}` : 'Download ready.');
         UI.showSuccess('Black and white image downloaded.');
       } catch (error) {
         console.error('[black-and-white] export failed:', error);

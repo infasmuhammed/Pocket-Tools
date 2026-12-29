@@ -10,10 +10,10 @@ import {
   installErrorSafetyNet,
   SafeSessionStorage,
   toast,
-} from "./core.js?v=35a46596cb";
+} from "./core.js?v=efd8523fd7";
 
 // Set by scripts/stamp-versions.mjs from the tool files' contents (npm run stamp).
-const QA_TOOLS_VERSION = "193b4fe5f6";
+const QA_TOOLS_VERSION = "cc7918c217";
 
 const THEME_KEY = "pt-qa-theme";
 const RECENT_KEY = "pt-qa-recent";

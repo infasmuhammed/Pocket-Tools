@@ -5,9 +5,9 @@ import {
   registerToolCleanup,
   setText,
   toast,
-} from "../core.js?v=c9e0eee19f";
+} from "../core.js?v=5fb92f2546";
 import { blobToBytes, canvasToBlob, downloadBlob, makeZip } from "../files.js?v=fa766c9f4f";
-import { baseName, coverPart, drawPart, makeCanvas, openPicture } from "../pictures.js?v=867b592237";
+import { baseName, coverPart, drawPart, makeCanvas, openPicture } from "../pictures.js?v=d94c7ec2af";
 
 export const SHAPES = { "3:4": [1080, 1440], "4:5": [1080, 1350], "1:1": [1080, 1080] };
 

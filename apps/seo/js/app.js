@@ -10,10 +10,10 @@ import {
   installErrorSafetyNet,
   SafeSessionStorage,
   toast,
-} from "./core.js?v=d83e5116c1";
+} from "./core.js?v=d663c2f893";
 
 // Set by scripts/stamp-versions.mjs from the tool files' contents (npm run stamp).
-const SEO_TOOLS_VERSION = "d955fb2fe1";
+const SEO_TOOLS_VERSION = "65c8cf72cb";
 
 const THEME_KEY = "pt-seo-theme";
 const RECENT_KEY = "pt-seo-recent";

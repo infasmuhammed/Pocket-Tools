@@ -5,7 +5,7 @@ import {
   escapeAttr,
   setText,
   toast,
-} from "../core.js?v=8424b6681e";
+} from "../core.js?v=dbac90735c";
 
 const MAX_LAYERS = 8;
 const layer = (x, y, blur, spread, opacity, inset = false) => ({ x, y, blur, spread, opacity, inset, color: "#000000" });

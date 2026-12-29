@@ -2,7 +2,7 @@ import {
   $,
   copyText,
   escapeHtml,
-} from "../core.js?v=35a46596cb";
+} from "../core.js?v=efd8523fd7";
 
 // [code, name, meaning, what to test]
 export const STATUSES = [

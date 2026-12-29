@@ -6,9 +6,9 @@ import {
   registerToolCleanup,
   setText,
   toast,
-} from "../core.js?v=c9e0eee19f";
+} from "../core.js?v=5fb92f2546";
 import { canvasToBlob, downloadBlob } from "../files.js?v=fa766c9f4f";
-import { baseName, coverPart, drawPart, makeCanvas, openPicture } from "../pictures.js?v=867b592237";
+import { baseName, coverPart, drawPart, makeCanvas, openPicture } from "../pictures.js?v=d94c7ec2af";
 
 const FONTS = {
   heavy: { weight: 900, family: 'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif' },

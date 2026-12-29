@@ -7,7 +7,7 @@ import {
   registerToolCleanup,
   setText,
   toast,
-} from "../core.js?v=d83e5116c1";
+} from "../core.js?v=d663c2f893";
 
 const FIELDS = ["url", "title", "description", "site", "image", "alt", "type", "socialTitle", "socialDescription"];
 const DESCRIPTION_LENGTH = 160; // about what fits in two lines on a computer

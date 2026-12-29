@@ -1,4 +1,4 @@
-const VERSION = "pocket-design-5536bf84eb";
+const VERSION = "pocket-design-f607d2db4b";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -8,9 +8,9 @@ const PRECACHE_URLS = [
   "./manifest.json?v=d43c8cadf3",
   "./css/styles.css?v=bf2871aeee",
   "./js/theme.js?v=2d5cbb3e12",
-  "./js/app.js?v=acb86862bf",
-  "./js/core.js?v=8424b6681e",
-  "./css/tool-layouts.css?v=1b53ea6fde",
+  "./js/app.js?v=12ad3dab04",
+  "./js/core.js?v=dbac90735c",
+  "./css/tool-layouts.css?v=735c689487",
   "./css/design-layouts.css?v=beb3a233ae",
   "../../shared/css/ui.css?v=1788c955f2",
   "../../shared/js/command-palette.js?v=4e313fcfba",
@@ -18,7 +18,7 @@ const PRECACHE_URLS = [
   "../../shared/js/tool-report.js?v=52705cdecb",
   "../../shared/js/pwa-install.js?v=18b6f66a7e",
   "../../tools/tools.json",
-  "./js/regex-worker.js?v=d697118638",
+  "./js/regex-worker.js?v=b3552ecd67",
   "./assets/pocket-tools-logo.png",
   "./assets/pocket-tools-logo-180.png",
   "./assets/pocket-tools-logo-192.png",
@@ -41,16 +41,16 @@ const PRECACHE_URLS = [
   "./templates/palette-generator",
   "./templates/gradient-generator",
   "./templates/image-color-extractor",
-  "./js/tools/favicon-maker.js?v=47fbc5cad9",
-  "./js/tools/svg-to-png.js?v=47fbc5cad9",
-  "./js/tools/color-blindness.js?v=47fbc5cad9",
-  "./js/tools/shadow-maker.js?v=47fbc5cad9",
-  "./js/tools/type-scale.js?v=47fbc5cad9",
-  "./js/tools/contrast-checker.js?v=47fbc5cad9",
-  "./js/tools/color-converter.js?v=47fbc5cad9",
-  "./js/tools/palette-generator.js?v=47fbc5cad9",
-  "./js/tools/gradient-generator.js?v=47fbc5cad9",
-  "./js/tools/image-color-extractor.js?v=47fbc5cad9"
+  "./js/tools/favicon-maker.js?v=28039035d5",
+  "./js/tools/svg-to-png.js?v=28039035d5",
+  "./js/tools/color-blindness.js?v=28039035d5",
+  "./js/tools/shadow-maker.js?v=28039035d5",
+  "./js/tools/type-scale.js?v=28039035d5",
+  "./js/tools/contrast-checker.js?v=28039035d5",
+  "./js/tools/color-converter.js?v=28039035d5",
+  "./js/tools/palette-generator.js?v=28039035d5",
+  "./js/tools/gradient-generator.js?v=28039035d5",
+  "./js/tools/image-color-extractor.js?v=28039035d5"
 ];
 
 function offlinePage() {
@@ -114,8 +114,8 @@ self.addEventListener("install", (event) => {
       "./",
       "./css/styles.css?v=bf2871aeee",
       "./js/theme.js?v=2d5cbb3e12",
-      "./js/app.js?v=acb86862bf",
-      "./js/core.js?v=8424b6681e",
+      "./js/app.js?v=12ad3dab04",
+      "./js/core.js?v=dbac90735c",
         ]);
     const results = await Promise.allSettled(PRECACHE_URLS.map(async (url) => {
       try {

@@ -1,6 +1,6 @@
 import { UI } from '../core/ui.js';
 import { FileHelper } from '../core/file.js';
-import { isPasswordError } from '../core/pdf-pages.js';
+import { isPasswordError, lockedMessage } from '../core/pdf-pages.js';
 import { loadPdfLib, loadPdfJs } from '../core/lazy.js';
 
 const MAX_PAGES = 1000;
@@ -432,7 +432,7 @@ export default {
         loadingFile = false;
         await resetState();
         const message = isPasswordError(error)
-          ? 'This PDF is password protected. Remove the password first with Remove PDF Password, then try again.'
+          ? await lockedMessage(file)
           : error.message || 'Could not read this PDF. It may be damaged.';
         status(message, 'error');
         UI.showError(message);

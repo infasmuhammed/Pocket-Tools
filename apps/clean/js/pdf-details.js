@@ -11,9 +11,10 @@
 // written, so earlier saved versions of the document are gone too. Page content
 // is copied as it is.
 import { MetadataError, clean as cleanPicture, collector, decodeText, inOrder, scan as scanPicture, scanC2pa, scanXmp } from "./metadata.js?v=2834444a90";
-import { repairedCopies } from "./pdf-repair.js?v=1460130e83";
+import { repairedCopies } from "./pdf-repair.js?v=3b3687bf23";
 
 const LOCKED = "This PDF is locked with a password. Remove the password first with Remove PDF Password in Pocket Everyday, then add it again.";
+const LIMITED = "This PDF opens without a password, but whoever made it has blocked changes to it, so it was left alone. To clean it, first unlock it with the owner password in Remove PDF Password in Pocket Everyday.";
 const DAMAGED = "This PDF is damaged or not valid, so it was left alone.";
 const SIGNED = "This PDF has a digital signature. Any change would break the signature, so it was left alone.";
 const MAX_PICTURES = 500;
@@ -61,7 +62,7 @@ function list(qpdf, bytes) {
   run(qpdf, ["--json=2", "--json-key=qpdf", "--json-stream-data=none", "--decode-level=none", IN, JSON_FILE]);
   const [head, objects] = readJson(qpdf).qpdf;
   const doc = { head, objects, trailer: objects.trailer?.value || {} };
-  if (doc.trailer["/Encrypt"]) throw new MetadataError(LOCKED);
+  if (doc.trailer["/Encrypt"]) throw new MetadataError(LIMITED); // it could be read, so it needs no password
   doc.root = dictOf(doc, doc.trailer["/Root"]);
   const pages = dictOf(doc, doc.root?.["/Pages"]);
   doc.pages = countPages(doc, doc.root?.["/Pages"]);

@@ -1,6 +1,7 @@
 import { UI } from '../core/ui.js';
 import { FileHelper } from '../core/file.js';
 import { loadPdfLib, loadPdfJs } from '../core/lazy.js';
+import { lockedMessage } from '../core/pdf-pages.js';
 
 const MAX_MB = 200;
 const DEFAULT_OUTPUT_NAME = 'Numbered-PDF.pdf';
@@ -50,6 +51,28 @@ const titleCasePosition = (position) => String(position || DEFAULT_POSITION)
 const padNumber = (number, width) => String(number).padStart(width, '0');
 
 const errorText = (error) => String(error?.message || error || '').toLowerCase();
+
+// The page as people see it: only the part inside the crop box, turned the way
+// viewers turn it. toPage() gives the place in the PDF for a place in that view.
+export const visiblePage = (page) => {
+  const media = page.getMediaBox();
+  const crop = page.getCropBox();
+  const left = Math.max(media.x, crop.x);
+  const bottom = Math.max(media.y, crop.y);
+  const right = Math.min(media.x + media.width, crop.x + crop.width);
+  const top = Math.min(media.y + media.height, crop.y + crop.height);
+  const box = right > left && top > bottom ? { left, bottom, right, top } : { left: media.x, bottom: media.y, right: media.x + media.width, top: media.y + media.height };
+  const angle = ((Math.round(page.getRotation().angle / 90) * 90) % 360 + 360) % 360;
+  const sideways = angle % 180 !== 0;
+  const [w, h] = [box.right - box.left, box.top - box.bottom];
+  const toPage = (x, y) => {
+    if (angle === 90) return { x: box.right - y, y: box.bottom + x };
+    if (angle === 180) return { x: box.right - x, y: box.top - y };
+    if (angle === 270) return { x: box.left + y, y: box.top - x };
+    return { x: box.left + x, y: box.bottom + y };
+  };
+  return { width: sideways ? h : w, height: sideways ? w : h, angle, toPage };
+};
 
 const encryptedMessage = (error) => {
   const text = errorText(error);
@@ -327,7 +350,7 @@ export default {
         console.error(error);
         resetFile();
         const message = encryptedMessage(error)
-          ? 'This PDF is password-protected. Remove the password first, then add page numbers.'
+          ? await lockedMessage(file)
           : 'Could not read this PDF. It may be corrupted or too large for this browser.';
         setStatus(message, 'error');
         UI.showError(message);
@@ -408,11 +431,13 @@ export default {
           if (!shouldNumberPage(index)) continue;
           const text = getDisplayText(index);
           const textWidth = font.widthOfTextAtSize(text, fontSize);
-          const { width, height } = page.getSize();
-          const drawPos = positionFor(currentPosition, textWidth, width, height, fontSize, marginX, marginY);
+          const view = visiblePage(page);
+          const drawPos = positionFor(currentPosition, textWidth, view.width, view.height, fontSize, marginX, marginY);
+          const at = view.toPage(drawPos.x, drawPos.y);
           page.drawText(text, {
-            x: drawPos.x,
-            y: drawPos.y,
+            x: at.x,
+            y: at.y,
+            rotate: PDFLib.degrees(view.angle),
             size: fontSize,
             font,
             color: PDFLib.rgb(color.r, color.g, color.b),
@@ -430,7 +455,7 @@ export default {
       } catch (error) {
         console.error(error);
         const message = encryptedMessage(error)
-          ? 'This PDF is password-protected. Remove the password first, then add page numbers.'
+          ? await lockedMessage(currentFile)
           : 'Could not add page numbers to this PDF.';
         setStatus(message, 'error');
         UI.showError(message);

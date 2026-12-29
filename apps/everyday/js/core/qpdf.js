@@ -1,5 +1,5 @@
 // The qpdf engine (lib/qpdf.wasm), shared by Protect, Unlock and Compress PDF.
-import { loadPdfJs } from './lazy.js';
+import { loadPdfJs, loadPdfLib } from './lazy.js';
 import { repairedCopies } from './pdf-repair.js';
 
 let enginePromise = null;
@@ -21,8 +21,8 @@ function loadEngine() {
   return enginePromise;
 }
 
-// kind: 'engine' (it didn't load), 'password', 'open' (needs no password),
-// 'unsupported' (locked in a way qpdf can't read) or 'damaged'.
+// kind: 'engine' (it didn't load), 'password', 'open' (needs no password, but
+// has limits), 'none' (not locked at all), 'unsupported' (locked in a way qpdf can't read) or 'damaged'.
 export class QpdfError extends Error {
   constructor(kind, message) {
     super(message);
@@ -65,6 +65,39 @@ export async function runQpdf(bytes, options) {
   }
 }
 
+// The word that starts the locking details is never packed or hidden, so a PDF
+// without it is not locked.
+function isLocked(bytes) {
+  const word = [...'/Encrypt'].map((c) => c.charCodeAt(0));
+  for (let at = bytes.indexOf(word[0]); at !== -1; at = bytes.indexOf(word[0], at + 1)) {
+    if (word.every((code, i) => bytes[at + i] === code)) return true;
+  }
+  return false;
+}
+
+// Like runQpdf, for PDFs that aren't locked. If qpdf can't read the file, a
+// repaired copy is used, but only if every page is still there.
+export async function runQpdfRepaired(bytes, options) {
+  try {
+    return await runQpdf(bytes, options);
+  } catch (error) {
+    if (error?.kind !== 'damaged' || isLocked(bytes)) throw error;
+    const pages = await countPages(bytes);
+    for (const copy of repairedCopies(bytes)) {
+      try {
+        const whole = (await runQpdf(copy, [])).bytes;
+        if (pages > 0 && await countPages(whole) === pages) return { bytes: (await runQpdf(whole, options)).bytes, warnings: true };
+      } catch (again) {
+        if (!(again instanceof QpdfError) || again.kind === 'engine') throw again;
+      }
+    }
+    // pdf-lib reads some files that qpdf can't, such as a download that stopped early.
+    let rebuilt;
+    try { rebuilt = await (await (await loadPdfLib()).PDFDocument.load(bytes)).save(); } catch { throw error; }
+    return { bytes: (await runQpdf(rebuilt, options)).bytes, warnings: true };
+  }
+}
+
 // ---- Unlocking ----
 
 // The same password, written the ways it may have been typed or stored: as
@@ -98,6 +131,7 @@ async function countPages(bytes, password) {
 
 // Returns { bytes, warnings }, or throws a QpdfError that says what is wrong.
 export async function unlockPdf(bytes, password) {
+  if (!isLocked(bytes)) throw new QpdfError('none', 'This PDF is not locked.');
   const forms = passwordForms(password);
   let failure = null;
   for (const form of forms) {

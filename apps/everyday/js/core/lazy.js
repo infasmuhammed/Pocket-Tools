@@ -3,7 +3,6 @@
 
 let pdfLibPromise = null;
 let pdfJsPromise = null;
-let qrPromise = null;
 
 function loadScript(src) {
   return new Promise((resolve, reject) => {
@@ -54,16 +53,4 @@ export function loadPdfJs() {
     }).catch(err => { pdfJsPromise = null; throw err; });
   }
   return pdfJsPromise;
-}
-
-// qrcode.js → global QRCode
-export function loadQRCode() {
-  if (window.QRCode) return Promise.resolve(window.QRCode);
-  if (!qrPromise) {
-    qrPromise = loadScript('lib/qrcode.min.js').then(() => {
-      if (!window.QRCode) throw new Error('qrcode failed to register.');
-      return window.QRCode;
-    }).catch(err => { qrPromise = null; throw err; });
-  }
-  return qrPromise;
 }

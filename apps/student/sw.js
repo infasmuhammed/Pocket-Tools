@@ -1,4 +1,4 @@
-const VERSION = "pocket-student-d77b3a632f";
+const VERSION = "pocket-student-93a262eed0";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -8,17 +8,17 @@ const PRECACHE_URLS = [
   "./manifest.json?v=982fc6a687",
   "./css/styles.css?v=17c3871909",
   "./js/theme.js?v=b7a1cf58f2",
-  "./js/app.js?v=b535df54b2",
-  "./js/core.js?v=c0e03c4342",
-  "./css/tool-layouts.css?v=3ed950ce6e",
-  "./css/student-layouts.css?v=0b099607d8",
+  "./js/app.js?v=fa5b3c5df9",
+  "./js/core.js?v=142961e2c5",
+  "./css/tool-layouts.css?v=bed6b95a40",
+  "./css/student-layouts.css?v=c946880966",
   "../../shared/css/ui.css?v=1788c955f2",
   "../../shared/js/command-palette.js?v=4e313fcfba",
   "../../shared/css/site.css?v=b5bb6c9fd3",
   "../../shared/js/tool-report.js?v=52705cdecb",
   "../../shared/js/pwa-install.js?v=18b6f66a7e",
   "../../tools/tools.json",
-  "./js/regex-worker.js?v=a1e2bf0dc0",
+  "./js/regex-worker.js?v=425706649d",
   "./assets/pocket-tools-logo.png",
   "./assets/pocket-tools-logo-180.png",
   "./assets/pocket-tools-logo-192.png",
@@ -30,7 +30,7 @@ const PRECACHE_URLS = [
   "./assets/pwa-icon-app-512.png",
   "./assets/pwa-icon-app-maskable-512.png",
   "./js/files.js?v=19744a7bb2",
-  "./js/saved.js?v=2c6fabfb91",
+  "./js/saved.js?v=21eaa1b4fd",
   "./templates/gpa-calculator",
   "./templates/grade-calculator",
   "./templates/flashcards",
@@ -39,14 +39,14 @@ const PRECACHE_URLS = [
   "./templates/citation-maker",
   "./templates/read-aloud",
   "./templates/paper-maker",
-  "./js/tools/gpa-calculator.js?v=64eda7b2d0",
-  "./js/tools/grade-calculator.js?v=64eda7b2d0",
-  "./js/tools/flashcards.js?v=64eda7b2d0",
-  "./js/tools/study-planner.js?v=64eda7b2d0",
-  "./js/tools/exam-timer.js?v=64eda7b2d0",
-  "./js/tools/citation-maker.js?v=64eda7b2d0",
-  "./js/tools/read-aloud.js?v=64eda7b2d0",
-  "./js/tools/paper-maker.js?v=64eda7b2d0"
+  "./js/tools/gpa-calculator.js?v=81fd11be18",
+  "./js/tools/grade-calculator.js?v=81fd11be18",
+  "./js/tools/flashcards.js?v=81fd11be18",
+  "./js/tools/study-planner.js?v=81fd11be18",
+  "./js/tools/exam-timer.js?v=81fd11be18",
+  "./js/tools/citation-maker.js?v=81fd11be18",
+  "./js/tools/read-aloud.js?v=81fd11be18",
+  "./js/tools/paper-maker.js?v=81fd11be18"
 ];
 
 function offlinePage() {
@@ -110,8 +110,8 @@ self.addEventListener("install", (event) => {
       "./",
       "./css/styles.css?v=17c3871909",
       "./js/theme.js?v=b7a1cf58f2",
-      "./js/app.js?v=b535df54b2",
-      "./js/core.js?v=c0e03c4342",
+      "./js/app.js?v=fa5b3c5df9",
+      "./js/core.js?v=142961e2c5",
         ]);
     const results = await Promise.allSettled(PRECACHE_URLS.map(async (url) => {
       try {

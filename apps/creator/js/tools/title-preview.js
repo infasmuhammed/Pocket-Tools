@@ -8,8 +8,8 @@ import {
   registerToolCleanup,
   setText,
   toast,
-} from "../core.js?v=c9e0eee19f";
-import { openPicture } from "../pictures.js?v=867b592237";
+} from "../core.js?v=5fb92f2546";
+import { openPicture } from "../pictures.js?v=d94c7ec2af";
 
 const MAX_TITLES = 10;
 export const titlesOf = (text) => text.split(/\r?\n/).map((line) => line.trim()).filter(Boolean).slice(0, MAX_TITLES);

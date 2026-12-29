@@ -1,4 +1,4 @@
-import { $, $all, debounce, registerToolCleanup, setText } from "../core.js?v=c0e03c4342";
+import { $, $all, debounce, registerToolCleanup, setText } from "../core.js?v=142961e2c5";
 
 const MAX_TEXT = 200000;
 const LONGEST = 240;

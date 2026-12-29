@@ -5,8 +5,8 @@ import {
   formatBytes,
   registerToolCleanup,
   setStatus,
-} from "../core.js?v=315b01ecce";
-import { about, count, findingsHtml, findingsText, passFiles, personal, problem, readFile, watchFiles } from "../findings.js?v=63c8f5d051";
+} from "../core.js?v=90146c2031";
+import { about, count, findingsHtml, findingsText, passFiles, personal, problem, readFile, watchFiles } from "../findings.js?v=e073296709";
 
 const init = (root) => {
   let alive = true;

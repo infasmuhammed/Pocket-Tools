@@ -1,5 +1,5 @@
 // Opening, cropping and shrinking pictures for Pocket Creator's tools.
-import { fileToImage, fileTooLarge } from "./core.js?v=c9e0eee19f";
+import { fileToImage, fileTooLarge } from "./core.js?v=5fb92f2546";
 
 // Phones refuse canvases with more pixels than this.
 export const MAX_PIXELS = 16777216;

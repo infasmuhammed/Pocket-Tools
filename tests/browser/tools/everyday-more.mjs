@@ -32,6 +32,11 @@ export const tests = [
       h.expect(/^WIFI:/.test(payload) && /S:Home Net;/.test(payload) && /P:p@ss\\;word;/.test(payload), `Wi-Fi payload wrong (special characters must be escaped): ${payload}`);
       const out = await h.download(() => h.click('#btn-qr-download'));
       h.expect(out?.image && out.image.w === out.image.h && out.image.w >= 200, `expected a square QR image, got ${JSON.stringify(out?.image || out)}`);
+      await h.page.locator('#qr-type-grid button', { hasText: /^text/i }).first().click();
+      await h.fill('#qr-text', 'Party 🎉🎂 at 7, नमस्ते');
+      await h.click('#btn-qr-generate');
+      await h.page.waitForTimeout(300);
+      h.expect(await h.value('#qr-payload-preview') === 'Party 🎉🎂 at 7, नमस्ते', 'no QR code for text with emoji');
     },
   },
   {
@@ -39,6 +44,7 @@ export const tests = [
     async run(h) {
       const clock = () => h.page.evaluate(() => (document.querySelector('#tool-container').innerText.match(/\b\d{1,2}:\d{2}\b/) || [''])[0]);
       h.expect(await clock() === '25:00', `should start at 25:00, shows ${await clock()}`);
+      await h.page.evaluate(() => { const Real = window.AudioContext; window.__sounds = 0; window.AudioContext = class extends Real { constructor(...a) { super(...a); window.__sounds += 1; } }; });
       await h.click('#btn-pomo-start');
       await h.page.waitForTimeout(2300);
       const running = await clock();
@@ -49,6 +55,8 @@ export const tests = [
       h.expect(await clock() === paused, 'timer kept running after Pause');
       await h.click('#btn-pomo-reset');
       h.expect(await clock() === '25:00', `Reset should go back to 25:00, shows ${await clock()}`);
+      // Safari only plays a sound that was set up by a press, so Start must do it.
+      h.expect(await h.page.evaluate(() => window.__sounds), 'Start did not set up the sound');
     },
   },
   {

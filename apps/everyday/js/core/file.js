@@ -123,7 +123,47 @@ function writeU32(view, offset, value) {
   view.setUint32(offset, value, true);
 }
 
+// The largest canvas this browser really draws, in pixels. Some phones stop at
+// about 16.7 million and then save an empty picture without an error, while a
+// normal iPhone photo has 24 million. So a big canvas is tried before it is used.
+const CANVAS_SIZES = [80e6, 64e6, 50e6, 36e6, 25e6];
+const SAFE_CANVAS = 16e6;
+const canvasTried = new Map();
+
+function canvasWorks(pixels) {
+  if (!canvasTried.has(pixels)) {
+    let works = false;
+    try {
+      const canvas = document.createElement('canvas');
+      canvas.width = Math.ceil(Math.sqrt(pixels));
+      canvas.height = canvas.width;
+      const ctx = canvas.getContext('2d');
+      ctx.fillRect(canvas.width - 1, canvas.height - 1, 1, 1);
+      works = ctx.getImageData(canvas.width - 1, canvas.height - 1, 1, 1).data[3] === 255;
+      canvas.width = 0;
+      canvas.height = 0;
+    } catch {}
+    canvasTried.set(pixels, works);
+  }
+  return canvasTried.get(pixels);
+}
+
+function canvasLimit(pixels) {
+  if (pixels <= SAFE_CANVAS) return SAFE_CANVAS;
+  const next = [...CANVAS_SIZES].reverse().find((size) => size >= pixels);
+  if (next && canvasWorks(next)) return next;
+  return CANVAS_SIZES.find((size) => size < pixels && canvasWorks(size)) || SAFE_CANVAS;
+}
+
 export const FileHelper = {
+  // The size a picture can be drawn at here: its own, or the largest that works.
+  fitCanvas(width, height) {
+    const scale = Math.min(1, Math.sqrt(canvasLimit(width * height) / (width * height)));
+    if (scale === 1) return { width, height, scale, note: '' };
+    const fit = { width: Math.max(1, Math.floor(width * scale)), height: Math.max(1, Math.floor(height * scale)), scale };
+    return { ...fit, note: `Saved at ${fit.width} x ${fit.height}, the largest this browser can make.` };
+  },
+
   // ---- Validators (return { ok: true } or { ok: false, error: '...' }) ----
   validateImage(file, maxMB = LIMITS.IMAGE_MB) {
     if (!file) return { ok: false, error: 'No file selected.' };
@@ -140,36 +180,27 @@ export const FileHelper = {
     return { ok: true };
   },
 
+  // Goes by what is in the file, not by its name: chat apps, Windows (.jfif)
+  // and web pages often save a picture under another ending or none at all, and
+  // browsers open those without a problem.
   async inspectImage(file, maxMB = LIMITS.IMAGE_MB) {
-    const basic = this.validateImage(file, maxMB);
-    if (!basic.ok) return basic;
-
+    if (!file) return { ok: false, error: 'No file selected.' };
+    if (file.size > maxMB * MB) return { ok: false, error: `Image too large. Max ${maxMB} MB.` };
+    if (!file.size) return { ok: false, error: 'This file is empty.' };
     try {
-      const bytes = new Uint8Array(await file.slice(0, 80).arrayBuffer());
-      const format = detectImageFormat(bytes);
-      if (!format) {
-        return { ok: false, error: 'File contents do not match a supported image format.' };
-      }
-
+      const format = detectImageFormat(new Uint8Array(await file.slice(0, 80).arrayBuffer()));
+      if (!format) return { ok: false, error: 'This is not a supported picture. Use JPG, PNG, WebP, GIF, BMP, AVIF, HEIC, or HEIF.' };
       const definition = IMAGE_FORMATS[format];
-      const fileExt = ext(file.name);
-      const fileMime = String(file.type || '').toLowerCase();
-      if (fileExt && !definition.extensions.includes(fileExt)) {
-        return { ok: false, error: `File extension does not match its ${format.toUpperCase()} contents.` };
-      }
-      if (fileMime && !definition.mimes.includes(fileMime)) {
-        return { ok: false, error: `MIME type does not match its ${format.toUpperCase()} contents.` };
-      }
-
-      return {
-        ok: true,
-        format,
-        mime: definition.mimes[0],
-        extension: definition.extensions[0],
-      };
+      return { ok: true, format, mime: definition.mimes[0], extension: definition.extensions[0] };
     } catch {
       return { ok: false, error: 'Could not read file contents.' };
     }
+  },
+
+  // What to say when a picture has more pixels than a tool can handle, or ''.
+  tooManyPixels(width, height, max) {
+    const mega = (pixels) => Math.round(pixels / 1e6);
+    return width * height > max ? `This picture has ${mega(width * height)} megapixels, and the most this tool can open is ${mega(max)}. Make it smaller first with Image Compressor.` : '';
   },
 
   async validatePdf(file, maxMB = LIMITS.PDF_MB) {
@@ -329,10 +360,10 @@ export const FileHelper = {
         const url = URL.createObjectURL(file);
         const img = new Image();
         img.onload = () => { URL.revokeObjectURL(url); resolve(img); };
-        img.onerror = () => {
+        img.onerror = async () => {
           URL.revokeObjectURL(url);
-          const type = ext(file.name).toUpperCase();
-          const message = ['HEIC', 'HEIF'].includes(type)
+          const start = new Uint8Array(await file.slice(0, 80).arrayBuffer().catch(() => new ArrayBuffer(0)));
+          const message = detectImageFormat(start) === 'heic'
             ? 'This browser cannot decode HEIC/HEIF images. Try opening the tool in Safari or convert the file to JPG/PNG first.'
             : 'Could not load image.';
           reject(new Error(message));

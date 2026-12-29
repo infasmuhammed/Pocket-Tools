@@ -1,16 +1,17 @@
 import { UI } from '../core/ui.js';
 
-const WORD_RE = /[\p{L}\p{N}]+/gu;
+const WORD_RE = /[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu;
 
 const normalizeLineEndings = (text) => String(text || '').replace(/\r\n?/g, '\n');
 
 const titleCase = (text) => String(text || '')
   .toLocaleLowerCase()
-  .replace(/(^|[^\p{L}\p{N}])([\p{L}\p{N}])/gu, (match, prefix, letter) => `${prefix}${letter.toLocaleUpperCase()}`);
+  // An apostrophe inside a word is not a new word: Don't, not Don'T.
+  .replace(/(^|[^\p{L}\p{M}\p{N}'’]|(?<![\p{L}\p{M}\p{N}])['’])([\p{L}\p{N}])/gu, (match, prefix, letter) => `${prefix}${letter.toLocaleUpperCase()}`);
 
 const sentenceCase = (text) => String(text || '')
   .toLocaleLowerCase()
-  .replace(/(^\s*[\p{L}\p{N}]|[.!?]\s*[\p{L}\p{N}])/gu, (chunk) => chunk.toLocaleUpperCase());
+  .replace(/(^\s*[\p{L}\p{N}]|[.!?]['"’”)]*\s+['"‘“(]*[\p{L}\p{N}])/gu, (chunk) => chunk.toLocaleUpperCase());
 
 const cleanFormatting = (text) => normalizeLineEndings(text)
   .replace(/\t+/g, ' ')
@@ -21,6 +22,8 @@ const cleanFormatting = (text) => normalizeLineEndings(text)
   .trim();
 
 const toWordParts = (text) => String(text || '')
+  .replace(/['’]/g, '')
+  .replace(/([A-Z]+)([A-Z][a-z])/g, '$1 $2')
   .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
   .replace(/[_-]+/g, ' ')
   .toLocaleLowerCase()

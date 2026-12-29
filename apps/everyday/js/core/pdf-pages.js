@@ -1,4 +1,5 @@
-// Shared helpers for tools that draw PDF pages (PDF to JPG, Compress PDF).
+// Shared helpers for the PDF tools.
+import { loadPdfJs, loadPdfLib } from './lazy.js';
 
 // Safari limits a canvas to about 16.7 million pixels and 8192 px on one side
 // on many devices; stay under both so large pages never fail to draw.
@@ -24,12 +25,46 @@ export const isPasswordError = (error) => (
   error?.name === 'PasswordException' || /password|encrypt/i.test(String(error?.message || error || ''))
 );
 
+// What to tell people when a tool can't change a PDF because it is encrypted.
+// Many bank and official PDFs open without a password and only limit changes,
+// so "remove the password" would make no sense for those.
+export async function lockedMessage(file) {
+  try {
+    const task = (await loadPdfJs()).getDocument({ data: await file.arrayBuffer() });
+    try {
+      await task.promise;
+      return 'This PDF opens without a password, but whoever made it has blocked changes to it. To use it here, first unlock it in Remove PDF Password with the owner password.';
+    } finally {
+      task.destroy();
+    }
+  } catch {
+    return 'This PDF is password protected. Remove the password first with Remove PDF Password, then try again.';
+  }
+}
+
+// Opens a PDF with pdf.js. If it can't read the file, pdf-lib gets a try: it
+// can rebuild a PDF whose end is missing, such as a download that stopped early.
+export async function openPdf(data) {
+  const pdfjs = await loadPdfJs();
+  const task = pdfjs.getDocument({ data: data.slice(0) });
+  try {
+    return { task, doc: await task.promise };
+  } catch (error) {
+    task.destroy();
+    if (isPasswordError(error)) throw error;
+    let fixed;
+    try { fixed = await (await (await loadPdfLib()).PDFDocument.load(data)).save(); } catch { throw error; }
+    const again = pdfjs.getDocument({ data: fixed });
+    return { task: again, doc: await again.promise };
+  }
+}
+
 // "1-3, 5" → zero-based page indices. Empty input → no indices (meaning "all").
 export function parsePageList(value, max) {
   const pages = new Set();
   const invalid = [];
   for (const part of String(value || '').split(',').map((p) => p.trim()).filter(Boolean)) {
-    const range = part.match(/^(\d+)\s*-\s*(\d+)$/);
+    const range = part.match(/^(\d+)\s*[-–—]\s*(\d+)$/);
     if (range) {
       const start = Number(range[1]);
       const end = Number(range[2]);

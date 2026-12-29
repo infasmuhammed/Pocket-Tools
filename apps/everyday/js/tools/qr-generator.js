@@ -1,5 +1,6 @@
 import { UI } from '../core/ui.js';
 import { FileHelper } from '../core/file.js';
+import { makeQr } from '../core/qr.js';
 
 const TYPE_META = {
   url: { label: 'URL', form: 'Website URL' },
@@ -54,25 +55,6 @@ const TEMPLATES = {
     },
   },
 };
-
-const CORRECTION_LEVELS = {
-  L: () => QRCode.CorrectLevel.L,
-  M: () => QRCode.CorrectLevel.M,
-  Q: () => QRCode.CorrectLevel.Q,
-  H: () => QRCode.CorrectLevel.H,
-};
-
-function loadQRCodeLibrary() {
-  if (window.QRCode) return Promise.resolve();
-
-  return new Promise((resolve, reject) => {
-    const script = document.createElement('script');
-    script.src = './lib/qrcode.min.js';
-    script.onload = resolve;
-    script.onerror = () => reject(new Error('Failed to load QR library.'));
-    document.head.appendChild(script);
-  });
-}
 
 function escapeWifi(value) {
   return String(value || '').replace(/([\\;,:"])/g, '\\$1');
@@ -149,14 +131,14 @@ async function svgToPngBlob(svgString, size) {
 }
 
 function svgFromModel(model, options) {
-  const moduleCount = model.getModuleCount();
+  const moduleCount = model.length;
   const margin = Number(options.margin) || 4;
   const viewSize = moduleCount + (margin * 2);
   const path = [];
 
   for (let row = 0; row < moduleCount; row += 1) {
     for (let col = 0; col < moduleCount; col += 1) {
-      if (!model.isDark(row, col)) continue;
+      if (!model[row][col]) continue;
       const x = col + margin;
       const y = row + margin;
       path.push(`M${x} ${y}h1v1H${x}z`);
@@ -171,33 +153,8 @@ function svgFromModel(model, options) {
   ].join('');
 }
 
-function createModel(text, correction) {
-  const ghost = document.createElement('div');
-  const instance = new QRCode(ghost, {
-    text,
-    width: 64,
-    height: 64,
-    colorDark: '#111111',
-    colorLight: '#ffffff',
-    correctLevel: CORRECTION_LEVELS[correction](),
-  });
-  return instance._oQRCode;
-}
-
 export default {
-  async init() {
-    // The library loads asynchronously; if the visitor has moved to another
-    // tool (or reopened this one) by then, this copy of the page is gone.
-    const mounted = document.getElementById('qr-type-grid');
-    try {
-      await loadQRCodeLibrary();
-    } catch (error) {
-      if (mounted?.isConnected) UI.showError('Could not load QR module offline.');
-      console.error(error);
-      return;
-    }
-    if (!mounted?.isConnected) return;
-
+  init() {
     const els = {
       typeLabel: document.getElementById('qr-type-label'),
       formLabel: document.getElementById('qr-form-label'),
@@ -423,7 +380,7 @@ export default {
         UI.setLoading(els.generate, true, 'Generate QR');
         const { payload, fileBase, subtitle } = buildPayload();
         const size = Number(els.size.value) || 256;
-        const model = createModel(payload, els.correction.value);
+        const model = makeQr(payload, els.correction.value);
         const svg = svgFromModel(model, {
           size,
           margin: Number(els.margin.value) || 4,

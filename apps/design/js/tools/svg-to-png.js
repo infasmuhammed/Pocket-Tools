@@ -7,7 +7,7 @@ import {
   registerToolCleanup,
   setText,
   toast,
-} from "../core.js?v=8424b6681e";
+} from "../core.js?v=dbac90735c";
 import { blobToBytes, canvasToBlob, downloadBlob, makeZip, uniqueName } from "../files.js?v=34f7edf2f8";
 
 const MAX_SIDE = 8192;

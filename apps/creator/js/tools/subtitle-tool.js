@@ -8,7 +8,7 @@ import {
   registerToolCleanup,
   setText,
   toast,
-} from "../core.js?v=c9e0eee19f";
+} from "../core.js?v=5fb92f2546";
 
 const TIME = /(?:(\d{1,3}):)?(\d{1,2}):(\d{1,2})(?:[.,](\d{1,3}))?/;
 const ARROW = new RegExp(`^\\s*${TIME.source}\\s*-->\\s*${TIME.source}(.*)$`);

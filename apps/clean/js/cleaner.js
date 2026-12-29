@@ -6,8 +6,8 @@
 // scan and clean, notes(items, kept), allowed(item, kept, choice): what may
 // still be in a cleaned file, and check(before, after): an extra test. With
 // read: { whole: false, maxMb }, scan and clean work on files instead of bytes.
-import { $, $all, escapeHtml, formatBytes, registerToolCleanup, setStatus } from "./core.js?v=315b01ecce";
-import { about, count, findingsHtml, personal, problem, readFile, takeFiles, watchFiles } from "./findings.js?v=63c8f5d051";
+import { $, $all, escapeHtml, formatBytes, registerToolCleanup, setStatus } from "./core.js?v=90146c2031";
+import { about, count, findingsHtml, personal, problem, readFile, takeFiles, watchFiles } from "./findings.js?v=e073296709";
 import { MetadataError, TYPES, makeZip } from "./metadata.js?v=2834444a90";
 
 const AI_NOTE = "This removes the AI label data in the file. If a person or a site asks whether AI was used, please say so.";

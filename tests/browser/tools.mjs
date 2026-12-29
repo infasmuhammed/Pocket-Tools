@@ -8,11 +8,14 @@
 //   - no sideways scrolling on a 390px-wide phone
 //   - reachable with the keyboard (Tab lands inside the tool)
 //   - no error when it is left straight after an edit
+//   - typing in every box, long text and imperfect files (tools/person.mjs)
 // And each app is opened offline once its service worker is installed.
 //
 //   npm run test:tools                    all sets
 //   npm run test:tools -- photos pdf      only these sets
 //   npm run test:tools -- --offline-only  only the offline check
+//   npm run test:tools -- --retry         a tool that fails gets a second try (for the
+//                                         daily test of the live site: networks hiccup)
 //
 // BASE_URL=http://localhost:8080 tests a running copy (such as the Docker
 // container) instead of the files in this folder.
@@ -24,11 +27,13 @@ import { fileURLToPath } from 'node:url';
 import { BROWSER, launch, openPage } from './launch.mjs';
 import { ROOT, startServer } from './server.mjs';
 import { makeHarness, pageInit } from './tools/harness.mjs';
+import { imperfectFiles, longText, typeIntoEveryBox } from './tools/person.mjs';
 
 const SETS = ['photos', 'pdf', 'text-money', 'everyday-more', 'dev-colors-mobile', 'dev-format-encode', 'dev-data-ai', 'qa', 'clean', 'seo', 'design', 'creator', 'student', 'shop'];
 const wanted = process.argv.slice(2).filter((a) => !a.startsWith('-'));
 const offlineOnly = process.argv.includes('--offline-only');
 const runSets = offlineOnly ? [] : wanted.length ? SETS.filter((s) => wanted.includes(s)) : SETS;
+const retry = process.argv.includes('--retry');
 const skipOffline = !offlineOnly && (process.argv.includes('--no-offline') || wanted.length > 0);
 
 const { tools } = JSON.parse(fs.readFileSync(path.join(ROOT, 'tools/tools.json'), 'utf8'));
@@ -37,7 +42,8 @@ const byKey = new Map(tools.map((t) => [`${t.app}:${t.id}`, t]));
 const server = process.env.BASE_URL ? null : await startServer();
 const base = server ? `http://127.0.0.1:${server.address().port}` : process.env.BASE_URL.replace(/\/$/, '');
 const browser = await launch();
-const context = await browser.newContext({ serviceWorkers: 'block', acceptDownloads: false, viewport: { width: 1280, height: 900 }, locale: 'en-US', timezoneId: 'Asia/Kolkata' });
+const contextOptions = { serviceWorkers: 'block', acceptDownloads: false, viewport: { width: 1280, height: 900 }, locale: 'en-US', timezoneId: 'Asia/Kolkata' };
+const context = await browser.newContext(contextOptions);
 await context.addInitScript(pageInit);
 
 const failures = [];
@@ -59,7 +65,7 @@ async function openTool(page, tool) {
   await page.waitForTimeout(300);
 }
 
-async function runTest(set, test) {
+async function runTest(set, test, again = false) {
   const tool = byKey.get(`${test.app}:${test.id}`);
   const name = `[${set}] ${test.app}: ${test.id}`;
   if (!tool) { failures.push(`${name}\n    not in tools.json`); return; }
@@ -150,9 +156,34 @@ async function runTest(set, test) {
   }
   await page.close();
 
+  // 3. What a person does. In a browser of its own: tools remember what is typed.
+  const visitor = await browser.newContext({ ...contextOptions, viewport: { width: 390, height: 844 } });
+  try {
+    await visitor.addInitScript(pageInit);
+    page = await visitor.newPage();
+    watch(page, problems);
+    if (test.file && test.imperfect !== false) {
+      await openTool(page, tool);
+      problems.push(...await imperfectFiles(page, test.file));
+      await page.goto('about:blank');
+    }
+    await openTool(page, tool);
+    problems.push(...await typeIntoEveryBox(page));
+    problems.push(...await longText(page));
+  } catch (err) {
+    problems.push(`person checks: ${err.message.split('\n')[0]}`);
+  }
+  await visitor.close();
+
   checked += 1;
   const allowed = (p) => test.allowConsole?.some((re) => p.startsWith('console error') && re.test(p));
   const unique = [...new Set(problems)].filter((p) => !allowed(p));
+  if (unique.length && retry && !again) {
+    console.log(`\n${name}: trying again after\n    ${unique.join('\n    ')}`);
+    checked -= 1;
+    await runTest(set, test, true);
+    return;
+  }
   if (unique.length) failures.push(`${name}\n    ${unique.join('\n    ')}`);
   process.stdout.write(unique.length ? 'F' : '.');
 }
@@ -193,6 +224,8 @@ if (!skipOffline) {
         } catch (err) { problems.push(`${label}: ${err.message.split('\n')[0]}`); }
       };
       await reload('reload a tool link online');
+      // Firefox can't open saved pages while a test holds a route (see launch.mjs).
+      await ctx.unrouteAll();
       await ctx.setOffline(true);
       await reload('reload a tool link offline');
       for (const tool of tools.filter((t) => t.app === app)) {

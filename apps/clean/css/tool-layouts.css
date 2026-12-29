@@ -213,6 +213,8 @@ button.result-card {
   gap: 8px;
   align-items: center;
   margin: 0;
+  min-width: 0;
+  overflow-wrap: anywhere;
 }
 
 .match-preview {

@@ -18,6 +18,15 @@ export async function launch() {
     if (process.env.CI || BROWSER !== 'chromium') throw err;
     browser = await chromium.launch({ channel: 'chrome' });
   }
+  // Tests of the live site are not visits: the visit counter gets an empty script.
+  if (process.env.BASE_URL) {
+    const newContext = browser.newContext.bind(browser);
+    browser.newContext = async (...options) => {
+      const context = await newContext(...options);
+      await context.route(/cloudflareinsights\.com/, (route) => route.fulfill({ status: 200, contentType: 'text/javascript', body: '' }));
+      return context;
+    };
+  }
   return browser;
 }
 

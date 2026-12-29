@@ -1,4 +1,4 @@
-const VERSION = "pocket-creator-4dfafbe138";
+const VERSION = "pocket-creator-0cafe982b4";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -8,17 +8,17 @@ const PRECACHE_URLS = [
   "./manifest.json?v=24f8e79aae",
   "./css/styles.css?v=1cc3954352",
   "./js/theme.js?v=8f5242652f",
-  "./js/app.js?v=4f2df2a125",
-  "./js/core.js?v=c9e0eee19f",
-  "./css/tool-layouts.css?v=3598170027",
-  "./css/creator-layouts.css?v=e7a3980b1a",
+  "./js/app.js?v=93fc93cc5f",
+  "./js/core.js?v=5fb92f2546",
+  "./css/tool-layouts.css?v=31fad45d99",
+  "./css/creator-layouts.css?v=e0d4fd4d4f",
   "../../shared/css/ui.css?v=1788c955f2",
   "../../shared/js/command-palette.js?v=4e313fcfba",
   "../../shared/css/site.css?v=b5bb6c9fd3",
   "../../shared/js/tool-report.js?v=52705cdecb",
   "../../shared/js/pwa-install.js?v=18b6f66a7e",
   "../../tools/tools.json",
-  "./js/regex-worker.js?v=6888b1e760",
+  "./js/regex-worker.js?v=6c2a1729c6",
   "./assets/pocket-tools-logo.png",
   "./assets/pocket-tools-logo-180.png",
   "./assets/pocket-tools-logo-192.png",
@@ -30,7 +30,7 @@ const PRECACHE_URLS = [
   "./assets/pwa-icon-app-512.png",
   "./assets/pwa-icon-app-maskable-512.png",
   "./js/files.js?v=fa766c9f4f",
-  "./js/pictures.js?v=867b592237",
+  "./js/pictures.js?v=d94c7ec2af",
   "./templates/caption-checker",
   "./templates/hashtag-sets",
   "./templates/thumbnail-maker",
@@ -39,14 +39,14 @@ const PRECACHE_URLS = [
   "./templates/title-preview",
   "./templates/chapter-maker",
   "./templates/subtitle-tool",
-  "./js/tools/caption-checker.js?v=ef4cbbebd2",
-  "./js/tools/hashtag-sets.js?v=ef4cbbebd2",
-  "./js/tools/thumbnail-maker.js?v=ef4cbbebd2",
-  "./js/tools/logo-watermark.js?v=ef4cbbebd2",
-  "./js/tools/photo-splitter.js?v=ef4cbbebd2",
-  "./js/tools/title-preview.js?v=ef4cbbebd2",
-  "./js/tools/chapter-maker.js?v=ef4cbbebd2",
-  "./js/tools/subtitle-tool.js?v=ef4cbbebd2"
+  "./js/tools/caption-checker.js?v=079bd631b5",
+  "./js/tools/hashtag-sets.js?v=079bd631b5",
+  "./js/tools/thumbnail-maker.js?v=079bd631b5",
+  "./js/tools/logo-watermark.js?v=079bd631b5",
+  "./js/tools/photo-splitter.js?v=079bd631b5",
+  "./js/tools/title-preview.js?v=079bd631b5",
+  "./js/tools/chapter-maker.js?v=079bd631b5",
+  "./js/tools/subtitle-tool.js?v=079bd631b5"
 ];
 
 function offlinePage() {
@@ -110,8 +110,8 @@ self.addEventListener("install", (event) => {
       "./",
       "./css/styles.css?v=1cc3954352",
       "./js/theme.js?v=8f5242652f",
-      "./js/app.js?v=4f2df2a125",
-      "./js/core.js?v=c9e0eee19f",
+      "./js/app.js?v=93fc93cc5f",
+      "./js/core.js?v=5fb92f2546",
         ]);
     const results = await Promise.allSettled(PRECACHE_URLS.map(async (url) => {
       try {

@@ -1,4 +1,4 @@
-const VERSION = "pocket-seo-d30a224248";
+const VERSION = "pocket-seo-3a095ba709";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -8,9 +8,9 @@ const PRECACHE_URLS = [
   "./manifest.json?v=c31a9e5233",
   "./css/styles.css?v=7a89d129bf",
   "./js/theme.js?v=6ef7a92d2d",
-  "./js/app.js?v=c296b29508",
-  "./js/core.js?v=d83e5116c1",
-  "./css/tool-layouts.css?v=258be10155",
+  "./js/app.js?v=98e09dd015",
+  "./js/core.js?v=d663c2f893",
+  "./css/tool-layouts.css?v=4b55c3c955",
   "./css/seo-layouts.css?v=fbd8c48d76",
   "../../shared/css/ui.css?v=1788c955f2",
   "../../shared/js/command-palette.js?v=4e313fcfba",
@@ -18,7 +18,7 @@ const PRECACHE_URLS = [
   "../../shared/js/tool-report.js?v=52705cdecb",
   "../../shared/js/pwa-install.js?v=18b6f66a7e",
   "../../tools/tools.json",
-  "./js/regex-worker.js?v=1ea008893e",
+  "./js/regex-worker.js?v=5f8897c951",
   "./assets/pocket-tools-logo.png",
   "./assets/pocket-tools-logo-180.png",
   "./assets/pocket-tools-logo-192.png",
@@ -34,11 +34,11 @@ const PRECACHE_URLS = [
   "./templates/slug-maker",
   "./templates/robots-txt",
   "./templates/sitemap-maker",
-  "./js/tools/social-preview.js?v=d955fb2fe1",
-  "./js/tools/schema-maker.js?v=d955fb2fe1",
-  "./js/tools/slug-maker.js?v=d955fb2fe1",
-  "./js/tools/robots-txt.js?v=d955fb2fe1",
-  "./js/tools/sitemap-maker.js?v=d955fb2fe1"
+  "./js/tools/social-preview.js?v=65c8cf72cb",
+  "./js/tools/schema-maker.js?v=65c8cf72cb",
+  "./js/tools/slug-maker.js?v=65c8cf72cb",
+  "./js/tools/robots-txt.js?v=65c8cf72cb",
+  "./js/tools/sitemap-maker.js?v=65c8cf72cb"
 ];
 
 function offlinePage() {
@@ -102,8 +102,8 @@ self.addEventListener("install", (event) => {
       "./",
       "./css/styles.css?v=7a89d129bf",
       "./js/theme.js?v=6ef7a92d2d",
-      "./js/app.js?v=c296b29508",
-      "./js/core.js?v=d83e5116c1",
+      "./js/app.js?v=98e09dd015",
+      "./js/core.js?v=d663c2f893",
         ]);
     const results = await Promise.allSettled(PRECACHE_URLS.map(async (url) => {
       try {

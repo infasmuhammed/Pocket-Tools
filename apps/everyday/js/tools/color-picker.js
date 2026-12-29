@@ -2,7 +2,7 @@ import { UI } from '../core/ui.js';
 import { FileHelper } from '../core/file.js';
 
 const MAX_IMAGE_MB = 50;
-const MAX_SOURCE_AREA = 24_000_000;
+const MAX_SOURCE_AREA = 16_000_000; // what every browser and phone can draw
 const MAX_ANALYSIS_AREA = 1_200_000;
 const SUPPORTED_FORMATS = new Set(['jpeg', 'png', 'webp', 'avif', 'heic', 'bmp']);
 const DEFAULT_FOREGROUND = Object.freeze({ r: 0, g: 0, b: 0, a: 255 });

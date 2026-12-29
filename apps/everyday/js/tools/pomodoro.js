@@ -58,12 +58,19 @@ function safeWrite(value) {
   } catch {}
 }
 
-function beep(enabled) {
-  if (!enabled || typeof window === 'undefined') return;
+// Browsers, iPhones above all, only allow sound that was set up by a press. So
+// Start opens the sound, and the end of the timer uses it.
+let sound = null;
+function openSound() {
   const AudioContextCtor = window.AudioContext || window.webkitAudioContext;
-  if (!AudioContextCtor) return;
+  if (!sound && AudioContextCtor) sound = new AudioContextCtor();
+  sound?.resume?.().catch?.(() => {});
+}
 
-  const ctx = new AudioContextCtor();
+function beep(enabled) {
+  if (!enabled || !sound) return;
+  const ctx = sound;
+  ctx.resume?.().catch?.(() => {});
   const now = ctx.currentTime;
   [523.25, 659.25, 783.99].forEach((frequency, index) => {
     const oscillator = ctx.createOscillator();
@@ -79,7 +86,6 @@ function beep(enabled) {
     oscillator.start(startAt);
     oscillator.stop(startAt + 0.24);
   });
-  window.setTimeout(() => ctx.close().catch(() => {}), 900);
 }
 
 export default {
@@ -190,6 +196,7 @@ export default {
 
     [this.focusEl, this.shortBreakEl, this.longBreakEl].forEach((input) => {
       input.addEventListener('input', () => this.updateDurations());
+      input.addEventListener('change', () => this.syncInputs());
     });
 
     this.soundEl.addEventListener('change', () => {
@@ -242,10 +249,13 @@ export default {
   },
 
   updateDurations() {
-    this.settings.focus = clampMinutes(this.focusEl.value, 1, 180);
-    this.settings.shortBreak = clampMinutes(this.shortBreakEl.value, 1, 90);
-    this.settings.longBreak = clampMinutes(this.longBreakEl.value, 1, 120);
-    this.syncInputs();
+    // The boxes themselves are only corrected when someone leaves them, or
+    // nobody could clear a box and type a new number.
+    const minutes = (input, old, max) => (input.value === '' ? old : clampMinutes(input.value, 1, max));
+    this.settings.focus = minutes(this.focusEl, this.settings.focus, 180);
+    this.settings.shortBreak = minutes(this.shortBreakEl, this.settings.shortBreak, 90);
+    this.settings.longBreak = minutes(this.longBreakEl, this.settings.longBreak, 120);
+    this.updateSettingsLabel();
     if (!this.isRunning) this.resetCurrentDuration();
     this.updateDisplay();
     this.persist();
@@ -258,6 +268,7 @@ export default {
 
   start() {
     if (this.isRunning) return;
+    openSound();
     if (this.timeLeft <= 0) this.resetCurrentDuration();
     this.isRunning = true;
     this.deadlineAt = Date.now() + this.timeLeft * 1000;

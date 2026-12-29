@@ -102,7 +102,7 @@ export const tests = [
     },
   },
   {
-    app: 'seo', id: 'sitemap-maker', empty: PRIMARY, file: { sel: '#sm-open' },
+    app: 'seo', id: 'sitemap-maker', empty: PRIMARY, imperfect: false, file: { sel: '#sm-open' },
     allowConsole: [/XML Parsing Error/], // Firefox logs broken XML by itself
     async run(h) {
       await h.fill('#sm-site', 'example.com');

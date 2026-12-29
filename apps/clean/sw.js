@@ -1,4 +1,4 @@
-const VERSION = "pocket-clean-c304606054";
+const VERSION = "pocket-clean-b2de22a3d9";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -8,9 +8,9 @@ const PRECACHE_URLS = [
   "./manifest.json?v=d863bc2a6c",
   "./css/styles.css?v=9ab81a10d3",
   "./js/theme.js?v=48876d176e",
-  "./js/app.js?v=1e583a6d85",
-  "./js/core.js?v=315b01ecce",
-  "./css/tool-layouts.css?v=e73b15ba05",
+  "./js/app.js?v=fad09c49ea",
+  "./js/core.js?v=90146c2031",
+  "./css/tool-layouts.css?v=6c11c86c2b",
   "./css/clean-layouts.css?v=fa1954fd8c",
   "../../shared/css/ui.css?v=1788c955f2",
   "../../shared/js/command-palette.js?v=4e313fcfba",
@@ -18,7 +18,7 @@ const PRECACHE_URLS = [
   "../../shared/js/tool-report.js?v=52705cdecb",
   "../../shared/js/pwa-install.js?v=18b6f66a7e",
   "../../tools/tools.json",
-  "./js/regex-worker.js?v=55b8a439b7",
+  "./js/regex-worker.js?v=d95bcbee6d",
   "./assets/pocket-tools-logo.png",
   "./assets/pocket-tools-logo-180.png",
   "./assets/pocket-tools-logo-192.png",
@@ -35,19 +35,19 @@ const PRECACHE_URLS = [
   "./templates/office-cleaner",
   "./templates/pdf-cleaner",
   "./js/metadata.js?v=2834444a90",
-  "./js/findings.js?v=63c8f5d051",
-  "./js/cleaner.js?v=689d4c7ecb",
-  "./js/pdf-details.js?v=f73db914d0",
-  "./js/pdf-repair.js?v=1460130e83",
+  "./js/findings.js?v=e073296709",
+  "./js/cleaner.js?v=f10d1b7d42",
+  "./js/pdf-details.js?v=bd876013a6",
+  "./js/pdf-repair.js?v=3b3687bf23",
   "./js/office-details.js?v=e2e6b5756c",
   "./js/media-details.js?v=4cd2d4fa47",
   "./lib/qpdf.js",
   "./lib/qpdf.wasm",
-  "./js/tools/media-cleaner.js?v=8a837fe52f",
-  "./js/tools/office-cleaner.js?v=8a837fe52f",
-  "./js/tools/pdf-cleaner.js?v=8a837fe52f",
-  "./js/tools/image-cleaner.js?v=8a837fe52f",
-  "./js/tools/metadata-viewer.js?v=8a837fe52f",
+  "./js/tools/media-cleaner.js?v=db521f99c7",
+  "./js/tools/office-cleaner.js?v=db521f99c7",
+  "./js/tools/pdf-cleaner.js?v=db521f99c7",
+  "./js/tools/image-cleaner.js?v=db521f99c7",
+  "./js/tools/metadata-viewer.js?v=db521f99c7",
 ];
 
 function offlinePage() {
@@ -111,8 +111,8 @@ self.addEventListener("install", (event) => {
       "./",
       "./css/styles.css?v=9ab81a10d3",
       "./js/theme.js?v=48876d176e",
-      "./js/app.js?v=1e583a6d85",
-      "./js/core.js?v=315b01ecce",
+      "./js/app.js?v=fad09c49ea",
+      "./js/core.js?v=90146c2031",
         ]);
     const results = await Promise.allSettled(PRECACHE_URLS.map(async (url) => {
       try {

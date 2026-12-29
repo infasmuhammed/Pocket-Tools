@@ -5,7 +5,7 @@ import {
   fileTooLarge,
   setStatus,
   toast,
-} from "../core.js?v=d83e5116c1";
+} from "../core.js?v=d663c2f893";
 
 const NAMESPACE = "http://www.sitemaps.org/schemas/sitemap/0.9";
 const MAX_URLS = 50000;

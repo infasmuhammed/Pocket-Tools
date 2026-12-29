@@ -81,11 +81,17 @@ function outputName(item, mime, suffix = 'enhanced') {
   return `${safeBaseName(item?.file?.name)}-${suffix}.${ext}`;
 }
 
+// Up to EXPORT_AREA pixels, or fewer where the browser can't draw that many.
+function exportArea(item) {
+  const fit = FileHelper.fitCanvas(item.width, item.height);
+  return Math.min(EXPORT_AREA, fit.width * fit.height);
+}
+
 function isImageCandidate(file) {
   if (!file) return false;
   const type = String(file.type || '').toLowerCase();
-  if (type.startsWith('image/')) return true;
-  return /\.(jpe?g|png|webp|avif|heic|heif)$/i.test(file.name || '');
+  if (type.startsWith('image/') || !/\.\w{2,5}$/.test(file.name || '')) return true;
+  return /\.(jpe?g|jfif|png|webp|avif|heic|heif)$/i.test(file.name || '');
 }
 
 function copyCanvas(source, target) {
@@ -790,7 +796,7 @@ export default {
       }
 
       try {
-        const sourceData = drawSourceToCanvas(exportCanvas, image, item, EXPORT_AREA, {
+        const sourceData = drawSourceToCanvas(exportCanvas, image, item, exportArea(item), {
           useCrop: autoCropEl.checked,
           useDeskew: deskewEl.checked,
         });

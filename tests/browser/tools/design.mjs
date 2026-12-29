@@ -75,7 +75,7 @@ const own = [
     },
   },
   {
-    app: 'design', id: 'svg-to-png', empty: PRIMARY, file: { sel: '#sv-file' },
+    app: 'design', id: 'svg-to-png', empty: PRIMARY, imperfect: false, file: { sel: '#sv-file' },
     allowConsole: [/XML Parsing Error/], // Firefox logs broken XML by itself
     async run(h) {
       await h.fill('#sv-code', svg('<rect width="12" height="12" fill="#ff0000"/>'));

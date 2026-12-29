@@ -1,7 +1,7 @@
 // Pocket Tools — service worker.
 // Strategy: full app precache for offline-first install, plus runtime refreshes.
 
-const VERSION = 'pocket-everyday-343c96516e';
+const VERSION = 'pocket-everyday-761d9a554a';
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME  = `${VERSION}-runtime`;
 const RUNTIME_MAX_ENTRIES = 120;
@@ -13,8 +13,8 @@ const PRECACHE_URLS = [
   './css/tool-layouts.css?v=fe55b85030',
   '../../shared/css/ui.css?v=1788c955f2',
   './js/theme.js?v=778bf8ced5',
-  './js/app.js?v=224678d695',
-  './js/router.js?v=a2b0aa247c',
+  './js/app.js?v=e3094c57d7',
+  './js/router.js?v=ed0f0b3365',
   './js/registry.js?v=f884bb8482',
   './js/core/ui.js',
   './js/core/file.js',
@@ -23,6 +23,7 @@ const PRECACHE_URLS = [
   './js/core/pdf-pages.js',
   './js/core/qpdf.js',
   './js/core/pdf-repair.js',
+  './js/core/qr.js',
   './js/core/currency.js?v=3c6b7e5874',
 
   // Shared site search (served from outside this app's folder)
@@ -34,7 +35,6 @@ const PRECACHE_URLS = [
   '../../tools/tools.json',
 
   // Libraries
-  './lib/qrcode.min.js',
   './lib/pdf-lib.min.js',
   './lib/pdf.min.mjs?v=b81367e3dc',
   './lib/pdf.worker.min.mjs?v=2de140386d',
@@ -93,43 +93,43 @@ const PRECACHE_URLS = [
   './templates/invoice-maker',
 
   // Tool scripts
-  './js/tools/image-compressor.js?v=609cfbca9b',
-  './js/tools/format-converter.js?v=ac878d377d',
-  './js/tools/bulk-renamer.js?v=b71bc66251',
-  './js/tools/social-resizer.js?v=c9edbaab4d',
-  './js/tools/ratio-cropper.js?v=0eca6f0807',
-  './js/tools/photo-pdf.js?v=86782e1edd',
-  './js/tools/color-picker.js?v=dedd09ef5d',
-  './js/tools/watermark.js?v=b36870d0ae',
-  './js/tools/black-and-white.js?v=accf645036',
-  './js/tools/merge-pdf.js?v=80f9e68244',
-  './js/tools/compress-pdf.js?v=b7e0447c0f',
-  './js/tools/pdf-to-image.js?v=cea9fa5c5e',
-  './js/tools/split-pdf.js?v=56b5b2f063',
-  './js/tools/protect-pdf.js?v=b6789fb4f1',
-  './js/tools/page-numbers.js?v=b3916bfb28',
-  './js/tools/rotate-pdf.js?v=6c6fa6fabc',
-  './js/tools/unprotect-pdf.js?v=995c0c4588',
-  './js/tools/id-masker.js?v=1bab8107ca',
-  './js/tools/receipt-enhancer.js?v=740d84f8a3',
-  './js/tools/word-counter.js?v=0bd9287ddf',
-  './js/tools/case-converter.js?v=407f630c69',
-  './js/tools/bill-splitter.js?v=83debf1444',
+  './js/tools/image-compressor.js?v=3785269987',
+  './js/tools/format-converter.js?v=b8700fe5b1',
+  './js/tools/bulk-renamer.js?v=7ce83da461',
+  './js/tools/social-resizer.js?v=849230f886',
+  './js/tools/ratio-cropper.js?v=d0d69269ec',
+  './js/tools/photo-pdf.js?v=88a8351297',
+  './js/tools/color-picker.js?v=d6cae48129',
+  './js/tools/watermark.js?v=1256539e79',
+  './js/tools/black-and-white.js?v=5086b7f6c9',
+  './js/tools/merge-pdf.js?v=748bdad349',
+  './js/tools/compress-pdf.js?v=8bd3b0ffbb',
+  './js/tools/pdf-to-image.js?v=e5a44dbfee',
+  './js/tools/split-pdf.js?v=c63200dc3a',
+  './js/tools/protect-pdf.js?v=c27ddc0dc5',
+  './js/tools/page-numbers.js?v=b4c4727318',
+  './js/tools/rotate-pdf.js?v=07063435ea',
+  './js/tools/unprotect-pdf.js?v=2fe7c5ef09',
+  './js/tools/id-masker.js?v=700e4ee120',
+  './js/tools/receipt-enhancer.js?v=49a43e63d4',
+  './js/tools/word-counter.js?v=3ff687f466',
+  './js/tools/case-converter.js?v=83bc67aaae',
+  './js/tools/bill-splitter.js?v=6ff63d7033',
   './js/tools/pocket-split.js?v=7530d1910f',
   './js/tools/discount-calculator.js?v=685a6992de',
-  './js/tools/emi-calculator.js?v=f2316adaf5',
+  './js/tools/emi-calculator.js?v=8d60945972',
   './js/tools/percentage-change.js?v=0581f824fd',
-  './js/tools/unit-converter.js?v=e80a8c1e9d',
-  './js/tools/grocery-calculator.js?v=bf653fb0d6',
-  './js/tools/pomodoro.js?v=0293415c27',
-  './js/tools/days-between.js?v=d9fb3d206c',
+  './js/tools/unit-converter.js?v=47b04c88e0',
+  './js/tools/grocery-calculator.js?v=389581c14e',
+  './js/tools/pomodoro.js?v=b37f732f10',
+  './js/tools/days-between.js?v=89f01ebd42',
   './js/tools/timezone.js?v=decb2cd2da',
   './js/tools/team-generator.js?v=72f649fdc4',
-  './js/tools/password-generator.js?v=bf2f157a86',
-  './js/tools/qr-generator.js?v=e26a61cc61',
+  './js/tools/password-generator.js?v=be3ce58da8',
+  './js/tools/qr-generator.js?v=67ac459d0f',
   './js/tools/random-decision.js?v=cced0dd425',
-  './js/tools/signature-png.js?v=8ea138ad0e',
-  './js/tools/invoice-maker.js?v=8bbef13e04',
+  './js/tools/signature-png.js?v=ef976b5b36',
+  './js/tools/invoice-maker.js?v=d165211921',
 ];
 
 // A redirected response can't answer a page load: Chrome shows ERR_FAILED.

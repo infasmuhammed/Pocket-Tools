@@ -271,6 +271,8 @@ BROWSER=webkit npm run test:tools    # any browser suite in Safari's engine
 BROWSER=firefox npm run test:tools   # ...or in Firefox
 ```
 
+Every day, GitHub also runs `test:tools` against the live site in all three browser engines ([daily.yml](.github/workflows/daily.yml)).
+
 > [!IMPORTANT]
 > After changing any file, run `npm run stamp`. Cache-busting tokens and service worker versions are content hashes, and `npm test` fails if they're stale.
 

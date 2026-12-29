@@ -10,10 +10,10 @@ import {
   installErrorSafetyNet,
   SafeSessionStorage,
   toast,
-} from "./core.js?v=c0e03c4342";
+} from "./core.js?v=142961e2c5";
 
 // Set by scripts/stamp-versions.mjs from the tool files' contents (npm run stamp).
-const STUDENT_TOOLS_VERSION = "64eda7b2d0";
+const STUDENT_TOOLS_VERSION = "81fd11be18";
 
 const THEME_KEY = "pt-student-theme";
 const RECENT_KEY = "pt-student-recent";

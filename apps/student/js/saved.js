@@ -1,5 +1,5 @@
 // What a tool keeps on the device, and lists of rows people can edit.
-import { createSafeStorage } from "./core.js?v=c0e03c4342";
+import { createSafeStorage } from "./core.js?v=142961e2c5";
 
 const storage = createSafeStorage("localStorage");
 

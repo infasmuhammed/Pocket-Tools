@@ -13,7 +13,7 @@ const LOSSY_MIMES = new Set(['image/jpeg', 'image/webp', 'image/avif']);
 const MAX_FILES = 100;
 const MAX_FILE_MB = 500;
 const MAX_BATCH_BYTES = 750 * 1024 * 1024;
-const MAX_PIXELS = 64_000_000;
+const MAX_PIXELS = 80_000_000;
 const HEADER_BYTES = 1024 * 1024;
 const SAMPLE_SIZE = 768;
 
@@ -400,7 +400,8 @@ export default {
         image = await FileHelper.loadImage(item.file);
         const { width, height } = imageSize(image);
         if (!width || !height) throw new Error('The selected file appears corrupted.');
-        if (width * height > MAX_PIXELS) throw new Error('The image exceeds available browser memory.');
+        const tooMany = FileHelper.tooManyPixels(width, height, MAX_PIXELS);
+        if (tooMany) throw new Error(tooMany);
         item.width = width;
         item.height = height;
         item.hasAlpha = headerInfo.hasAlpha || sampleCanvasHasAlpha(image, width, height);
@@ -409,7 +410,7 @@ export default {
       } catch (err) {
         item.status = 'error';
         item.error = item.inspection.format === 'heic'
-          ? 'Your browser cannot decode HEIC images.'
+          ? 'This browser cannot open HEIC photos. Try Safari, or share the photo as JPG from your phone.'
           : (err.message || 'The selected file appears corrupted.');
       } finally {
         closeImage(image);
@@ -502,16 +503,19 @@ export default {
         image = await FileHelper.loadImage(item.file);
         const { width, height } = imageSize(image);
         if (!width || !height) throw new Error('The selected file appears corrupted.');
-        if (width * height > MAX_PIXELS) throw new Error('The image exceeds available browser memory.');
+        const tooMany = FileHelper.tooManyPixels(width, height, MAX_PIXELS);
+        if (tooMany) throw new Error(tooMany);
 
-        canvas.width = width;
-        canvas.height = height;
-        ctx.clearRect(0, 0, width, height);
+        const fit = FileHelper.fitCanvas(width, height);
+        if (fit.note) UI.showToast(`${item.file.name}: ${fit.note}`);
+        canvas.width = fit.width;
+        canvas.height = fit.height;
+        ctx.clearRect(0, 0, fit.width, fit.height);
         if (settings.mime === 'image/jpeg') {
           ctx.fillStyle = backgroundForSettings(settings);
-          ctx.fillRect(0, 0, width, height);
+          ctx.fillRect(0, 0, fit.width, fit.height);
         }
-        ctx.drawImage(image, 0, 0, width, height);
+        ctx.drawImage(image, 0, 0, fit.width, fit.height);
 
         const blob = await toBlob(canvas, settings.mime);
         item.output = {

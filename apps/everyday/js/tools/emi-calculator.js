@@ -34,7 +34,7 @@ export function calculateLoan(principal, annualRate, months) {
   const monthlyRate = rate / 12 / 100;
   const monthlyEmi = monthlyRate === 0
     ? amount / term
-    : (amount * monthlyRate * ((1 + monthlyRate) ** term)) / (((1 + monthlyRate) ** term) - 1);
+    : (amount * monthlyRate) / -Math.expm1(-term * Math.log1p(monthlyRate)); // exact for tiny and huge rates
   const totalPayment = round2(monthlyEmi * term);
   const totalInterest = round2(Math.max(0, totalPayment - amount));
 
@@ -138,6 +138,8 @@ export function compareLoans({ principal, optionA, optionB }) {
   };
 }
 
+const MAX_MONTHS = 1200; // 100 years. A mistyped tenure must not build millions of rows.
+const withinLimit = (months) => (months > MAX_MONTHS ? 0 : months);
 const numberFrom = (el) => Math.max(0, Number.parseFloat(el?.value) || 0);
 const hasNegativeValue = (els) => els.some((el) => Number.parseFloat(el?.value) < 0);
 
@@ -180,7 +182,7 @@ export default {
     const getBaseInputs = () => {
       const principal = numberFrom(els.principal);
       const rate = numberFrom(els.rate);
-      const months = toMonths(numberFrom(els.tenure), tenureUnit);
+      const months = withinLimit(toMonths(numberFrom(els.tenure), tenureUnit));
       return { principal, rate, months };
     };
 
@@ -226,13 +228,13 @@ export default {
         principal: baseInputs.principal,
         optionA: {
           rate: numberFrom(els.compareARate),
-          duration: numberFrom(els.compareADuration),
-          unit: els.compareAUnit.value,
+          duration: withinLimit(toMonths(numberFrom(els.compareADuration), els.compareAUnit.value)),
+          unit: 'months',
         },
         optionB: {
           rate: numberFrom(els.compareBRate),
-          duration: numberFrom(els.compareBDuration),
-          unit: els.compareBUnit.value,
+          duration: withinLimit(toMonths(numberFrom(els.compareBDuration), els.compareBUnit.value)),
+          unit: 'months',
         },
       });
 
@@ -260,6 +262,9 @@ export default {
         els.status.classList.add('status-warning');
       } else if ([els.rate, els.compareARate, els.compareBRate].some((el) => el && Number(el.value) > 100)) {
         els.status.textContent = 'An interest rate above 100% a year is unusual. Check the rate.';
+        els.status.classList.add('status-warning');
+      } else if ([[els.tenure, tenureUnit], [els.compareADuration, els.compareAUnit.value], [els.compareBDuration, els.compareBUnit.value]].some(([el, unit]) => toMonths(numberFrom(el), unit) > MAX_MONTHS)) {
+        els.status.textContent = 'Loans here can run for up to 100 years. Check the number of years or months.';
         els.status.classList.add('status-warning');
       } else if (!baseInputs.principal || !baseInputs.months) {
         els.status.textContent = 'Enter loan amount and tenure to calculate EMI instantly.';

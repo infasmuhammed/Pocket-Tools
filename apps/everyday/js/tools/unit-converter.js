@@ -237,7 +237,7 @@ function roundValue(value) {
 
 function fmt(value) {
   const number = Number(value) || 0;
-  if (Math.abs(number) >= 1000000 || (Math.abs(number) > 0 && Math.abs(number) < 0.0001)) {
+  if (Math.abs(number) >= 1e15 || (Math.abs(number) > 0 && Math.abs(number) < 0.0001)) {
     return number.toExponential(4).replace(/\.?0+e/, 'e');
   }
   return number.toLocaleString('en-US', {
@@ -286,7 +286,8 @@ function convert(categoryId, value, from, to) {
 
 function pluralize(unit, value) {
   const count = Math.abs(Number(value));
-  if (['Foot', 'Inch'].includes(unit)) return count === 1 ? unit : `${unit}${unit === 'Inch' ? 'es' : ''}`;
+  if (unit === 'Foot') return count === 1 ? unit : 'Feet';
+  if (unit === 'Inch') return count === 1 ? unit : 'Inches';
   if (['Mile', 'Yard', 'Meter', 'Kilometer', 'Centimeter', 'Millimeter', 'Second', 'Minute', 'Hour', 'Day', 'Week', 'Month', 'Year', 'Liter', 'Cup', 'Pint', 'Gallon', 'Joule', 'Calorie', 'Watt-hour', 'Bar', 'Atmosphere', 'Byte', 'Bit', 'Pound', 'Ounce', 'Stone', 'Gram', 'Kilogram', 'Milligram', 'Ton'].includes(unit)) {
     return count === 1 ? unit : `${unit}s`;
   }

@@ -1,5 +1,5 @@
-import { $, $all, escapeHtml, setText, toast } from "../core.js?v=c0e03c4342";
-import { editRows, load, readNumber, round, save, words } from "../saved.js?v=2c6fabfb91";
+import { $, $all, escapeHtml, setText, toast } from "../core.js?v=142961e2c5";
+import { editRows, load, readNumber, round, save, words } from "../saved.js?v=21eaa1b4fd";
 
 const KEY = "pt-student-grade";
 const MAX_ROWS = 60;

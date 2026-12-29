@@ -9,6 +9,7 @@ const DEFAULT_OUTPUT_NAME = 'Unlocked-PDF.pdf';
 const PROBLEMS = {
   password: 'That password did not open this PDF. Check capital letters and try again.',
   open: 'This PDF already opens without a password. It only limits things like printing or editing, and removing those limits needs the owner password.',
+  none: 'This PDF has no password, so there is nothing to remove. You can use it as it is.',
   unsupported: 'This PDF is locked in a way this tool cannot read, such as with a certificate instead of a password.',
   damaged: 'This PDF has a fault that this tool cannot repair, so it could not be unlocked. This is not about your password.',
   engine: 'The PDF engine could not start in this browser. Check your connection, reload the page and try again.',

@@ -35,6 +35,10 @@ export const tests = [
       await h.click('#cm-minify');
       const m = (await out(h, '#cm-output')).trim();
       h.expect(m === 'a{color:red;margin:0 auto}b{padding:4px}', `minified CSS wrong: ${m}`);
+      await h.fill('#cm-input', '.menu :hover { width: calc(100% + 10px); }');
+      await h.click('#cm-minify');
+      const calc = (await out(h, '#cm-output')).trim();
+      h.expect(calc === '.menu :hover{width:calc(100% + 10px)}', `minifying changed what the CSS means: ${calc}`);
     },
   },
   {
@@ -81,11 +85,10 @@ export const tests = [
       await h.fill('#rx-pattern', '(\\d{3})-(\\d{4})');
       await h.fill('#rx-flags', 'g');
       await h.fill('#rx-text', 'Call 555-1234 or 555-9876, not 55-12.');
-      await h.page.waitForTimeout(300);
-      h.expect(/\b2\b[^\d]{0,15}match/i.test(flat(await h.text('#tool-container'))), `expected 2 matches: ${flat(await h.text('#rx-status'))}`);
+      // Waits for the answer: the worker file may still be loading.
+      await h.waitText('#tool-container', /\b2\b[^\d]{0,15}match/i);
       await h.fill('#rx-pattern', '([a-');
-      await h.page.waitForTimeout(300);
-      h.expect(/invalid|error|unterminated/i.test(flat(await h.text('#tool-container'))), 'an invalid pattern should show an error');
+      await h.waitText('#rx-status', /invalid|error|unterminated/i);
     },
   },
   {

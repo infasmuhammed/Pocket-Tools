@@ -1,5 +1,5 @@
-import { $, $all, registerToolCleanup, setText, statGrid } from "../core.js?v=c0e03c4342";
-import { load, readNumber, save } from "../saved.js?v=2c6fabfb91";
+import { $, $all, registerToolCleanup, setText, statGrid } from "../core.js?v=142961e2c5";
+import { load, readNumber, save } from "../saved.js?v=21eaa1b4fd";
 
 const KEY = "pt-student-exam";
 const DAY_MS = 86400000;

@@ -120,7 +120,7 @@ export const tests = [
     },
   },
   {
-    app: 'clean', id: 'office-cleaner', file: { sel: '#oc-upload' },
+    app: 'clean', id: 'office-cleaner', imperfect: false, file: { sel: '#oc-upload' },
     async run(h) {
       const files = { 'letter.docx': docx(), 'budget.xlsx': xlsx(), 'talk.pptx': pptx() };
       await add(h, '#oc-upload', Object.entries(files).map(([name, data]) => ({ name, mimeType: 'application/octet-stream', buffer: Buffer.from(data) })));
@@ -144,7 +144,7 @@ export const tests = [
     },
   },
   {
-    app: 'clean', id: 'media-cleaner', file: { sel: '#vc-upload' },
+    app: 'clean', id: 'media-cleaner', imperfect: false, file: { sel: '#vc-upload' },
     async run(h) {
       const upload = (name, data) => ({ name, mimeType: 'application/octet-stream', buffer: Buffer.from(data) });
       const last = () => h.page.evaluate(async () => { const saved = window.__downloads.at(-1); const blob = saved.blob || await (await fetch(saved.href)).blob(); return [blob.type, new TextDecoder('latin1').decode(await blob.arrayBuffer())]; });

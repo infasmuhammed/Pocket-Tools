@@ -159,18 +159,18 @@ export function calculateDateResult(startValue, endValue, options = {}) {
   const primaryDays = businessMode && mode !== 'age' ? business.businessDays : totalDays;
 
   let mainLabel = businessMode && mode !== 'age' ? 'Business Days' : 'Total Days';
-  let mainValue = `${formatNumber(primaryDays)} Days`;
-  let direction = dates.direction === 'backward' ? `${formatNumber(primaryDays)} days apart` : `${formatNumber(primaryDays)} days`;
+  let mainValue = plural(primaryDays, 'Day');
+  let direction = dates.direction === 'backward' ? `${plural(primaryDays, 'day')} apart` : plural(primaryDays, 'day');
 
   if (mode === 'age') {
     mainLabel = 'Age';
-    mainValue = `${formatNumber(duration.years)} Years`;
-    direction = `${duration.years} years old`;
+    mainValue = plural(duration.years, 'Year');
+    direction = `${plural(duration.years, 'year')} old`;
   } else if (mode === 'countdown') {
     mainLabel = businessMode ? 'Business Days' : dates.direction === 'forward' ? 'Days Remaining' : 'Days Since';
     direction = dates.direction === 'forward'
-      ? `${formatNumber(primaryDays)} days remaining`
-      : `${formatNumber(primaryDays)} days ago`;
+      ? `${plural(primaryDays, 'day')} remaining`
+      : `${plural(primaryDays, 'day')} ago`;
   }
 
   return {

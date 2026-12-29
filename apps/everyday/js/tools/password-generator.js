@@ -316,7 +316,6 @@ export default {
         }
 
         const result = generatePassword(selectedOptions());
-        els.length.value = String(result.length);
         updateResult(result, 'password');
       } catch (error) {
         lastValue = '';
@@ -368,6 +367,9 @@ export default {
       if (!els.passphraseMode.checked) els.presetLabel.textContent = 'Custom settings';
       generateValue();
     }));
+
+    // Corrected when someone leaves the box, not while they type.
+    els.length.addEventListener('change', () => { els.length.value = String(clampLength(els.length.value)); });
 
     els.generate.addEventListener('click', generateValue);
     els.regenerate.addEventListener('click', generateValue);

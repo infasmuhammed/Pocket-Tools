@@ -7,7 +7,7 @@ import {
   downloadTextFile,
   setText,
   toast,
-} from "../core.js?v=35a46596cb";
+} from "../core.js?v=efd8523fd7";
 
 const DRAFT_KEY = "pt-qa-bug-report";
 const FIELDS = ["title", "severity", "frequency", "build", "url", "before", "steps", "expected", "actual", "notes"];

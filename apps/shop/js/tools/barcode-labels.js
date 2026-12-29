@@ -1,8 +1,8 @@
-import { $, $all, setText, toast } from "../core.js?v=777a4b6121";
+import { $, $all, setText, toast } from "../core.js?v=5f9741dcef";
 import { KINDS, encode } from "../barcode.js?v=8ab618f751";
 import { canvasToBlob, downloadBlob } from "../files.js?v=ae1e267c38";
-import { readTable } from "../money.js?v=b3c83f01d4";
-import { load, readNumber, save, words } from "../saved.js?v=955f1cee70";
+import { readTable } from "../money.js?v=b48b3501b3";
+import { load, readNumber, save, words } from "../saved.js?v=c435a4ed1f";
 import { SHEETS, drawBars, makePdf, paintLabels, paintPage, placeLabels } from "../sheets.js?v=78a4dcd8b7";
 
 const KEY = "pt-shop-barcodes";
