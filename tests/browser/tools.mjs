@@ -43,19 +43,33 @@ const server = process.env.BASE_URL ? null : await startServer();
 const base = server ? `http://127.0.0.1:${server.address().port}` : process.env.BASE_URL.replace(/\/$/, '');
 const browser = await launch();
 const contextOptions = { serviceWorkers: 'block', acceptDownloads: false, viewport: { width: 1280, height: 900 }, locale: 'en-US', timezoneId: 'Asia/Kolkata' };
-const context = await browser.newContext(contextOptions);
-await context.addInitScript(pageInit);
+const newVisitor = async (options = {}) => {
+  const visitor = await browser.newContext({ ...contextOptions, ...options });
+  await visitor.addInitScript(pageInit);
+  return visitor;
+};
+const shared = await newVisitor();
 
 const failures = [];
 let checked = 0;
 
 function watch(page, problems) {
   page.on('pageerror', (err) => problems.push(`JS error: ${err.message}`));
-  page.on('console', (msg) => { if (msg.type() === 'error') problems.push(`console error: ${msg.text()}`); });
+  page.on('console', (msg) => {
+    if (msg.type() !== 'error') return;
+    // The response check below reports these itself, with the address.
+    if (/^Failed to load resource: the server responded/.test(msg.text()) && msg.location().url.startsWith(base)) return;
+    problems.push(`console error: ${msg.text()}`);
+  });
   page.on('requestfailed', (req) => {
     if (req.url().startsWith(base) && !/net::ERR_ABORTED/.test(req.failure()?.errorText || '')) problems.push(`request failed: ${req.url().replace(base, '')}`);
   });
-  page.on('response', (res) => { if (res.url().startsWith(base) && res.status() >= 400) problems.push(`HTTP ${res.status()}: ${res.url().replace(base, '')}`); });
+  page.on('response', (res) => {
+    // Safari loads linked pages early, and Cloudflare refuses that for some of
+    // them. The page itself still opens when someone follows the link.
+    if (res.headers()['cf-speculation-refused']) return;
+    if (res.url().startsWith(base) && res.status() >= 400) problems.push(`HTTP ${res.status()}: ${res.url().replace(base, '')}`);
+  });
   page.on('dialog', (d) => d.accept().catch(() => {}));
 }
 
@@ -72,7 +86,8 @@ async function runTest(set, test, again = false) {
   const problems = [];
   const fail = (msg) => problems.push(msg);
 
-  // 1. The real workflow.
+  // 1. The real workflow. A second try starts clean: tools remember what was typed.
+  const context = again ? await newVisitor() : shared;
   let page = await context.newPage();
   watch(page, problems);
   try {
@@ -157,9 +172,8 @@ async function runTest(set, test, again = false) {
   await page.close();
 
   // 3. What a person does. In a browser of its own: tools remember what is typed.
-  const visitor = await browser.newContext({ ...contextOptions, viewport: { width: 390, height: 844 } });
+  const visitor = await newVisitor({ viewport: { width: 390, height: 844 } });
   try {
-    await visitor.addInitScript(pageInit);
     page = await visitor.newPage();
     watch(page, problems);
     if (test.file && test.imperfect !== false) {
@@ -174,6 +188,7 @@ async function runTest(set, test, again = false) {
     problems.push(`person checks: ${err.message.split('\n')[0]}`);
   }
   await visitor.close();
+  if (again) await context.close();
 
   checked += 1;
   const allowed = (p) => test.allowConsole?.some((re) => p.startsWith('console error') && re.test(p));
