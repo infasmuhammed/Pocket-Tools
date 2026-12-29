@@ -190,7 +190,7 @@
     banner.setAttribute('role', 'region');
     banner.setAttribute('aria-label', 'Install the app');
     banner.innerHTML =
-      '<img src="assets/pwa-icon-app-192.png" alt="" width="40" height="40">' +
+      `<img src="${document.querySelector('link[rel="icon"]').getAttribute('href')}" alt="" width="40" height="40">` +
       '<p><strong>Install ' + APP_NAME + '</strong><span>Open it from your home screen. Works offline.</span></p>' +
       '<button type="button" class="pwa-banner-install">Install</button>' +
       '<button type="button" class="pwa-banner-close" aria-label="Not now">' +

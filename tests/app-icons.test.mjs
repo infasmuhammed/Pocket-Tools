@@ -19,3 +19,12 @@ test('no two apps share an icon, and every icon has the size it says', () => {
     }
   }
 });
+
+test('every file a service worker saves for offline use exists', () => {
+  const root = new URL('../', import.meta.url);
+  for (const [file, dir] of [['sw.js', root], ...apps.map((app) => [`apps/${app}/sw.js`, new URL(`apps/${app}/`, root)])]) {
+    const paths = [...fs.readFileSync(new URL(file, root), 'utf8').matchAll(/['"]((?:\.\/|\/)[^'"?\s]*\.[a-z0-9]+)(?:\?[^'"]*)?['"]/g)].map((m) => m[1]);
+    assert.ok(paths.length > 10, `${file}: found only ${paths.length} files`);
+    for (const path of paths) assert.ok(fs.existsSync(path.startsWith('/') ? new URL(`.${path}`, root) : new URL(path, dir)), `${file} lists ${path}, which does not exist`);
+  }
+});
