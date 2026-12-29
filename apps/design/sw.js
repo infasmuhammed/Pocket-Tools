@@ -1,11 +1,11 @@
-const VERSION = "pocket-design-f607d2db4b";
+const VERSION = "pocket-design-80fde5cb55";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
 
 const PRECACHE_URLS = [
   "./",
-  "./manifest.json?v=d43c8cadf3",
+  "./manifest.json?v=a982236dd9",
   "./css/styles.css?v=bf2871aeee",
   "./js/theme.js?v=2d5cbb3e12",
   "./js/app.js?v=12ad3dab04",
@@ -16,7 +16,7 @@ const PRECACHE_URLS = [
   "../../shared/js/command-palette.js?v=4e313fcfba",
   "../../shared/css/site.css?v=b5bb6c9fd3",
   "../../shared/js/tool-report.js?v=52705cdecb",
-  "../../shared/js/pwa-install.js?v=18b6f66a7e",
+  "../../shared/js/pwa-install.js?v=bfb77f11f8",
   "../../tools/tools.json",
   "./js/regex-worker.js?v=b3552ecd67",
   "./assets/pocket-tools-logo.png",
@@ -24,11 +24,10 @@ const PRECACHE_URLS = [
   "./assets/pocket-tools-logo-192.png",
   "./assets/pocket-tools-logo-512.png",
   "./assets/pocket-tools-logo-maskable-512.png",
-  "./assets/pwa-icon-app.png",
-  "./assets/pwa-icon-app-180.png",
-  "./assets/pwa-icon-app-192.png",
-  "./assets/pwa-icon-app-512.png",
-  "./assets/pwa-icon-app-maskable-512.png",
+  "./assets/app-icon-180.png",
+  "./assets/app-icon-192.png",
+  "./assets/app-icon-512.png",
+  "./assets/app-icon-maskable-512.png",
   "./js/files.js?v=34f7edf2f8",
   "./js/color-worker.js?v=eea51f74a0",
   "./templates/favicon-maker",

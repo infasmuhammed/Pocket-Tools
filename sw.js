@@ -1,4 +1,4 @@
-const VERSION = 'pocket-shell-e6d10f8d48';
+const VERSION = 'pocket-shell-0711416dcf';
 const CACHE = `${VERSION}-cache`;
 
 const PRECACHE_URLS = [
@@ -53,7 +53,7 @@ const PRECACHE_URLS = [
   '/apps/qa/assets/pocket-tools-logo-192.png',
   '/apps/qa/assets/pwa-icon-app-192.png',
   '/apps/clean/',
-  '/apps/clean/manifest.json?v=d863bc2a6c',
+  '/apps/clean/manifest.json?v=aac0700fa3',
   '/apps/clean/css/styles.css?v=9ab81a10d3',
   '/apps/clean/css/tool-layouts.css?v=6c11c86c2b',
   '/apps/clean/css/clean-layouts.css?v=fa1954fd8c',
@@ -61,9 +61,9 @@ const PRECACHE_URLS = [
   '/apps/clean/js/app.js?v=fad09c49ea',
   '/apps/clean/js/core.js?v=90146c2031',
   '/apps/clean/assets/pocket-tools-logo-192.png',
-  '/apps/clean/assets/pwa-icon-app-192.png',
+  '/apps/clean/assets/app-icon-192.png',
   '/apps/seo/',
-  '/apps/seo/manifest.json?v=c31a9e5233',
+  '/apps/seo/manifest.json?v=92a96dbdca',
   '/apps/seo/css/styles.css?v=7a89d129bf',
   '/apps/seo/css/tool-layouts.css?v=4b55c3c955',
   '/apps/seo/css/seo-layouts.css?v=fbd8c48d76',
@@ -71,9 +71,9 @@ const PRECACHE_URLS = [
   '/apps/seo/js/app.js?v=98e09dd015',
   '/apps/seo/js/core.js?v=d663c2f893',
   '/apps/seo/assets/pocket-tools-logo-192.png',
-  '/apps/seo/assets/pwa-icon-app-192.png',
+  '/apps/seo/assets/app-icon-192.png',
   '/apps/design/',
-  '/apps/design/manifest.json?v=d43c8cadf3',
+  '/apps/design/manifest.json?v=a982236dd9',
   '/apps/design/css/styles.css?v=bf2871aeee',
   '/apps/design/css/tool-layouts.css?v=735c689487',
   '/apps/design/css/design-layouts.css?v=beb3a233ae',
@@ -81,9 +81,9 @@ const PRECACHE_URLS = [
   '/apps/design/js/app.js?v=12ad3dab04',
   '/apps/design/js/core.js?v=dbac90735c',
   '/apps/design/assets/pocket-tools-logo-192.png',
-  '/apps/design/assets/pwa-icon-app-192.png',
+  '/apps/design/assets/app-icon-192.png',
   '/apps/creator/',
-  '/apps/creator/manifest.json?v=24f8e79aae',
+  '/apps/creator/manifest.json?v=3f977d706a',
   '/apps/creator/css/styles.css?v=1cc3954352',
   '/apps/creator/css/tool-layouts.css?v=31fad45d99',
   '/apps/creator/css/creator-layouts.css?v=e0d4fd4d4f',
@@ -91,9 +91,9 @@ const PRECACHE_URLS = [
   '/apps/creator/js/app.js?v=93fc93cc5f',
   '/apps/creator/js/core.js?v=5fb92f2546',
   '/apps/creator/assets/pocket-tools-logo-192.png',
-  '/apps/creator/assets/pwa-icon-app-192.png',
+  '/apps/creator/assets/app-icon-192.png',
   '/apps/student/',
-  '/apps/student/manifest.json?v=982fc6a687',
+  '/apps/student/manifest.json?v=2c1836b5e7',
   '/apps/student/css/styles.css?v=17c3871909',
   '/apps/student/css/tool-layouts.css?v=bed6b95a40',
   '/apps/student/css/student-layouts.css?v=c946880966',
@@ -101,9 +101,9 @@ const PRECACHE_URLS = [
   '/apps/student/js/app.js?v=fa5b3c5df9',
   '/apps/student/js/core.js?v=142961e2c5',
   '/apps/student/assets/pocket-tools-logo-192.png',
-  '/apps/student/assets/pwa-icon-app-192.png',
+  '/apps/student/assets/app-icon-192.png',
   '/apps/shop/',
-  '/apps/shop/manifest.json?v=d0bbde13f7',
+  '/apps/shop/manifest.json?v=69effbe59a',
   '/apps/shop/css/styles.css?v=ff7b593cf9',
   '/apps/shop/css/tool-layouts.css?v=0beb788c4d',
   '/apps/shop/css/shop-layouts.css?v=f4eda869f3',
@@ -111,7 +111,7 @@ const PRECACHE_URLS = [
   '/apps/shop/js/app.js?v=bb1df51233',
   '/apps/shop/js/core.js?v=5f9741dcef',
   '/apps/shop/assets/pocket-tools-logo-192.png',
-  '/apps/shop/assets/pwa-icon-app-192.png',
+  '/apps/shop/assets/app-icon-192.png',
 ];
 
 const FALLBACKS = new Map([
