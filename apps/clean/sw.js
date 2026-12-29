@@ -1,11 +1,11 @@
-const VERSION = "pocket-clean-b2de22a3d9";
+const VERSION = "pocket-clean-12b5d12a21";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
 
 const PRECACHE_URLS = [
   "./",
-  "./manifest.json?v=d863bc2a6c",
+  "./manifest.json?v=aac0700fa3",
   "./css/styles.css?v=9ab81a10d3",
   "./js/theme.js?v=48876d176e",
   "./js/app.js?v=fad09c49ea",
@@ -24,11 +24,10 @@ const PRECACHE_URLS = [
   "./assets/pocket-tools-logo-192.png",
   "./assets/pocket-tools-logo-512.png",
   "./assets/pocket-tools-logo-maskable-512.png",
-  "./assets/pwa-icon-app.png",
-  "./assets/pwa-icon-app-180.png",
-  "./assets/pwa-icon-app-192.png",
-  "./assets/pwa-icon-app-512.png",
-  "./assets/pwa-icon-app-maskable-512.png",
+  "./assets/app-icon-180.png",
+  "./assets/app-icon-192.png",
+  "./assets/app-icon-512.png",
+  "./assets/app-icon-maskable-512.png",
   "./templates/image-cleaner",
   "./templates/media-cleaner",
   "./templates/metadata-viewer",

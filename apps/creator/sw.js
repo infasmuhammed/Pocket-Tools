@@ -1,11 +1,11 @@
-const VERSION = "pocket-creator-0cafe982b4";
+const VERSION = "pocket-creator-a4485883f1";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
 
 const PRECACHE_URLS = [
   "./",
-  "./manifest.json?v=24f8e79aae",
+  "./manifest.json?v=3f977d706a",
   "./css/styles.css?v=1cc3954352",
   "./js/theme.js?v=8f5242652f",
   "./js/app.js?v=93fc93cc5f",
@@ -24,11 +24,10 @@ const PRECACHE_URLS = [
   "./assets/pocket-tools-logo-192.png",
   "./assets/pocket-tools-logo-512.png",
   "./assets/pocket-tools-logo-maskable-512.png",
-  "./assets/pwa-icon-app.png",
-  "./assets/pwa-icon-app-180.png",
-  "./assets/pwa-icon-app-192.png",
-  "./assets/pwa-icon-app-512.png",
-  "./assets/pwa-icon-app-maskable-512.png",
+  "./assets/app-icon-180.png",
+  "./assets/app-icon-192.png",
+  "./assets/app-icon-512.png",
+  "./assets/app-icon-maskable-512.png",
   "./js/files.js?v=fa766c9f4f",
   "./js/pictures.js?v=d94c7ec2af",
   "./templates/caption-checker",
