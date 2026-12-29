@@ -10,7 +10,6 @@ Third-party files in `apps/everyday/lib/` keep their own licenses
 - pdfjs/standard_fonts/: Foxit fonts (BSD License, LICENSE_FOXIT) and Liberation Sans fonts (GNU GPL v2 with the font exception, LICENSE_LIBERATION; unmodified), from PDF.js 6.5.438
 - pdf-lib.min.js: pdf-lib, MIT License
 - qpdf.js, qpdf.wasm: QPDF, Apache License 2.0
-- qrcode.min.js: MIT License
 - eff_large_wordlist.txt: Electronic Frontier Foundation, CC BY 3.0 US
 
 The MIT license covers the code, not the names "Pocket Tools", "Pocket

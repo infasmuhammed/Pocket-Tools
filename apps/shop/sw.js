@@ -1,4 +1,4 @@
-const VERSION = "pocket-shop-7e96a4e19a";
+const VERSION = "pocket-shop-7bf663a4ae";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -8,17 +8,17 @@ const PRECACHE_URLS = [
   "./manifest.json?v=d0bbde13f7",
   "./css/styles.css?v=ff7b593cf9",
   "./js/theme.js?v=231b04f833",
-  "./js/app.js?v=b736d7b244",
-  "./js/core.js?v=777a4b6121",
-  "./css/tool-layouts.css?v=487b22aac8",
-  "./css/shop-layouts.css?v=67aedeb100",
+  "./js/app.js?v=bb1df51233",
+  "./js/core.js?v=5f9741dcef",
+  "./css/tool-layouts.css?v=0beb788c4d",
+  "./css/shop-layouts.css?v=f4eda869f3",
   "../../shared/css/ui.css?v=1788c955f2",
   "../../shared/js/command-palette.js?v=4e313fcfba",
   "../../shared/css/site.css?v=b5bb6c9fd3",
   "../../shared/js/tool-report.js?v=52705cdecb",
   "../../shared/js/pwa-install.js?v=18b6f66a7e",
   "../../tools/tools.json",
-  "./js/regex-worker.js?v=5eaf0b4932",
+  "./js/regex-worker.js?v=3a85a4eae3",
   "./assets/pocket-tools-logo.png",
   "./assets/pocket-tools-logo-180.png",
   "./assets/pocket-tools-logo-192.png",
@@ -30,11 +30,11 @@ const PRECACHE_URLS = [
   "./assets/pwa-icon-app-512.png",
   "./assets/pwa-icon-app-maskable-512.png",
   "./js/files.js?v=ae1e267c38",
-  "./js/saved.js?v=955f1cee70",
-  "./js/money.js?v=b3c83f01d4",
+  "./js/saved.js?v=c435a4ed1f",
+  "./js/money.js?v=b48b3501b3",
   "./js/sheets.js?v=78a4dcd8b7",
   "./js/barcode.js?v=8ab618f751",
-  "./js/qr.js?v=65f2931e69",
+  "./js/qr.js?v=537f0b03be",
   "./templates/margin-calculator",
   "./templates/sales-tax",
   "./templates/break-even",
@@ -44,15 +44,15 @@ const PRECACHE_URLS = [
   "./templates/cash-counter",
   "./templates/restock-planner",
   "./templates/chat-links",
-  "./js/tools/margin-calculator.js?v=47c396eada",
-  "./js/tools/sales-tax.js?v=47c396eada",
-  "./js/tools/break-even.js?v=47c396eada",
-  "./js/tools/price-tags.js?v=47c396eada",
-  "./js/tools/barcode-labels.js?v=47c396eada",
-  "./js/tools/sale-sign.js?v=47c396eada",
-  "./js/tools/cash-counter.js?v=47c396eada",
-  "./js/tools/restock-planner.js?v=47c396eada",
-  "./js/tools/chat-links.js?v=47c396eada"
+  "./js/tools/margin-calculator.js?v=ad697a2fd2",
+  "./js/tools/sales-tax.js?v=ad697a2fd2",
+  "./js/tools/break-even.js?v=ad697a2fd2",
+  "./js/tools/price-tags.js?v=ad697a2fd2",
+  "./js/tools/barcode-labels.js?v=ad697a2fd2",
+  "./js/tools/sale-sign.js?v=ad697a2fd2",
+  "./js/tools/cash-counter.js?v=ad697a2fd2",
+  "./js/tools/restock-planner.js?v=ad697a2fd2",
+  "./js/tools/chat-links.js?v=ad697a2fd2"
 ];
 
 function offlinePage() {
@@ -116,8 +116,8 @@ self.addEventListener("install", (event) => {
       "./",
       "./css/styles.css?v=ff7b593cf9",
       "./js/theme.js?v=231b04f833",
-      "./js/app.js?v=b736d7b244",
-      "./js/core.js?v=777a4b6121",
+      "./js/app.js?v=bb1df51233",
+      "./js/core.js?v=5f9741dcef",
         ]);
     const results = await Promise.allSettled(PRECACHE_URLS.map(async (url) => {
       try {

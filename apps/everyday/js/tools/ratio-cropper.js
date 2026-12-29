@@ -3,7 +3,6 @@ import { UI } from '../core/ui.js';
 
 const MAX_IMAGE_MB = 50;
 const MAX_SOURCE_AREA = 80_000_000;
-const MAX_EXPORT_AREA = 20_000_000;
 const MIN_CROP_SIZE = 12;
 const PREVIEW_MAX_WIDTH = 960;
 const PREVIEW_MIN_HEIGHT = 360;
@@ -313,11 +312,9 @@ export default {
           height: Math.max(1, Math.round(Number(snap.exactH) || 1)),
         };
       }
-      return {
-        width: Math.max(1, Math.round(snap.crop.width)),
-        height: Math.max(1, Math.round(snap.crop.height)),
-      };
+      return FileHelper.fitCanvas(Math.max(1, Math.round(snap.crop.width)), Math.max(1, Math.round(snap.crop.height)));
     };
+    const tooBigToExport = (output) => FileHelper.fitCanvas(output.width, output.height).scale < 1;
 
     const syncControlsFromState = () => {
       customWEl.value = String(state.customW);
@@ -732,8 +729,9 @@ export default {
     const updateWarning = () => {
       const messages = [];
       const output = outputDimensionsFor();
-      if (output.width * output.height > MAX_EXPORT_AREA) {
-        messages.push('Image exceeds available browser memory for export. Choose smaller exact dimensions or a smaller crop.');
+      if (output.note) messages.push(output.note);
+      if (tooBigToExport(output)) {
+        messages.push('This size is more than this browser can make. Choose smaller exact dimensions.');
       }
       if (state.resolutionMode === 'exact' && sourceImage) {
         const cropRatio = state.crop.width / state.crop.height;
@@ -1027,9 +1025,10 @@ export default {
         if (typeof loaded.close === 'function') loaded.close();
         throw new Error('The selected image appears corrupted.');
       }
-      if (loaded.width * loaded.height > MAX_SOURCE_AREA) {
+      const tooMany = FileHelper.tooManyPixels(loaded.width, loaded.height, MAX_SOURCE_AREA);
+      if (tooMany) {
         if (typeof loaded.close === 'function') loaded.close();
-        throw new Error('Image exceeds available browser memory.');
+        throw new Error(tooMany);
       }
       if (typeof sourceImage?.close === 'function') sourceImage.close();
       sourceImage = loaded;
@@ -1068,8 +1067,8 @@ export default {
 
     const renderExport = async (snap) => {
       const output = outputDimensionsFor(snap);
-      if (output.width * output.height > MAX_EXPORT_AREA) {
-        throw new Error('Image exceeds available browser memory.');
+      if (tooBigToExport(output)) {
+        throw new Error('This size is more than this browser can make. Choose smaller exact dimensions.');
       }
       exportCanvas.width = output.width;
       exportCanvas.height = output.height;

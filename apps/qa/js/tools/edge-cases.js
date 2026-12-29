@@ -4,7 +4,7 @@ import {
   fallbackCopyText,
   showManualCopy,
   toast,
-} from "../core.js?v=35a46596cb";
+} from "../core.js?v=efd8523fd7";
 
 // [name, value, what to look for]
 export const GROUPS = [

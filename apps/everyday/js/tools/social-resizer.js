@@ -2,7 +2,7 @@ import { FileHelper } from '../core/file.js';
 import { UI } from '../core/ui.js';
 
 const MAX_IMAGE_MB = 500;
-const MAX_SOURCE_AREA = 50_000_000;
+const MAX_SOURCE_AREA = 80_000_000; // above the 50 megapixel mode of many phones
 const MAX_OUTPUT_AREA = 24_000_000;
 const PREVIEW_MAX_WIDTH = 640;
 const PREVIEW_MAX_HEIGHT = 430;
@@ -356,9 +356,10 @@ export default {
           if (typeof loaded.close === 'function') loaded.close();
           return;
         }
-        if (loaded.width * loaded.height > MAX_SOURCE_AREA) {
+        const tooMany = FileHelper.tooManyPixels(loaded.width, loaded.height, MAX_SOURCE_AREA);
+        if (tooMany) {
           if (typeof loaded.close === 'function') loaded.close();
-          UI.showError('Image is too large for this browser.');
+          UI.showError(tooMany);
           setStatus('Try a smaller image.');
           return;
         }
@@ -369,7 +370,7 @@ export default {
         UI.showSuccess('Image loaded.');
         setStatus(`${file.name} loaded. Choose a platform and download.`);
       } catch (error) {
-        UI.showError('The selected image appears corrupted or unsupported.');
+        UI.showError(error.message || 'The selected image appears corrupted or unsupported.');
         setStatus('Choose a valid image file.');
       } finally {
         loading = false;

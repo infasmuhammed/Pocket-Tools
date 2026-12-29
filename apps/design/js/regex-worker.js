@@ -17,3 +17,5 @@ self.addEventListener("message", (event) => {
     self.postMessage({ ok: false, error: error?.message || String(error) });
   }
 });
+
+self.postMessage({ ready: true });

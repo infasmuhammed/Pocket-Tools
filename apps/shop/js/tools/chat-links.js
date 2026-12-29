@@ -1,6 +1,6 @@
-import { $, $all, copyText, escapeHtml, setText, toast } from "../core.js?v=777a4b6121";
+import { $, $all, copyText, escapeHtml, setText, toast } from "../core.js?v=5f9741dcef";
 import { canvasToBlob, downloadBlob } from "../files.js?v=ae1e267c38";
-import { makeQr } from "../qr.js?v=65f2931e69";
+import { makeQr } from "../qr.js?v=537f0b03be";
 import { drawQr, paintPage } from "../sheets.js?v=78a4dcd8b7";
 
 const PHONE = ["Phone number with country code", "+1 202 555 0143"];

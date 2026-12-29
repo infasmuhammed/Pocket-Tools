@@ -11,7 +11,7 @@ import {
   setText,
   statGrid,
   toast,
-} from "../core.js?v=35a46596cb";
+} from "../core.js?v=efd8523fd7";
 
 const FIRST = ["Amara", "Liam", "Sofia", "Noah", "Mei", "Omar", "Elena", "Lucas", "Aisha", "Hugo", "Nina", "Kenji", "Zoe", "Mateo", "Ingrid", "Tariq", "Chloe", "Ravi", "Freya", "Diego", "Björn", "Renée", "Siobhán", "José"];
 const LAST = ["Smith", "Okafor", "García", "Chen", "Müller", "Khan", "Rossi", "O'Brien", "Nguyen", "Silva", "Kowalski", "Haddad", "Larsen", "Tanaka", "Martin", "Smith-Jones", "van der Berg", "Novak", "Dubois", "Patel"];

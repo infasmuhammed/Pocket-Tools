@@ -39,8 +39,8 @@ const closeImage = (image) => {
 function isImageCandidate(file) {
   if (!file) return false;
   const type = String(file.type || '').toLowerCase();
-  if (type.startsWith('image/')) return true;
-  return /\.(jpe?g|png|webp|avif|heic|heif|bmp)$/i.test(file.name || '');
+  if (type.startsWith('image/') || !/\.\w{2,5}$/.test(file.name || '')) return true;
+  return /\.(jpe?g|jfif|png|webp|avif|heic|heif|bmp)$/i.test(file.name || '');
 }
 
 function safeCanvasSize(width, height) {

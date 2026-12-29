@@ -1,4 +1,4 @@
-import { cleaner, documentNotes } from "../cleaner.js?v=689d4c7ecb";
+import { cleaner, documentNotes } from "../cleaner.js?v=f10d1b7d42";
 import { clean, scan } from "../media-details.js?v=4cd2d4fa47";
 
 const init = cleaner({

@@ -4,7 +4,7 @@ import {
   copyText,
   downloadTextFile,
   setStatus,
-} from "../core.js?v=d83e5116c1";
+} from "../core.js?v=d663c2f893";
 
 const MAX_BYTES = 500 * 1024; // Google reads no more than this
 const lines = (text) => String(text || "").split(/\r\n|\r|\n/).map((line) => line.trim()).filter(Boolean);

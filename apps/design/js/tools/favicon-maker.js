@@ -7,7 +7,7 @@ import {
   registerToolCleanup,
   setText,
   toast,
-} from "../core.js?v=8424b6681e";
+} from "../core.js?v=dbac90735c";
 import { blobToBytes, canvasToBlob, downloadBlob, makeIco, makeZip } from "../files.js?v=34f7edf2f8";
 
 export const ICO_SIZES = [16, 32, 48];

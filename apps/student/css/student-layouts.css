@@ -6,6 +6,13 @@
   display: none;
 }
 
+/* A long word or code breaks instead of making the page scroll sideways. */
+.tool-container .inline-status,
+.tool-container .stat {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .st-split {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));

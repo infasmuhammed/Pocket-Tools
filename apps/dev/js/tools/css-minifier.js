@@ -8,7 +8,7 @@ import {
   setStatus,
   setText,
   statGrid,
-} from "../core.js?v=0aa1153c75";
+} from "../core.js?v=6012d47006";
 
 // Cheap sanity check: unbalanced braces or an unclosed comment/string.
 function cssProblem(css) {

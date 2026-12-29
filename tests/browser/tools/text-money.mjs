@@ -12,6 +12,11 @@ export const tests = [
       const text = await all(h);
       h.expect(has(text, /\b12\b[^\d]{0,20}words?|words?[^\d]{0,20}\b12\b/i), `expected 12 words: ${text.slice(0, 400)}`);
       h.expect(has(text, /\b2\b[^\d]{0,20}sentences?|sentences?[^\d]{0,20}\b2\b/i), 'expected 2 sentences');
+      for (const [words, sample] of [[3, 'हिन्दी भाषा है'], [3, 'മലയാളം എന്റെ ഭാഷ'], [5, "Don't pay 3.14 or 1,000"]]) {
+        await h.fill('#wc-input', sample);
+        await h.waitText('#wc-words', new RegExp(`^${words}$`));
+      }
+      await h.fill('#wc-input', 'The quick brown fox jumps over the lazy dog.');
       await h.openAll();
       await h.fill('#wc-find', 'the');
       await h.page.waitForTimeout(300);
@@ -24,6 +29,9 @@ export const tests = [
       await h.fill('#cc-input', 'hello   wonderful world');
       await h.clickText('Title Case');
       h.expect((await h.value('#cc-output')).trim() === 'Hello   Wonderful World' || (await h.value('#cc-output')).trim() === 'Hello Wonderful World', `title case gave "${await h.value('#cc-output')}"`);
+      await h.fill('#cc-input', "don't stop");
+      h.expect(await h.value('#cc-output') === "Don't Stop", `title case gave "${await h.value('#cc-output')}"`);
+      await h.fill('#cc-input', 'hello   wonderful world');
       await h.clickText('UPPERCASE');
       h.expect(/^HELLO\s+WONDERFUL WORLD$/.test((await h.value('#cc-output')).trim()), `uppercase gave "${await h.value('#cc-output')}"`);
       await h.click('#cc-copy');
@@ -78,6 +86,9 @@ export const tests = [
       // 1,00,000 at 12% for 12 months: EMI 8,884.88, total 1,06,618.55, interest 6,618.55.
       h.expect(has(text, /8,?884\.88/), `EMI should be 8,884.88: ${text.replace(/\s+/g, ' ').slice(0, 600)}`);
       h.expect(has(text, /6,?618\.5[45]/), 'total interest should be 6,618.55');
+      // A mistyped tenure explains itself instead of freezing the page.
+      await h.fill('#emi-tenure', 999999999);
+      await h.waitText('#emi-status', /up to 100 years/);
     },
   },
   {

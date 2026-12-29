@@ -5,7 +5,7 @@ import {
   downloadTextFile,
   escapeHtml,
   setText,
-} from "../core.js?v=8424b6681e";
+} from "../core.js?v=dbac90735c";
 
 const ROOT_PX = 16;
 const round = (value, digits = 4) => Number(value.toFixed(digits));

@@ -1,6 +1,6 @@
-import { $, $all, setText, toast } from "../core.js?v=777a4b6121";
+import { $, $all, setText, toast } from "../core.js?v=5f9741dcef";
 import { canvasToBlob, downloadBlob } from "../files.js?v=ae1e267c38";
-import { makeQr } from "../qr.js?v=65f2931e69";
+import { makeQr } from "../qr.js?v=537f0b03be";
 import { drawQr, makePdf, paintPage } from "../sheets.js?v=78a4dcd8b7";
 
 export const SIZES = { a4: [210, 297], letter: [215.9, 279.4], a5: [148, 210], square: [200, 200] };

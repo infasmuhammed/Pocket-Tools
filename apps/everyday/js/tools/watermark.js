@@ -882,8 +882,8 @@ export default {
 
     async function renderOutputBlob(item) {
       const image = await FileHelper.loadImage(item.file);
-      const width = image.width || image.naturalWidth;
-      const height = image.height || image.naturalHeight;
+      const { width, height, scale, note } = FileHelper.fitCanvas(image.width || image.naturalWidth, image.height || image.naturalHeight);
+      if (note) UI.showToast(`${item.file.name}: ${note}`);
       const mime = els.format.value;
       resetCanvas(els.exportCanvas);
       els.exportCanvas.width = width;
@@ -894,7 +894,7 @@ export default {
         exportCtx.fillRect(0, 0, width, height);
       }
       exportCtx.drawImage(image, 0, 0, width, height);
-      drawWatermarks(exportCtx, state.layers, width, height, 1);
+      drawWatermarks(exportCtx, state.layers, item.width, item.height, scale);
       if (typeof image.close === 'function') image.close();
       const blob = await canvasToBlob(els.exportCanvas, mime, clamp(Number(els.quality.value) || 92, 40, 100) / 100);
       resetCanvas(els.exportCanvas);

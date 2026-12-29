@@ -6,7 +6,7 @@ import {
   downloadTextFile,
   setText,
   toast,
-} from "../core.js?v=d83e5116c1";
+} from "../core.js?v=d663c2f893";
 
 const SMALL_WORDS = new Set("a an and are as at but by for from in into is it of on or the to was were with".split(" "));
 // Letters that do not split into a plain letter and an accent.

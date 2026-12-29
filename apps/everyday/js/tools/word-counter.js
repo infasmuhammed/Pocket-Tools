@@ -2,7 +2,9 @@ import { UI } from '../core/ui.js';
 
 const READING_WPM = 200;
 const STORAGE_KEY = 'pt-word-counter-text-v2';
-const WORD_RE = /[\p{L}\p{N}][\p{L}\p{N}'’-]*/gu;
+const WORD_RE = /[\p{L}\p{N}](?:[\p{L}\p{M}\p{N}'’\u200c\u200d-]|[.,](?=\p{N}))*/gu;
+// Chinese, Japanese, Thai, Lao, Khmer and Burmese don't put spaces between words.
+const NO_SPACES_RE = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}ー\p{Script=Thai}\p{Script=Lao}\p{Script=Khmer}\p{Script=Myanmar}]+/gu;
 
 function formatNumber(value) {
   return new Intl.NumberFormat('en-US').format(value || 0);
@@ -21,7 +23,7 @@ function escapeRegex(text) {
 
 function sentenceChunks(text) {
   return String(text || '')
-    .split(/(?<=[.!?])\s+|\n+/)
+    .split(/(?<=[.!?।॥؟۔]['"’”)]*)\s+|(?<=[。！？])|\n+/)
     .map((part) => part.trim())
     .filter(Boolean);
 }
@@ -33,8 +35,25 @@ function paragraphChunks(text) {
     .filter(Boolean);
 }
 
+// An emoji is one character, not the two or more units it is stored in.
+function countCharacters(text) {
+  if (typeof Intl.Segmenter !== 'function' || !/[\u{1F000}-\u{1FAFF}\u200d\ufe0f]/u.test(text)) return Array.from(text).length;
+  let count = 0;
+  for (const { segment } of new Intl.Segmenter(undefined, { granularity: 'grapheme' }).segment(text)) {
+    count += /\p{Extended_Pictographic}|\p{Regional_Indicator}/u.test(segment) ? 1 : Array.from(segment).length;
+  }
+  return count;
+}
+
 function countWords(text) {
-  return (String(text || '').match(WORD_RE) || []).length;
+  let extra = 0;
+  const rest = String(text || '').replace(NO_SPACES_RE, (run) => {
+    extra += typeof Intl.Segmenter === 'function'
+      ? [...new Intl.Segmenter(undefined, { granularity: 'word' }).segment(run)].filter((part) => part.isWordLike).length
+      : 1;
+    return ' ';
+  });
+  return extra + (rest.match(WORD_RE) || []).length;
 }
 
 function getSelectionText(input) {
@@ -182,8 +201,8 @@ const WordCounter = {
   getStats() {
     const text = this.inputEl.value || '';
     const wordCount = countWords(text);
-    const chars = text.length;
-    const charsNoSpaces = text.replace(/\s/g, '').length;
+    const chars = countCharacters(text);
+    const charsNoSpaces = countCharacters(text.replace(/\s/g, ''));
     const sentences = sentenceChunks(text);
     const paragraphs = paragraphChunks(text);
     const averageWordsPerSentence = sentences.length ? (wordCount / sentences.length) : 0;
@@ -250,7 +269,7 @@ const WordCounter = {
 
   updateSelectionStats() {
     const selectedText = getSelectionText(this.inputEl);
-    const selectedChars = selectedText.length;
+    const selectedChars = countCharacters(selectedText);
     const selectedWords = countWords(selectedText);
     const hasSelection = selectedChars > 0;
     this.selectionCardEl.classList.toggle('hidden', !hasSelection);

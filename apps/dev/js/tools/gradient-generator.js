@@ -9,7 +9,7 @@ import {
   resultGrid,
   rgbToHex,
   setText,
-} from "../core.js?v=0aa1153c75";
+} from "../core.js?v=6012d47006";
 
 const init = (root) => {
   const colorIds = ["a", "b", "c"];

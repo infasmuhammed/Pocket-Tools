@@ -92,7 +92,7 @@ function lineTotal(item) {
 }
 
 function lineDetail(item) {
-  return `${quantity(item.qty)} ${unitLabel(item.unit, item.customUnit, item.qty)} @ ${money(item.price)}/${unitLabel(item.unit, item.customUnit, 1)}`;
+  return `${quantity(item.qty)} ${unitLabel(item.unit, item.customUnit, item.qty)} @ ${money(item.price)}/${{ g: 'kg', ml: 'L' }[item.unit] || unitLabel(item.unit, item.customUnit, 1)}`;
 }
 
 function uid() {
@@ -200,7 +200,8 @@ export default {
     }
 
     function summary() {
-      const total = items.reduce((sum, item) => sum + lineTotal(item), 0);
+      // A skipped item is not bought, so it does not count.
+      const total = items.reduce((sum, item) => sum + (item.status === 'skipped' ? 0 : lineTotal(item)), 0);
       const purchased = items.filter((item) => item.status === 'purchased').length;
       const skipped = items.filter((item) => item.status === 'skipped').length;
       const pending = items.filter((item) => item.status !== 'purchased' && item.status !== 'skipped').length;

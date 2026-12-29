@@ -929,6 +929,14 @@ export function serializeHtmlNode(node, depth = 0, pretty = true) {
   if (!pretty) {
     return `${open}${[...node.childNodes].map((child) => serializeHtmlNode(child, 0, false)).join("")}</${tag}>`;
   }
+  // Text with inline tags stays on one line: a line break inside "un<b>real</b>"
+  // would show up on the page as a space.
+  const inside = [...node.querySelectorAll("*")];
+  const hasText = [...node.childNodes].some((child) => child.nodeType === Node.TEXT_NODE && child.textContent.trim());
+  const hasComment = [node, ...inside].some((el) => [...el.childNodes].some((child) => child.nodeType === Node.COMMENT_NODE));
+  if (hasText && !hasComment && !inside.some((el) => el.tagName !== "BR" && isBlockHtmlNode(el))) {
+    return `${indent}${open}${[...node.childNodes].map((child) => serializeHtmlNode(child, 0, false)).join("")}</${tag}>`;
+  }
   const children = [...node.childNodes].map((child) => serializeHtmlNode(child, depth + 1, true)).filter(Boolean);
   if (!children.length) return `${indent}${open}</${tag}>`;
   if (children.length === 1 && node.childNodes.length === 1 && node.childNodes[0]?.nodeType === Node.TEXT_NODE) {
@@ -993,12 +1001,29 @@ export function cssNeedsSpace(prev, next) {
   return true;
 }
 
+// True when the text from here on belongs to a selector (or an at-rule), not to
+// a declaration: a { comes before the next ; or }.
+function cssBeforeBlock(css, start) {
+  let quote = "";
+  for (let i = start; i < css.length; i += 1) {
+    const char = css[i];
+    if (quote) {
+      if (char === "\\") i += 1;
+      else if (char === quote) quote = "";
+    } else if (char === "\"" || char === "'") quote = char;
+    else if (char === "{") return true;
+    else if (char === ";" || char === "}") return false;
+  }
+  return false;
+}
+
 export function minifyCss(input) {
   const clean = stripCssComments(input);
   let outputValue = "";
   let quote = "";
   let escaped = false;
   let pendingSpace = false;
+  let parens = 0;
   for (let i = 0; i < clean.length; i += 1) {
     const char = clean[i];
     if (quote) {
@@ -1019,17 +1044,33 @@ export function minifyCss(input) {
       pendingSpace = true;
       continue;
     }
+    if (char === "+" && parens && pendingSpace) {
+      // calc(100% + 10px) is not valid without the spaces.
+      outputValue += " + ";
+      while (/\s/.test(clean[i + 1] || "")) i += 1;
+      pendingSpace = false;
+      continue;
+    }
+    if (char === ":" && pendingSpace && !parens && !/[\s{}:;,>+~]/.test(outputValue.at(-1) || ";") && cssBeforeBlock(clean, i)) {
+      // ".menu :hover" is any hovered thing inside .menu; ".menu:hover" is not.
+      outputValue += " :";
+      pendingSpace = false;
+      continue;
+    }
     if ("{}:;,>+~".includes(char)) {
       outputValue = outputValue.trimEnd();
+      if (char === "}" && outputValue.endsWith(";")) outputValue = outputValue.slice(0, -1);
       outputValue += char;
       pendingSpace = false;
       continue;
     }
+    if (char === "(") parens += 1;
+    if (char === ")") parens = Math.max(0, parens - 1);
     if (pendingSpace && cssNeedsSpace(outputValue.at(-1), char)) outputValue += " ";
     pendingSpace = false;
     outputValue += char;
   }
-  return outputValue.replace(/;}/g, "}").trim();
+  return outputValue.trim();
 }
 
 export function formatCss(input) {
@@ -1040,7 +1081,8 @@ export function formatCss(input) {
   let depth = 0;
   let parens = 0;
   const indent = () => "  ".repeat(Math.max(0, depth));
-  for (const char of compact) {
+  for (let at = 0; at < compact.length; at += 1) {
+    const char = compact[at];
     if (quote) {
       outputValue += char;
       if (escaped) escaped = false;
@@ -1060,11 +1102,13 @@ export function formatCss(input) {
       depth += 1;
     } else if (char === "}") {
       depth = Math.max(0, depth - 1);
-      outputValue = `${outputValue.trimEnd()}\n${indent()}}\n\n${indent()}`;
-    } else if (char === ";") {
+      const before = outputValue.trimEnd();
+      outputValue = `${before}${/[{};]$/.test(before) ? "" : ";"}\n${indent()}}\n\n${indent()}`;
+    } else if (char === ";" && parens === 0) {
       outputValue = `${outputValue.trimEnd()};\n${indent()}`;
     } else if (char === ":" && parens === 0) {
-      outputValue += ": ";
+      // In a selector (a:hover) the colon stays as it is.
+      outputValue += cssBeforeBlock(compact, at + 1) ? ":" : ": ";
     } else if (char === "," && depth === 0 && parens === 0) {
       outputValue = `${outputValue.trimEnd()},\n${indent()}`;
     } else {
@@ -1126,8 +1170,10 @@ export function parseCsv(input, delimiter = ",") {
     if (char === '"' && quote && next === '"') {
       cell += '"';
       i += 1;
-    } else if (char === '"') {
+    } else if (char === '"' && (quote || !cell.trim())) {
+      // Only a quote at the start of a cell opens one: in 5" pipe it is an inch.
       quote = !quote;
+      if (quote) cell = "";
     } else if (!quote && input.startsWith(separator, i)) {
       row.push(cell);
       cell = "";
@@ -1160,7 +1206,7 @@ export function normalizeCsvHeaders(headers, rows) {
 }
 
 export function csvEscape(value, delimiter = ",") {
-  const text = value == null ? "" : String(value);
+  const text = value == null ? "" : typeof value === "object" ? JSON.stringify(value) : String(value);
   return text.includes('"') || text.includes("\n") || text.includes("\r") || text.includes(delimiter)
     ? `"${text.replaceAll('"', '""')}"`
     : text;
@@ -1186,6 +1232,31 @@ export function markdownToHtml(markdown) {
     return text.replace(/\u0000(\d+)\u0000/g, (_, index) => codeSpans[Number(index)]);
   };
   const listPattern = /^(\s*)([-*+]|\d+[.)])\s+(.*)$/;
+  // One list, with the lists indented under its items. Returns the line after it.
+  const readList = (start) => {
+    const first = lines[start].match(listPattern);
+    const depth = first[1].length;
+    const ordered = /^\d/.test(first[2]);
+    const items = [];
+    let at = start;
+    while (at < lines.length) {
+      const match = lines[at].match(listPattern);
+      if (!match) break;
+      if (match[1].length >= depth + 2 && items.length) {
+        const [inner, next] = readList(at);
+        items[items.length - 1] += inner;
+        at = next;
+        continue;
+      }
+      if (match[1].length < depth || /^\d/.test(match[2]) !== ordered) break;
+      const task = match[3].match(/^\[([ xX])\]\s+(.*)$/);
+      items.push(task ? `${task[1].trim() ? "&#9745;" : "&#9744;"} ${inline(task[2])}` : inline(match[3]));
+      at += 1;
+    }
+    const tag = ordered ? "ol" : "ul";
+    const from = ordered && Number.parseInt(first[2], 10) !== 1 ? ` start="${Number.parseInt(first[2], 10)}"` : "";
+    return [`<${tag}${from}>${items.map((item) => `<li>${item}</li>`).join("")}</${tag}>`, at];
+  };
   let paragraph = [];
   const flushParagraph = () => {
     if (paragraph.length) html.push(`<p>${paragraph.map(inline).join("\n")}</p>`);
@@ -1234,20 +1305,9 @@ export function markdownToHtml(markdown) {
     }
     if (listPattern.test(line)) {
       flushParagraph();
-      const ordered = /^\d/.test(line.match(listPattern)[2]);
-      const items = [];
-      while (i < lines.length && listPattern.test(lines[i])) {
-        const match = lines[i].match(listPattern);
-        if (/^\d/.test(match[2]) !== ordered) break;
-        const task = match[3].match(/^\[([ xX])\]\s+(.*)$/);
-        items.push(task
-          ? `<li>${task[1].trim() ? "&#9745;" : "&#9744;"} ${inline(task[2])}</li>`
-          : `<li>${inline(match[3])}</li>`);
-        i += 1;
-      }
-      i -= 1;
-      const tag = ordered ? "ol" : "ul";
-      html.push(`<${tag}>${items.join("")}</${tag}>`);
+      const [list, next] = readList(i);
+      html.push(list);
+      i = next - 1;
       continue;
     }
     if (line.includes("|") && /^\s*\|?\s*:?-{3,}:?\s*(\|\s*:?-{3,}:?\s*)*\|?\s*$/.test(lines[i + 1] || "")) {
@@ -1367,7 +1427,7 @@ export function runRegexWorker(pattern, flags, text, timeout = 2000) {
     }
 
     stopActiveRegexWorker("Regex run was replaced by a newer input.");
-    const worker = new Worker("js/regex-worker.js?v=a7a6d37b6e");
+    const worker = new Worker("js/regex-worker.js?v=f31ccf0ab6");
     let timer = 0;
     activeRegexWorker = worker;
     activeRegexReject = reject;
@@ -1383,12 +1443,20 @@ export function runRegexWorker(pattern, flags, text, timeout = 2000) {
       callback();
     };
 
-    timer = window.setTimeout(() => {
-      finish(() => reject(new Error("Regex took too long and was stopped. Try a safer pattern or shorter test text.")));
-    }, timeout);
-    activeRegexTimer = timer;
+    const stopAfter = (wait, message) => {
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => finish(() => reject(new Error(message))), wait);
+      activeRegexTimer = timer;
+    };
+    // The worker says when it has loaded. Only then does the time limit for the
+    // pattern start, so a slow connection is not taken for a slow pattern.
+    stopAfter(20000, "The regex tester could not load. Check your connection and try again.");
 
     worker.addEventListener("message", (event) => {
+      if (event.data?.ready) {
+        stopAfter(timeout, "Regex took too long and was stopped. Try a safer pattern or shorter test text.");
+        return;
+      }
       finish(() => {
         if (event.data?.ok) resolve(event.data.matches || []);
         else reject(new Error(event.data?.error || "Regex failed."));
@@ -1404,7 +1472,7 @@ export function runRegexWorker(pattern, flags, text, timeout = 2000) {
 }
 
 export function wordsFromText(text) {
-  return text.trim().split(/[^A-Za-z0-9]+/).filter(Boolean);
+  return text.match(/[\p{L}\p{N}][\p{L}\p{M}\p{N}]*/gu) || [];
 }
 
 export function toWords(value) {
@@ -1444,10 +1512,12 @@ export function comparePreRelease(a, b) {
   for (let i = 0; i < max; i += 1) {
     if (left[i] == null) return -1;
     if (right[i] == null) return 1;
+    const isNumber = (part) => /^\d+$/.test(part);
     const ln = Number(left[i]);
     const rn = Number(right[i]);
-    const bothNumeric = Number.isInteger(ln) && Number.isInteger(rn);
+    const bothNumeric = isNumber(left[i]) && isNumber(right[i]);
     if (bothNumeric && ln !== rn) return ln > rn ? 1 : -1;
+    if (isNumber(left[i]) !== isNumber(right[i])) return isNumber(left[i]) ? -1 : 1;
     if (!bothNumeric && left[i] !== right[i]) return left[i] > right[i] ? 1 : -1;
   }
   return 0;

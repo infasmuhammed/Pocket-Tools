@@ -50,6 +50,15 @@
   min-width: 0;
 }
 
+/* A long word or link breaks instead of making the page scroll sideways. */
+.qa-check,
+.qa-case-head,
+.qa-row,
+.tool-container .inline-status {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .qa-case-head {
   display: flex;
   flex-wrap: wrap;

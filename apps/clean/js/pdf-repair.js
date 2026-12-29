@@ -39,6 +39,33 @@ export function* repairedCopies(original) {
   // Not possible when objects are packed inside streams.
   const rebuilt = /\/ObjStm\b/.test(text) ? null : newIndex(text);
   if (rebuilt) yield withTail(bytes, rebuilt);
+
+  // 4. The file also gives a wrong size for some of its contents.
+  const sized = /\/ObjStm\b/.test(text) ? text : withTrueLengths(text);
+  const index = sized === text ? null : newIndex(sized);
+  if (index) yield withTail(toBytes(sized), index);
+}
+
+// Corrects the /Length of every stream that says how long it is itself.
+function withTrueLengths(text) {
+  let out = '';
+  let done = 0;
+  const start = /\bstream(\r\n|\n)/g;
+  for (let m = start.exec(text); m; m = start.exec(text)) {
+    if (text.slice(m.index - 3, m.index) === 'end') continue;
+    const from = m.index + m[0].length;
+    const close = text.indexOf('endstream', from);
+    if (close === -1) break;
+    start.lastIndex = close + 9;
+    const open = text.lastIndexOf(' obj', m.index);
+    const said = open < done ? null : /\/Length\s+(\d+)(?!\d|\s+\d+\s+R)/.exec(text.slice(open, m.index));
+    if (!said) continue;
+    if (/^\s*endstream/.test(text.slice(from + Number(said[1]), from + Number(said[1]) + 12))) continue; // already right
+    const at = open + said.index + said[0].length - said[1].length;
+    out += text.slice(done, at) + text.slice(from, close).replace(/\r?\n$|\r$/, '').length;
+    done = at + said[1].length;
+  }
+  return out + text.slice(done);
 }
 
 function newIndex(text) {

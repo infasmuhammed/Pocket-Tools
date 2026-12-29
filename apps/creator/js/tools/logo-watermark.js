@@ -7,9 +7,9 @@ import {
   registerToolCleanup,
   setText,
   toast,
-} from "../core.js?v=c9e0eee19f";
+} from "../core.js?v=5fb92f2546";
 import { blobToBytes, canvasToBlob, downloadBlob, makeZip, uniqueName } from "../files.js?v=fa766c9f4f";
-import { baseName, drawPart, makeCanvas, openPicture, safeSize, wholePicture } from "../pictures.js?v=867b592237";
+import { baseName, drawPart, makeCanvas, openPicture, safeSize, wholePicture } from "../pictures.js?v=d94c7ec2af";
 
 const MAX_FILES = 50;
 const TYPES = { "image/png": "png", "image/webp": "webp" };

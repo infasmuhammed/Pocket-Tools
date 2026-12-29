@@ -9,14 +9,15 @@ import {
   resultGrid,
   rgbToHex,
   setText,
-} from "../core.js?v=0aa1153c75";
+} from "../core.js?v=6012d47006";
 
 const init = (root) => {
   const run = () => {
     const parsed = parseColor($("#fc-hex", root).value) || hexToRgb($("#fc-color", root).value);
     const hex = rgbToHex(parsed.r, parsed.g, parsed.b);
     $("#fc-color", root).value = hex;
-    $("#fc-hex", root).value = hex;
+    // While someone types here, "#ff5" is not yet the colour they mean.
+    if (document.activeElement !== $("#fc-hex", root)) $("#fc-hex", root).value = hex;
     const rgb = hexToRgb(hex);
     const alpha = Math.max(0, Math.min(100, Number($("#fc-alpha", root).value) || 0));
     const alphaHex = componentToHex(Math.round(alpha * 2.55)).toUpperCase();
@@ -57,6 +58,7 @@ const init = (root) => {
     run();
   });
   $all("#fc-hex,#fc-alpha,#fc-name", root).forEach((element) => element.addEventListener("input", run));
+  $("#fc-hex", root).addEventListener("blur", run);
   run();
 };
 

@@ -6,7 +6,7 @@ import {
   escapeHtml,
   setText,
   toast,
-} from "../core.js?v=c9e0eee19f";
+} from "../core.js?v=5fb92f2546";
 
 const KEY = "pt-creator-hashtag-sets";
 const MAX_SETS = 100;

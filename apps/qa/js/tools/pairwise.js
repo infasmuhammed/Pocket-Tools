@@ -7,7 +7,7 @@ import {
   escapeHtml,
   setStatus,
   statGrid,
-} from "../core.js?v=35a46596cb";
+} from "../core.js?v=efd8523fd7";
 
 export const LIMITS = { parameters: 12, values: 20 };
 

@@ -269,7 +269,7 @@ export default {
         nameInput.placeholder = `Person ${index + 1}`;
         nameInput.addEventListener('input', () => {
           person.name = nameInput.value;
-          renderAll();
+          renderTotals();
         });
 
         nameGroup.append(nameLabel, nameInput);
@@ -311,7 +311,7 @@ export default {
           } else if (mode === 'manual') {
             person.amount = Math.max(0, Number.parseFloat(valueInput.value) || 0);
           }
-          renderAll();
+          renderTotals();
         });
 
         valueGroup.append(valueLabel, valueInput);
@@ -336,7 +336,9 @@ export default {
       });
     };
 
-    const renderAll = () => {
+    // Everything except the list of people. Used while someone types in that
+    // list: drawing it again would take the cursor out of the box.
+    const renderTotals = () => {
       const bill = billAmount();
       const tax = valueNum(taxEl);
       const service = valueNum(serviceEl);
@@ -371,7 +373,6 @@ export default {
         statusEl.classList.remove('status-warning');
       }
 
-      renderPeople();
       renderResults(state);
 
       const summary = buildSummaryLines({
@@ -384,6 +385,11 @@ export default {
       }).join('\n');
       lastSummary = summary;
       summaryOutputEl.value = summary;
+    };
+
+    const renderAll = () => {
+      renderPeople();
+      renderTotals();
     };
 
     const addPerson = (name = '') => {

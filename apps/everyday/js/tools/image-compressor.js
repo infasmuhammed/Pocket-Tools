@@ -843,8 +843,7 @@ export default {
           settings.compressionMode !== 'target'
           && result.blob.size >= item.file.size
           && output.mime === item.inspection.mime
-          && result.width === item.width
-          && result.height === item.height
+          && ((result.width === item.width && result.height === item.height) || (dimensions.safetyScaled && settings.resizeMode === 'original'))
           && (output.mime === 'image/png' || !settings.stripMetadata)
         ) {
           result.blob = item.file.slice(0, item.file.size, output.mime);
@@ -854,7 +853,7 @@ export default {
         releaseOutput(item);
         const outputNote = [
           output.note,
-          dimensions.safetyScaled ? '(Scaled down to safe 16MP limit)' : '',
+          dimensions.safetyScaled && !keptOriginal ? '(Scaled down to safe 16MP limit)' : '',
           keptOriginal ? 'Original kept: it was already smaller than a re-encoded copy.' : '',
         ]
           .filter(Boolean)
@@ -862,8 +861,8 @@ export default {
         item.output = {
           blob: result.blob,
           url: URL.createObjectURL(result.blob),
-          width: result.width,
-          height: result.height,
+          width: keptOriginal ? item.width : result.width,
+          height: keptOriginal ? item.height : result.height,
           mime: output.mime,
           name: outputName(item.file, output.mime, item.id, settings.customFilename, settings.batchSize),
           note: outputNote,

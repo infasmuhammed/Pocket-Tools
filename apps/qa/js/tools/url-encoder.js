@@ -6,7 +6,7 @@ import {
   searchParamsToObject,
   setActiveAction,
   setText,
-} from "../core.js?v=35a46596cb";
+} from "../core.js?v=efd8523fd7";
 
 const init = (root) => {
   const setStatus = (text, error = false) => {

@@ -8,25 +8,25 @@ import {
   setText,
   statGrid,
   textarea,
-} from "../core.js?v=0aa1153c75";
+} from "../core.js?v=6012d47006";
 
 const init = (root) => {
   const run = () => {
-    const lines = $("#jsonl-input", root).value.split(/\r?\n/).filter((line) => line.trim());
+    const lines = $("#jsonl-input", root).value.split(/\r?\n/).map((line, index) => ({ line, number: index + 1 })).filter(({ line }) => line.trim());
     const errors = [];
     const schema = $("#jsonl-schema", root).value;
-    lines.forEach((line, index) => {
+    lines.forEach(({ line, number }) => {
       try {
         const parsed = JSON.parse(line);
-        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) errors.push(`Line ${index + 1}: record must be an object.`);
-        if (schema === "prompt" && (!("prompt" in parsed) || !("completion" in parsed))) errors.push(`Line ${index + 1}: missing prompt or completion.`);
-        if (schema === "messages" && !Array.isArray(parsed.messages)) errors.push(`Line ${index + 1}: missing messages array.`);
+        if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) { errors.push(`Line ${number}: record must be an object.`); return; }
+        if (schema === "prompt" && (!("prompt" in parsed) || !("completion" in parsed))) errors.push(`Line ${number}: missing prompt or completion.`);
+        if (schema === "messages" && !Array.isArray(parsed.messages)) errors.push(`Line ${number}: missing messages array.`);
       } catch (error) {
-        errors.push(`Line ${index + 1}: ${error.message}`);
+        errors.push(`Line ${number}: ${error.message}`);
       }
     });
     $("#jsonl-status", root).className = `status-line${errors.length ? " error" : ""}`;
-    $("#jsonl-status", root).innerHTML = errors.length ? `<strong>${errors.length} issues</strong> Fix the listed records.` : `<strong>Valid</strong> ${lines.length} records passed.`;
+    $("#jsonl-status", root).innerHTML = errors.length ? `<strong>${errors.length} issue${errors.length === 1 ? "" : "s"}</strong> Fix the listed records.` : `<strong>Valid</strong> ${lines.length} record${lines.length === 1 ? "" : "s"} passed.`;
     $("#jsonl-stats", root).innerHTML = statGrid([["Records", String(lines.length)], ["Issues", String(errors.length)], ["Size", formatBytes(new Blob([$("#jsonl-input", root).value]).size)]]);
     setText("#jsonl-output", errors.length ? errors.join("\n") : `${lines.length} valid JSONL records`, root);
   };

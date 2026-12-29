@@ -1,6 +1,17 @@
-// QR codes for links and short texts, always with correction level M (about 15% may be damaged).
-const PER_BLOCK = [0, 10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28];
-const BLOCKS = [0, 1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49];
+// QR codes for links and short texts. The level says how much of the code may be
+// damaged and still be read: L about 7%, M 15%, Q 25%, H 30%.
+// For each level: its number in the code, then for each version (1 to 40) the
+// correction bytes in a block and the number of blocks (ISO/IEC 18004, table 9).
+const LEVELS = {
+  L: [1, [7, 10, 15, 20, 26, 18, 20, 24, 30, 18, 20, 24, 26, 30, 22, 24, 28, 30, 28, 28, 28, 28, 30, 30, 26, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+    [1, 1, 1, 1, 1, 2, 2, 2, 2, 4, 4, 4, 4, 4, 6, 6, 6, 6, 7, 8, 8, 9, 9, 10, 12, 12, 12, 13, 14, 15, 16, 17, 18, 19, 19, 20, 21, 22, 24, 25]],
+  M: [0, [10, 16, 26, 18, 24, 16, 18, 22, 22, 26, 30, 22, 22, 24, 24, 28, 28, 26, 26, 26, 26, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28, 28],
+    [1, 1, 1, 2, 2, 4, 4, 4, 5, 5, 5, 8, 9, 9, 10, 10, 11, 13, 14, 16, 17, 17, 18, 20, 21, 23, 25, 26, 28, 29, 31, 33, 35, 37, 38, 40, 43, 45, 47, 49]],
+  Q: [3, [13, 22, 18, 26, 18, 24, 18, 22, 20, 24, 28, 26, 24, 20, 30, 24, 28, 28, 26, 30, 28, 30, 30, 30, 30, 28, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+    [1, 1, 2, 2, 4, 4, 6, 6, 8, 8, 8, 10, 12, 16, 12, 17, 16, 18, 21, 20, 23, 23, 25, 27, 29, 34, 34, 35, 38, 40, 43, 45, 48, 51, 53, 56, 59, 62, 65, 68]],
+  H: [2, [17, 28, 22, 16, 22, 28, 26, 26, 24, 28, 24, 28, 22, 24, 24, 30, 28, 28, 26, 28, 30, 24, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30, 30],
+    [1, 1, 2, 4, 4, 4, 5, 6, 8, 8, 11, 11, 16, 16, 18, 16, 19, 21, 25, 25, 25, 34, 30, 32, 35, 37, 40, 42, 45, 48, 51, 54, 57, 60, 63, 66, 70, 74, 77, 81]],
+};
 
 const bit = (value, i) => (value >>> i) & 1;
 
@@ -13,7 +24,6 @@ function rawModules(version) {
   }
   return result;
 }
-const dataBytes = (version) => Math.floor(rawModules(version) / 8) - PER_BLOCK[version] * BLOCKS[version];
 
 function times(x, y) {
   let z = 0;
@@ -77,7 +87,9 @@ function penalty(grid) {
 }
 
 // Rows of true (dark) and false, without the empty edge of 4 that a QR code needs around it.
-export function makeQr(text) {
+export function makeQr(text, level = "M") {
+  const [levelBits, perBlock, blockCount] = LEVELS[level];
+  const dataBytes = (version) => Math.floor(rawModules(version) / 8) - perBlock[version - 1] * blockCount[version - 1];
   const bytes = new TextEncoder().encode(text);
   let version = 1;
   const need = () => 4 + (version < 10 ? 8 : 16) + bytes.length * 8;
@@ -97,7 +109,7 @@ export function makeQr(text) {
   const data = Array.from({ length: stream.length / 8 }, (_, i) => stream.slice(i * 8, i * 8 + 8).reduce((sum, value) => (sum << 1) | value, 0));
 
   const raw = Math.floor(rawModules(version) / 8);
-  const [blocks, extra] = [BLOCKS[version], PER_BLOCK[version]];
+  const [blocks, extra] = [blockCount[version - 1], perBlock[version - 1]];
   const short = blocks - (raw % blocks);
   const shortLength = Math.floor(raw / blocks);
   const by = divisor(extra);
@@ -123,9 +135,10 @@ export function makeQr(text) {
     for (let dy = -2; dy <= 2; dy += 1) for (let dx = -2; dx <= 2; dx += 1) set(x + dx, y + dy, Math.max(Math.abs(dx), Math.abs(dy)) !== 1);
   }));
   const format = (mask) => {
-    let rest = mask; // level M is 00
+    const data5 = (levelBits << 3) | mask;
+    let rest = data5;
     for (let i = 0; i < 10; i += 1) rest = (rest << 1) ^ ((rest >>> 9) * 0x537);
-    const value = ((mask << 10) | rest) ^ 0x5412;
+    const value = ((data5 << 10) | rest) ^ 0x5412;
     for (let i = 0; i <= 5; i += 1) set(8, i, bit(value, i));
     set(8, 7, bit(value, 6)); set(8, 8, bit(value, 7)); set(7, 8, bit(value, 8));
     for (let i = 9; i < 15; i += 1) set(14 - i, 8, bit(value, i));

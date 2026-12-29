@@ -5,7 +5,7 @@ import {
   escapeHtml,
   setText,
   toast,
-} from "../core.js?v=d83e5116c1";
+} from "../core.js?v=d663c2f893";
 
 const AVAILABILITY = [["InStock", "In stock"], ["OutOfStock", "Out of stock"], ["PreOrder", "Pre-order"], ["BackOrder", "Back order"], ["Discontinued", "Discontinued"]];
 const DAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];

@@ -4,7 +4,7 @@ import {
   formatBytes,
   registerToolCleanup,
   setStatus,
-} from "../core.js?v=35a46596cb";
+} from "../core.js?v=efd8523fd7";
 
 export const MAX_BYTES = 500 * 1024 * 1024;
 const CHUNK = 1024 * 1024;

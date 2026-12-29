@@ -1,7 +1,8 @@
 import { UI } from '../core/ui.js';
 import { FileHelper } from '../core/file.js';
 import { loadPdfLib } from '../core/lazy.js';
-import { runQpdf } from '../core/qpdf.js';
+import { lockedMessage } from '../core/pdf-pages.js';
+import { runQpdfRepaired } from '../core/qpdf.js';
 
 const MAX_MB = 200;
 const DEFAULT_OUTPUT_NAME = 'Protected-PDF.pdf';
@@ -243,7 +244,7 @@ export default {
         console.error(error);
         resetFile();
         const message = encryptedMessage(error)
-          ? 'This PDF is already password-protected. Remove the password first, then protect it again.'
+          ? await lockedMessage(file)
           : 'Could not read this PDF. It may be corrupted or too large for this browser.';
         setStatus(message, 'error');
         UI.showError(message);
@@ -342,7 +343,7 @@ export default {
       try {
         const inputBytes = new Uint8Array(await currentFile.arrayBuffer());
 
-        const { bytes: outputBytes } = await runQpdf(inputBytes, ['--encrypt', password, password, '256', '--']);
+        const { bytes: outputBytes } = await runQpdfRepaired(inputBytes, ['--encrypt', password, password, '256', '--']);
         inputBytes.fill(0);
         protectedSize = outputBytes.byteLength || outputBytes.length || 0;
         const blob = new Blob([outputBytes], { type: 'application/pdf' });

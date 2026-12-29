@@ -51,7 +51,7 @@ export const tests = [
     },
   },
   {
-    app: 'student', id: 'flashcards', empty: PRIMARY, file: { sel: '#fc-file' },
+    app: 'student', id: 'flashcards', empty: PRIMARY, imperfect: false, file: { sel: '#fc-file' },
     async run(h) {
       await h.click('#fc-make');
       await h.fill('#fc-text', 'one ; 1\ntwo ; 2\n<b>x</b> ; 3\nno back');

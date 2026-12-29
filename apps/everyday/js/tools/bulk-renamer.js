@@ -106,58 +106,6 @@ function filesFromClipboard(data) {
     .filter(Boolean);
 }
 
-async function readFileBytes(file, start, end = file.size) {
-  return new Uint8Array(await file.slice(Math.max(0, start), Math.max(0, end)).arrayBuffer());
-}
-
-function ascii(bytes, start = 0, length = bytes.length - start) {
-  return String.fromCharCode(...bytes.slice(start, start + length));
-}
-
-function littleEndianU32(bytes, offset) {
-  return (bytes[offset]
-    | (bytes[offset + 1] << 8)
-    | (bytes[offset + 2] << 16)
-    | (bytes[offset + 3] << 24)) >>> 0;
-}
-
-async function validateImageStructure(file, inspection) {
-  if (!file.size) return { ok: false, error: 'File is empty.' };
-
-  if (inspection.format === 'png') {
-    if (file.size < 20) return { ok: false, error: 'PNG file appears incomplete.' };
-    const tail = await readFileBytes(file, file.size - 12);
-    const hasIend = tail.length === 12
-      && tail[0] === 0 && tail[1] === 0 && tail[2] === 0 && tail[3] === 0
-      && ascii(tail, 4, 4) === 'IEND'
-      && tail[8] === 0xae && tail[9] === 0x42 && tail[10] === 0x60 && tail[11] === 0x82;
-    if (!hasIend) return { ok: false, error: 'PNG file appears incomplete.' };
-  }
-
-  if (inspection.format === 'jpeg') {
-    if (file.size < 4) return { ok: false, error: 'JPEG file appears incomplete.' };
-    const tail = await readFileBytes(file, file.size - 2);
-    if (tail[0] !== 0xff || tail[1] !== 0xd9) return { ok: false, error: 'JPEG file appears incomplete.' };
-  }
-
-  if (inspection.format === 'gif') {
-    if (file.size < 8) return { ok: false, error: 'GIF file appears incomplete.' };
-    const tail = await readFileBytes(file, file.size - 1);
-    if (tail[0] !== 0x3b) return { ok: false, error: 'GIF file appears incomplete.' };
-  }
-
-  if (inspection.format === 'webp') {
-    if (file.size < 12) return { ok: false, error: 'WebP file appears incomplete.' };
-    const head = await readFileBytes(file, 0, 12);
-    const declaredSize = littleEndianU32(head, 4) + 8;
-    if (declaredSize > file.size || ascii(head, 8, 4) !== 'WEBP') {
-      return { ok: false, error: 'WebP file appears incomplete.' };
-    }
-  }
-
-  return { ok: true };
-}
-
 export default {
   init() {
     cleanupCurrentInstance?.();
@@ -419,14 +367,6 @@ export default {
             UI.showError(`${file.name}: ${inspection.error}`);
             continue;
           }
-          const structure = await validateImageStructure(file, inspection);
-          if (!active) return;
-          if (!structure.ok) {
-            rejected++;
-            UI.showError(`${file.name}: ${structure.error}`);
-            continue;
-          }
-
           nextItems.push({
             id: uniqueId(),
             file,

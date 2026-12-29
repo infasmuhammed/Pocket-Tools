@@ -1,6 +1,7 @@
 import { UI } from '../core/ui.js';
 import { FileHelper } from '../core/file.js';
 import { loadPdfLib, loadPdfJs } from '../core/lazy.js';
+import { lockedMessage } from '../core/pdf-pages.js';
 
 const MAX_FILES = 100;
 const MAX_FILE_MB = 200;
@@ -41,9 +42,9 @@ const encryptedMessage = (error) => {
   return text.includes('encrypted') || text.includes('password');
 };
 
-const pdfReadError = (file, error) => {
+const pdfReadError = async (file, error) => {
   if (encryptedMessage(error)) {
-    return `${file.name}: this PDF is password-protected. Remove the password and try again.`;
+    return `${file.name}: ${await lockedMessage(file)}`;
   }
   return `${file.name}: this PDF could not be read. It may be corrupted or too large for this browser.`;
 };
@@ -530,7 +531,7 @@ export default {
             });
           } catch (error) {
             console.error(error);
-            UI.showError(pdfReadError(file, error));
+            UI.showError(await pdfReadError(file, error));
           }
 
           await yieldToMain();
@@ -656,7 +657,7 @@ export default {
       } catch (error) {
         console.error(error);
         const message = encryptedMessage(error)
-          ? 'A password-protected PDF cannot be merged here. Remove the password and try again.'
+          ? 'A password-protected PDF cannot be merged here. Remove the password first with Remove PDF Password, then try again.'
           : 'Failed to merge PDFs. One file may be corrupted, damaged, or too large for this browser.';
         setStatus(message, 'error');
         UI.showError(message);

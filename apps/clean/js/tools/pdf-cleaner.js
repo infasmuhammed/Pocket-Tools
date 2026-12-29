@@ -1,5 +1,5 @@
-import { cleaner, documentNotes, documentAllowed } from "../cleaner.js?v=689d4c7ecb";
-import { clean, scan } from "../pdf-details.js?v=f73db914d0";
+import { cleaner, documentNotes, documentAllowed } from "../cleaner.js?v=f10d1b7d42";
+import { clean, scan } from "../pdf-details.js?v=bd876013a6";
 
 const init = cleaner({
   id: "pc",

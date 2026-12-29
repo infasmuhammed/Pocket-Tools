@@ -12,7 +12,7 @@ import {
   setText,
   srgbToLinear,
   toast,
-} from "../core.js?v=8424b6681e";
+} from "../core.js?v=dbac90735c";
 import { canvasToBlob, downloadBlob } from "../files.js?v=34f7edf2f8";
 
 // How the picture is changed: Viénot 1999 for red and green, Brettel 1997 for

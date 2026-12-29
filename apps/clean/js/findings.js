@@ -1,6 +1,6 @@
 // What the tools in this app share on screen: reading files, showing what was
 // found in them, and handing files from one tool to the next.
-import { escapeHtml, fileTooLarge, formatBytes } from "./core.js?v=315b01ecce";
+import { escapeHtml, fileTooLarge, formatBytes } from "./core.js?v=90146c2031";
 import { GROUPS, MetadataError, TYPES, scan } from "./metadata.js?v=2834444a90";
 
 // Left out: parts the file needs, and things that are only pointed out.

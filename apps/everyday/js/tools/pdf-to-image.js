@@ -1,7 +1,6 @@
 import { UI } from '../core/ui.js';
 import { FileHelper } from '../core/file.js';
-import { loadPdfJs } from '../core/lazy.js';
-import { cleanBaseName, formatBytes, isPasswordError, parsePageList, pageListLabel, renderPageToCanvas } from '../core/pdf-pages.js';
+import { cleanBaseName, formatBytes, isPasswordError, openPdf, parsePageList, pageListLabel, renderPageToCanvas } from '../core/pdf-pages.js';
 
 const MAX_MB = 200;
 const MAX_PAGES = 500; // per export; each page becomes an image in memory until the ZIP is built
@@ -60,9 +59,8 @@ export default {
       }
       let task = null;
       try {
-        const pdfjs = await loadPdfJs();
-        task = pdfjs.getDocument({ data: await file.arrayBuffer() });
-        const doc = await task.promise;
+        let doc;
+        ({ task, doc } = await openPdf(await file.arrayBuffer()));
         currentFile = file;
         pageCount = doc.numPages;
         setStatus(`${file.name} is ready (${formatBytes(file.size)}, ${pageCount} ${pageCount === 1 ? 'page' : 'pages'}).`, 'ready');
@@ -114,9 +112,8 @@ export default {
       let totalBytes = 0;
       let reduced = false;
       try {
-        const pdfjs = await loadPdfJs();
-        task = pdfjs.getDocument({ data: await currentFile.arrayBuffer() });
-        const doc = await task.promise;
+        let doc;
+        ({ task, doc } = await openPdf(await currentFile.arrayBuffer()));
         for (let n = 0; n < pages.length; n += 1) {
           if (cancelled) throw new DOMException('Cancelled', 'AbortError');
           setStatus(`Drawing page ${n + 1} of ${pages.length}...`, 'busy');

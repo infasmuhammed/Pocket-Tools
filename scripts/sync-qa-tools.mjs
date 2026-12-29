@@ -4,7 +4,8 @@
 // copies them from apps/dev. Edit the Pocket Dev file, never the copy.
 // Pocket Clean's PDF engine is copied from Pocket Everyday in the same way, and
 // files.js in Pocket Creator, Pocket Student and Pocket Shop from Pocket Design,
-// saved.js in Pocket Shop from Pocket Student.
+// saved.js in Pocket Shop from Pocket Student,
+// qr.js in Pocket Everyday from Pocket Shop.
 //
 //   node scripts/sync-qa-tools.mjs          copy (part of npm run stamp)
 //   node scripts/sync-qa-tools.mjs --check  fail if a copy has drifted (npm test)
@@ -38,6 +39,7 @@ COPIES.push(
   ['apps/design/js/files.js', 'apps/student/js/files.js'],
   ['apps/design/js/files.js', 'apps/shop/js/files.js'],
   ['apps/student/js/saved.js', 'apps/shop/js/saved.js'],
+  ['apps/shop/js/qr.js', 'apps/everyday/js/core/qr.js'],
   ['apps/everyday/lib/qpdf.js', 'apps/clean/lib/qpdf.js'],
   ['apps/everyday/lib/qpdf.wasm', 'apps/clean/lib/qpdf.wasm'],
   ['apps/everyday/js/core/pdf-repair.js', 'apps/clean/js/pdf-repair.js'],

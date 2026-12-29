@@ -5,7 +5,7 @@ import { loadPdfLib } from '../core/lazy.js';
 const MAX_FILES = 500;
 const MAX_IMAGE_MB = 50;
 const MAX_SOURCE_AREA = 90_000_000;
-const MAX_CANVAS_AREA = 20_000_000;
+const MAX_CANVAS_AREA = 16_000_000; // what every browser and phone can draw
 const SUPPORTED_INPUT_FORMATS = new Set(['jpeg', 'png', 'webp', 'avif', 'heic', 'bmp']);
 
 const PAGE_SIZES = {
@@ -507,7 +507,8 @@ export default {
           const image = await FileHelper.loadImage(file);
           try {
             if (!image.width || !image.height) throw new Error('One or more images appear corrupted.');
-            if (image.width * image.height > MAX_SOURCE_AREA) throw new Error('Document exceeds available browser memory.');
+            const tooMany = FileHelper.tooManyPixels(image.width, image.height, MAX_SOURCE_AREA);
+            if (tooMany) throw new Error(tooMany);
             const item = {
               id: makeId(),
               file,
@@ -563,8 +564,9 @@ export default {
       const quarterTurn = Math.abs(item.rotation % 180) === 90;
       const prepared = document.createElement('canvas');
       const preparedCtx = createCanvasContext(prepared);
-      prepared.width = quarterTurn ? crop.height : crop.width;
-      prepared.height = quarterTurn ? crop.width : crop.height;
+      const fit = FileHelper.fitCanvas(quarterTurn ? crop.height : crop.width, quarterTurn ? crop.width : crop.height);
+      prepared.width = fit.width;
+      prepared.height = fit.height;
       preparedCtx.fillStyle = '#ffffff';
       preparedCtx.fillRect(0, 0, prepared.width, prepared.height);
       preparedCtx.save();

@@ -6,16 +6,26 @@ import {
   output,
   resultGrid,
   setText,
-} from "../core.js?v=0aa1153c75";
+} from "../core.js?v=6012d47006";
 
 const init = (root) => {
   const run = () => {
     const raw = $("#ts-input", root).value.trim();
     const numeric = Number(raw);
     const mode = $("#ts-format", root).value;
-    const date = Number.isFinite(numeric)
-      ? new Date(mode === "millis" || (mode === "auto" && raw.length > 10) ? numeric : numeric * 1000)
-      : new Date(raw);
+    if (!raw) {
+      $("#ts-status", root).className = "status-line";
+      $("#ts-status", root).textContent = "Type a timestamp or a date.";
+      $("#ts-cards", root).innerHTML = "";
+      return setText("#ts-output", "", root);
+    }
+    // Automatic goes by size: seconds have 10 digits today, milliseconds 13,
+    // microseconds 16 and nanoseconds 19.
+    const size = Math.abs(numeric);
+    const millis = mode === "millis" ? numeric
+      : mode !== "auto" || size < 1e11 ? numeric * 1000
+        : size < 1e14 ? numeric : size < 1e17 ? numeric / 1e3 : numeric / 1e6;
+    const date = Number.isFinite(numeric) ? new Date(millis) : new Date(raw);
     if (Number.isNaN(date.getTime())) {
       $("#ts-status", root).className = "status-line error";
       $("#ts-status", root).textContent = "Invalid date or timestamp.";

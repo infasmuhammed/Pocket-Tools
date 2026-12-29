@@ -1,8 +1,8 @@
 import { UI } from '../core/ui.js';
 import { FileHelper } from '../core/file.js';
-import { loadPdfJs, loadPdfLib } from '../core/lazy.js';
-import { runQpdf } from '../core/qpdf.js';
-import { cleanBaseName, formatBytes, isPasswordError, renderPageToCanvas } from '../core/pdf-pages.js';
+import { loadPdfLib } from '../core/lazy.js';
+import { runQpdfRepaired } from '../core/qpdf.js';
+import { cleanBaseName, formatBytes, isPasswordError, openPdf, renderPageToCanvas } from '../core/pdf-pages.js';
 
 const MAX_MB = 200;
 const MAX_IMAGE_PAGES = 500;
@@ -69,7 +69,7 @@ export default {
     };
 
     const compressLossless = async (file) => {
-      const { bytes } = await runQpdf(new Uint8Array(await file.arrayBuffer()), [
+      const { bytes } = await runQpdfRepaired(new Uint8Array(await file.arrayBuffer()), [
         '--object-streams=generate',
         '--compress-streams=y',
         '--recompress-flate',
@@ -80,10 +80,9 @@ export default {
     };
 
     const compressAsImages = async (file, { dpi, quality }) => {
-      const [pdfjs, PDFLib] = await Promise.all([loadPdfJs(), loadPdfLib()]);
-      const task = pdfjs.getDocument({ data: await file.arrayBuffer() });
+      const PDFLib = await loadPdfLib();
+      const { task, doc } = await openPdf(await file.arrayBuffer());
       try {
-        const doc = await task.promise;
         if (doc.numPages > MAX_IMAGE_PAGES) throw new RangeError(`This PDF has ${doc.numPages} pages. Balanced and Strong work on up to ${MAX_IMAGE_PAGES}; use Keep text, or split the PDF first.`);
         const out = await PDFLib.PDFDocument.create();
         for (let i = 1; i <= doc.numPages; i += 1) {
