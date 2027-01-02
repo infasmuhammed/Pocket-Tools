@@ -5,7 +5,7 @@
 </div>
 
 <div class="tool-dashboard formatter-dashboard">
-  <div class="seo-split">
+  <div class="seo-split seo-side">
     <section id="rt-options" class="panel" aria-label="Options">
       <div class="panel-title"><h3>Make a file</h3></div>
       <div class="field"><label for="rt-access">Search engines and other crawlers</label><select id="rt-access" class="select"><option value="all">May open the site</option><option value="none">Block the whole site</option></select></div>
@@ -32,14 +32,14 @@
       <ul id="rt-issues" class="seo-list"></ul>
       <div class="seo-row"><button id="rt-copy" class="btn" type="button">Copy</button><button id="rt-download" class="btn btn-secondary" type="button">Download</button></div>
     </section>
+    <section class="panel seo-stack" aria-label="Test pages">
+      <div class="panel-title"><h3>Test pages</h3></div>
+      <div class="field"><label for="rt-bot">Crawler</label><input id="rt-bot" class="input" value="Googlebot" list="rt-bots" autocomplete="off" spellcheck="false"></div>
+      <datalist id="rt-bots"><option value="Googlebot"></option><option value="Googlebot-Image"></option><option value="Bingbot"></option><option value="DuckDuckBot"></option><option value="GPTBot"></option><option value="ClaudeBot"></option><option value="Google-Extended"></option><option value="Applebot-Extended"></option><option value="meta-externalagent"></option><option value="CCBot"></option><option value="OAI-SearchBot"></option><option value="Claude-SearchBot"></option><option value="PerplexityBot"></option></datalist>
+      <div class="field"><label for="rt-urls">Pages to test, one per line</label><textarea id="rt-urls" class="textarea" rows="3" spellcheck="false" placeholder="/admin/settings"></textarea></div>
+      <ul id="rt-results" class="seo-list" aria-live="polite"></ul>
+    </section>
   </div>
-  <section class="panel seo-stack" aria-label="Test pages">
-    <div class="panel-title"><h3>Test pages</h3></div>
-    <div class="field"><label for="rt-bot">Crawler</label><input id="rt-bot" class="input" value="Googlebot" list="rt-bots" autocomplete="off" spellcheck="false"></div>
-    <datalist id="rt-bots"><option value="Googlebot"></option><option value="Googlebot-Image"></option><option value="Bingbot"></option><option value="DuckDuckBot"></option><option value="GPTBot"></option><option value="ClaudeBot"></option><option value="Google-Extended"></option><option value="Applebot-Extended"></option><option value="meta-externalagent"></option><option value="CCBot"></option><option value="OAI-SearchBot"></option><option value="Claude-SearchBot"></option><option value="PerplexityBot"></option></datalist>
-    <div class="field"><label for="rt-urls">Pages to test, one per line</label><textarea id="rt-urls" class="textarea" rows="3" spellcheck="false" placeholder="/admin/settings"></textarea></div>
-    <ul id="rt-results" class="seo-list" aria-live="polite"></ul>
-  </section>
 
   <div class="tool-info">
     <section class="tool-info-section">

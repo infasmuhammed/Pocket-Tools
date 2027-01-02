@@ -1911,6 +1911,8 @@ input[type="file"].btn-secondary:hover {
 html,
 body {
   overflow-x: hidden;
+  /* "hidden" on both html and body stops anything inside from staying in view. */
+  overflow-x: clip;
 }
 
 .tool-container,

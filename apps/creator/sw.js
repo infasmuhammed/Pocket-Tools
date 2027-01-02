@@ -1,4 +1,4 @@
-const VERSION = "pocket-creator-4f51fb464e";
+const VERSION = "pocket-creator-0dd7073f67";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -6,13 +6,13 @@ const RUNTIME_LIMIT = 50;
 const PRECACHE_URLS = [
   "./",
   "./manifest.json?v=3f977d706a",
-  "./css/styles.css?v=1cc3954352",
+  "./css/styles.css?v=7fc6f567b2",
   "./js/theme.js?v=8f5242652f",
   "./js/app.js?v=93fc93cc5f",
   "./js/core.js?v=5fb92f2546",
-  "./css/tool-layouts.css?v=31fad45d99",
-  "./css/creator-layouts.css?v=e0d4fd4d4f",
-  "../../shared/css/ui.css?v=1788c955f2",
+  "./css/tool-layouts.css?v=6827ceb7b5",
+  "./css/creator-layouts.css?v=65436c9c2e",
+  "../../shared/css/ui.css?v=ed83f48bc4",
   "../../shared/js/command-palette.js?v=4e313fcfba",
   "../../shared/css/site.css?v=b5bb6c9fd3",
   "../../shared/js/tool-report.js?v=52705cdecb",
@@ -107,7 +107,7 @@ self.addEventListener("install", (event) => {
     const cache = await caches.open(PRECACHE);
     const requiredUrls = new Set([
       "./",
-      "./css/styles.css?v=1cc3954352",
+      "./css/styles.css?v=7fc6f567b2",
       "./js/theme.js?v=8f5242652f",
       "./js/app.js?v=93fc93cc5f",
       "./js/core.js?v=5fb92f2546",

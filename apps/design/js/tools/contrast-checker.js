@@ -69,7 +69,7 @@ const init = (root) => {
       return best.index;
     };
     return `
-      <div class="contrast-heatmap" style="--co-bg:${bgHex};--co-fg:${fgHex};--aa:${mark(targetAa)}%;--aaa:${mark(targetAaa)}%">
+      <div class="contrast-heatmap" style="background:linear-gradient(90deg,${bgHex},${fgHex});--aa:${mark(targetAa)}%;--aaa:${mark(targetAaa)}%">
         <span class="co-mark co-aa">AA</span>
         <span class="co-mark co-aaa">AAA</span>
       </div>

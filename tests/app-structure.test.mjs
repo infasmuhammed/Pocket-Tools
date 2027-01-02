@@ -541,3 +541,16 @@ test('links to a part of the same page lead somewhere', () => {
     for (const [, id] of html.matchAll(/href="#([\w-]+)"/g)) assert.ok(html.includes(`id="${id}"`), `${file} links to #${id}, which is not on the page`);
   }
 });
+
+// Color squares once went white because a script set --cp-color and no
+// stylesheet used it any more.
+test('every CSS variable a tool script sets is used by that app', () => {
+  for (const app of fs.readdirSync(path.join(root, 'apps'))) {
+    const files = (dir, ext) => (exists(`apps/${app}/${dir}`) ? fs.readdirSync(path.join(root, 'apps', app, dir), { recursive: true }) : [])
+      .map(String).filter((f) => f.endsWith(ext)).map((f) => read(`apps/${app}/${dir}/${f}`)).join('\n');
+    const scripts = files('js', '.js');
+    const used = `${files('css', '.css')}\n${read('shared/css/ui.css')}\n${scripts}`;
+    const set = new Set([...scripts.matchAll(/setProperty\(\s*['"](--[\w-]+)['"]|[;"'`\s](--[\w-]+):\s*\$\{/g)].map((m) => m[1] || m[2]));
+    for (const name of set) assert.ok(used.includes(`var(${name}`), `${app}: ${name} is set by a script but no style uses it`);
+  }
+});

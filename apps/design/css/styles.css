@@ -333,6 +333,8 @@ main {
 
 main:has(#view-tool:not(.hidden)) {
   max-width: min(1320px, calc(100vw - 64px));
+  padding-top: 72px;
+  padding-bottom: max(56px, env(safe-area-inset-bottom));
 }
 
 .hero {
@@ -724,12 +726,6 @@ main:has(#view-tool:not(.hidden)) {
   transform: none;
 }
 
-.tool-header,
-
-.tool-header h2,
-
-.tool-header p,
-
 .tool-dashboard {
   display: grid;
   gap: 16px;
@@ -855,18 +851,8 @@ main:has(#view-tool:not(.hidden)) {
   box-shadow: none;
 }
 
-.tool-header,
-
-.tool-header::after,
-
-.tool-header > *,
-
-.tool-header h2,
-
-.tool-header p,
-
 .tool-dashboard {
-  gap: 18px;
+  gap: 14px;
 }
 
 .tool-brief {
