@@ -1,4 +1,4 @@
-const VERSION = "pocket-qa-8e8c6811b3";
+const VERSION = "pocket-qa-5a8aef2728";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -6,13 +6,13 @@ const RUNTIME_LIMIT = 50;
 const PRECACHE_URLS = [
   "./",
   "./manifest.json?v=3f354b0739",
-  "./css/styles.css?v=0f60f2e368",
+  "./css/styles.css?v=5c7a204785",
   "./js/theme.js?v=7b8784abe2",
-  "./js/app.js?v=146e5c9afe",
+  "./js/app.js?v=e1d0989d48",
   "./js/core.js?v=efd8523fd7",
-  "./css/tool-layouts.css?v=54d57300d5",
+  "./css/tool-layouts.css?v=65f527836f",
   "./css/qa-layouts.css?v=153f56c283",
-  "../../shared/css/ui.css?v=1788c955f2",
+  "../../shared/css/ui.css?v=ed83f48bc4",
   "../../shared/js/command-palette.js?v=4e313fcfba",
   "../../shared/css/site.css?v=b5bb6c9fd3",
   "../../shared/js/tool-report.js?v=52705cdecb",
@@ -52,29 +52,29 @@ const PRECACHE_URLS = [
   "./templates/url-encoder",
   "./templates/uuid-generator",
   "./templates/xml-formatter",
-  "./js/tools/base64.js?v=cc7918c217",
-  "./js/tools/boundary-values.js?v=cc7918c217",
-  "./js/tools/bug-report.js?v=cc7918c217",
-  "./js/tools/contrast-checker.js?v=cc7918c217",
-  "./js/tools/csv-json-converter.js?v=cc7918c217",
-  "./js/tools/dummy-json.js?v=cc7918c217",
-  "./js/tools/edge-cases.js?v=cc7918c217",
-  "./js/tools/hash-generator.js?v=cc7918c217",
-  "./js/tools/http-status.js?v=cc7918c217",
-  "./js/tools/json-formatter.js?v=cc7918c217",
-  "./js/tools/jwt-decoder.js?v=cc7918c217",
-  "./js/tools/lorem-ipsum.js?v=cc7918c217",
-  "./js/tools/pairwise.js?v=cc7918c217",
-  "./js/tools/qa-checklist.js?v=cc7918c217",
-  "./js/tools/regex-tester.js?v=cc7918c217",
-  "./js/tools/test-cases.js?v=cc7918c217",
-  "./js/tools/test-data.js?v=cc7918c217",
-  "./js/tools/test-files.js?v=cc7918c217",
-  "./js/tools/text-compare.js?v=cc7918c217",
-  "./js/tools/timestamp-converter.js?v=cc7918c217",
-  "./js/tools/url-encoder.js?v=cc7918c217",
-  "./js/tools/uuid-generator.js?v=cc7918c217",
-  "./js/tools/xml-formatter.js?v=cc7918c217",
+  "./js/tools/base64.js?v=06a676c166",
+  "./js/tools/boundary-values.js?v=06a676c166",
+  "./js/tools/bug-report.js?v=06a676c166",
+  "./js/tools/contrast-checker.js?v=06a676c166",
+  "./js/tools/csv-json-converter.js?v=06a676c166",
+  "./js/tools/dummy-json.js?v=06a676c166",
+  "./js/tools/edge-cases.js?v=06a676c166",
+  "./js/tools/hash-generator.js?v=06a676c166",
+  "./js/tools/http-status.js?v=06a676c166",
+  "./js/tools/json-formatter.js?v=06a676c166",
+  "./js/tools/jwt-decoder.js?v=06a676c166",
+  "./js/tools/lorem-ipsum.js?v=06a676c166",
+  "./js/tools/pairwise.js?v=06a676c166",
+  "./js/tools/qa-checklist.js?v=06a676c166",
+  "./js/tools/regex-tester.js?v=06a676c166",
+  "./js/tools/test-cases.js?v=06a676c166",
+  "./js/tools/test-data.js?v=06a676c166",
+  "./js/tools/test-files.js?v=06a676c166",
+  "./js/tools/text-compare.js?v=06a676c166",
+  "./js/tools/timestamp-converter.js?v=06a676c166",
+  "./js/tools/url-encoder.js?v=06a676c166",
+  "./js/tools/uuid-generator.js?v=06a676c166",
+  "./js/tools/xml-formatter.js?v=06a676c166",
 ];
 
 function offlinePage() {
@@ -136,9 +136,9 @@ self.addEventListener("install", (event) => {
     const cache = await caches.open(PRECACHE);
     const requiredUrls = new Set([
       "./",
-      "./css/styles.css?v=0f60f2e368",
+      "./css/styles.css?v=5c7a204785",
       "./js/theme.js?v=7b8784abe2",
-      "./js/app.js?v=146e5c9afe",
+      "./js/app.js?v=e1d0989d48",
       "./js/core.js?v=efd8523fd7",
         ]);
     const results = await Promise.allSettled(PRECACHE_URLS.map(async (url) => {

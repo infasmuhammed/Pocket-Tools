@@ -6,6 +6,7 @@
 //   - siblings in a row or grid overlapping each other
 //   - button, label or tab text cut off
 //   - buttons, fields or boxes stacked flush against each other (no gap)
+//   - a panel that stays in view sliding over its neighbours when scrolling
 //
 //   npm run test:layout
 //   npm run test:layout -- social-resizer image-compressor     only these tools
@@ -132,6 +133,27 @@ function audit(scope) {
   return [...new Set(out)];
 }
 
+// Panels that stay in view while the page scrolls must not slide over their neighbours.
+async function auditScrolled() {
+  const sticky = [...document.querySelectorAll('#tool-container *')].filter((el) => getComputedStyle(el).position === 'sticky');
+  const out = new Set();
+  for (const part of sticky.length ? [0.25, 0.5, 0.75, 1] : []) {
+    window.scrollTo(0, (document.documentElement.scrollHeight - innerHeight) * part);
+    await new Promise((done) => { requestAnimationFrame(() => requestAnimationFrame(done)); });
+    for (const el of sticky) {
+      const a = el.getBoundingClientRect();
+      for (const other of el.parentElement.children) {
+        const b = other.getBoundingClientRect();
+        if (other !== el && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 3 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 3) {
+          out.add(`"${el.getAttribute('aria-label') || el.className}" covers "${other.getAttribute('aria-label') || other.className}" while scrolling`);
+        }
+      }
+    }
+  }
+  window.scrollTo(0, 0);
+  return [...out];
+}
+
 const server = await startServer();
 const base = `http://127.0.0.1:${server.address().port}`;
 const browser = await launch();
@@ -170,7 +192,7 @@ for (const target of pages) {
   for (const width of WIDTHS) {
     await page.setViewportSize({ width, height: 900 });
     await page.waitForTimeout(120);
-    for (const issue of await page.evaluate(audit, target.scope)) {
+    for (const issue of [...await page.evaluate(audit, target.scope), ...(width === 1440 && target.tool ? await page.evaluate(auditScrolled) : [])]) {
       if (!byIssue.has(issue.replace(/\d+px|\d+×\d+px/g, 'N'))) byIssue.set(issue.replace(/\d+px|\d+×\d+px/g, 'N'), { issue, widths: [] });
       byIssue.get(issue.replace(/\d+px|\d+×\d+px/g, 'N')).widths.push(width);
     }

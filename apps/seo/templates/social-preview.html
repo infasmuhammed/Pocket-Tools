@@ -12,7 +12,7 @@
       <div class="seo-row"><button id="sp-read" class="btn btn-secondary" type="button">Fill in from this code</button></div>
     </div>
   </details>
-  <div class="seo-split">
+  <div class="seo-split seo-side">
     <section class="panel" aria-label="Page details">
       <div class="field"><label for="sp-url">Page address</label><input id="sp-url" class="input" value="" placeholder="https://example.com/page" autocomplete="off" inputmode="url"></div>
       <div class="field"><label for="sp-title">Title</label><input id="sp-title" class="input" value="" autocomplete="off"></div>
@@ -44,32 +44,32 @@
       <p id="sp-status" class="inline-status" role="status"></p>
       <ul id="sp-checks" class="seo-list"></ul>
     </section>
+    <section class="panel seo-stack" aria-label="Previews when shared">
+      <div class="seo-previews">
+        <article class="ui-card seo-preview" aria-label="WhatsApp preview">
+          <span class="mini-label">WhatsApp</span>
+          <div class="seo-picture"><span>Your picture</span></div>
+          <h3 data-show="title"></h3>
+          <p data-show="description"></p>
+          <p data-show="host"></p>
+        </article>
+        <article class="ui-card seo-preview" aria-label="Facebook preview">
+          <span class="mini-label">Facebook</span>
+          <div class="seo-picture"><span>Your picture</span></div>
+          <p data-show="host"></p>
+          <h3 data-show="title"></h3>
+          <p data-show="description"></p>
+        </article>
+        <article class="ui-card seo-preview" aria-label="X preview">
+          <span class="mini-label">X</span>
+          <div class="seo-picture"><span>Your picture</span></div>
+          <h3 data-show="title"></h3>
+          <p data-show="from"></p>
+        </article>
+      </div>
+      <p class="field-hint">A close guide. Each app changes its design and cuts text in its own way.</p>
+    </section>
   </div>
-  <section class="panel seo-stack" aria-label="Previews when shared">
-    <div class="seo-previews">
-      <article class="ui-card seo-preview" aria-label="WhatsApp preview">
-        <span class="mini-label">WhatsApp</span>
-        <div class="seo-picture"><span>Your picture</span></div>
-        <h3 data-show="title"></h3>
-        <p data-show="description"></p>
-        <p data-show="host"></p>
-      </article>
-      <article class="ui-card seo-preview" aria-label="Facebook preview">
-        <span class="mini-label">Facebook</span>
-        <div class="seo-picture"><span>Your picture</span></div>
-        <p data-show="host"></p>
-        <h3 data-show="title"></h3>
-        <p data-show="description"></p>
-      </article>
-      <article class="ui-card seo-preview" aria-label="X preview">
-        <span class="mini-label">X</span>
-        <div class="seo-picture"><span>Your picture</span></div>
-        <h3 data-show="title"></h3>
-        <p data-show="from"></p>
-      </article>
-    </div>
-    <p class="field-hint">A close guide. Each app changes its design and cuts text in its own way.</p>
-  </section>
   <section class="panel seo-stack" aria-label="Tags">
     <div class="panel-title"><h3>Tags for your page</h3></div>
     <pre id="sp-output" class="output seo-code" role="region" tabindex="0" aria-label="Tags for your page"></pre>

@@ -1,4 +1,4 @@
-const VERSION = "pocket-design-80fde5cb55";
+const VERSION = "pocket-design-a273f6895a";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -6,13 +6,13 @@ const RUNTIME_LIMIT = 50;
 const PRECACHE_URLS = [
   "./",
   "./manifest.json?v=a982236dd9",
-  "./css/styles.css?v=bf2871aeee",
+  "./css/styles.css?v=59a644c48a",
   "./js/theme.js?v=2d5cbb3e12",
-  "./js/app.js?v=12ad3dab04",
+  "./js/app.js?v=1ed189eee4",
   "./js/core.js?v=dbac90735c",
-  "./css/tool-layouts.css?v=735c689487",
-  "./css/design-layouts.css?v=beb3a233ae",
-  "../../shared/css/ui.css?v=1788c955f2",
+  "./css/tool-layouts.css?v=7716179ec5",
+  "./css/design-layouts.css?v=e0f67a5981",
+  "../../shared/css/ui.css?v=ed83f48bc4",
   "../../shared/js/command-palette.js?v=4e313fcfba",
   "../../shared/css/site.css?v=b5bb6c9fd3",
   "../../shared/js/tool-report.js?v=52705cdecb",
@@ -40,16 +40,16 @@ const PRECACHE_URLS = [
   "./templates/palette-generator",
   "./templates/gradient-generator",
   "./templates/image-color-extractor",
-  "./js/tools/favicon-maker.js?v=28039035d5",
-  "./js/tools/svg-to-png.js?v=28039035d5",
-  "./js/tools/color-blindness.js?v=28039035d5",
-  "./js/tools/shadow-maker.js?v=28039035d5",
-  "./js/tools/type-scale.js?v=28039035d5",
-  "./js/tools/contrast-checker.js?v=28039035d5",
-  "./js/tools/color-converter.js?v=28039035d5",
-  "./js/tools/palette-generator.js?v=28039035d5",
-  "./js/tools/gradient-generator.js?v=28039035d5",
-  "./js/tools/image-color-extractor.js?v=28039035d5"
+  "./js/tools/favicon-maker.js?v=333b950f89",
+  "./js/tools/svg-to-png.js?v=333b950f89",
+  "./js/tools/color-blindness.js?v=333b950f89",
+  "./js/tools/shadow-maker.js?v=333b950f89",
+  "./js/tools/type-scale.js?v=333b950f89",
+  "./js/tools/contrast-checker.js?v=333b950f89",
+  "./js/tools/color-converter.js?v=333b950f89",
+  "./js/tools/palette-generator.js?v=333b950f89",
+  "./js/tools/gradient-generator.js?v=333b950f89",
+  "./js/tools/image-color-extractor.js?v=333b950f89"
 ];
 
 function offlinePage() {
@@ -111,9 +111,9 @@ self.addEventListener("install", (event) => {
     const cache = await caches.open(PRECACHE);
     const requiredUrls = new Set([
       "./",
-      "./css/styles.css?v=bf2871aeee",
+      "./css/styles.css?v=59a644c48a",
       "./js/theme.js?v=2d5cbb3e12",
-      "./js/app.js?v=12ad3dab04",
+      "./js/app.js?v=1ed189eee4",
       "./js/core.js?v=dbac90735c",
         ]);
     const results = await Promise.allSettled(PRECACHE_URLS.map(async (url) => {

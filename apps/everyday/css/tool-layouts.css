@@ -2437,22 +2437,6 @@ main:has(.ui-tool) {
   --image-tool-gap: 14px;
 }
 
-.ui-workbench .tool-header {
-  margin: 0 0 16px;
-}
-
-.ui-workbench .tool-kicker,
-.ui-workbench .tool-header h2 {
-  margin: 0 0 10px;
-}
-
-.ui-workbench .tool-header p:not(.tool-kicker) {
-  max-width: 820px;
-  margin: 0;
-  font-size: 14px;
-  line-height: 1.7;
-}
-
 .ui-workbench .tool-badges {
   display: flex;
   flex-wrap: wrap;
@@ -4182,8 +4166,6 @@ main:has(.ui-tool) {
 .discount-calculator-tool .tool-dashboard {
   display: grid;
   gap: 14px;
-  max-width: 880px;
-  margin-inline: auto;
 }
 
 .discount-calculator-tool .tool-panel {
@@ -4331,8 +4313,6 @@ main:has(.ui-tool) {
 .emi-calculator-tool .tool-dashboard {
   display: grid;
   gap: 14px;
-  max-width: 980px;
-  margin-inline: auto;
 }
 
 .emi-calculator-tool .tool-panel {
@@ -4524,8 +4504,6 @@ main:has(.ui-tool) {
 .percentage-change-tool .tool-dashboard {
   display: grid;
   gap: 14px;
-  max-width: 920px;
-  margin-inline: auto;
 }
 
 .percentage-change-tool .tool-panel {
@@ -9624,5 +9602,535 @@ main:has(.ui-tool) {
 
   .invoice-maker-tool .invoice-item-row > .btn {
     align-self: end;
+  }
+}
+
+/* ---------- Shared spacing ----------
+   Last in this file, so every tool gets the same gaps, whatever its own rules
+   above say. The distance between things is always a "gap": a margin on top of
+   it doubles the space. */
+
+main:has(.ui-tool) {
+  padding-bottom: max(56px, env(safe-area-inset-bottom));
+}
+
+#tool-container .ui-tool {
+  max-width: none;
+}
+
+#tool-container .ui-tool .tool-header {
+  margin: 0 0 12px;
+  padding: 0;
+}
+
+#tool-container .ui-tool .tool-header p:not(.tool-kicker) {
+  display: block;
+}
+
+/* A panel is one column with even gaps. */
+#tool-container .ui-tool :is(.tool-panel, .image-panel):not(details, [hidden], .hidden) {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 12px;
+  align-content: start;
+  min-height: 0;
+  padding: 14px;
+}
+
+#tool-container .ui-tool :is(.tool-panel, .image-panel, [class*="-column"], [class*="-controls"]):not(details) > *,
+#tool-container .ui-tool :is(.input-group, .settings-grid) > * {
+  margin-top: 0;
+  margin-bottom: 0;
+}
+
+/* Title on the left, its note on the right; the note moves under it when it is long. */
+#tool-container .ui-tool .panel-title {
+  display: flex;
+  flex-flow: row wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2px 12px;
+  min-height: 0;
+}
+
+#tool-container .ui-tool .panel-title > * {
+  flex: 0 1 auto;
+  width: auto;
+  max-width: 100%;
+  margin: 0;
+  text-align: left;
+}
+
+#tool-container .ui-tool .panel-title:has(.btn) {
+  gap: 8px 12px;
+}
+
+/* Advanced options: closed, just the summary line; open, one padding for all. */
+#tool-container .ui-tool details:not(.tool-info) {
+  margin: 0;
+  padding: 0;
+}
+
+#tool-container .ui-tool details.receipt-queue-panel {
+  display: block;
+}
+
+#tool-container .ui-tool details[open] > summary,
+#tool-container .ui-tool details:not(.tool-info) > :not(summary) {
+  margin: 0;
+}
+
+#tool-container .ui-tool details:not(.tool-info) > :not(summary) + * {
+  margin-top: 12px;
+}
+
+#tool-container .ui-tool .tool-info {
+  margin-top: 12px;
+}
+
+#tool-container .ui-tool details > :is(.inline-status, .btn) {
+  margin: 0 12px 12px;
+  padding: 9px 12px;
+}
+
+/* Two columns start and end on the same lines: the drop zone takes up the slack. */
+#tool-container .ui-tool :is(.idm-simple-controls, .merge-pdf-action-column, .page-numbers-settings-column, .pdf-v3-settings, .protect-pdf-password-column, .unprotect-pdf-password-column) {
+  padding: 0;
+}
+
+#tool-container .ui-tool :has(> :is([class*="-upload-column"], .image-tool-source-column, .br-source-column, .fc-source-column)) {
+  align-items: stretch;
+}
+
+#tool-container .ui-tool :is([class*="-upload-column"], .image-tool-source-column, .br-source-column, .fc-source-column) {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+#tool-container .ui-tool :is([class*="-upload-column"], .image-tool-source-column, .br-source-column, .fc-source-column) > .drop-zone {
+  flex: 1 1 auto;
+}
+
+/* Fields share each row, and the last row fills the width. */
+#tool-container .ui-tool .input-group {
+  grid-template-rows: none;
+  grid-auto-rows: auto;
+}
+
+/* The blank label only keeps a button level with the fields beside it. */
+#tool-container .ui-tool .input-group:has(> .btn) > label {
+  display: none;
+}
+
+#tool-container .ui-tool :is(.settings-grid, .grocery-entry-grid, .rc-overlay-grid) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 12px;
+}
+
+#tool-container .ui-tool :is(.settings-grid, .grocery-entry-grid, .rc-overlay-grid) > * {
+  flex: 1 1 160px;
+  min-width: 0;
+}
+
+/* Four fields: one row of four where there is room, otherwise two and two. */
+#tool-container .ui-tool :is(.settings-grid, .grocery-entry-grid, .rc-overlay-grid):has(> :nth-child(4):last-child) > * {
+  flex-basis: max(160px, min(45%, (700px - 100%) * 999));
+}
+
+#tool-container .ui-tool .settings-grid > :is(.input-group:has(textarea, .field-hint), .sr-wide, .br-wide, .inline-status, .field-hint, .button-row, .action-row, details, [class*="-list"]) {
+  flex-basis: 100%;
+}
+
+/* Sliders and tick boxes keep their own size. */
+#tool-container .ui-tool .input-group > input[type="range"] {
+  min-height: 44px;
+  align-self: center;
+}
+
+#tool-container .ui-tool input:is([type="checkbox"], [type="radio"]) {
+  flex: none;
+  width: 18px;
+  min-width: 18px;
+}
+
+/* Choices: equal buttons, at most six in a row, no hole at the end. */
+#tool-container .ui-tool :is(
+  .bill-splitter-mode-grid, .case-cleaner-action-grid, .days-between-mode-grid, .page-numbers-position-grid, .password-generator-preset-row,
+  .pomo-preset-grid, .qr-generator-template-row, .qr-generator-type-grid, .random-decision-mode-grid, .random-decision-template-row,
+  .rc-action-row, .rotate-pdf-rotation-row, .team-mode-grid, .unit-converter-category-grid, .unit-converter-popular-row, .wm-preset-row
+) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#tool-container .ui-tool :is(
+  .bill-splitter-mode-grid, .case-cleaner-action-grid, .days-between-mode-grid, .page-numbers-position-grid, .password-generator-preset-row,
+  .pomo-preset-grid, .qr-generator-template-row, .qr-generator-type-grid, .random-decision-mode-grid, .random-decision-template-row,
+  .rc-action-row, .rotate-pdf-rotation-row, .team-mode-grid, .unit-converter-category-grid, .unit-converter-popular-row, .wm-preset-row
+) > .btn {
+  flex: 1 1 max(130px, 15%);
+  width: auto;
+  min-width: 0;
+  margin: 0;
+  padding-inline: 8px;
+}
+
+#tool-container .ui-tool :is(.password-generator-preset-row, .pomo-preset-grid) > .btn {
+  flex-basis: 80px;
+}
+
+#tool-container .ui-tool .pomo-preset-grid > .btn {
+  flex-basis: 56px;
+  padding-inline: 4px;
+}
+
+/* Actions: as wide as their words need, then share what is left of the row. */
+#tool-container .ui-tool :is(.button-row, .action-row, .bw-view-toggle, .ic-queue-actions, .merge-pdf-advanced-actions, .receipt-download-actions, .rotate-pdf-advanced-actions, .rotate-pdf-selected-actions, .signature-download-actions, .split-pdf-advanced-actions):not(.rc-action-row, .case-cleaner-action-grid) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: stretch;
+  gap: 8px;
+}
+
+#tool-container .ui-tool :is(.button-row, .action-row, .bw-view-toggle, .ic-queue-actions, .merge-pdf-advanced-actions, .receipt-download-actions, .rotate-pdf-advanced-actions, .rotate-pdf-selected-actions, .signature-download-actions, .split-pdf-advanced-actions):not(.rc-action-row, .case-cleaner-action-grid, .unit-converter-popular-row) > .btn {
+  flex: 1 1 auto;
+  width: auto;
+  min-width: 96px;
+  margin: 0;
+}
+
+/* Numbers: every row is full. */
+#tool-container .ui-tool :is(.metric-grid, .image-summary) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#tool-container .ui-tool :is(.metric-grid, .image-summary) > * {
+  flex: 1 1 max(110px, 15%);
+  min-width: 0;
+  min-height: 0;
+  padding: 11px 13px;
+}
+
+#tool-container .ui-tool .metric-grid:has(> :nth-child(6):last-child) > * {
+  flex-basis: max(110px, 30%);
+}
+
+#tool-container .ui-tool :is(.emi-result-grid, .emi-mini-result-grid, .percentage-change-result-grid) {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+#tool-container .ui-tool :is(.emi-result-grid, .emi-mini-result-grid, .percentage-change-result-grid) > * {
+  flex: 1 1 130px;
+  min-width: 0;
+}
+
+/* Result cards are as tall as what they say. */
+#tool-container .ui-tool :is(.discount-calculator-result-card, .emi-result-card, .percentage-change-result-card, .percentage-change-mini-result, .grocery-total-strip > div) {
+  min-height: 0;
+  padding: 12px 14px;
+}
+
+#tool-container .ui-tool [class$="-hero-card"] {
+  min-height: 0;
+}
+
+/* Lists use the full width of their panel. */
+#tool-container .ui-tool :is(.br-list, .rc-preset-list) {
+  padding-right: 0;
+}
+
+/* Preview frames are as tall as the picture in them. */
+#tool-container .ui-tool :is(.idm-preview-stage, .idm-canvas-frame, .receipt-preview-panel, .sr-preview-wrap, .bw-slider-frame) {
+  min-height: 160px;
+}
+
+/* ---------- Per tool ---------- */
+
+#tool-container .case-cleaner-dashboard {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#tool-container .case-cleaner-editor-grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+}
+
+#tool-container .case-cleaner-editor-grid textarea {
+  height: 260px;
+  min-height: 160px;
+}
+
+#tool-container .password-generator-shell {
+  max-width: none;
+}
+
+#tool-container .bw-preset-cards > * {
+  min-height: 0;
+}
+
+#tool-container .bw-drop-zone {
+  min-height: 132px;
+}
+
+#tool-container .qr-generator-preview-meta {
+  grid-template-rows: 1fr auto;
+}
+
+#tool-container .random-decision-wheel-meta {
+  align-content: start;
+}
+
+#tool-container .team-results {
+  grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
+}
+
+#tool-container .signature-panel-title .selected-file {
+  display: block;
+  max-width: none;
+  padding: 0;
+  text-align: left;
+}
+
+/* The editor is as tall as the numbers beside it. */
+#tool-container .wc-dashboard {
+  align-items: stretch;
+}
+
+#tool-container .wc-editor-panel {
+  grid-template-rows: auto minmax(0, 1fr) auto;
+}
+
+#tool-container .wc-editor-panel .input-group {
+  grid-template-rows: auto minmax(0, 1fr);
+}
+
+#tool-container .wc-editor-panel .wc-editor {
+  height: 100%;
+}
+
+#tool-container .bill-splitter-person-entry {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+#tool-container .bill-splitter-person-entry > .input-group {
+  flex: 1 1 220px;
+}
+
+#tool-container .bill-splitter-person-entry > .btn {
+  flex: 0 1 auto;
+}
+
+#tool-container .bill-splitter-person-main {
+  grid-template-columns: 28px minmax(0, 1fr) minmax(90px, 0.42fr) auto;
+}
+
+#tool-container .bill-splitter-person-index {
+  width: auto;
+}
+
+#tool-container .split-pdf-method-grid > label {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  gap: 2px 8px;
+  align-items: center;
+  align-content: start;
+}
+
+#tool-container .split-pdf-method-grid > label > span {
+  grid-column: 2;
+}
+
+#tool-container .team-member-row {
+  grid-template-columns: 28px minmax(0, 1fr) auto;
+  align-items: center;
+}
+
+#tool-container .team-member-row > * {
+  margin: 0;
+}
+
+#tool-container .pocket-split-mode-group {
+  display: flex;
+  gap: 8px 20px;
+}
+
+#tool-container .pocket-split-mode-group label {
+  justify-content: flex-start;
+  min-height: 32px;
+}
+
+#tool-container .sr-mode-group label {
+  min-height: 32px;
+}
+
+#tool-container .sr-core-grid {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+#tool-container .sr-drop-zone {
+  min-height: 132px;
+}
+
+#tool-container .invoice-maker-tool textarea {
+  height: 76px;
+  min-height: 76px;
+}
+
+#tool-container .invoice-grid-2 > :last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+#tool-container .rc-preset-list {
+  grid-auto-rows: max-content;
+  gap: 8px;
+}
+
+#tool-container .rc-preset-card {
+  justify-content: stretch;
+  height: auto;
+  min-height: 0;
+  gap: 2px;
+}
+
+#tool-container .wc-editor {
+  min-height: clamp(260px, 42vh, 520px);
+}
+
+@media (max-width: 680px) {
+  #tool-container .ui-tool :is(.emi-result-grid, .emi-mini-result-grid, .percentage-change-result-grid) > :first-child {
+    flex-basis: 100%;
+  }
+
+  #tool-container .ui-tool :is(.pp-page-actions, .merge-pdf-row-actions, .image-row-actions, .receipt-row-actions, .team-history-row-actions) {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  #tool-container .ui-tool :is(.pp-page-actions, .merge-pdf-row-actions, .image-row-actions, .receipt-row-actions, .team-history-row-actions) > .btn {
+    flex: 1 1 auto;
+    width: auto;
+    min-width: 64px;
+    margin: 0;
+  }
+
+  #tool-container .bill-splitter-person-entry > .btn {
+    flex: 1 1 auto;
+  }
+
+  #tool-container .bill-splitter-person-main {
+    grid-template-columns: 20px minmax(0, 1fr) auto;
+  }
+
+  #tool-container .bill-splitter-person-main > :nth-child(2) {
+    grid-column: 2 / -1;
+  }
+
+  #tool-container .bill-splitter-person-main > :nth-child(3) {
+    grid-column: 2;
+  }
+
+  #tool-container .team-member-row {
+    grid-template-columns: minmax(0, 1fr) auto;
+  }
+
+  #tool-container .split-pdf-page-grid {
+    grid-template-columns: repeat(auto-fill, minmax(124px, 1fr));
+  }
+}
+
+/* A shopping list row: name and total on one line, the controls under it. */
+@media (max-width: 860px) {
+  #tool-container .grocery-row-main {
+    display: flex;
+    flex-wrap: wrap;
+  }
+
+  #tool-container .grocery-row-meta {
+    order: -2;
+    flex: 1 1 calc(100% - 130px);
+  }
+
+  #tool-container .grocery-row-total {
+    order: -1;
+  }
+
+  #tool-container .grocery-row-main > :has(> select),
+  #tool-container .grocery-row-main > select {
+    flex: 1 1 90px;
+    width: auto;
+  }
+
+  #tool-container .grocery-row-actions {
+    flex-wrap: nowrap;
+    margin: 0;
+  }
+
+  #tool-container .grocery-row-actions .btn {
+    min-width: 0;
+  }
+}
+
+@media (max-width: 680px) {
+  #tool-container .grocery-row-actions .btn {
+    padding-inline: 10px;
+  }
+
+  #tool-container .grocery-recent-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #tool-container .grocery-recent-row > .grocery-recent-meta {
+    grid-column: 1 / -1;
+  }
+
+  #tool-container :is(.cp-key-hints, .wm-key-hints, .rc-key-hints) {
+    display: none;
+  }
+}
+
+/* The bill stays in view beside the long form, with its buttons at the bottom of the screen. */
+@media (min-width: 1100px) {
+  #tool-container .invoice-preview-panel {
+    position: sticky;
+    bottom: 14px;
+    align-self: end;
+  }
+}
+
+/* Tall screens have room for all of it. */
+@media (min-width: 1100px) and (min-height: 1100px) {
+  #tool-container .invoice-preview-panel {
+    top: 72px;
+    bottom: auto;
+    align-self: start;
+  }
+}
+
+#tool-container .invoice-item-row input {
+  margin: 0;
+}
+
+#tool-container .invoice-item-row > .btn-icon {
+  width: 40px;
+  height: 44px;
+}
+
+/* Three amounts are too tight side by side on a phone. */
+@media (max-width: 480px) {
+  #tool-container .grocery-total-strip {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  #tool-container .grocery-total-strip > :first-child {
+    grid-column: 1 / -1;
   }
 }

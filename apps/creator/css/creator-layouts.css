@@ -198,3 +198,8 @@
     grid-template-columns: minmax(0, 1fr);
   }
 }
+
+/* These panels are grids with their own gap. */
+.tool-container .cr-three > .panel > * {
+  margin-block: 0;
+}

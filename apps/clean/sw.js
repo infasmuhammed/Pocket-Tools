@@ -1,4 +1,4 @@
-const VERSION = "pocket-clean-c775aba6aa";
+const VERSION = "pocket-clean-42b053d5de";
 const PRECACHE = `${VERSION}-precache`;
 const RUNTIME = `${VERSION}-runtime`;
 const RUNTIME_LIMIT = 50;
@@ -6,13 +6,13 @@ const RUNTIME_LIMIT = 50;
 const PRECACHE_URLS = [
   "./",
   "./manifest.json?v=aac0700fa3",
-  "./css/styles.css?v=9ab81a10d3",
+  "./css/styles.css?v=65e179e02a",
   "./js/theme.js?v=48876d176e",
   "./js/app.js?v=fad09c49ea",
   "./js/core.js?v=90146c2031",
-  "./css/tool-layouts.css?v=6c11c86c2b",
+  "./css/tool-layouts.css?v=8b97836ef2",
   "./css/clean-layouts.css?v=fa1954fd8c",
-  "../../shared/css/ui.css?v=1788c955f2",
+  "../../shared/css/ui.css?v=ed83f48bc4",
   "../../shared/js/command-palette.js?v=4e313fcfba",
   "../../shared/css/site.css?v=b5bb6c9fd3",
   "../../shared/js/tool-report.js?v=52705cdecb",
@@ -108,7 +108,7 @@ self.addEventListener("install", (event) => {
     const cache = await caches.open(PRECACHE);
     const requiredUrls = new Set([
       "./",
-      "./css/styles.css?v=9ab81a10d3",
+      "./css/styles.css?v=65e179e02a",
       "./js/theme.js?v=48876d176e",
       "./js/app.js?v=fad09c49ea",
       "./js/core.js?v=90146c2031",

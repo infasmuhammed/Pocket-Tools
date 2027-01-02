@@ -521,6 +521,7 @@
   width: 48px;
   min-width: 48px;
   height: var(--ui-control-h);
+  min-height: 0;
   padding: 4px;
   border: 1px solid var(--ui-border);
   border-radius: var(--ui-radius);
@@ -612,6 +613,83 @@
   border-radius: calc(var(--ui-radius) - 2px);
 }
 
+/* Boxes inside tools. Each tool's own layout file sets their size and padding;
+   without a border and background that padding looks like an empty hole. */
+
+/* Result cards. */
+.ui-tool :is(
+  .bill-splitter-total-strip, .case-card, .cp-color-card, .cp-contrast-result, .cp-selected-card, .cp-value-row,
+  .days-between-hero-card, .discount-calculator-insight, .discount-calculator-result-card, .emi-compare-card,
+  .emi-mini-result, .emi-result-card, .grocery-total-strip > div, .mini-table-row, .password-generator-hero-card,
+  .percentage-change-mini-result, .percentage-change-result-card, .pomo-hero-card, .protect-pdf-strength,
+  .qr-generator-hero-card, .random-decision-hero-card, .random-decision-result-card, .timezone-hero-card,
+  .unit-converter-hero-card, .wc-goal-card, .split-result-row, .pocket-split-category-row, .pocket-split-settlement-row
+),
+/* Rows of a list. */
+.ui-tool :is(
+  .br-row, .grocery-recent-row, .merge-pdf-page-group, .pocket-split-history-row, .pp-page-row, .random-decision-history-row,
+  .receipt-row, .team-history-row, .team-result-card, .unit-converter-row, .wm-row
+),
+/* Frames around a picture or a page. */
+.ui-tool :is(
+  .bw-slider-frame, .canvas-shell, .color-hero, .contrast-preview, .cp-stage, .ic-preview-frame, .idm-preview-stage, .match-preview,
+  .merge-pdf-page-preview, .preview-box, .preview-surface, .qr-generator-preview-frame, .split-pdf-page-thumb, .sr-preview-wrap,
+  .wm-preview-scroll
+) {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background-color: var(--ui-surface-2);
+}
+
+/* Frames that show white paper or a see-through picture. */
+.ui-tool :is(.receipt-slider-frame, .signature-draw-surface, .signature-preview-frame) {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+}
+
+/* The color picker writes the picked color into --cp-color. */
+#tool-container :is(.cp-selected-swatch, .cp-color-chip, .cp-history-swatch, .cp-contrast-chip > i) {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--cp-color, transparent);
+}
+
+/* A checkbox or slider that sits in a row of fields, as tall as they are. */
+.ui-tool :is(.checkbox-field, .discount-calculator-check, .ic-check, .pp-check, .range-with-value, .rc-check, .sr-check, .unit-converter-check, .wm-check) {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-bg);
+}
+
+/* One line that says what just happened, or what is missing. */
+.ui-tool :is(.bw-status, .cp-status, .ic-status, .page-numbers-validation, .pp-status, .protect-pdf-validation, .rc-status, .unprotect-pdf-validation, .wm-status, .merge-pdf-privacy) {
+  border: 1px solid var(--ui-border);
+  border-radius: var(--ui-radius);
+  background: var(--ui-surface-2);
+  color: var(--ui-muted);
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+/* Pass or fail. */
+.ui-tool .badge {
+  border: 1px solid var(--ui-border);
+  border-radius: 999px;
+  background: var(--ui-surface);
+}
+
+.ui-tool .badge.pass {
+  border-color: var(--ui-success);
+  background: var(--ui-success-bg);
+  color: var(--ui-success);
+}
+
+.ui-tool .badge.fail {
+  border-color: var(--ui-danger);
+  background: var(--ui-danger-bg);
+  color: var(--ui-danger);
+}
+
 /* A selectable card wrapping a radio or checkbox (split method, presets…).
    <label class="ui-choice"><input type="radio"> <span>Title</span> <small>Hint</small></label> */
 .ui-tool .ui-choice {
@@ -697,6 +775,7 @@
 
 /* Panels. */
 .ui-tool .panel,
+.ui-tool .formatter-toolbar,
 .ui-tool .formatter-pane {
   padding: 14px;
   border: 1px solid var(--ui-border);
@@ -978,12 +1057,15 @@
 }
 
 .ui-tool details > summary {
+  position: relative;
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 4px 10px;
+  justify-content: flex-start;
+  gap: 2px 10px;
   min-height: 42px;
-  padding: 10px 12px;
+  margin: 0;
+  padding: 10px 36px 10px 12px;
   color: var(--ui-text);
   font-size: 13px;
   font-weight: 740;
@@ -999,9 +1081,11 @@
 
 .ui-tool details > summary::after {
   content: "";
+  position: absolute;
+  top: calc(50% - 6px);
+  right: 15px;
   width: 7px;
   height: 7px;
-  margin-left: auto;
   border-right: 1.5px solid var(--ui-muted);
   border-bottom: 1.5px solid var(--ui-muted);
   transform: rotate(45deg);
@@ -1009,6 +1093,7 @@
 }
 
 .ui-tool details[open] > summary::after {
+  top: calc(50% - 2px);
   transform: rotate(-135deg);
 }
 
@@ -1021,7 +1106,7 @@
 }
 
 .ui-tool .image-panel > details,
-.ui-tool details.image-panel {
+.ui-tool details:is(.image-panel, .tool-panel, .panel) {
   padding: 0;
 }
 
